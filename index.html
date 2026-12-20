@@ -2401,6 +2401,127 @@ const SEED_INGREDIENTS = [
   {name:'Aglio', diet:'vegetale', allergies:[], intolerances:[], alternatives:[]},
   {name:'Funghi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[]}
 ];
+// ---- Fase 1 (sicurezza allergeni): dizionario ampliato ----
+// Sinonimi aggiuntivi per ingredienti già presenti nel dizionario iniziale (aggiunti anche ai dizionari già salvati, una volta sola).
+const SEED_EXTRA_SYNONYMS = {
+  'Farina 00': ['Farina','Farina 0','Farina integrale','Farina di grano','Farina manitoba','Farina di farro','Farina di segale','Semola','Semola rimacinata'],
+  'Pasta di semola': ['Pasta','Spaghetti','Spaghettini','Penne','Fusilli','Rigatoni','Maccheroni','Linguine','Bucatini','Paccheri','Farfalle','Orecchiette','Mezze maniche','Ditalini','Conchiglie','Trofie','Vermicelli','Sedanini','Tortiglioni','Strozzapreti','Gnocchi'],
+  'Pane': ['Panino','Panini','Pagnotta','Pancarrè','Pan carrè','Focaccia','Piadina','Crostini','Bruschette','Baguette','Fette biscottate','Crackers','Cracker','Grissini','Taralli','Friselle'],
+  'Latte': ['Latte intero','Latte parzialmente scremato','Latte scremato','Latte in polvere'],
+  'Panna': ['Panna da cucina','Panna fresca','Panna montata','Panna acida'],
+  'Burro': ['Noce di burro','Burro chiarificato','Ghee'],
+  'Parmigiano': ['Parmigiano reggiano','Grana','Grana padano','Pecorino'],
+  'Formaggio': ['Formaggi','Gorgonzola','Fontina','Scamorza','Provola','Stracchino','Crescenza','Taleggio','Emmental','Groviera','Feta','Burrata','Stracciatella','Caciocavallo','Asiago','Robiola','Philadelphia','Formaggio spalmabile','Brie','Camembert','Cheddar','Fiocchi di latte','Provolone','Caciotta'],
+  'Mozzarella': ['Fiordilatte','Fior di latte','Mozzarella di bufala','Bocconcini'],
+  'Uova': ['Uovo','Tuorlo','Tuorli','Albume','Albumi','Chiara d\'uovo','Rosso d\'uovo'],
+  'Arachidi': ['Arachide','Noccioline','Olio di arachidi'],
+  'Mandorle': ['Mandorla','Granella di mandorle','Pasta di mandorle','Marzapane'],
+  'Noci': ['Noce','Gherigli di noce','Noci pecan','Noci del Brasile','Noci di macadamia','Macadamia'],
+  'Nocciole': ['Nocciola','Granella di nocciole','Pasta di nocciole'],
+  'Pistacchi': ['Pistacchio','Granella di pistacchi','Pasta di pistacchio'],
+  'Anacardi': ['Anacardo'],
+  'Sesamo': ['Semi di sesamo','Tahina','Tahin','Gomasio','Olio di sesamo'],
+  'Soia': ['Edamame','Miso','Tempeh','Lecitina di soia','Germogli di soia','Fagioli di soia'],
+  'Salsa di soia': ['Shoyu'],
+  'Tofu': ['Tofu affumicato'],
+  'Gamberi': ['Gambero','Gamberetto','Mazzancolla','Scampo','Gamberone','Astice','Aragosta','Granchio','Granseola','Crostacei'],
+  'Cozze': ['Cozza','Muscoli'],
+  'Vongole': ['Vongola','Lupini di mare','Telline'],
+  'Calamari': ['Calamaro','Totano','Seppia','Polpo','Polipo','Moscardini','Ostriche','Ostrica','Capesante','Cappesante','Fasolari','Lumache'],
+  'Tonno': ['Bottarga di tonno'],
+  'Acciughe': ['Acciuga','Alice','Colatura di alici','Pasta d\'acciughe'],
+  'Sedano': ['Sedano rapa','Costa di sedano','Gambo di sedano'],
+  'Senape': ['Mostarda','Semi di senape'],
+  'Lupini': ['Lupino','Farina di lupini'],
+  'Vino': ['Vino bianco','Vino rosso','Marsala','Vermut','Spumante','Prosecco'],
+  'Manzo': ['Vitello','Bresaola','Roast beef','Carne macinata','Macinato'],
+  'Maiale': ['Salame','Mortadella','Wurstel','Würstel','Cotechino','Zampone','Lardo','Coppa','Nduja','Porchetta','Lonza'],
+  'Pollo': ['Petto di pollo','Pollo intero'],
+  'Pomodoro': ['Pomodori','Pomodorini','Passata di pomodoro','Pelati','Concentrato di pomodoro','Polpa di pomodoro'],
+  'Cipolla': ['Cipolle','Scalogno','Cipollotto'],
+  'Aglio': ['Spicchio d\'aglio','Spicchi d\'aglio'],
+  'Patate': ['Patata'],
+  'Funghi': ['Fungo','Champignon','Porcini','Funghi porcini'],
+  'Riso': ['Riso carnaroli','Riso arborio','Riso basmati','Riso venere']
+};
+// Nuovi ingredienti (aggiunti a chi non li ha ancora, come già avviene per quelli iniziali).
+// Le voci "senza glutine", "di riso", "di cocco"... servono a far prevalere la definizione più lunga e specifica
+// (es. "farina di riso" non deve far scattare il glutine della voce generica "farina").
+const SEED_INGREDIENTS_V2 = [
+  {name:'Pasta all\'uovo', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Pasta di riso','Pasta di mais'], synonyms:['Tagliatelle','Fettuccine','Pappardelle','Tagliolini','Tajarin','Lasagne','Sfoglia per lasagne','Tortellini','Ravioli','Cappelletti','Agnolotti','Tortelloni']},
+  {name:'Pasta sfoglia', diet:'derivato', allergies:['Latte'], intolerances:['Glutine','Lattosio'], alternatives:['Pasta sfoglia senza glutine'], synonyms:['Rotolo di pasta sfoglia']},
+  {name:'Pasta frolla', diet:'derivato', allergies:['Uova','Latte'], intolerances:['Glutine','Lattosio'], alternatives:['Frolla senza glutine'], synonyms:['Frolla']},
+  {name:'Pasta brisée', diet:'derivato', allergies:['Latte'], intolerances:['Glutine','Lattosio'], alternatives:[], synonyms:['Brisée','Brisee']},
+  {name:'Pasta di riso', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Spaghetti di riso','Noodles di riso','Vermicelli di riso']},
+  {name:'Pasta di mais', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Pasta senza glutine', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Spaghetti senza glutine','Penne senza glutine','Fusilli senza glutine','Pasta gluten free']},
+  {name:'Pane senza glutine', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Pangrattato senza glutine']},
+  {name:'Farina di riso', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Farina di mais', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Polenta','Farina per polenta','Maizena','Amido di mais']},
+  {name:'Farina di ceci', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Farina di grano saraceno', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Grano saraceno']},
+  {name:'Farina di mandorle', diet:'vegetale', allergies:['Frutta a guscio'], intolerances:[], alternatives:['Farina di semi di girasole'], synonyms:[]},
+  {name:'Farina di cocco', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Mix di farine senza glutine', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Farina senza glutine','Preparato senza glutine']},
+  {name:'Pangrattato', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Pangrattato senza glutine','Farina di mais'], synonyms:['Pane grattugiato','Panko']},
+  {name:'Orzo', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Riso','Quinoa'], synonyms:['Orzo perlato','Malto d\'orzo','Malto']},
+  {name:'Farro', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Riso','Quinoa'], synonyms:['Farro perlato','Spelta']},
+  {name:'Couscous', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Quinoa','Couscous di mais'], synonyms:['Cous cous','Cuscus','Bulgur']},
+  {name:'Seitan', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Tofu','Tempeh'], synonyms:[]},
+  {name:'Segale', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:[], synonyms:['Kamut','Pane di segale']},
+  {name:'Avena', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Avena certificata senza glutine'], synonyms:['Fiocchi d\'avena','Fiocchi di avena','Latte d\'avena','Latte di avena','Bevanda all\'avena']},
+  {name:'Birra', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Birra senza glutine','Brodo vegetale'], synonyms:[]},
+  {name:'Birra senza glutine', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Lievito', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Lievito di birra','Lievito per dolci','Lievito istantaneo','Lievito madre','Bicarbonato']},
+  {name:'Biscotti', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Biscotti senza glutine'], synonyms:['Biscotto','Frollini','Pan di Spagna','Wafer']},
+  {name:'Savoiardi', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Savoiardi senza glutine'], synonyms:['Savoiardo','Pavesini']},
+  {name:'Amaretti', diet:'derivato', allergies:['Frutta a guscio','Uova'], intolerances:[], alternatives:[], synonyms:['Amaretto','Amaretti morbidi']},
+  {name:'Mascarpone', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Crema vegetale spalmabile'], synonyms:[]},
+  {name:'Yogurt', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Yogurt di soia','Yogurt di cocco'], synonyms:['Yogurt greco','Yoghurt']},
+  {name:'Besciamella', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio','Glutine'], alternatives:['Besciamella vegetale senza glutine'], synonyms:['Balsamella']},
+  {name:'Latte senza lattosio', diet:'derivato', allergies:['Latte'], intolerances:[], alternatives:[], synonyms:['Latte delattosato','Latte ad alta digeribilità']},
+  {name:'Latte di soia', diet:'vegetale', allergies:['Soia'], intolerances:[], alternatives:[], synonyms:['Bevanda di soia','Panna di soia','Yogurt di soia']},
+  {name:'Latte di riso', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Bevanda di riso']},
+  {name:'Latte di cocco', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Crema di cocco','Panna di cocco','Yogurt di cocco']},
+  {name:'Latte di mandorla', diet:'vegetale', allergies:['Frutta a guscio'], intolerances:[], alternatives:[], synonyms:['Bevanda di mandorla','Latte di mandorle']},
+  {name:'Cocco', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Noce di cocco','Cocco rapè','Cocco grattugiato']},
+  {name:'Noce moscata', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Burro di cacao', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  {name:'Nutella', diet:'derivato', allergies:['Frutta a guscio','Latte','Soia'], intolerances:['Lattosio'], alternatives:['Crema spalmabile senza frutta a guscio'], synonyms:['Crema di nocciole','Crema spalmabile alle nocciole','Crema gianduia','Gianduia','Gianduiotti']},
+  {name:'Pesto', diet:'derivato', allergies:['Latte','Frutta a guscio','Pinoli'], intolerances:['Lattosio'], alternatives:['Pesto senza formaggio e senza frutta secca'], synonyms:['Pesto alla genovese','Pesto genovese','Pesto di basilico']},
+  {name:'Pinoli', diet:'vegetale', allergies:['Pinoli'], intolerances:[], alternatives:['Semi di girasole'], synonyms:['Pinolo']},
+  {name:'Cioccolato', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Cioccolato fondente senza latte'], synonyms:['Cioccolato al latte','Cioccolato bianco','Cioccolata','Gocce di cioccolato']},
+  {name:'Cioccolato fondente', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Fondente','Cacao','Cacao amaro']},
+  {name:'Pesce', diet:'pesce', allergies:['Pesce'], intolerances:[], alternatives:['Tofu marinato','Ceci'], synonyms:['Merluzzo','Baccalà','Stoccafisso','Orata','Branzino','Spigola','Sogliola','Trota','Pesce spada','Sgombro','Sardine','Sarde','Nasello','Platessa','Cernia','Rombo','Dentice','Filetti di pesce','Surimi','Bottarga']},
+  {name:'Dado da brodo', diet:'vegetale', allergies:['Sedano'], intolerances:[], alternatives:['Brodo fatto in casa senza sedano'], synonyms:['Dado vegetale','Dado di carne','Brodo granulare','Brodo pronto']},
+  {name:'Aceto', diet:'vegetale', allergies:['Solfiti'], intolerances:[], alternatives:['Succo di limone'], synonyms:['Aceto di vino','Aceto balsamico','Aceto di mele','Glassa di aceto balsamico']},
+  {name:'Gelatina', diet:'carne', allergies:[], intolerances:[], alternatives:['Agar agar'], synonyms:['Colla di pesce','Gelatina in fogli']},
+  {name:'Tacchino', diet:'carne', allergies:[], intolerances:[], alternatives:['Tofu','Seitan (contiene glutine)'], synonyms:['Fesa di tacchino','Petto di tacchino']},
+  {name:'Agnello', diet:'carne', allergies:[], intolerances:[], alternatives:['Funghi'], synonyms:['Abbacchio','Capretto']},
+  {name:'Coniglio', diet:'carne', allergies:[], intolerances:[], alternatives:['Funghi'], synonyms:[]},
+  {name:'Anatra', diet:'carne', allergies:[], intolerances:[], alternatives:['Funghi'], synonyms:[]},
+  {name:'Peperoni', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Peperone','Peperoncino','Peperoncini']},
+  {name:'Zucchero', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Zucchero a velo','Zucchero di canna','Zucchero semolato']},
+  {name:'Acqua', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], isBasic:true, synonyms:[]},
+  {name:'Olio di semi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Olio di girasole','Olio di mais','Olio d\'oliva','Olio di oliva']},
+  {name:'Erbe aromatiche', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Basilico','Prezzemolo','Rosmarino','Salvia','Origano','Timo','Alloro','Menta','Maggiorana','Erba cipollina','Aneto','Coriandolo','Zenzero','Curcuma','Cannella','Vaniglia','Paprika','Curry','Zafferano','Chiodi di garofano']},
+  {name:'Verdure', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Carote','Carota','Zucchine','Zucchina','Melanzane','Melanzana','Spinaci','Bietole','Insalata','Lattuga','Rucola','Radicchio','Cavolo','Cavolfiore','Broccoli','Finocchio','Finocchi','Carciofi','Carciofo','Asparagi','Porri','Porro','Zucca','Cetrioli','Cetriolo','Fagiolini','Verza']},
+  {name:'Legumi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Ceci','Fagioli','Lenticchie','Piselli','Fave','Cannellini','Borlotti']},
+  {name:'Frutta', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Limone','Limoni','Arancia','Arance','Mela','Mele','Pera','Pere','Banana','Banane','Fragole','Frutti di bosco','Mirtilli','Lamponi','Pesche','Albicocche','Ananas','Uvetta','Uva sultanina']},
+  {name:'Quinoa', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]}
+];
+SEED_INGREDIENTS.forEach(s=>{
+  const extra = SEED_EXTRA_SYNONYMS[s.name];
+  if(extra) s.synonyms = [...(s.synonyms || []), ...extra.filter(x => !(s.synonyms || []).includes(x))];
+});
+SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V2);
+// Sinonimi introdotti dal dizionario ampliato: nel carrello mantengono il proprio nome (vedi addIngredientsToCart)
+const PHASE1_SYNONYMS = new Set([
+  ...Object.values(SEED_EXTRA_SYNONYMS).flat(),
+  ...SEED_INGREDIENTS_V2.flatMap(s => s.synonyms || [])
+].map(x => normalizeMatchText(x)));
+const SEED_DICTIONARY_VERSION = 2;
+const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
 
 let friends = [];
 let editingId = null;
@@ -2648,11 +2769,11 @@ function render(){
     card.className = 'card friend-card';
     const tags = [];
     (f.groups || []).forEach(g => tags.push(`<span class="tag group">${escapeHtml(g)}</span>`));
-    if(f.diet && f.diet !== 'Onnivoro') tags.push(`<span class="tag diet">${f.diet}</span>`);
-    f.allergies.forEach(a => tags.push(`<span class="tag allergy">${a}</span>`));
-    f.intolerances.forEach(i => tags.push(`<span class="tag intolerance">${i}</span>`));
-    f.likes.forEach(l => tags.push(`<span class="tag like">${l}</span>`));
-    f.dislikes.forEach(d => tags.push(`<span class="tag dislike">${d}</span>`));
+    if(f.diet && f.diet !== 'Onnivoro') tags.push(`<span class="tag diet">${escapeHtml(f.diet)}</span>`);
+    (f.allergies || []).forEach(a => tags.push(`<span class="tag allergy">${escapeHtml(a)}</span>`));
+    (f.intolerances || []).forEach(i => tags.push(`<span class="tag intolerance">${escapeHtml(i)}</span>`));
+    (f.likes || []).forEach(l => tags.push(`<span class="tag like">${escapeHtml(l)}</span>`));
+    (f.dislikes || []).forEach(d => tags.push(`<span class="tag dislike">${escapeHtml(d)}</span>`));
     const actualIdx = friends.findIndex(x => x.id === f.id);
     const isFirst = actualIdx === 0;
     const isLast = actualIdx === friends.length - 1;
@@ -2719,7 +2840,8 @@ async function moveFriend(id, direction){
 }
 
 function escapeHtml(s){
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Fase 1: accetta anche numeri, null e undefined (dati importati), senza andare in errore
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function buildChips(container, options, selectedArr, className){
@@ -3990,22 +4112,44 @@ async function saveDinnerSummaries(){
   catch(e){ showToast('Errore nel salvataggio del riepilogo'); }
 }
 
+// Fase 1: testo da verificare per un piatto dell'evento = il suo testo (quello che si cucina davvero)
+// più il testo ATTUALE dei suoi componenti (anche annidati), così una modifica a un componente si vede subito.
+function getDishCheckText(d){
+  let text = d.ingredientsText || '';
+  const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+  if(r && Array.isArray(d.componentRecipeIds) && d.componentRecipeIds.length){
+    const compText = assembleRecipeWithComponentIds(r, '', null, d.componentRecipeIds);
+    if(compText.trim()) text += '\n' + compText;
+  }
+  return text;
+}
+
+// Riepilogo allergeni di un evento, piatto per piatto. Si ricalcola ogni volta che serve (non è una fotografia):
+// tiene conto di amici, dizionario e componenti aggiornati.
 function buildAllergenSummary(selectedPeople, dishes){
-  const combinedText = (dishes || []).map(d => d.ingredientsText || '').join('\n');
-  if(!combinedText.trim()){
+  const dishList = (dishes || []).filter(d => (d.ingredientsText || '').trim() || d.recipeId);
+  if(dishList.length === 0){
     // nessuna ricetta ancora collegata: non possiamo verificare nulla di reale, meglio non mostrare falsi allarmi
     return [];
   }
-  const parsed = parseRecipe(combinedText);
+  const parsedByDish = dishList.map(d => ({ dish: d, parsed: parseRecipe(getDishCheckText(d)) }));
   const results = [];
-  selectedPeople.forEach(p=>{
-    const evalResult = evaluateFriend(p, parsed);
-    const parts = [];
-    if(evalResult.problems && evalResult.problems.length) parts.push(...evalResult.problems.map(pr => pr.text));
-    if(evalResult.warnings && evalResult.warnings.length) parts.push(...evalResult.warnings);
-    if(parts.length) results.push(`${p.name}: ${parts.join('; ')}`);
+  (selectedPeople || []).forEach(p=>{
+    const dishParts = [];
+    parsedByDish.forEach(({ dish, parsed })=>{
+      const evalResult = evaluateFriend(p, parsed);
+      const parts = [];
+      if(evalResult.problems && evalResult.problems.length) parts.push(...evalResult.problems.map(pr => pr.text));
+      if(evalResult.warnings && evalResult.warnings.length) parts.push(...evalResult.warnings);
+      if(parts.length) dishParts.push(`${dish.name || 'Piatto'} — ${parts.join('; ')}`);
+    });
+    if(dishParts.length) results.push(`${p.name}: ${dishParts.join(' · ')}`);
   });
   return results;
+}
+function getLiveEventAllergenSummary(ev){
+  const people = (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean);
+  return buildAllergenSummary(people, ev.dishes);
 }
 
 let activeDraftEventId = null;
@@ -4226,14 +4370,14 @@ function renderEventMultiplierList(ev){
     const hasBase = d.baseServings && !isNaN(parseFloat(d.baseServings.replace(',', '.')));
     let labelText, placeholder, basisText, prefillValue = '';
     if(isIngredientRef){
-      basisText = `Basata su: ingrediente (${d.refIngredientName || 'ingrediente'})`;
-      labelText = `Pensata per ${d.baseServings}${d.refIngredientUnit || ''} di ${d.refIngredientName || 'ingrediente'}. Quanto ne userai?`;
-      placeholder = `Es. ${d.baseServings}`;
+      basisText = `Basata su: ingrediente (${escapeHtml(d.refIngredientName || 'ingrediente')})`;
+      labelText = `Pensata per ${escapeHtml(d.baseServings)}${escapeHtml(d.refIngredientUnit || '')} di ${escapeHtml(d.refIngredientName || 'ingrediente')}. Quanto ne userai?`;
+      placeholder = `Es. ${escapeHtml(d.baseServings)}`;
       // per l'ingrediente non precompiliamo: la quantità la decide chi organizza, non il numero di invitati
     }else if(hasBase){
       basisText = 'Basata su: persone';
-      labelText = `Pensata per ${d.baseServings} persone. Per quante la rifai?`;
-      placeholder = `Es. ${d.baseServings}`;
+      labelText = `Pensata per ${escapeHtml(d.baseServings)} persone. Per quante la rifai?`;
+      placeholder = `Es. ${escapeHtml(d.baseServings)}`;
       if(ev.adultsCount) prefillValue = String(ev.adultsCount);
     }else{
       basisText = 'Nessuna base impostata su questa ricetta — moltiplicatore libero';
@@ -4735,6 +4879,9 @@ function renderDinnerSummariesList(){
       `;
     }
 
+    // Fase 1: riepilogo allergeni sempre ricalcolato (amici, dizionario e componenti attuali), piatto per piatto
+    const liveAllergenSummary = Array.isArray(s.dishes) ? getLiveEventAllergenSummary(s) : (s.allergenSummary || []);
+    s.allergenSummary = liveAllergenSummary;
     const detailsHtml = `
       <label class="field-label" style="margin-top:0;">Titolo (modificabile)</label>
       <input type="text" class="summary-title-input" data-summary-id="${s.id}" value="${escapeHtml(title)}" style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin-bottom:10px;">
@@ -4760,7 +4907,7 @@ function renderDinnerSummariesList(){
       ${sf.date !== false && (s.date || s.time) ? `<div class="status-line" style="margin-top:8px;">${s.date ? escapeHtml(formatSummaryDate(s.date)) : ''}${s.time ? ' alle ' + escapeHtml(s.time) : ''}</div>` : ''}
       <div class="status-line">${peopleText}</div>
       ${sf.names !== false && s.guestNames && s.guestNames.length ? `<div class="status-line">Invitati: ${s.guestNames.map(escapeHtml).join(', ')}</div>` : ''}
-      ${sf.allergens !== false && s.allergenSummary && s.allergenSummary.length ? `<ul>${s.allergenSummary.map(a => `<li class="reason-warn">${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
+      ${sf.allergens !== false && liveAllergenSummary.length ? `<ul>${liveAllergenSummary.map(a => `<li class="reason-warn">${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
       ${sf.conflicts !== false ? getEventConflictWarningHtml(s) : ''}
       ${sf.cost !== false && getBestAvailableEventCost(s) ? `<div class="status-line" style="font-weight:700; font-size:15px; color:var(--teal); margin-top:2px;">Costo totale: ${getBestAvailableEventCost(s).toFixed(2).replace('.', ',')}€</div>` : ''}
       ${sf.cost !== false ? renderPaymentStatusBlock(s, sf) : ''}
@@ -5033,6 +5180,7 @@ async function loadIngredients(){
   if(ingredients === null){
     ingredients = SEED_INGREDIENTS.map(s => ({ id: uid(), synonyms: [], isBasic: false, ...s }));
     await saveIngredients();
+    await appStorage.set(SEED_VERSION_STORAGE_KEY, String(SEED_DICTIONARY_VERSION), false);
   }else{
     let migrated = false;
     ingredients.forEach(ing=>{
@@ -5055,16 +5203,36 @@ async function loadIngredients(){
     SEED_INGREDIENTS.forEach(seed=>{
       const exists = ingredients.some(ing => ing.name.toLowerCase() === seed.name.toLowerCase());
       if(!exists){
-        ingredients.push({ id: uid(), ...seed });
+        ingredients.push({ id: uid(), synonyms: [], ...seed });
         migrated = true;
       }
     });
+    // Fase 1: una sola volta, aggiunge ai dizionari già salvati i nuovi sinonimi degli ingredienti iniziali
+    // (senza toccare allergeni, prezzi o altro che l'utente può aver personalizzato).
+    let seedVersion = 1;
+    try{
+      const sv = await appStorage.get(SEED_VERSION_STORAGE_KEY, false);
+      if(sv && sv.value) seedVersion = parseInt(sv.value, 10) || 1;
+    }catch(e){ /* resta 1 */ }
+    if(seedVersion < SEED_DICTIONARY_VERSION){
+      SEED_INGREDIENTS.forEach(seed=>{
+        if(!Array.isArray(seed.synonyms) || seed.synonyms.length === 0) return;
+        const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(seed.name));
+        if(!ing) return;
+        if(!Array.isArray(ing.synonyms)) ing.synonyms = [];
+        seed.synonyms.forEach(syn=>{
+          if(!ing.synonyms.some(x => normalizeMatchText(x) === normalizeMatchText(syn))){ ing.synonyms.push(syn); migrated = true; }
+        });
+      });
+    }
     if(migrated) await saveIngredients();
+    if(seedVersion < SEED_DICTIONARY_VERSION) await appStorage.set(SEED_VERSION_STORAGE_KEY, String(SEED_DICTIONARY_VERSION), false);
   }
   renderIngredients();
 }
 
 async function saveIngredients(){
+  invalidateMatchTerms();
   try{
     await appStorage.set(INGREDIENT_STORAGE_KEY, JSON.stringify(ingredients), false);
   }catch(e){
@@ -5131,16 +5299,16 @@ function renderIngredients(){
     card.className = 'card ingredient-card';
     const tags = [];
     if(ing.isBasic) tags.push(`<span class="tag group">🧂 base</span>`);
-    if(ing.price) tags.push(`<span class="tag diet">💶 ${ing.price.toFixed(2).replace('.', ',')}€${ing.priceUnit && ing.priceUnit !== 'pz' ? ` /${ing.priceQty || 1}${ing.priceUnit}` : (ing.priceUnit === 'pz' ? ' /pz' : '')}</span>`);
+    if(ing.price) tags.push(`<span class="tag diet">💶 ${ing.price.toFixed(2).replace('.', ',')}€${ing.priceUnit && ing.priceUnit !== 'pz' ? ` /${escapeHtml(ing.priceQty || 1)}${escapeHtml(ing.priceUnit)}` : (ing.priceUnit === 'pz' ? ' /pz' : '')}</span>`);
     (ing.synonyms || []).forEach(s => tags.push(`<span class="tag diet">≈ ${escapeHtml(s)}</span>`));
-    ing.allergies.forEach(a => tags.push(`<span class="tag allergy">${a}</span>`));
-    ing.intolerances.forEach(i => tags.push(`<span class="tag intolerance">${i}</span>`));
+    (ing.allergies || []).forEach(a => tags.push(`<span class="tag allergy">${escapeHtml(a)}</span>`));
+    (ing.intolerances || []).forEach(i => tags.push(`<span class="tag intolerance">${escapeHtml(i)}</span>`));
     (ing.alternatives || []).forEach(alt => tags.push(`<span class="tag alt">↻ ${escapeHtml(alt)}</span>`));
     card.innerHTML = `
       <div class="friend-head">
-        <h3>${ing.emoji ? ing.emoji + ' ' : ''}${escapeHtml(ing.name)}</h3>
+        <h3>${ing.emoji ? escapeHtml(ing.emoji) + ' ' : ''}${escapeHtml(ing.name)}</h3>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span class="diet-badge ${ing.diet}">${dietBadgeLabel(ing.diet)}</span>
+          <span class="diet-badge ${escapeHtml(ing.diet)}">${escapeHtml(dietBadgeLabel(ing.diet))}</span>
           <button class="icon-btn" data-edit-ing="${ing.id}" aria-label="Modifica ${escapeHtml(ing.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
         </div>
       </div>
@@ -5277,7 +5445,7 @@ function renderIngredientSynonymTags(){
     const key = syn.toLowerCase();
     const sp = currentIngredientSynonymPrices[key];
     const priceLabel = sp && sp.price != null
-      ? `💶 ${sp.price.toFixed(2).replace('.', ',')}€${sp.priceUnit === 'pz' ? '/pz' : `/${sp.priceQty}${sp.priceUnit}`}`
+      ? `💶 ${sp.price.toFixed(2).replace('.', ',')}€${sp.priceUnit === 'pz' ? '/pz' : `/${escapeHtml(sp.priceQty)}${escapeHtml(sp.priceUnit)}`}`
       : '+ prezzo';
     return `
       <div style="display:inline-flex; align-items:center; gap:4px; margin:0 6px 8px 0;">
@@ -5592,19 +5760,84 @@ function updateVerificaConflictWarning(){
 
 $('openAddGuestBtn').addEventListener('click', ()=> openAdd(true));
 
+// ---- Fase 1: confronto testi senza maiuscole/accenti, singolare/plurale e "vince la definizione più lunga" ----
+function normalizeMatchText(s){
+  return String(s == null ? '' : s)
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+// Varianti singolare/plurale (solo per parole singole di almeno 4 lettere, cercate come parola intera)
+function pluralVariants(term){
+  if(term.length < 4 || !/^[a-z]+$/.test(term)) return [];
+  const stem = term.slice(0, -1);
+  const last = term.slice(-1);
+  if(last === 'a') return [stem + 'e'];
+  if(last === 'o') return [stem + 'i'];
+  if(last === 'e') return [stem + 'a', stem + 'i'];
+  if(last === 'i') return term.endsWith('hi') ? [term.slice(0, -2) + 'o'] : [stem + 'o', stem + 'e'];
+  return [];
+}
+// Elenco dei termini cercabili, dal più lungo al più corto (ricalcolato solo quando il dizionario cambia)
+// La cache si invalida quando il dizionario viene salvato (saveIngredients) o cambia elenco/lunghezza.
+let matchTermsCache = { source: null, length: -1, valid: false, terms: [] };
+function invalidateMatchTerms(){ matchTermsCache.valid = false; }
+function getMatchTerms(){
+  if(matchTermsCache.valid && matchTermsCache.source === ingredients && matchTermsCache.length === ingredients.length) return matchTermsCache.terms;
+  const terms = [];
+  ingredients.forEach(d=>{
+    [d.name, ...(d.synonyms || [])].forEach(t=>{
+      const n = normalizeMatchText(t);
+      if(!n) return;
+      terms.push({ text: n, ing: d, wholeWord: false, orig: t });
+      pluralVariants(n).forEach(v => terms.push({ text: v, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(v) + '(?![a-z0-9])', 'g') }));
+    });
+  });
+  terms.sort((a,b)=> b.text.length - a.text.length);
+  matchTermsCache = { source: ingredients, length: ingredients.length, valid: true, terms };
+  return terms;
+}
+// Trova gli ingredienti di una riga: una voce più lunga e specifica ("farina di riso", "latte di cocco")
+// copre quelle più corte contenute nello stesso tratto di testo ("farina", "latte").
+function matchLineIngredients(line){
+  const norm = normalizeMatchText(line);
+  const claimed = [];
+  const found = [];
+  found.matchedTerms = new Map(); // ingrediente → termine (nome o sinonimo) che l'ha fatto riconoscere
+  const isCovered = (start, end) => claimed.some(c => start >= c.start && end <= c.end && !(start === c.start && end === c.end));
+  getMatchTerms().forEach(t=>{
+    // tutte le occorrenze: basta che una non sia coperta da una voce più lunga
+    const starts = [];
+    if(norm.indexOf(t.text) < 0) return; // scarto veloce
+    if(t.wholeWord){
+      for(const m of norm.matchAll(t.re)) starts.push(m.index + m[1].length);
+    }else{
+      let k = norm.indexOf(t.text);
+      while(k >= 0){ starts.push(k); k = norm.indexOf(t.text, k + 1); }
+    }
+    for(const start of starts){
+      const end = start + t.text.length;
+      if(!isCovered(start, end)){
+        claimed.push({ start, end });
+        if(!found.includes(t.ing)){ found.push(t.ing); found.matchedTerms.set(t.ing, t.orig); }
+        return;
+      }
+    }
+  });
+  return found;
+}
+
 function parseRecipe(text){
   const lines = text.split('\n').map(l=>l.trim()).filter(l=>l.length>0);
   const matchedIngredients = [];
   const lineMatches = [];
-  const sortedDict = [...ingredients].sort((a,b)=> b.name.length - a.name.length);
   lines.forEach(line=>{
     if(/^—\s+.+\s+—$/.test(line)) return; // intestazione di un componente (es. "— Chashu —"), non un ingrediente
-    const lineLower = line.toLowerCase();
-    const matches = sortedDict.filter(d => {
-      const terms = [d.name, ...(d.synonyms || [])];
-      return terms.some(t => t && lineLower.includes(t.toLowerCase()));
-    });
-    lineMatches.push({ line, matches });
+    const matches = matchLineIngredients(line);
+    lineMatches.push({ line, matches, matchedTerms: matches.matchedTerms });
     matches.forEach(m=>{
       if(!matchedIngredients.find(x=>x.id===m.id)) matchedIngredients.push(m);
     });
@@ -5613,8 +5846,8 @@ function parseRecipe(text){
   const intolerancesPresent = new Set();
   const dietTypesPresent = new Set();
   matchedIngredients.forEach(m=>{
-    m.allergies.forEach(a=>allergensPresent.add(a));
-    m.intolerances.forEach(i=>intolerancesPresent.add(i));
+    (m.allergies || []).forEach(a=>allergensPresent.add(a));
+    (m.intolerances || []).forEach(i=>intolerancesPresent.add(i));
     if(m.diet !== 'vegetale') dietTypesPresent.add(m.diet);
   });
   const unrecognizedLines = lineMatches.filter(lm => lm.matches.length === 0).map(lm => lm.line);
@@ -5658,20 +5891,34 @@ function buildDietProblem(friendDiet, conflict, matched){
   return { text: `Regime ${friendDiet}: ${conflict.message}${names ? ' (' + names + ')' : ''}`, alternatives };
 }
 
+// Cerca un termine (senza maiuscole/accenti, anche al singolare/plurale) nelle righe della ricetta; restituisce la riga trovata
+function findTermInLines(parsed, term){
+  const t = normalizeMatchText(term);
+  if(!t) return null;
+  const variants = pluralVariants(t).map(v => new RegExp('(^|[^a-z0-9])' + escapeRegExp(v) + '(?![a-z0-9])'));
+  const hit = (parsed.lineMatches || []).find(lm => {
+    const n = normalizeMatchText(lm.line);
+    return n.includes(t) || variants.some(re => re.test(n));
+  });
+  return hit ? hit.line : null;
+}
+
 function findTasteMatches(parsed, terms){
   const found = [];
   terms.forEach(term=>{
-    const termLower = term.toLowerCase();
+    const termLower = normalizeMatchText(term);
+    if(!termLower) return;
     let hitLine = null;
-    // 1) corrispondenza diretta nel testo scritto dall'utente
-    const directHit = parsed.lineMatches.find(lm => lm.line.toLowerCase().includes(termLower));
-    if(directHit){
-      hitLine = directHit.line;
+    // 1) corrispondenza diretta nel testo scritto dall'utente (senza maiuscole/accenti)
+    const directLine = findTermInLines(parsed, term);
+    if(directLine){
+      hitLine = directLine;
     }else{
-      // 2) corrispondenza tramite l'ingrediente riconosciuto (nome o sinonimi), es. "Maiale" ↔ riga "braciole"
+      // 2) corrispondenza tramite il NOME dell'ingrediente riconosciuto, es. "Maiale" ↔ riga "braciole"
+      // (solo il nome: le voci-gruppo come "Verdure" hanno sinonimi tra loro diversi, "carote" ≠ "zucchine")
       const viaIngredient = parsed.lineMatches.find(lm => lm.matches.some(m=>{
-        const names = [m.name, ...(m.synonyms || [])].map(n => n.toLowerCase());
-        return names.some(n => n === termLower || n.includes(termLower) || termLower.includes(n));
+        const n = normalizeMatchText(m.name);
+        return n && (n === termLower || n.includes(termLower) || termLower.includes(n));
       }));
       if(viaIngredient) hitLine = viaIngredient.line;
     }
@@ -5680,24 +5927,70 @@ function findTasteMatches(parsed, terms){
   return found;
 }
 
+// Fase 1: allergie e intolleranze si confrontano senza maiuscole/accenti e con alcuni nomi equivalenti
+// (es. "Celiachia" = "Glutine"). Una voce dell'amico scatta sia con le allergie sia con le intolleranze dell'ingrediente:
+// "Glutine" inserito come allergia deve fermare la farina, che nel dizionario ha il glutine tra le intolleranze.
+const RESTRICTION_EQUIVALENTS = {
+  'celiachia':'glutine', 'celiaco':'glutine', 'celiaca':'glutine', 'frumento':'glutine', 'grano':'glutine', 'gluten':'glutine',
+  'lattosio':'lattosio', 'latticini':'latte', 'proteine del latte':'latte', 'latte vaccino':'latte',
+  'uovo':'uova', 'arachide':'arachidi', 'noccioline':'arachidi',
+  'frutta secca':'frutta a guscio', 'frutta secca a guscio':'frutta a guscio', 'noci':'frutta a guscio', 'nocciole':'frutta a guscio', 'mandorle':'frutta a guscio',
+  'crostaceo':'crostacei', 'mollusco':'molluschi', 'frutti di mare':'molluschi',
+  'solfito':'solfiti', 'anidride solforosa':'solfiti', 'lupino':'lupini', 'pinolo':'pinoli', 'senapa':'senape'
+};
+function canonicalRestriction(s){
+  const n = normalizeMatchText(s);
+  return RESTRICTION_EQUIVALENTS[n] || n;
+}
+function canonicalDiet(d){
+  const n = normalizeMatchText(d);
+  const found = DIETE.find(x => normalizeMatchText(x) === n);
+  return found || d;
+}
+
 function evaluateFriend(friend, parsed){
   const problems = [];
   const warnings = [];
   const positives = [];
-
-  friend.allergies.forEach(a=>{
-    if(parsed.allergensPresent.has(a)){
-      problems.push(buildAllergenProblem(a, parsed.matchedIngredients));
-    }
-  });
-  friend.intolerances.forEach(i=>{
-    if(parsed.intolerancesPresent.has(i)){
-      problems.push(buildIntoleranceProblem(i, parsed.matchedIngredients));
-    }
-  });
-  const dConflict = dietConflict(friend.diet, parsed.dietTypesPresent);
+  const matched = parsed.matchedIngredients || [];
+  const ingTags = (m) => [...(m.allergies || []), ...(m.intolerances || [])].map(canonicalRestriction);
+  const pushRestriction = (label, kind) => {
+    const key = canonicalRestriction(label);
+    if(!key) return;
+    const sources = matched.filter(m => ingTags(m).includes(key));
+    if(!sources.length) return;
+    const names = sources.map(s=>s.name).join(', ');
+    const alternatives = [...new Set(sources.flatMap(s=>s.alternatives || []))];
+    problems.push({ text: `${kind}: ${label} (da ${names})`, alternatives });
+  };
+  const seen = new Set();
+  (friend.allergies || []).forEach(a=>{ const k = canonicalRestriction(a); if(seen.has(k)) return; seen.add(k); pushRestriction(a, 'Allergia'); });
+  (friend.intolerances || []).forEach(i=>{ const k = canonicalRestriction(i); if(seen.has(k)) return; seen.add(k); pushRestriction(i, 'Intolleranza'); });
+  // Voci personalizzate (non categorie del dizionario, es. "kiwi", "pomodoro"): se il termine compare nel testo
+  // di una riga (anche già riconosciuta, anche di un componente) è un problema, a prescindere dal dizionario.
+  const standardKeys = new Set([...ALLERGENI, ...INTOLLERANZE].map(canonicalRestriction));
+  const checkCustomText = (label, kind) => {
+    const key = canonicalRestriction(label);
+    if(!key || standardKeys.has(key)) return;
+    const already = problems.some(pr => pr.text.startsWith(`${kind}: ${label} `));
+    if(already) return;
+    const hitLine = findTermInLines(parsed, label);
+    if(hitLine) problems.push({ text: `${kind}: ${label} (nella riga "${hitLine}")`, alternatives: [] });
+  };
+  (friend.allergies || []).forEach(a => checkCustomText(a, 'Allergia'));
+  (friend.intolerances || []).forEach(i => checkCustomText(i, 'Intolleranza'));
+  const diet = canonicalDiet(friend.diet);
+  const dConflict = dietConflict(diet, parsed.dietTypesPresent);
   if(dConflict){
-    problems.push(buildDietProblem(friend.diet, dConflict, parsed.matchedIngredients));
+    problems.push(buildDietProblem(diet, dConflict, matched));
+  }
+
+  // Righe che il dizionario non conosce: per chi ha allergie, intolleranze o una dieta non si può dire "va bene"
+  const hasRestrictions = (friend.allergies || []).length > 0 || (friend.intolerances || []).length > 0 || ['Vegano','Vegetariano','Pescetariano'].includes(diet);
+  const unknown = parsed.unrecognizedLines || [];
+  if(hasRestrictions && unknown.length && problems.length === 0){
+    const shown = unknown.slice(0, 5).join(', ');
+    warnings.push(`Da verificare (non nel dizionario): ${shown}${unknown.length > 5 ? ` e altre ${unknown.length - 5}` : ''}`);
   }
 
   const dislikeHits = findTasteMatches(parsed, friend.dislikes || []);
@@ -6045,7 +6338,7 @@ function reverseMatchesFilters(r){
 }
 
 function evaluateRecipeForPeople(recipe, selectedFriends){
-  const parsed = parseRecipe(recipe.ingredientsText || '');
+  const parsed = parseRecipe(getRecipeFullIngredientsText(recipe));
   const perPerson = selectedFriends.map(f => evaluateFriend(f, parsed));
   const blockers = perPerson.filter(r => r.status === 'block');
   const warns = perPerson.filter(r => r.status === 'warn');
@@ -6121,7 +6414,7 @@ function drawReverseResults(peopleCount){
     });
     const tagsHtml = (e.recipe.tags || []).map(t => `<span class="tag recipetag">${escapeHtml(t)}</span>`).join('');
     card.innerHTML = `
-      <h4>${icons[e.status]} ${e.recipe.emoji ? e.recipe.emoji + ' ' : ''}${escapeHtml(e.recipe.name)}</h4>
+      <h4>${icons[e.status]} ${e.recipe.emoji ? escapeHtml(e.recipe.emoji) + ' ' : ''}${escapeHtml(e.recipe.name)}</h4>
       ${tagsHtml ? `<div class="tag-row" style="margin-bottom:8px;">${tagsHtml}</div>` : ''}
       ${itemsHtml ? `<ul>${itemsHtml}</ul>` : `<div class="status-line">Va bene per tutti i ${peopleCount} selezionati.</div>`}
     `;
@@ -6247,7 +6540,8 @@ function renderSavedRecipesList(){
 
 function renderVerificaComponentsList(r){
   const block = $('verificaComponentsBlock');
-  if(!r.components || r.components.length === 0){ block.style.display = 'none'; return; }
+  // Fase 1: svuoto anche l'elenco, non solo lo nascondo, così non restano spunte di una ricetta caricata prima
+  if(!r.components || r.components.length === 0){ block.style.display = 'none'; $('verificaComponentsList').innerHTML = ''; return; }
   block.style.display = 'block';
   $('verificaComponentsList').innerHTML = r.components.map(c=>{
     const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
@@ -6297,6 +6591,7 @@ async function addRecipeDirectlyToEvent(eventId, recipeId){
     recipeId: r.id,
     componentRecipeIds: defaultComponentIds
   });
+  ev.allergenSummary = getLiveEventAllergenSummary(ev);
   await saveDinnerSummaries();
   renderDinnerSummariesList();
   showToast(`"${r.name}" aggiunta all'evento`);
@@ -6351,6 +6646,7 @@ function useRecipe(id){
 $('recipeNameInput').addEventListener('input', ()=>{
   loadedRecipeIdVerifica = null;
   $('verificaComponentsBlock').style.display = 'none';
+  $('verificaComponentsList').innerHTML = '';
 });
 
 function openRecipeSheet(target){
@@ -6543,7 +6839,7 @@ function renderRecipeTabList(){
     if(r.restTime) timeParts.push(`Riposo: ${r.restTime}`);
     card.innerHTML = `
       <div class="friend-head">
-        <h3>${r.emoji ? r.emoji + ' ' : ''}${escapeHtml(r.name)}</h3>
+        <h3>${r.emoji ? escapeHtml(r.emoji) + ' ' : ''}${escapeHtml(r.name)}</h3>
         <div class="friend-actions">
           <button class="icon-btn" data-share-recipe="${r.id}" aria-label="Condividi ${escapeHtml(r.name)}">${SHARE_ICON_SVG}</button>
           <button class="icon-btn" data-edit-recipe="${r.id}" aria-label="Modifica ${escapeHtml(r.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
@@ -6882,22 +7178,38 @@ $('cookModeResetBtn').addEventListener('click', async ()=>{
 // Unisce il testo della ricetta madre con quello dei componenti spuntati, ciascuno scalato
 // in base al PROPRIO riferimento (non a quello della madre), usando lo stesso numero di persone reali.
 // Raggruppa il risultato per nome del componente, così resta leggibile.
-function assembleRecipeWithComponentIds(r, masterText, targetPeopleCount, componentIds){
+function assembleRecipeWithComponentIds(r, masterText, targetPeopleCount, componentIds, visitedIds){
   if(!r.components || r.components.length === 0) return masterText;
   const idSet = new Set(componentIds);
+  // Fase 1: i componenti dei componenti (inclusi di default) entrano anch'essi, evitando i cicli
+  const visited = visitedIds || new Set([r.id]);
   const parts = [masterText];
   r.components.forEach(c=>{
     if(!idSet.has(c.recipeId)) return;
+    if(visited.has(c.recipeId)) return;
     const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
     if(!compRecipe) return;
+    visited.add(compRecipe.id);
     let compText = compRecipe.ingredientsText || '';
     if(targetPeopleCount != null && compRecipe.refType !== 'ingrediente' && compRecipe.baseServings){
       const base = parseFloat(compRecipe.baseServings);
       if(base > 0 && targetPeopleCount !== base) compText = scaleIngredientText(compText, targetPeopleCount / base);
     }
     parts.push(`— ${compRecipe.name} —\n${compText}`);
+    if(compRecipe.components && compRecipe.components.length){
+      const nestedIds = compRecipe.components.filter(nc => nc.includedByDefault).map(nc => nc.recipeId);
+      const nestedText = assembleRecipeWithComponentIds(compRecipe, '', targetPeopleCount, nestedIds, visited);
+      if(nestedText.trim()) parts.push(nestedText.trim());
+    }
   });
   return parts.join('\n\n');
+}
+
+// Fase 1: testo completo di una ricetta salvata (madre + componenti inclusi di default, anche annidati), per le verifiche
+function getRecipeFullIngredientsText(r, componentIds){
+  if(!r) return '';
+  const ids = componentIds || (r.components || []).filter(c => c.includedByDefault).map(c => c.recipeId);
+  return assembleRecipeWithComponentIds(r, r.ingredientsText || '', null, ids);
 }
 
 function assembleRecipeWithComponents(r, masterText, targetPeopleCount, checklistContainerId){
@@ -6909,7 +7221,7 @@ function assembleRecipeWithComponents(r, masterText, targetPeopleCount, checklis
 
 function renderRecipeViewComponentsList(r){
   const block = $('recipeViewComponentsBlock');
-  if(!r.components || r.components.length === 0){ block.style.display = 'none'; return; }
+  if(!r.components || r.components.length === 0){ block.style.display = 'none'; $('recipeViewComponentsList').innerHTML = ''; return; }
   block.style.display = 'block';
   $('recipeViewComponentsList').innerHTML = r.components.map(c=>{
     const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
@@ -7456,7 +7768,12 @@ function addIngredientsToCart(sourceName, ingredientsText, includeBasics){
       return;
     }
     const parsedLine = parseIngredientLine(lm.line);
-    const displayName = matchedIng ? matchedIng.name : parsedLine.name;
+    // Fase 1: se la riga è stata riconosciuta tramite un sinonimo aggiunto nel dizionario ampliato
+    // (es. "carote" → voce "Verdure", "penne" → "Pasta di semola"), nel carrello resta il nome specifico.
+    const matchedTerm = (matchedIng && lm.matchedTerms) ? lm.matchedTerms.get(matchedIng) : null;
+    const displayName = matchedIng
+      ? ((matchedTerm && PHASE1_SYNONYMS.has(normalizeMatchText(matchedTerm))) ? matchedTerm : matchedIng.name)
+      : parsedLine.name;
     const key = displayName.toLowerCase() + '|' + (parsedLine.unit || '').toLowerCase();
     const existing = activeItems().find(it => !it.checked && it.key === key);
     if(existing && parsedLine.amount != null && existing.amount != null){
@@ -7612,11 +7929,11 @@ function renderCartList(){
     row.className = 'cart-row' + (item.checked ? ' checked' : '') + (isUnlinked ? ' unlinked' : '');
     const amountText = item.amount != null ? `${item.amount}${item.unit ? ' ' + item.unit : ''}` : '';
     const priceText = (item.price != null && item.price !== 0) ? ` · ${item.price.toFixed(2).replace('.', ',')}€` : '';
-    const emojiPrefix = item.emoji ? `${item.emoji} ` : '';
+    const emojiPrefix = item.emoji ? `${escapeHtml(item.emoji)} ` : '';
     const unlinkedIcon = isUnlinked
       ? `<button type="button" class="icon-inline" data-quick-link-item="${item.id}" style="color:var(--mustard); background:none; border:none; padding:2px; flex:0 0 auto; display:inline-flex; cursor:pointer;" title="Collega o crea questo ingrediente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M9 15 15 9"/><path d="M11 6.5 12.3 5a3 3 0 0 1 4.2 4.2L15 10.8"/><path d="M13 17.5 11.7 19a3 3 0 0 1-4.2-4.2L9 13.2"/></svg></button>`
       : '';
-    const mergedBadge = item.mergedFrom ? `<span class="tag diet" title="${item.mergedFrom.map(m => `${m.amount}${m.unit}`).join(' + ')}">unito</span>` : '';
+    const mergedBadge = item.mergedFrom ? `<span class="tag diet" title="${escapeHtml(item.mergedFrom.map(m => `${m.amount}${m.unit}`).join(' + '))}">unito</span>` : '';
     row.innerHTML = `
       <input type="checkbox" data-cart-check="${item.id}" ${item.checked ? 'checked' : ''}>
       <span class="cart-item-name" data-cart-edit="${item.id}" style="cursor:pointer; display:flex; align-items:center; gap:5px;">${emojiPrefix}${escapeHtml(item.name)}${unlinkedIcon}${mergedBadge}</span>
@@ -8600,7 +8917,7 @@ function renderImportSharePreview(pkg){
       <p class="field-hint" style="margin:0 0 10px;">Stai per importare questo carrello (${items.length} vo${items.length===1?'ce':'ci'}) come nuovo carrello evento:</p>
       <div class="result-card ok">
         <h4>${escapeHtml(d.name || 'Carrello condiviso')}</h4>
-        <ul>${items.slice(0,10).map(it => `<li>${it.emoji ? it.emoji + ' ' : ''}${escapeHtml(it.name)}${it.amount != null ? ' — ' + it.amount + (it.unit ? ' ' + it.unit : '') : ''}</li>`).join('')}</ul>
+        <ul>${items.slice(0,10).map(it => `<li>${it.emoji ? escapeHtml(it.emoji) + ' ' : ''}${escapeHtml(it.name)}${it.amount != null ? ' — ' + escapeHtml(it.amount) + (it.unit ? ' ' + escapeHtml(it.unit) : '') : ''}</li>`).join('')}</ul>
         ${items.length > 10 ? `<div class="field-hint">+ altri ${items.length - 10}</div>` : ''}
       </div>
     `;
@@ -8611,7 +8928,7 @@ function renderImportSharePreview(pkg){
     el.innerHTML = `
       <p class="field-hint" style="margin:0 0 10px;">Stai per importare questa ricetta${existing ? ' — esiste già una ricetta con lo stesso nome, verrà aggiornata' : ''}:</p>
       <div class="result-card ok">
-        <h4>${d.emoji ? d.emoji + ' ' : ''}${escapeHtml(d.name || 'Senza nome')}</h4>
+        <h4>${d.emoji ? escapeHtml(d.emoji) + ' ' : ''}${escapeHtml(d.name || 'Senza nome')}</h4>
         ${d.origin ? `<div class="status-line">Provenienza: ${escapeHtml(d.origin)}</div>` : ''}
         <ul>${ingLines.slice(0,8).map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ul>
         ${ingLines.length > 8 ? `<div class="field-hint">+ altri ${ingLines.length - 8} ingredienti</div>` : ''}
@@ -8908,6 +9225,23 @@ function mergeImportedRecipes(importedRecipes){
   return count;
 }
 
+// Fase 1: gli identificativi di un backup finiscono in attributi HTML (data-*, value): ammetto solo lettere, cifre, "_" e "-".
+// La stessa trasformazione su tutti i campi id/…Id/…Ids mantiene coerenti i collegamenti (invitati, componenti, coppie...).
+function cleanImportedId(v){
+  return (typeof v === 'string' || typeof v === 'number') ? String(v).replace(/[^A-Za-z0-9_-]/g, '_') : v;
+}
+function sanitizeImportedIds(obj, depth){
+  if(!obj || typeof obj !== 'object' || (depth || 0) > 12) return obj;
+  if(Array.isArray(obj)){ obj.forEach(x => sanitizeImportedIds(x, (depth || 0) + 1)); return obj; }
+  Object.keys(obj).forEach(k=>{
+    const v = obj[k];
+    if((k === 'id' || /Id$/.test(k)) && (typeof v === 'string' || typeof v === 'number')) obj[k] = cleanImportedId(v);
+    else if(/Ids$/.test(k) && Array.isArray(v)) obj[k] = v.map(cleanImportedId);
+    else if(v && typeof v === 'object') sanitizeImportedIds(v, (depth || 0) + 1);
+  });
+  return obj;
+}
+
 function renderImportPreview(data){
   const friendsCount = Array.isArray(data.friends) ? data.friends.length : 0;
   const ingredientsCount = Array.isArray(data.ingredients) ? data.ingredients.length : 0;
@@ -9041,6 +9375,7 @@ $('importFileInput').addEventListener('change', (e)=>{
     try{
       const data = JSON.parse(ev.target.result);
       if(!data || typeof data !== 'object'){ throw new Error('formato non valido'); }
+      sanitizeImportedIds(data);
       pendingImportData = data;
       renderImportPreview(data);
     }catch(err){
