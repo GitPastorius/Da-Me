@@ -5,7 +5,7 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `ead1fba97c6de9796c425583df16fe84e1935cb7740a3ff7a57d937d6c3bf126`
+- SHA-256: `c56fd23d17ecd5614dd8d9ec581f8e1a6da4a7ccc5c8678bb033981bce052655`
 - Ramo: `revisione-cena` — la **Fase 4** (nuova struttura: barra Cene · Ricette · Verifica · Amici · Spesa e pagina della cena) **sopra la Fase 3c** del ramo `revisione` (commit fd1e159, `d0a8697b…31ab`): contiene quindi le Fasi 1, 1-bis, 2, 3a, 3b, 3c e 4, 20/12/2026. Su `main` resta `eea4fd1c…71ee` finché il ramo non viene unito.
 - Ultima modifica del file originale: 31/10/2026
 

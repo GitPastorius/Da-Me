@@ -6305,14 +6305,26 @@ function renderCenaPage(ev){
       .map(d => `${getDishSummaryLabel(d, ev.dishes)} (${o.verdicts.get(d.id).per[p.id].reasons.join(', ')})`);
     return bad.length ? `<li class="reason-block"><b>${escapeHtml(p.name)}</b> non può: ${escapeHtml(bad.join(' · '))}</li>` : '';
   }).filter(Boolean);
+  // gli ingredienti "da verificare" valgono per il piatto, non per la persona: una riga sola in fondo
+  const isUnknownNote = (t) => /^Da verificare \(non nel dizionario\)/.test(t);
+  const unknownByDish = new Map();
   const warnRows = people.map(p=>{
-    const items = liveSummary.filter(a => a.level !== 'block' && a.text.startsWith(p.name + ': ')).map(a => a.text.slice(p.name.length + 2));
+    const items = [];
+    liveSummary.filter(a => a.level !== 'block' && a.text.startsWith(p.name + ': ')).forEach(a=>{
+      const rest = a.text.slice(p.name.length + 2);
+      const k = rest.indexOf(' — ');
+      const dishLabel = k >= 0 ? rest.slice(0, k) : '';
+      const parts = (k >= 0 ? rest.slice(k + 3) : rest).split('; ');
+      const keep = parts.filter(x => { if(isUnknownNote(x)){ unknownByDish.set(dishLabel, x.replace(/^Da verificare \(non nel dizionario\):\s*/, '')); return false; } return true; });
+      if(keep.length) items.push(dishLabel ? `${dishLabel} — ${keep.join('; ')}` : keep.join('; '));
+    });
     return items.length ? { name: p.name, html: `<li class="reason-warn"><b>${escapeHtml(p.name)}</b>: ${escapeHtml(items.join(' · '))}</li>` } : null;
   }).filter(Boolean);
+  if(unknownByDish.size) warnRows.push({ name: 'da verificare', html: `<li class="reason-warn"><b>Da verificare</b> (non nel dizionario, per chi ha restrizioni): ${escapeHtml([...unknownByDish].map(([d, t]) => `${d}: ${t}`).join(' · '))}</li>` });
   if(redRows.length || warnRows.length){
     menuBody += `<details class="cena-matrix-wrap cena-allergen-wrap" style="margin-top:10px;"${cenaOpenSections.has('allergenClosed') ? '' : ' open'}><summary>Attenzione, persona per persona</summary>
       ${redRows.length ? `<div class="result-card block" style="margin:0 0 8px;"><ul style="margin:0;">${redRows.join('')}</ul></div>` : '<div class="field-hint" style="margin-top:0;">Nessuno resta senza un piatto per allergie, intolleranze o dieta.</div>'}
-      ${warnRows.length ? `<details class="cena-warn-wrap"${cenaOpenSections.has('warnOpen') ? ' open' : ''}><summary class="field-hint" style="color:var(--mustard); font-weight:600; cursor:pointer; min-height:44px; display:flex; align-items:center;">! Avvisi per ${warnRows.length} person${warnRows.length === 1 ? 'a' : 'e'}: ${escapeHtml(warnRows.map(w => w.name).join(', '))}</summary>
+      ${warnRows.length ? `<details class="cena-warn-wrap"${cenaOpenSections.has('warnOpen') ? ' open' : ''}><summary class="field-hint" style="color:var(--mustard); font-weight:600; cursor:pointer; min-height:44px; display:flex; align-items:center;">! Avvisi (${warnRows.length}): ${escapeHtml(warnRows.map(w => w.name).join(', '))}</summary>
         <div class="result-card warn" style="margin:0;"><ul style="margin:0;">${warnRows.map(w => w.html).join('')}</ul></div></details>` : ''}
     </details>`;
   }

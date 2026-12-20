@@ -1,7 +1,7 @@
 // Service worker di Da Me (Fase 2) — uso offline quando l'app è servita via http/https (es. GitHub Pages).
 // VERSIONE: le prime 12 cifre dello SHA-256 di index.html. Va aggiornata a ogni rilascio, insieme al README:
 //   sha256sum index.html | cut -c1-12
-const VERSION = 'ead1fba97c6d';
+const VERSION = 'c56fd23d17ec';
 const CACHE = 'da-me-' + VERSION;
 
 // File dell'app da avere offline. index.html è "prima la rete": gli aggiornamenti arrivano subito,
