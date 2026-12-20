@@ -883,18 +883,140 @@
   .bill-join-btn{ display:inline-flex; align-items:center; min-height:36px; margin-top:6px; padding:4px 12px; border-radius:99px; border:1px solid var(--teal); background: var(--paper); color: var(--teal); font-size:13px; font-weight:600; cursor:pointer; font-family:'Public Sans',sans-serif; position:relative; }
   .bill-join-btn::after{ content:''; position:absolute; left:0; right:0; top:50%; height:44px; transform:translateY(-50%); }
   .bill-join-btn.on{ background: var(--teal-soft); }
+
+  /* ===== Fase 4: barra Cene · Ricette · Verifica · Amici · Spesa e pagina Cena ===== */
+  .nav-btn{ position:relative; min-height:52px; }
+  .nav-btn.active::before{ content:""; position:absolute; top:-6px; left:30%; right:30%; height:3px; border-radius:0 0 3px 3px; background: var(--teal); }
+  .nav-badge{ position:absolute; top:2px; right:calc(50% - 24px); background: var(--brick); color:#fff; font-size:10px; font-weight:700; border-radius:99px; padding:1px 5px; line-height:1.4; }
+  .gear-btn{ position:absolute; }
+  body.cena-page-open .gear-btn{ display:none; }
+  .cena-card{ display:block; width:100%; text-align:left; font:inherit; color:inherit; background: var(--paper); border:1px solid var(--line); border-left:5px solid var(--teal); border-radius:16px; padding:16px; margin-bottom:12px; cursor:pointer; }
+  .cena-card:active{ background: var(--teal-soft); }
+  .cena-card.past{ border-left-color: var(--line); opacity:.8; padding:12px 16px; }
+  .cena-card h3{ font-family:'Fraunces', serif; font-size:20px; margin:0 0 4px; font-weight:600; }
+  .cena-card.past h3{ font-size:17px; color: var(--ink-soft); }
+  .cena-meta{ font-size:14px; color: var(--ink-soft); }
+  .cena-stats{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .cena-stat{ font-size:13px; font-weight:600; padding:6px 10px; border-radius:10px; background: var(--bg); color: var(--ink); display:inline-flex; gap:6px; align-items:center; }
+  .cena-stat.warn{ background: var(--mustard-soft); color: var(--mustard); }
+  .cena-stat.block{ background: var(--brick-soft); color: var(--brick); }
+  .cena-stat.ok{ background: var(--teal-soft); color: var(--teal); }
+  .cena-list-title{ font-family:'Fraunces', serif; font-size:17px; font-weight:600; color: var(--ink-soft); margin:22px 4px 10px; }
+  .first-run{ background: var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
+  .first-run h3{ font-family:'Fraunces', serif; font-size:19px; margin:0 0 6px; font-weight:600; }
+  .first-run-step{ display:flex; align-items:center; gap:12px; width:100%; min-height:56px; text-align:left; background: var(--bg); border:1px solid transparent; border-radius:12px; padding:10px 12px; margin-top:8px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:15px; color: var(--ink); }
+  .first-run-step .n{ width:28px; height:28px; flex:0 0 28px; border-radius:50%; background: var(--teal-soft); color: var(--teal); font-family:'Fraunces',serif; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .first-run-step.done{ opacity:.65; }
+  .first-run-step.done .n{ background: var(--teal); color:#fff; }
+  .first-run-step .sub{ display:block; font-size:12.5px; color: var(--ink-soft); margin-top:2px; }
+  .cena-back{ background:none; border:none; color: var(--teal); font-weight:700; font-size:15px; padding:10px 4px; min-height:44px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-family:'Public Sans',sans-serif; }
+  .cena-head{ display:flex; align-items:flex-start; gap:10px; padding:4px 4px 14px; }
+  .cena-head .grow{ flex:1; min-width:0; }
+  .cena-title-input{ font-family:'Fraunces', serif !important; font-size:24px !important; font-weight:600; border:1px solid transparent !important; background:transparent !important; padding:4px 6px !important; margin:2px 0 0 -6px; width:100%; min-height:44px; }
+  .cena-title-input:focus{ border-color: var(--line) !important; background: var(--paper) !important; }
+  .cena-sub{ font-size:14px; color: var(--ink-soft); margin-top:2px; }
+  .cena-round{ width:44px; height:44px; flex:0 0 44px; border-radius:50%; background: var(--paper); border:1px solid var(--line); color: var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; line-height:1; }
+  .cena-banner{ border-radius:12px; padding:10px 12px; font-size:13.5px; margin-bottom:10px; background: var(--mustard-soft); color: var(--mustard); }
+  .cacc{ background: var(--paper); border-radius:16px; margin-bottom:10px; border:1px solid var(--line); }
+  .cacc-head{ width:100%; display:flex; align-items:center; gap:12px; padding:14px 16px; min-height:64px; background:none; border:none; cursor:pointer; text-align:left; font-family:'Public Sans',sans-serif; color: var(--ink); }
+  .cacc-num{ width:28px; height:28px; flex:0 0 28px; border-radius:50%; background: var(--teal-soft); color: var(--teal); font-family:'Fraunces',serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .cacc-num.done{ background: var(--teal); color:#fff; }
+  .cacc-num.warn{ background: var(--mustard-soft); color: var(--mustard); }
+  .cacc-num.block{ background: var(--brick-soft); color: var(--brick); }
+  .cacc-txt{ flex:1; min-width:0; }
+  .cacc-title{ font-family:'Fraunces', serif; font-weight:600; font-size:17px; display:block; }
+  .cacc-sum{ font-size:13px; color: var(--ink-soft); display:block; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cacc-sum.warn{ color: var(--mustard); font-weight:600; }
+  .cacc-sum.block{ color: var(--brick); font-weight:600; }
+  .cacc-chev{ color: var(--ink-soft); transition: transform .2s; font-size:13px; }
+  .cacc.open .cacc-chev{ transform: rotate(180deg); }
+  .cacc-body{ display:none; padding:0 16px 16px; }
+  .cacc.open .cacc-body{ display:block; }
+  .cena-when{ display:flex; gap:8px; }
+  .cena-when label{ min-width:0; }
+  .cena-weather{ display:flex; align-items:center; gap:12px; background: var(--slate-soft); border-radius:12px; padding:12px 14px; margin-top:12px; color: var(--slate); font-size:14px; }
+  .cena-weather .big{ font-size:28px; }
+  .cena-needs{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .cena-person{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .cena-person:last-child{ border-bottom:none; }
+  .cena-person .pn{ font-weight:600; font-size:15px; min-width:62px; }
+  .cena-person .tag-row{ margin-top:0; }
+  .course-block{ margin-top:14px; }
+  .course-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .course-name{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color: var(--plum); font-weight:600; }
+  .course-cover{ font-size:12px; font-weight:600; color: var(--ink-soft); text-align:right; }
+  .course-cover.ok{ color: var(--teal); }
+  .course-cover.block{ color: var(--brick); }
+  .cena-dish{ display:flex; gap:12px; align-items:flex-start; background: var(--bg); border-radius:12px; padding:12px; margin-bottom:6px; }
+  .cena-dish.ready{ opacity:.65; }
+  .cena-dish.ready .cena-dish-name{ text-decoration: line-through; }
+  .cena-light{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; flex:0 0 26px; font-size:14px; font-weight:800; }
+  .cena-light.ok{ background: var(--teal-soft); color: var(--teal); }
+  .cena-light.warn, .cena-light.check{ background: var(--mustard-soft); color: var(--mustard); }
+  .cena-light.block{ background: var(--brick-soft); color: var(--brick); }
+  .cena-light.none{ background: var(--line); color: var(--ink-soft); }
+  .cena-dish-main{ flex:1; min-width:0; }
+  .cena-dish-name{ font-weight:600; font-size:15px; background:none; border:none; padding:0; text-align:left; font-family:'Public Sans',sans-serif; color: var(--ink); cursor:pointer; min-height:28px; }
+  .cena-dish-why{ font-size:13px; margin-top:4px; line-height:1.4; }
+  .cena-dish-why.block{ color: var(--brick); }
+  .cena-dish-why.warn, .cena-dish-why.check{ color: var(--mustard); }
+  .cena-dish-why.ok{ color: var(--teal); }
+  .cena-dish-by{ font-size:12px; color: var(--slate); font-weight:600; margin-top:3px; }
+  .cena-dish-tools{ display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .cena-dish-tools select{ width:auto; min-height:36px; padding:4px 8px; font-size:13px; margin:0; border-radius:10px; }
+  .cena-mini-btn{ min-height:36px; padding:4px 12px; border-radius:10px; border:1px solid var(--line); background: var(--paper); color: var(--ink-soft); font-size:13px; font-weight:600; cursor:pointer; font-family:'Public Sans',sans-serif; }
+  .cena-mini-btn.danger{ color: var(--brick); }
+  .cena-ready-btn{ width:44px; height:44px; flex:0 0 44px; margin:-8px -8px -8px 0; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer; }
+  .cena-ready-btn span{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line); background: var(--paper); display:flex; align-items:center; justify-content:center; color:#fff; font-size:15px; }
+  .cena-dish.ready .cena-ready-btn span{ background: var(--teal); border-color: var(--teal); }
+  .cena-add-dish{ width:100%; min-height:44px; border:1px dashed var(--line); background:none; border-radius:12px; color: var(--teal); font-weight:700; font-size:14px; cursor:pointer; font-family:'Public Sans',sans-serif; margin-top:2px; }
+  .cena-unknown{ background: var(--mustard-soft); border:1px solid var(--mustard); color: var(--mustard); border-radius:12px; padding:10px 12px; font-size:13px; margin-top:12px; line-height:1.45; }
+  .cena-unknown b{ display:block; }
+  .cena-matrix-wrap summary{ color: var(--teal); font-weight:700; font-size:14px; min-height:44px; display:flex; align-items:center; cursor:pointer; }
+  .cena-matrix{ width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; table-layout:fixed; }
+  .cena-matrix th{ font-weight:600; color: var(--ink-soft); padding:4px 1px; font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cena-matrix th.dn{ text-align:left; width:34%; }
+  .cena-matrix td{ text-align:center; padding:6px 1px; border-top:1px solid var(--line); }
+  .cena-matrix td.dn{ text-align:left; font-size:12.5px; color: var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .m-ok{ color: var(--teal); } .m-block{ color: var(--brick); font-weight:800; } .m-warn{ color: var(--mustard); font-weight:800; }
+  .cena-row{ display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14.5px; }
+  .cena-row:last-child{ border-bottom:none; }
+  .cena-row .grow{ flex:1; min-width:0; }
+  .cena-row .amt{ font-family:'IBM Plex Mono', monospace; font-size:13.5px; color: var(--ink); white-space:nowrap; }
+  .cena-row .sub{ font-size:12.5px; color: var(--ink-soft); margin-top:2px; }
+  .cena-row input.qty{ width:72px; min-height:40px; margin:0; padding:6px 8px; text-align:center; font-family:'IBM Plex Mono', monospace; }
+  .cena-transfer{ display:flex; align-items:center; gap:8px; width:100%; background: var(--teal-soft); color: var(--teal); border:none; border-radius:12px; padding:12px 14px; margin-bottom:6px; font-size:15px; min-height:48px; cursor:pointer; font-family:'Public Sans',sans-serif; text-align:left; }
+  .cena-transfer b{ color: var(--ink); }
+  .cena-transfer .amt{ margin-left:auto; font-family:'IBM Plex Mono', monospace; font-weight:600; }
+  .cena-transfer.paid{ opacity:.5; text-decoration: line-through; }
+  .tag.extra{ background: var(--slate-soft); color: var(--slate); }
+  .tag.inbill{ background: var(--teal-soft); color: var(--teal); }
+  .cena-note{ font-size:12.5px; color: var(--ink-soft); background: var(--bg); border:1px dashed var(--line); border-radius:12px; padding:10px 12px; margin-top:12px; line-height:1.45; }
+  .cena-sug{ display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; background: var(--paper); border:1.5px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px; cursor:pointer; font-family:'Public Sans',sans-serif; color: var(--ink); }
+  .cena-sug.sel{ border-color: var(--teal); background: var(--teal-soft); }
+  .cena-sug .box{ width:24px; height:24px; flex:0 0 24px; border-radius:7px; border:2px solid var(--line); background: var(--paper); display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; margin-top:1px; }
+  .cena-sug.sel .box{ background: var(--teal); border-color: var(--teal); }
+  .cena-sug .sug-main{ flex:1; min-width:0; }
+  .cena-sug .sug-name{ font-weight:600; font-size:15px; }
+  .cena-sug .sug-why{ font-size:13px; margin-top:3px; }
+  .cena-sug .sug-why.ok{ color: var(--teal); } .cena-sug .sug-why.warn{ color: var(--mustard); } .cena-sug .sug-why.block{ color: var(--brick); }
+  .cena-sheet-foot{ position:sticky; bottom:-24px; background: var(--bg); padding:10px 0 6px; margin-top:6px; }
+  .cena-bring-form{ background: var(--bg); border-radius:12px; padding:12px; margin-top:10px; }
+  .cena-bring-form .field-label{ margin-top:8px; }
+  .verifica-add-cena{ margin:4px 0 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="sectionChiCosa">
   <header class="top">
-    <div class="eyebrow">Da Me · chi & cosa</div>
+    <button type="button" class="cena-back" id="dizionarioBackBtn" style="display:none; margin:-8px 0 4px -4px;">‹ Impostazioni</button>
+    <div class="eyebrow" id="chiCosaEyebrow">Da Me · amici</div>
     <h1 id="chiCosaTitle">I miei amici</h1>
     <p id="chiCosaSubtitle">Intolleranze, allergie e gusti — a portata di mano prima di ogni cena.</p>
   </header>
 
-  <div class="sub-tab-bar">
+  <div class="sub-tab-bar" id="chiCosaSubBar" style="display:none;">
     <button class="sub-tab-btn active" id="subBtnAmici">Amici</button>
     <button class="sub-tab-btn" id="subBtnIngredienti">Ingredienti</button>
   </div>
@@ -923,7 +1045,8 @@
   <div id="emptyState" class="empty-state" style="display:none;">
     <div class="glyph">🍽️</div>
     <h3>Ancora nessun amico in rubrica</h3>
-    <p>Aggiungi il primo amico per iniziare a segnare intolleranze, allergie e gusti.</p>
+    <p>Aggiungi il primo amico per iniziare a segnare intolleranze, allergie e gusti. Se ti ha mandato il suo codice, importalo.</p>
+    <button type="button" class="btn ghost" id="emptyImportCodeBtn" style="margin-top:12px;">Ho ricevuto un codice</button>
   </div>
   </div>
 
@@ -944,23 +1067,23 @@
 
   <div id="sectionCheSiFa" style="display:none;">
   <header class="top">
-    <div class="eyebrow">Da Me · che si fa?</div>
-    <h1>Che si fa?</h1>
-    <p>Inserisci la ricetta una volta sola, poi scegli cosa vuoi sapere.</p>
+    <div class="eyebrow">Da Me · verifica</div>
+    <h1>Verifica al volo</h1>
+    <p>Una ricetta, un gruppo: chi può mangiarla? Per organizzare una cena intera usa la scheda Cene.</p>
   </header>
 
-  <div class="sub-tab-bar" id="cenaModeSelect" style="margin-bottom:10px;">
+  <div class="sub-tab-bar" id="cenaModeSelect" style="margin-bottom:10px; display:none;">
     <button type="button" class="sub-tab-btn active" data-cena-mode="diretto">Invito diretto</button>
     <button type="button" class="sub-tab-btn" data-cena-mode="evento">Evento (più ricette)</button>
   </div>
-  <p class="field-hint" id="cenaModeHint" style="margin:0 0 14px;">Una ricetta sola, verifichi e mandi subito l'invito.</p>
+  <p class="field-hint" id="cenaModeHint" style="margin:0 0 14px; display:none;">Una ricetta sola, verifichi e mandi subito l'invito.</p>
 
   <div class="sub-tab-bar">
     <button class="sub-tab-btn active" id="modeBtnVerifica"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5.4"/></svg></span> Chi può?</button>
     <button class="sub-tab-btn" id="modeBtnAbbinamento"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.8-9.5-9.3C1.2 7.5 3 4.5 6.2 4.2c2-.2 3.6 1 4.8 2.6 1.2-1.6 2.8-2.8 4.8-2.6 3.2.3 5 3.3 3.7 6.5C19.5 15.2 12 20 12 20Z"/></svg></span> Chi apprezza?</button>
     <button class="sub-tab-btn" id="modeBtnReverse"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span> Chi viene?</button>
   </div>
-  <p class="field-hint" style="margin:0 0 18px;">Scegli qui cosa vuoi sapere — la ricetta e gli invitati li completi qui sotto.</p>
+  <p class="field-hint" style="margin:0 0 18px;">Scegli cosa vuoi sapere, poi la ricetta e chi c'è qui sotto.</p>
 
   <div class="accordion-section open" id="accRicetta">
     <button type="button" class="accordion-header" data-acc="ricetta">
@@ -968,13 +1091,14 @@
       <span class="accordion-chevron">▾</span>
     </button>
     <div class="accordion-body-wrapper"><div class="accordion-body">
-      <label class="field-label" style="margin-top:0;">Nome ricetta</label>
+      <button class="btn primary" id="pickRecipeBtnVerifica" type="button" style="width:100%; margin-bottom:12px;">Scegli tra le tue ricette</button>
+      <label class="field-label" style="margin-top:0;">Oppure incolla una ricetta al volo · nome (facoltativo)</label>
       <input type="text" id="recipeNameInput" placeholder="Es. Lasagne al forno">
       <div id="recipeTimesInfoVerifica" class="field-hint" style="display:none;"></div>
 
       <div class="sheet-buttons" style="margin-top:12px;">
-        <button class="btn ghost" id="saveRecipeBtnVerifica"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></span> Salva ricetta</button>
-        <button class="btn ghost" id="openRecipesBtnVerifica"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg></span> Ricette salvate</button>
+        <button class="btn ghost" id="saveRecipeBtnVerifica" style="display:none;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></span> Salva ricetta</button>
+        <button class="btn ghost" id="openRecipesBtnVerifica" style="display:none;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg></span> Ricette salvate</button>
       </div>
 
       <div id="verificaComponentsBlock" style="display:none; margin-top:12px;">
@@ -983,6 +1107,7 @@
         <div id="verificaComponentsList"></div>
       </div>
 
+      <div id="verificaEditorExtras" style="display:none;"><!-- Fase 4: l'editor completo delle ricette è solo in "Nuova ricetta" -->
       <input type="file" id="scanPhotoInputVerifica" accept="image/*" style="display:none;">
       <button class="btn ghost" id="scanPhotoBtnVerifica" style="width:100%; margin-top:8px;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.3"/></svg></span> Ricetta da foto</button>
       <div id="scanPhotoStatusVerifica" class="field-hint" style="display:none; margin-top:6px;"></div>
@@ -994,14 +1119,17 @@
         <button id="recipeCustomTagAddBtnVerifica" type="button">+</button>
       </div>
       <div class="free-tags" id="recipeCustomTagTagsVerifica"></div>
+      </div>
 
       <label class="field-label">Ingredienti (uno per riga)</label>
       <textarea id="recipeIngredientsInput" rows="6" placeholder="300 g farina 00&#10;2 uova&#10;250 ml latte&#10;200 g funghi&#10;100 g parmigiano"></textarea>
 
+      <div style="display:none;">
       <button type="button" id="recipeStepsToggle" style="background:none; border:none; padding:0; cursor:pointer; display:flex; align-items:center; gap:6px; width:100%; text-align:left; font-family:'Public Sans', sans-serif; font-weight:600; font-size:12px; letter-spacing:0.03em; color: var(--ink-soft); text-transform:uppercase; margin: 18px 0 8px;">
         <span id="recipeStepsArrow">▶</span> Procedimento (facoltativo)
       </button>
       <textarea id="recipeStepsInput" rows="5" style="display:none;" placeholder="1. Impastare farina e uova...&#10;2. Far riposare 30 minuti...&#10;3. Stendere la sfoglia..."></textarea>
+      </div>
     </div></div>
   </div>
 
@@ -1032,7 +1160,7 @@
     </div></div>
   </div>
 
-  <div class="accordion-section" id="accOpzioni">
+  <div class="accordion-section" id="accOpzioni" style="display:none;">
     <button type="button" class="accordion-header" data-acc="opzioni">
       <span class="accordion-title"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Cosa si compra?</span>
       <span class="accordion-chevron">▾</span>
@@ -1065,7 +1193,7 @@
     </div></div>
   </div>
 
-  <div class="accordion-section" id="accMeteo">
+  <div class="accordion-section" id="accMeteo" style="display:none;">
     <button type="button" class="accordion-header" data-acc="meteo">
       <span class="accordion-title"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 8.98"/><path d="M8 21v-2M12 21.5v-2M16 21v-2"/></svg></span> Quando facciamo?</span>
       <span class="accordion-chevron">▾</span>
@@ -1123,6 +1251,7 @@
   <button class="btn primary" id="runCheckBtn" style="width:100%; padding:15px; margin-bottom:16px;">Verifica compatibilità</button>
 
   <div id="verificaResults"></div>
+  <button class="btn ghost verifica-add-cena" id="verificaAddToCenaBtn" type="button" style="width:100%; display:none;">Aggiungi a una cena…</button>
   </div>
 
   <div id="modeAbbinamento" style="display:none;">
@@ -1197,7 +1326,7 @@
       <input type="checkbox" id="showArchivedCartsCheckbox">
       <span style="font-size:14px;">Mostra anche i carrelli archiviati</span>
     </label>
-    <button type="button" id="newEventCartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuovo carrello evento</button>
+    <button type="button" id="newEventCartBtn" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuovo carrello evento</button>
     <button type="button" id="openLinkIngredientBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="4"/><path d="M15 8v8M19 10v4"/></svg>Ingrediente o sinonimo non in elenco</button>
     <button type="button" id="shareCartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.3"/><circle cx="6" cy="12" r="2.3"/><circle cx="18" cy="19" r="2.3"/><path d="M8.1 10.9 15.9 6.4M8.1 13.1l7.8 4.5"/></svg>Condividi questo carrello</button>
     <button type="button" id="openImportShareBtnCarrello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m6.5 13.5 5.5-5.5 5.5 5.5"/><path d="M4 21h16"/></svg>Importa da un codice</button>
@@ -1224,24 +1353,31 @@
   </div>
 
 <div id="sectionRiepiloghi" style="display:none;">
-  <header class="top">
-    <div class="eyebrow">Da Me · tutto deciso</div>
-    <h1>Tutto deciso</h1>
-    <p>Chi c'è, cosa cucini e a cosa stare attenti — tutto in un posto.</p>
-  </header>
-
-  <button type="button" class="btn ghost" id="createBlankEventBtn" style="width:100%; margin-bottom:12px;">+ Nuovo evento</button>
-
-  <label class="friend-check-row" style="border-bottom:none; padding-top:0; margin-bottom:16px;">
-    <input type="checkbox" id="showArchivedEventsCheckbox">
-    <span>Mostra anche gli eventi archiviati</span>
-  </label>
-
-  <div id="dinnerSummariesList"></div>
-  <div id="dinnerSummariesEmpty" class="empty-state" style="display:none;">
-    <div class="glyph">📋</div>
-    <h3>Nessun riepilogo salvato</h3>
-    <p>Da "Che si fa?" → "Invito", tocca "+ Aggiungi questa ricetta all'evento" dopo aver scelto ricetta, data e invitati.</p>
+  <div id="ceneListView">
+    <header class="top">
+      <div class="eyebrow">Da Me · cene</div>
+      <h1>Le mie cene</h1>
+      <p>Tutto quello che serve per ogni cena, in un posto solo.</p>
+    </header>
+    <div id="ceneFirstRun"></div>
+    <div id="ceneUpcomingList"></div>
+    <div id="cenePastBlock" style="display:none;">
+      <div class="cena-list-title">Passate</div>
+      <div id="cenePastList"></div>
+    </div>
+    <label class="friend-check-row" style="border-bottom:none; margin-top:8px;">
+      <input type="checkbox" id="showArchivedEventsCheckbox">
+      <span>Mostra anche le cene archiviate</span>
+    </label>
+    <div id="dinnerSummariesEmpty" class="empty-state" style="display:none;">
+      <div class="glyph">🍽️</div>
+      <h3>Nessuna cena ancora</h3>
+      <p>Tocca "+ Nuova cena": scegli il giorno, chi viene e il menù. La spesa e il conto si preparano da soli.</p>
+    </div>
+  </div>
+  <div id="cenaPageView" style="display:none;">
+    <button type="button" class="cena-back" id="cenaBackBtn">‹ Le mie cene</button>
+    <div id="dinnerSummariesList"></div>
   </div>
 </div>
 </div>
@@ -1269,6 +1405,12 @@
       <p class="field-hint" style="margin:0 0 10px;">Indica quale profilo tra i tuoi amici sei tu: parte già selezionato ogni volta e sarà il punto di partenza quando condividerai il tuo profilo.</p>
       <select id="whoAreYouSelect" class="search-input" style="margin-bottom:8px;"></select>
       <button class="btn ghost" id="createMyProfileBtn" style="width:100%; display:none;">+ Crea il tuo profilo</button>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;">📖 Dizionario ingredienti</h3>
+      <p class="field-hint" style="margin:0 0 10px;">Cosa contiene ogni ingrediente: allergeni, regime alimentare, sinonimi e alternative. È quello che fa funzionare le verifiche.</p>
+      <button class="btn ghost" id="openDizionarioBtn" style="width:100%;">Apri il dizionario</button>
     </div>
 
     <div class="card">
@@ -1413,10 +1555,11 @@
       <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/></svg></span> Pagina di apertura</h3>
       <p class="field-hint" style="margin:0 0 10px;">Quale sezione vuoi vedere quando apri l'app.</p>
       <select id="settingDefaultSectionSelect" class="search-input" style="margin-bottom:0;">
-        <option value="chicosa">Chi & Cosa</option>
+        <option value="riepiloghi">Cene</option>
         <option value="ricette">Ricette</option>
-        <option value="chesifa">Che si fa?</option>
-        <option value="carrello">Carrello</option>
+        <option value="chesifa">Verifica</option>
+        <option value="chicosa">Amici</option>
+        <option value="carrello">Spesa</option>
       </select>
     </div>
 
@@ -1527,17 +1670,18 @@
 </div>
 
 
+<button class="fab" id="createBlankEventBtn" style="display:none;">+ Nuova cena</button>
 <button class="fab" id="openAddBtn">+ Aggiungi amico</button>
 <button class="fab" id="openAddIngredientBtn" style="display:none;">+ Aggiungi ingrediente</button>
 <button class="fab" id="openAddRecipeBtn" style="display:none;">+ Nuova ricetta</button>
 <button class="fab" id="openAddCartItemBtn" style="display:none;">+ Aggiungi voce</button>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" id="navBtnChiCosa"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="icon-person-right"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12.3 15.2c1-1.4 2.8-2.2 4.7-2.2 3.3 0 6 2 6 5v1"/></g><g class="icon-person-left"><path d="M9.5 12.5a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5Z"/><path d="M2.5 19c0-2.8 2.6-4.5 5.7-4.5S13 16 13.5 18.3"/></g></svg></span>Chi &amp; Cosa</button>
-  <button class="nav-btn" id="navBtnRicette"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="icon-page-left"><path d="M12 6.5c-1.4-1.2-3.4-1.8-6-1.8-.6 0-1 .4-1 1v11.6c0 .6.4 1 1 1 2.6 0 4.6.6 6 1.8"/></g><g class="icon-page-right"><path d="M12 6.5c1.4-1.2 3.4-1.8 6-1.8.6 0 1 .4 1 1v11.6c0 .6-.4 1-1 1-2.6 0-4.6.6-6 1.8Z"/></g><path d="M12 6.5v13.6"/></svg></span>Ricette</button>
-  <button class="nav-btn" id="navBtnCheSiFa"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.3"/><g class="icon-fork"><path d="M3 5v4M5 5v4M7 5v4"/><path d="M5 9v9"/></g><g class="icon-knife"><path d="M19 5c1.2 1 1.8 2.4 1.8 4s-.6 3-1.8 4"/><path d="M19 13v5"/></g></svg></span>Che si fa?</button>
-  <button class="nav-btn" id="navBtnRiepiloghi"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-3.5-6 3.5V4.5a1 1 0 0 1 1-1Z"/><g class="icon-checkmark"><path d="m9.3 11 1.9 1.9 3.5-3.9"/></g></svg></span>Tutto deciso</button>
-  <button class="nav-btn" id="navBtnCarrello"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.15"/><circle cx="20" cy="21" r="1.15"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/><g class="icon-cart-item"><circle cx="14" cy="2.5" r="1.4"/></g></svg></span>Carrello</button>
+  <button class="nav-btn" id="navBtnRiepiloghi"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.3"/><g class="icon-fork"><path d="M3 5v4M5 5v4M7 5v4"/><path d="M5 9v9"/></g><g class="icon-knife"><path d="M19 5c1.2 1 1.8 2.4 1.8 4s-.6 3-1.8 4"/><path d="M19 13v5"/></g></svg></span>Cene</button>
+  <button class="nav-btn" id="navBtnRicette"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-1.4-1.2-3.4-1.8-6-1.8-.6 0-1 .4-1 1v11.6c0 .6.4 1 1 1 2.6 0 4.6.6 6 1.8"/><path d="M12 6.5c1.4-1.2 3.4-1.8 6-1.8.6 0 1 .4 1 1v11.6c0 .6-.4 1-1 1-2.6 0-4.6.6-6 1.8Z"/><path d="M12 6.5v13.6"/></svg></span>Ricette</button>
+  <button class="nav-btn" id="navBtnCheSiFa"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5.4"/></svg></span>Verifica</button>
+  <button class="nav-btn active" id="navBtnChiCosa"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="icon-person-right"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12.3 15.2c1-1.4 2.8-2.2 4.7-2.2 3.3 0 6 2 6 5v1"/></g><g class="icon-person-left"><path d="M9.5 12.5a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5Z"/><path d="M2.5 19c0-2.8 2.6-4.5 5.7-4.5S13 16 13.5 18.3"/></g></svg></span>Amici</button>
+  <button class="nav-btn" id="navBtnCarrello"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.15"/><circle cx="20" cy="21" r="1.15"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/><g class="icon-cart-item"><circle cx="14" cy="2.5" r="1.4"/></g></svg></span>Spesa<span class="nav-badge" id="navSpesaBadge" style="display:none;"></span></button>
 </nav>
 
 <div class="sheet-overlay" id="sheetOverlay">
@@ -2015,9 +2159,10 @@
       <span style="font-size:13px;">Includi anche condimenti di base (sale, pepe, olio...)</span>
     </label>
 
-    <div class="sheet-buttons" style="margin-top:10px;">
+    <button class="btn primary" id="recipeViewAddToCenaBtn" type="button" style="width:100%; margin-top:10px;">+ Aggiungi a una cena…</button>
+    <div class="sheet-buttons" style="margin-top:8px;">
       <button class="btn ghost" id="recipeViewAddToCartBtn" style="flex:1;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.15"/><circle cx="20" cy="21" r="1.15"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Aggiungi al carrello</button>
-      <button class="btn primary" id="recipeViewEditBtn" style="flex:1;">✎ Modifica</button>
+      <button class="btn ghost" id="recipeViewEditBtn" style="flex:1;">✎ Modifica</button>
     </div>
     <div class="sheet-buttons" style="margin-top:8px;">
       <button class="btn ghost" id="recipeViewCloseBtn" style="flex:1;">Chiudi</button>
@@ -2059,6 +2204,7 @@
       <label class="field-label" style="margin-top:10px;">Come si divide</label>
       <div id="billSplitPartsList"></div>
     </div>
+    <div class="field-hint" id="billSplitBringNote" style="display:none; margin-top:10px;">Spese anticipate ed extra si segnano nella sezione "Chi porta cosa" della cena.</div>
     <label class="field-label" style="margin-top:10px;">Quote e contributi (spunta chi ha già saldato)</label>
     <div id="billSplitParticipantsList"></div>
     <label class="field-label" style="margin-top:14px;">Chi dà quanto a chi</label>
@@ -2122,12 +2268,35 @@
   </div>
 </div>
 
+<div class="sheet-overlay" id="cenaAddSheetOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2 id="cenaAddTitle">Aggiungi piatti</h2>
+    <p class="field-hint" id="cenaAddHint" style="margin:0 0 12px;">Ordinate per compatibilità con gli ospiti. Puoi sceglierne più di una.</p>
+    <input type="text" id="cenaAddSearch" class="search-input" placeholder="🔎 Cerca ricetta...">
+    <label class="friend-check-row" style="border-bottom:none; padding-top:0;">
+      <input type="checkbox" id="cenaAddShowComponents">
+      <span style="font-size:13px;">Mostra anche le ricette usate come componenti</span>
+    </label>
+    <div id="cenaAddList"></div>
+    <button type="button" class="btn ghost" id="cenaAddNewRecipeBtn" style="width:100%; margin-top:4px;">+ Crea una nuova ricetta</button>
+    <div class="cena-sheet-foot">
+      <div class="sheet-buttons">
+        <button type="button" class="btn ghost" id="cenaAddCancelBtn" style="flex:1;">Annulla</button>
+        <button type="button" class="btn primary" id="cenaAddConfirmBtn" style="flex:1;" disabled>Aggiungi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-overlay" id="editEventParticipantsSheetOverlay">
   <div class="sheet">
     <div class="sheet-handle"></div>
-    <h2>Chi c'è?</h2>
-    <p class="field-hint" style="margin:0 0 12px;">Cambia chi c'era: aggiorna anche il riepilogo allergeni.</p>
+    <h2>Chi viene?</h2>
+    <p class="field-hint" style="margin:0 0 12px;">Spunta chi viene: menù, porzioni e conto si aggiornano da soli.</p>
+    <button type="button" class="btn ghost" id="editEventParticipantsAllBtn" style="width:100%; margin-bottom:8px;">Seleziona tutti</button>
     <div id="editEventParticipantsChecklist"></div>
+    <button type="button" class="btn ghost" id="editEventAddGuestBtn" style="width:100%; margin-top:10px;">+ Ospite temporaneo</button>
     <div class="sheet-buttons" style="margin-top:14px;">
       <button class="btn ghost" id="cancelEditEventParticipantsBtn" style="flex:1;">Annulla</button>
       <button class="btn primary" id="saveEditEventParticipantsBtn" style="flex:1;">Salva</button>
@@ -2434,7 +2603,7 @@ function attachEmojiPicker(config){
   };
 }
 
-const RECIPE_TAGS = ['Ricetta','Salsa','Contorno','Barbecue','Asiatico','Giapponese','Coreano','Messicano'];
+const RECIPE_TAGS = ['Antipasto','Primo','Secondo','Contorno','Dolce','Ricetta','Salsa','Barbecue','Asiatico','Giapponese','Coreano','Messicano']; // Fase 4: prima le portate
 
 function getAllKnownTags(){
   const set = new Set(RECIPE_TAGS);
@@ -3185,9 +3354,16 @@ function openSheet(){
 function closeSheet(){
   $('sheetOverlay').classList.remove('open');
   creatingMeProfile = false;
+  // Fase 4: se l'ospite veniva aggiunto da "Chi viene?" e si annulla, si torna a quel foglio
+  if(guestForEventId){
+    const evId = guestForEventId, checked = guestForEventChecked;
+    guestForEventId = null; guestForEventChecked = null;
+    openEditEventParticipants(evId, checked);
+  }
 }
 
 let isGuestMode = false;
+let guestForEventId = null, guestForEventChecked = null; // Fase 4: ospite aggiunto da "Chi viene?" di una cena
 
 function openAdd(guestMode){
   editingId = null;
@@ -3478,7 +3654,13 @@ $('saveBtn').addEventListener('click', async ()=>{
       likes: [...draftLikes],
       dislikes: [...draftDislikes]
     };
-    if(isGuestMode && !$('saveToRosterCheckbox').checked){
+    if(isGuestMode && !$('saveToRosterCheckbox').checked && guestForEventId){
+      newPerson.isGuest = true;
+      await attachGuestToPendingEvent(newPerson, true);
+      closeSheet();
+      showToast('Ospite aggiunto');
+      return;
+    }else if(isGuestMode && !$('saveToRosterCheckbox').checked){
       newPerson.isGuest = true;
       guestFriends.push(newPerson);
       renderVerificaFriendChecklist();
@@ -3499,6 +3681,7 @@ $('saveBtn').addEventListener('click', async ()=>{
       await saveFriends();
       render();
       if(isGuestMode) renderVerificaFriendChecklist();
+      if(isGuestMode && guestForEventId){ await attachGuestToPendingEvent(newPerson, false); closeSheet(); showToast('Salvato in rubrica e aggiunto alla cena'); return; }
     }
   }
   closeSheet();
@@ -3533,6 +3716,7 @@ function updateFabVisibility(){
   $('openAddIngredientBtn').style.display = (currentSection==='chicosa' && chiCosaSubView==='ingredienti') ? 'flex' : 'none';
   $('openAddRecipeBtn').style.display = currentSection==='ricette' ? 'flex' : 'none';
   $('openAddCartItemBtn').style.display = currentSection==='carrello' ? 'flex' : 'none';
+  $('createBlankEventBtn').style.display = (currentSection==='riepiloghi' && !openCenaId) ? 'flex' : 'none';
   // cambiando pagina il bottone torna sempre visibile, anche se era nascosto dallo scorrimento
   document.querySelectorAll('.fab').forEach(fab => fab.classList.remove('fab-hidden'));
   lastScrollY = window.scrollY;
@@ -3702,10 +3886,15 @@ document.addEventListener('click', (e)=>{
   document.querySelectorAll('.more-menu.open').forEach(m => m.classList.remove('open'));
 });
 
+// Fase 4: barra Cene · Ricette · Verifica · Amici · Spesa. Le chiavi interne restano quelle di prima
+// (riepiloghi = Cene, chesifa = Verifica, chicosa = Amici, carrello = Spesa) per non toccare impostazioni e backup.
+// 'dizionario' = la vecchia sotto-scheda Ingredienti, raggiungibile da Impostazioni.
 function showSection(section){
+  if(section === 'dizionario'){ section = 'chicosa'; showChiCosaSub('ingredienti'); }
+  else if(section === 'chicosa') showChiCosaSub('amici');
   currentSection = section;
   document.querySelectorAll('.more-menu.open').forEach(m => m.classList.remove('open'));
-  $('navBtnChiCosa').classList.toggle('active', section==='chicosa');
+  $('navBtnChiCosa').classList.toggle('active', section==='chicosa' && chiCosaSubView==='amici');
   $('navBtnRicette').classList.toggle('active', section==='ricette');
   $('navBtnCheSiFa').classList.toggle('active', section==='chesifa');
   $('navBtnCarrello').classList.toggle('active', section==='carrello');
@@ -3715,17 +3904,23 @@ function showSection(section){
   $('sectionCheSiFa').style.display = section==='chesifa' ? 'block' : 'none';
   $('tabCarrello').style.display = section==='carrello' ? 'block' : 'none';
   $('sectionRiepiloghi').style.display = section==='riepiloghi' ? 'block' : 'none';
+  document.body.classList.toggle('cena-page-open', section==='riepiloghi' && !!openCenaId);
   updateFabVisibility();
   if(section==='ricette') renderRecipeTabList();
   if(section==='carrello') renderCartList();
   if(section==='chesifa'){ showCheSiFaMode(appSettings.defaultCheSiFaMode || 'verifica'); updateActiveEventStatusText(); }
   if(section==='riepiloghi') renderDinnerSummariesList();
+  updateSpesaBadge();
 }
 $('navBtnChiCosa').addEventListener('click', ()=> showSection('chicosa'));
 $('navBtnRicette').addEventListener('click', ()=> showSection('ricette'));
 $('navBtnCheSiFa').addEventListener('click', ()=> showSection('chesifa'));
 $('navBtnCarrello').addEventListener('click', ()=> showSection('carrello'));
-$('navBtnRiepiloghi').addEventListener('click', ()=> showSection('riepiloghi'));
+// Toccando "Cene" quando si è già dentro una cena si torna all'elenco
+$('navBtnRiepiloghi').addEventListener('click', ()=>{
+  if(currentSection === 'riepiloghi' && openCenaId){ closeCenaPage(); return; }
+  showSection('riepiloghi');
+});
 
 // ---- Sotto-scheda "Chi & Cosa": Amici / Ingredienti ----
 function showChiCosaSub(view){
@@ -3738,9 +3933,12 @@ function showChiCosaSub(view){
   $('chiCosaSubtitle').textContent = view==='amici'
     ? 'Intolleranze, allergie e gusti — a portata di mano prima di ogni cena.'
     : 'Cosa contiene ogni ingrediente — allergeni e regime alimentare.';
+  $('dizionarioBackBtn').style.display = view==='ingredienti' ? 'inline-flex' : 'none';
+  $('chiCosaEyebrow').textContent = view==='amici' ? 'Da Me · amici' : 'Da Me · impostazioni';
   updateFabVisibility();
 }
 $('subBtnAmici').addEventListener('click', ()=> showChiCosaSub('amici'));
+$('dizionarioBackBtn').addEventListener('click', ()=>{ showSection('chicosa'); $('gearBtn').click(); });
 $('subBtnIngredienti').addEventListener('click', ()=> showChiCosaSub('ingredienti'));
 
 // ---- Modalità "Che si fa?": Verifica / Abbinamento ----
@@ -3752,7 +3950,8 @@ function showCheSiFaMode(mode){
   $('modeAbbinamento').style.display = mode==='abbinamento' ? 'block' : 'none';
   $('modeReverse').style.display = mode==='reverse' ? 'block' : 'none';
   $('accRicetta').style.display = mode==='reverse' ? 'none' : 'block';
-  $('accOpzioni').style.display = mode==='reverse' ? 'none' : 'block';
+  $('accOpzioni').style.display = 'none'; // Fase 4: porzioni, extra e carrello si gestiscono nella cena
+  $('verificaAddToCenaBtn').style.display = mode === 'verifica' && ($('recipeIngredientsInput').value.trim() || loadedRecipeIdVerifica) ? 'flex' : 'none';
   if(mode==='reverse' && !$('accPersone').classList.contains('open')){
     document.querySelectorAll('.accordion-section').forEach(s=> s.classList.remove('open'));
     $('accPersone').classList.add('open');
@@ -3824,60 +4023,62 @@ function getUserCoords(){
   });
 }
 
+// Fase 4: la richiesta del meteo è una funzione a sé, usata da Verifica e dalla sezione "Quando" della cena
+async function fetchWeatherForecast(dateStr, timeStr){
+  if(!dateStr) throw new Error('manca la data');
+  const selectedDate = new Date(dateStr + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const daysAhead = Math.round((selectedDate - today) / 86400000);
+  if(daysAhead < 0) throw new Error('la data è già passata');
+  if(daysAhead > 15) throw new Error('le previsioni arrivano fino a 16 giorni');
+  const coords = await getUserCoords();
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&hourly=temperature_2m,precipitation_probability,weathercode&timezone=auto&start_date=${dateStr}&end_date=${dateStr}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('Servizio meteo non disponibile');
+  const data = await res.json();
+  const hourly = data.hourly;
+  if(!hourly || !hourly.time || hourly.time.length === 0) throw new Error('Nessun dato disponibile per questa data');
+  const targetHour = `${dateStr}T${timeStr || '19:00'}`;
+  let idx = hourly.time.indexOf(targetHour);
+  if(idx === -1){
+    idx = hourly.time.reduce((bestIdx, t, i)=>{
+      const diff = Math.abs(new Date(t) - new Date(targetHour));
+      const bestDiff = Math.abs(new Date(hourly.time[bestIdx]) - new Date(targetHour));
+      return diff < bestDiff ? i : bestIdx;
+    }, 0);
+  }
+  return { temp: hourly.temperature_2m[idx], precip: hourly.precipitation_probability[idx], info: weatherCodeInfo(hourly.weathercode[idx]),
+    shownTime: hourly.time[idx].split('T')[1], daysAhead };
+}
+
 $('checkWeatherBtn').addEventListener('click', async ()=>{
   const dateStr = $('weatherDateInput').value;
   const timeStr = $('weatherTimeInput').value || '19:00';
   const resultEl = $('weatherResult');
   if(!dateStr){ showToast('Scegli una data'); return; }
-
   const selectedDate = new Date(dateStr + 'T00:00:00');
   const today = new Date();
   today.setHours(0,0,0,0);
-  const daysAhead = Math.round((selectedDate - today) / 86400000);
-  if(daysAhead < 0){ showToast('Scegli una data futura'); return; }
+  if(selectedDate < today){ showToast('Scegli una data futura'); return; }
 
   resultEl.innerHTML = `<div class="field-hint">📡 Recupero la posizione e le previsioni...</div>`;
   $('checkWeatherBtn').disabled = true;
-
   try{
-    const coords = await getUserCoords();
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&hourly=temperature_2m,precipitation_probability,weathercode&timezone=auto&start_date=${dateStr}&end_date=${dateStr}`;
-    const res = await fetch(url);
-    if(!res.ok) throw new Error('Servizio meteo non disponibile');
-    const data = await res.json();
-    const hourly = data.hourly;
-    if(!hourly || !hourly.time || hourly.time.length === 0) throw new Error('Nessun dato disponibile per questa data');
-
-    const targetHour = `${dateStr}T${timeStr}`;
-    let idx = hourly.time.indexOf(targetHour);
-    if(idx === -1){
-      idx = hourly.time.reduce((bestIdx, t, i)=>{
-        const diff = Math.abs(new Date(t) - new Date(targetHour));
-        const bestDiff = Math.abs(new Date(hourly.time[bestIdx]) - new Date(targetHour));
-        return diff < bestDiff ? i : bestIdx;
-      }, 0);
-    }
-
-    const temp = hourly.temperature_2m[idx];
-    const precip = hourly.precipitation_probability[idx];
-    const code = hourly.weathercode[idx];
-    const info = weatherCodeInfo(code);
-    const shownTime = hourly.time[idx].split('T')[1];
-
+    const w = await fetchWeatherForecast(dateStr, timeStr);
     let reliabilityNote = '';
-    if(daysAhead > 7){
-      reliabilityNote = `<div class="field-hint" style="margin-top:8px; color:var(--mustard);"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2 20h20L12 3.5Z"/><path d="M12 9.5v5"/><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"/></svg></span> Mancano ${daysAhead} giorni: oltre la settimana le previsioni sono indicative, potrebbero cambiare.</div>`;
+    if(w.daysAhead > 7){
+      reliabilityNote = `<div class="field-hint" style="margin-top:8px; color:var(--mustard);">Mancano ${w.daysAhead} giorni: oltre la settimana le previsioni sono indicative, potrebbero cambiare.</div>`;
     }
-
     resultEl.innerHTML = `
       <div class="result-card ok">
-        <h4>${info.emoji} ${info.label}</h4>
-        <div class="status-line">Alle ${shownTime} del ${dateStr.split('-').reverse().join('/')}: ${temp}°C · probabilità di pioggia ${precip}%</div>
+        <h4>${w.info.emoji} ${w.info.label}</h4>
+        <div class="status-line">Alle ${w.shownTime} del ${dateStr.split('-').reverse().join('/')}: ${w.temp}°C · probabilità di pioggia ${w.precip}%</div>
         ${reliabilityNote}
       </div>
     `;
   }catch(err){
-    resultEl.innerHTML = `<div class="field-hint" style="color:var(--brick);"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2 20h20L12 3.5Z"/><path d="M12 9.5v5"/><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"/></svg></span> Non sono riuscito a recuperare il meteo (${err.message || 'errore sconosciuto'}). Verifica di aver concesso il permesso di posizione e di avere connessione.</div>`;
+    resultEl.innerHTML = `<div class="field-hint" style="color:var(--brick);">Non sono riuscito a recuperare il meteo (${escapeHtml(err.message || 'errore sconosciuto')}). Verifica di aver concesso il permesso di posizione e di avere connessione.</div>`;
   }finally{
     $('checkWeatherBtn').disabled = false;
   }
@@ -4239,16 +4440,21 @@ function fillInviteTemplate(template, values){
 }
 
 function generateInviteMessageForEvent(ev){
-  const dishNames = (ev.dishes || []).map(d => d.name);
-  const dishNamesWithComponents = (ev.dishes || []).map(d=>{
+  // Fase 4: il menù dell'invito segue l'ordine delle portate (antipasto, primo, secondo, contorno, dolce, altro)
+  const orderedDishes = (ev.dishes || []).map((d, i) => ({ d, i })).sort((a, b) => (COURSE_KEYS.indexOf(getDishCourse(a.d)) - COURSE_KEYS.indexOf(getDishCourse(b.d))) || (a.i - b.i)).map(x => x.d);
+  const dishNames = orderedDishes.map(d => d.name);
+  const dishNamesWithComponents = orderedDishes.map(d=>{
     const compNames = (d.componentRecipeIds || []).map(id => savedRecipes.find(r => r.id === id)).filter(Boolean).map(r => r.name);
     return compNames.length ? `${d.name} (${compNames.join(', ')})` : d.name;
   });
   const dateText = ev.date ? formatSummaryDate(ev.date) : '';
   const ingredientsText = (ev.dishes || []).map(d => d.ingredientsText || '').join('\n');
-  const bringText = (appSettings.enableBringList && appSettings.bringList && appSettings.bringList.trim())
-    ? `potete portare: ${appSettings.bringList.trim()}`
-    : '';
+  const eventBring = Array.isArray(ev.bring) ? ev.bring.filter(b => b.what) : [];
+  const bringText = eventBring.length
+    ? 'chi porta cosa: ' + eventBring.map(b => `${(findPersonById(b.personId) || {}).name || '?'} ${b.what}`).join(', ')
+    : ((appSettings.enableBringList && appSettings.bringList && appSettings.bringList.trim())
+      ? `potete portare: ${appSettings.bringList.trim()}`
+      : '');
   let priceText = '';
   if(appSettings.enablePriceInInvite){
     const adultsForSplit = ev.adultsCount || (ev.guestIds ? ev.guestIds.length : 0);
@@ -4354,18 +4560,20 @@ $('addInviteReminderBtn').addEventListener('click', ()=>{
   const name = $('recipeNameInput').value.trim();
   const title = name ? `Cena: ${name}` : 'Cena con amici';
   const description = $('inviteMessageText').value.trim() || generateInviteMessage();
-  const content = generateIcsContent(title, description, dateStr, timeStr);
+  downloadIcsFile(generateIcsContent(title, description, dateStr, timeStr), 'promemoria-cena.ics');
+});
+function downloadIcsFile(content, fileName){
   const blob = new Blob([content], { type: 'text/calendar' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'promemoria-cena.ics';
+  a.download = fileName || 'promemoria-cena.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(()=> URL.revokeObjectURL(url), 1000);
   showToast('Promemoria scaricato: aprilo per aggiungerlo al tuo calendario');
-});
+}
 
 // ---- Riepilogo cena ----
 const DINNER_SUMMARIES_KEY = 'dinner-summaries';
@@ -4376,8 +4584,10 @@ async function loadDinnerSummaries(){
     const res = await appStorage.get(DINNER_SUMMARIES_KEY, false);
     dinnerSummaries = normalizeEventsList(parseStoredJson(DINNER_SUMMARIES_KEY, res, Array.isArray).value || []);
   }catch(e){ dinnerSummaries = []; }
+  if(migrateEventsFase4(dinnerSummaries)) await saveDinnerSummaries();
 }
 async function saveDinnerSummaries(){
+  migrateEventsFase4(dinnerSummaries); // Fase 4: ogni piatto ha la sua portata (anche quelli arrivati da backup o importazioni)
   try{ await appStorage.set(DINNER_SUMMARIES_KEY, JSON.stringify(dinnerSummaries), false); }
   catch(e){ showToast('Errore nel salvataggio del riepilogo'); }
 }
@@ -4518,16 +4728,29 @@ $('addDishToEventBtn').addEventListener('click', ()=>{
   $('chooseEventSheetOverlay').classList.add('open');
 });
 
-$('chooseEventNewBtn').addEventListener('click', ()=>{
+$('chooseEventNewBtn').addEventListener('click', async ()=>{
   $('chooseEventSheetOverlay').classList.remove('open');
+  if(chooseCenaPending){
+    // Fase 4: una nuova cena nasce subito (come da "+ Nuova cena"), poi riceve la ricetta
+    const cb = chooseCenaPending; chooseCenaPending = null;
+    const ev = await createBlankEvent('Nuova cena', { quiet: true });
+    const me = friends.find(f => f.isMe);
+    if(me){ ev.guestIds = [me.id]; ev.childrenCount = me.isChild ? 1 : 0; ev.adultsCount = 1 - ev.childrenCount; ev.guestNames = [me.name]; }
+    ev.autoTitle = true; ev.autoQty = true; ev.bring = [];
+    await saveDinnerSummaries();
+    cb(ev.id);
+    return;
+  }
   openNewEventNamePrompt();
 });
 $('chooseEventCancelBtn').addEventListener('click', ()=>{
+  chooseCenaPending = null;
   pendingDishAddition = null;
   $('chooseEventSheetOverlay').classList.remove('open');
 });
 $('chooseEventSheetOverlay').addEventListener('click', (e)=>{
   if(e.target.id === 'chooseEventSheetOverlay'){
+    chooseCenaPending = null;
     pendingDishAddition = null;
     $('chooseEventSheetOverlay').classList.remove('open');
   }
@@ -4542,7 +4765,7 @@ function openNewEventNamePrompt(){
 }
 
 // Crea un evento vuoto, senza piatti, direttamente da "Tutto deciso" — le ricette si aggiungono dopo.
-async function createBlankEvent(title){
+async function createBlankEvent(title, opts){
   const finalTitle = title || 'Nuova cena';
   const eventCart = { id: uid(), name: finalTitle, isMain: false, archived: false, items: [] };
   carts.push(eventCart);
@@ -4566,13 +4789,11 @@ async function createBlankEvent(title){
   await saveDinnerSummaries();
   await saveCart();
   renderDinnerSummariesList();
-  showToast(`Evento "${finalTitle}" creato`);
+  if(!(opts && opts.quiet)) showToast(`Cena "${finalTitle}" creata`);
+  return ev;
 }
-$('createBlankEventBtn').addEventListener('click', ()=>{
-  newEventNamePromptMode = 'blank';
-  $('newEventNameInput').value = '';
-  $('newEventNameSheetOverlay').classList.add('open');
-});
+// Fase 4: "+ Nuova cena" crea subito la cena e apre la sua pagina (il nome si cambia toccando il titolo)
+$('createBlankEventBtn').addEventListener('click', ()=> createNewCenaFromUI());
 $('confirmNewEventNameBtn').addEventListener('click', async ()=>{
   const chosenTitle = $('newEventNameInput').value.trim() || computeDinnerTitle();
   $('newEventNameSheetOverlay').classList.remove('open');
@@ -4666,7 +4887,7 @@ async function addDishToEvent(eventId, forcedTitle){
   await saveCart();
   await saveDinnerSummaries();
   updateActiveEventStatusText();
-  showToast(isNewEvent ? `Evento "${ev.title}" creato — vai su "Tutto deciso" per mettere le quantità` : `Ricetta aggiunta a "${ev.title}" (${ev.dishes.length} finora)`);
+  showToast(isNewEvent ? `Cena "${ev.title}" creata: la trovi in Cene` : `"${recipeName}" aggiunta a "${ev.title}" (${ev.dishes.length} piatt${ev.dishes.length === 1 ? 'o' : 'i'})`);
 }
 
 // ---- Quanto serve? (schermata dedicata per evento) ----
@@ -5087,12 +5308,24 @@ function computeBillSplit(ev){
   const contributionDish = bs.contributionDish || {};
   const advancesBy = {}; // spese anticipate per un piatto: entrano nel conto
   const extrasBy = {};   // cose extra: fuori dal conto
-  ids.forEach(id=>{
-    const cents = Math.round((parseFloat(contributions[id]) || 0) * 100);
-    if(cents <= 0) return;
-    const dId = contributionDish[id];
-    if(dId && dishIds.has(dId)) advancesBy[id] = cents; else extrasBy[id] = cents;
-  });
+  const advanceList = []; // { pid, dishId, cents }
+  if(Array.isArray(ev.bring)){
+    // Fase 4: "Chi porta cosa" è la fonte dei contributi (più voci per persona, ognuna col suo piatto); stessa regola di prima
+    ev.bring.forEach(b=>{
+      if(!ids.includes(b.personId)) return;
+      const cents = Math.round((parseFloat(b.amount) || 0) * 100);
+      if(cents <= 0) return;
+      if(b.dishId && dishIds.has(b.dishId)){ advancesBy[b.personId] = (advancesBy[b.personId] || 0) + cents; advanceList.push({ pid: b.personId, dishId: b.dishId, cents }); }
+      else extrasBy[b.personId] = (extrasBy[b.personId] || 0) + cents;
+    });
+  }else{
+    ids.forEach(id=>{
+      const cents = Math.round((parseFloat(contributions[id]) || 0) * 100);
+      if(cents <= 0) return;
+      const dId = contributionDish[id];
+      if(dId && dishIds.has(dId)){ advancesBy[id] = cents; advanceList.push({ pid: id, dishId: dId, cents }); } else extrasBy[id] = cents;
+    });
+  }
   const baseCents = Math.round((computeSplitTotal(ev) || 0) * 100);
   const advancesCents = Object.values(advancesBy).reduce((a, b) => a + b, 0);
   const grandCents = baseCents + advancesCents;
@@ -5103,7 +5336,7 @@ function computeBillSplit(ev){
   let exclusions = null;
   if(excludeOn && participants.length){
     const advancesByDish = {};
-    ids.forEach(id => { if(advancesBy[id]) advancesByDish[contributionDish[id]] = (advancesByDish[contributionDish[id]] || 0) + advancesBy[id]; });
+    advanceList.forEach(a => { advancesByDish[a.dishId] = (advancesByDish[a.dishId] || 0) + a.cents; });
     exclusions = computeBillExclusions(ev, participants, grandCents, advancesByDish);
     if(exclusions.parts.some(p => p.costCents > 0 && p.skipped.length)) shares = exclusions.shares;
   }
@@ -5182,14 +5415,14 @@ function renderBillSplitSummary(){
           <span style="flex:1;">${escapeHtml(p.name)}${p.id === split.payerId ? ' <span class="field-hint" style="margin:0;">(ha pagato la spesa)</span>' : ''}</span>
           <span class="bill-split-balance" data-balance-for="${p.id}" style="color:var(--ink); font-size:13px; font-weight:600;">${amountLabel}</span>
         </label>
-        <div style="display:flex; align-items:center; gap:6px; margin-top:6px; padding-left:30px; flex-wrap:wrap;">
+        ${Array.isArray(ev.bring) ? '' : `<div style="display:flex; align-items:center; gap:6px; margin-top:6px; padding-left:30px; flex-wrap:wrap;">
           <span class="field-hint" style="margin:0; flex:0 0 auto;">Ha speso/portato:</span>
           <input type="text" inputmode="decimal" class="bill-split-contribution-input search-input" data-contribution-for="${p.id}" placeholder="0" value="${contribution ? String(contribution).replace('.', ',') : ''}" style="width:64px; margin-bottom:0; padding:6px 8px; font-size:13px;">
           <span class="field-hint" style="margin:0;">€</span>
           <select class="bill-split-contribution-dish search-input" data-contribution-dish-for="${p.id}" style="flex:1 1 150px; min-width:0; margin-bottom:0; padding:6px 8px; font-size:12.5px;">
             <option value="">Extra (fuori dal conto)</option>${dishOptions}
           </select>
-        </div>
+        </div>`}
         ${note}
       </div>
     `;
@@ -5201,6 +5434,8 @@ function renderBillSplitSummary(){
   });
 
   renderBillSplitParts(ev, split);
+  // Fase 4: con "Chi porta cosa" le spese anticipate e gli extra si segnano lì, non più qui una per persona
+  $('billSplitBringNote').style.display = Array.isArray(ev.bring) ? 'block' : 'none';
 
   $('billSplitTransfers').innerHTML = split.transfers.length
     ? split.transfers.map(t => `<div class="bill-transfer-row" style="padding:7px 2px; border-bottom:1px solid var(--line); font-size:14px;"><strong>${escapeHtml(nameOf(t.from))}</strong> dà <strong>${formatEuro(t.cents)}</strong> a ${escapeHtml(nameOf(t.to))}</div>`).join('')
@@ -5392,7 +5627,8 @@ async function reproposeEvent(eventId){
   await saveDinnerSummaries();
   await saveCart();
   renderDinnerSummariesList();
-  showToast('Evento riproposto: aggiorna data e invitati con "Chi c\'è?", poi regola le quantità con "Quanto serve?"');
+  if(currentSection === 'riepiloghi') openCenaPage(newEvent.id);
+  showToast('Cena duplicata: scegli la data e chi viene, poi controlla le quantità');
 }
 
 $('showArchivedEventsCheckbox').addEventListener('change', renderDinnerSummariesList);
@@ -5427,23 +5663,52 @@ function removeDishFromCart(cartId, dishKey, dishName){
 
 let editingParticipantsEventId = null;
 
-function openEditEventParticipants(eventId){
+function openEditEventParticipants(eventId, preChecked){
   const ev = dinnerSummaries.find(x => x.id === eventId);
   if(!ev) return;
   editingParticipantsEventId = eventId;
-  const allPeople = [...friends, ...guestFriends];
+  // Fase 4: anche gli ospiti temporanei di questa cena (salvati nella cena, non in rubrica)
+  const seen = new Set();
+  const allPeople = [...friends, ...guestFriends, ...(ev.tempGuests || [])].filter(p => { if(seen.has(p.id)) return false; seen.add(p.id); return true; });
+  const checked = new Set(preChecked || ev.guestIds || []);
   const container = $('editEventParticipantsChecklist');
   container.innerHTML = allPeople.map(p => `
     <div class="people-row">
       <label class="people-row-label">
-        <input type="checkbox" class="edit-participant-cb" value="${p.id}" ${ev.guestIds && ev.guestIds.includes(p.id) ? 'checked' : ''}>
-        <span class="people-row-name">${escapeHtml(p.name)}${p.isChild ? ' (bambino/a)' : ''}</span>
+        <input type="checkbox" class="edit-participant-cb" value="${p.id}" ${checked.has(p.id) ? 'checked' : ''}>
+        <span class="people-row-name">${escapeHtml(p.name)}${p.isMe ? ' (io)' : ''}${p.isChild ? ' (bambino/a)' : ''}${(ev.tempGuests || []).some(g => g.id === p.id) ? ' · ospite' : ''}</span>
       </label>
     </div>
-  `).join('');
+  `).join('') || '<div class="field-hint">La rubrica è vuota: aggiungi un ospite qui sotto o un amico nella scheda Amici.</div>';
   $('editEventParticipantsSheetOverlay').classList.add('open');
 }
 
+$('editEventParticipantsAllBtn').addEventListener('click', ()=>{
+  const cbs = [...document.querySelectorAll('.edit-participant-cb')];
+  const allOn = cbs.length && cbs.every(cb => cb.checked);
+  cbs.forEach(cb => { cb.checked = !allOn; });
+});
+$('editEventAddGuestBtn').addEventListener('click', ()=>{
+  guestForEventId = editingParticipantsEventId;
+  guestForEventChecked = [...document.querySelectorAll('.edit-participant-cb:checked')].map(cb => cb.value);
+  $('editEventParticipantsSheetOverlay').classList.remove('open');
+  openAdd(true);
+  $('sheetTitle').textContent = 'Nuovo ospite (solo per questa cena)';
+});
+// Dopo il salvataggio dell'ospite: entra nella cena (temporaneo se non salvato in rubrica) e il foglio "Chi viene?" si riapre
+async function attachGuestToPendingEvent(person, isTemp){
+  const ev = guestForEventId ? dinnerSummaries.find(x => x.id === guestForEventId) : null;
+  const checked = guestForEventChecked || [];
+  guestForEventId = null; guestForEventChecked = null;
+  if(!ev) return false;
+  if(isTemp){
+    ev.tempGuests = (ev.tempGuests || []).concat({ ...person, isGuest: true });
+    guestFriends = guestFriends.filter(g => g.id !== person.id);
+    await saveDinnerSummaries();
+  }
+  openEditEventParticipants(ev.id, [...checked, person.id]);
+  return true;
+}
 $('cancelEditEventParticipantsBtn').addEventListener('click', ()=>{
   editingParticipantsEventId = null;
   $('editEventParticipantsSheetOverlay').classList.remove('open');
@@ -5465,7 +5730,10 @@ $('saveEditEventParticipantsBtn').addEventListener('click', async ()=>{
   ev.adultsCount = selectedPeople.length - ev.childrenCount;
   ev.guestNames = selectedPeople.map(p => p.name);
   ev.allergenSummary = buildAllergenSummary(selectedPeople, ev.dishes);
+  await autoApplyEventQuantities(ev);
   await saveDinnerSummaries();
+  // Fase 4: finito "Chi viene", si apre il passo successivo (il menù) se è ancora da fare
+  if(openCenaId === ev.id && !(ev.dishes || []).length){ cenaOpenSections.delete('chi'); cenaOpenSections.add('menu'); }
   renderDinnerSummariesList();
   editingParticipantsEventId = null;
   $('editEventParticipantsSheetOverlay').classList.remove('open');
@@ -5480,148 +5748,805 @@ function formatSummaryDate(dateStr){
   }catch(e){ return dateStr; }
 }
 
-function renderDinnerSummariesList(){
-  const list = $('dinnerSummariesList');
-  const empty = $('dinnerSummariesEmpty');
-  const showArchived = $('showArchivedEventsCheckbox').checked;
-  list.innerHTML = '';
-  const visibleSummaries = dinnerSummaries.filter(s => showArchived || s.status !== 'archived');
-  if(visibleSummaries.length === 0){
-    empty.style.display = 'block';
-    return;
+// ================== Fase 4: scheda "Cene" e pagina della cena ==================
+// La cena è l'oggetto principale: un elenco compatto e, per ogni cena, una pagina con sezioni numerate
+// in ordine di tempo. I calcoli restano quelli di prima (allergeni, quantità, carrello, conto): qui si spostano e si ricollegano.
+const COURSES = [['antipasto','Antipasto'],['primo','Primo'],['secondo','Secondo'],['contorno','Contorno'],['dolce','Dolce'],['altro','Altro']];
+const COURSE_KEYS = COURSES.map(c => c[0]);
+const COURSE_LABEL = Object.fromEntries(COURSES);
+const COURSE_TAG_MAP = { antipasto:'antipasto', antipasti:'antipasto', aperitivo:'antipasto', stuzzichini:'antipasto',
+  primo:'primo', primi:'primo', 'primo piatto':'primo', 'primi piatti':'primo',
+  secondo:'secondo', secondi:'secondo', 'secondo piatto':'secondo', 'secondi piatti':'secondo',
+  contorno:'contorno', contorni:'contorno', dolce:'dolce', dolci:'dolce', dessert:'dolce' };
+let openCenaId = null;
+let cenaOpenSections = new Set();
+const cenaInviteDirty = {};
+
+function courseFromRecipe(r){
+  for(const t of ((r && r.tags) || [])){
+    const k = COURSE_TAG_MAP[String(t).trim().toLowerCase()];
+    if(k) return k;
   }
-  empty.style.display = 'none';
-  const sf = appSettings.summaryFields || { date: true, names: true, allergens: true };
-  visibleSummaries.forEach(s=>{
-    const card = document.createElement('div');
-    const status = s.status || 'draft';
-    card.className = 'result-card ' + (status === 'archived' ? 'block' : (status === 'done' ? 'warn' : 'ok'));
-    if(status === 'archived') card.style.opacity = '0.7';
-    const peopleText = `${s.adultsCount} adult${s.adultsCount===1?'o':'i'}${s.childrenCount > 0 ? ` + ${s.childrenCount} bambin${s.childrenCount===1?'o':'i'}` : ''}`;
-    const dishes = Array.isArray(s.dishes) ? s.dishes.map(d => d.name) : (Array.isArray(s.dishNames) ? s.dishNames : (s.recipeName ? [s.recipeName] : []));
-    const title = s.title || (dishes.length ? dishes.join(', ') : 'Cena');
-    const statusLabel = status === 'archived' ? 'Archiviato' : (status === 'done' ? 'Bloccato' : 'Aperto — puoi ancora aggiungere ricette da "Che si fa?"');
-    const statusColor = status === 'archived' ? 'var(--ink-soft)' : (status === 'done' ? 'var(--mustard)' : 'var(--teal)');
-
-    let actionButtonsHtml;
-    if(status === 'draft'){
-      actionButtonsHtml = `
-        <div class="sheet-buttons" style="margin-top:12px;">
-          <button class="btn ghost" data-open-multiplier="${s.id}" style="flex:1;">Quanto serve?</button>
-          <button class="btn ghost" data-generate-invite="${s.id}" style="flex:1;">Invitali</button>
-        </div>
-        <div class="sheet-buttons" style="margin-top:8px;">
-          <button class="btn ghost" data-edit-participants="${s.id}" style="flex:1;">Chi c'è?</button>
-          ${s.cartId ? `<button class="btn ghost" data-goto-cart="${s.cartId}" style="flex:1;">Un occhio al carrello</button>` : ''}
-        </div>
-        <div class="sheet-buttons" style="margin-top:8px;">
-          <button class="btn ghost" data-open-billsplit="${s.id}" style="flex:1;">Dividiamo il conto</button>
-          <button class="btn ghost" data-lock-event="${s.id}" style="flex:1;">Blocca</button>
-        </div>
-        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--line);">
-          <button class="btn danger" data-delete-summary="${s.id}" style="width:100%;">Elimina evento</button>
-        </div>
-      `;
-    }else if(status === 'done'){
-      actionButtonsHtml = `
-        <div class="sheet-buttons" style="margin-top:12px;">
-          <button class="btn ghost" data-generate-invite="${s.id}" style="flex:1;">Invitali</button>
-          ${s.cartId ? `<button class="btn ghost" data-goto-cart="${s.cartId}" style="flex:1;">Un occhio al carrello</button>` : ''}
-        </div>
-        <div class="sheet-buttons" style="margin-top:8px;">
-          <button class="btn ghost" data-open-multiplier="${s.id}" style="flex:1;">Quanto serve?</button>
-          <button class="btn ghost" data-open-billsplit="${s.id}" style="flex:1;">Dividiamo il conto</button>
-        </div>
-        <div class="sheet-buttons" style="margin-top:8px;">
-          <button class="btn ghost" data-unlock-event="${s.id}" style="flex:1;">Sblocca</button>
-          <button class="btn ghost" data-archive-event="${s.id}" style="flex:1;">Archivia</button>
-        </div>
-        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--line);">
-          <button class="btn danger" data-delete-summary="${s.id}" style="width:100%;">Elimina evento</button>
-        </div>
-      `;
-    }else{
-      actionButtonsHtml = `
-        <div class="sheet-buttons" style="margin-top:12px;">
-          <button class="btn ghost" data-repropose-event="${s.id}" style="flex:1;">Riproponi</button>
-        </div>
-        <div class="sheet-buttons" style="margin-top:8px;">
-          <button class="btn ghost" data-unarchive-event="${s.id}" style="flex:1;">Dearchivia</button>
-          ${s.cartId ? `<button class="btn ghost" data-goto-cart="${s.cartId}" style="flex:1;">Un occhio al carrello</button>` : ''}
-        </div>
-        <div class="sheet-buttons" style="margin-top:8px;">
-          <button class="btn ghost" data-open-billsplit="${s.id}" style="flex:1;">Dividiamo il conto</button>
-        </div>
-        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--line);">
-          <button class="btn danger" data-delete-summary="${s.id}" style="width:100%;">Elimina evento</button>
-        </div>
-      `;
-    }
-
-    // Fase 1: riepilogo allergeni sempre ricalcolato (amici, dizionario e componenti attuali), piatto per piatto
-    const liveAllergenSummary = Array.isArray(s.dishes) ? getLiveEventAllergenSummary(s) : (s.allergenSummary || []).map(t => ({ text: t, level: 'warn' }));
-    s.allergenSummary = liveAllergenSummary.map(x => x.text);
-    const detailsHtml = `
-      <label class="field-label" style="margin-top:0;">Titolo (modificabile)</label>
-      <input type="text" class="summary-title-input" data-summary-id="${s.id}" value="${escapeHtml(title)}" style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin-bottom:10px;">
-      <div class="field-hint" style="color:${statusColor}; font-weight:600;">${statusLabel}</div>
-      <label class="field-label" style="margin-top:10px;">Menù</label>
-      <div class="dish-list" data-summary-id="${s.id}">
-        ${(Array.isArray(s.dishes) ? s.dishes : dishes.map(n => ({ id: uid(), name: n }))).map(d => `
-          <div class="cart-row">
-            ${d.recipeId ? `<span class="cart-item-name" data-open-dish-recipe="${d.recipeId}" data-open-dish-id="${d.id}" data-open-dish-event="${s.id}" style="cursor:pointer; color:var(--teal); font-weight:600;">${escapeHtml(getDishSummaryLabel(d, s.dishes))} ›</span>` : `<span class="cart-item-name">${escapeHtml(d.name)}</span>`}
-            ${status === 'draft' ? `<button class="del-btn" data-remove-dish="${d.id}" data-summary-id-2="${s.id}" aria-label="Rimuovi ${escapeHtml(d.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ''}
-          </div>
-          ${(()=>{ // Fase 3b: riepilogo compatto delle scelte; toccandolo si riapre il foglio "Componi"
-            const dr = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
-            if(!dr || !dr.components || !dr.components.length) return '';
-            return `<div style="padding-left:12px;">${composeRecapHtml(dr, d.componentRecipeIds || [], getEventPeople(s), `data-compose-dish="${escapeHtml(d.id)}" data-compose-event="${escapeHtml(s.id)}"`, status === 'archived')}</div>`;
-          })()}
-          ${(d.componentRecipeIds || []).map(compId=>{
-            const compRecipe = savedRecipes.find(r => r.id === compId);
-            const dr = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
-            if(compRecipe && dr && dr.components && dr.components.length) return ''; // già nel riepilogo
-            if(!compRecipe) return `<div class="cart-row" style="padding-left:24px; background:none;">
-              <span class="field-hint" style="margin:0 6px 0 0;">↳</span>
-              <span class="cart-item-name" style="font-size:14px; color:var(--brick);">${escapeHtml(MISSING_COMPONENT_LINE)}</span>
-            </div>`;
-            return `<div class="cart-row" style="padding-left:24px; background:none;">
-              <span class="field-hint" style="margin:0 6px 0 0;">↳</span>
-              <span class="cart-item-name" data-open-dish-recipe="${compId}" style="cursor:pointer; color:var(--teal); font-size:14px;">${escapeHtml(compRecipe.name)} ›</span>
-            </div>`;
-          }).join('')}
-        `).join('') || '<div class="field-hint">Nessun piatto ancora.</div>'}
-      </div>
-      ${status === 'draft' ? `<button type="button" class="btn ghost" data-add-recipe-direct="${s.id}" style="width:100%; margin-bottom:6px; font-size:13.5px;">+ Aggiungi ricetta</button>` : ''}
-      ${status !== 'archived' ? `<div class="event-when-row" style="display:flex; gap:8px; margin-top:8px;">
-          <label style="flex:1.4; min-width:0;"><span class="field-label" style="margin-top:0; display:block;">Data</span><input type="date" class="summary-date-input search-input" data-summary-id="${s.id}" value="${escapeHtml(s.date || '')}" style="margin-bottom:0;"></label>
-          <label style="flex:1; min-width:0;"><span class="field-label" style="margin-top:0; display:block;">Ora</span><input type="time" class="summary-time-input search-input" data-summary-id="${s.id}" value="${escapeHtml(s.time || '')}" style="margin-bottom:0;"></label>
-        </div>${s.date ? `<div class="status-line" style="margin-top:4px;">${escapeHtml(formatSummaryDate(s.date))}${s.time ? ' alle ' + escapeHtml(s.time) : ''}</div>` : `<div class="field-hint" style="margin-top:4px;">Data non ancora scelta: l'invito la ometterà.</div>`}`
-        : (sf.date !== false && (s.date || s.time) ? `<div class="status-line" style="margin-top:8px;">${s.date ? escapeHtml(formatSummaryDate(s.date)) : ''}${s.time ? ' alle ' + escapeHtml(s.time) : ''}</div>` : '')}
-      <div class="status-line">${peopleText}</div>
-      ${sf.names !== false && s.guestNames && s.guestNames.length ? `<div class="status-line">Invitati: ${s.guestNames.map(escapeHtml).join(', ')}</div>` : ''}
-      ${sf.allergens !== false && liveAllergenSummary.length ? `<ul>${liveAllergenSummary.map(a => `<li class="${a.level === 'block' ? 'reason-block' : 'reason-warn'}">${escapeHtml(a.text)}</li>`).join('')}</ul>` : ''}
-      ${sf.conflicts !== false ? getEventConflictWarningHtml(s) : ''}
-      ${sf.cost !== false && getBestAvailableEventCost(s) ? `<div class="status-line" style="font-weight:700; font-size:15px; color:var(--teal); margin-top:2px;">Costo totale: ${getBestAvailableEventCost(s).toFixed(2).replace('.', ',')}€</div>` : ''}
-      ${sf.cost !== false ? renderPaymentStatusBlock(s, sf) : ''}
-      <label class="field-label" style="margin-top:10px;">Nota (modificabile)</label>
-      <textarea class="summary-note-input" data-summary-id="${s.id}" rows="2" placeholder="Aggiungi una nota facoltativa...">${escapeHtml(s.note || '')}</textarea>
-      ${actionButtonsHtml}
-    `;
-
-    if(status === 'archived'){
-      card.innerHTML = `
-        <button type="button" class="archived-toggle-btn" data-archived-toggle="${s.id}" style="width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; padding:2px 0; cursor:pointer; text-align:left;">
-          <span style="font-family:'Fraunces',serif; font-size:17px; font-weight:600; color:var(--ink);">📦 ${escapeHtml(title)}</span>
-          <span class="archived-chevron" style="color:var(--ink-soft); font-size:13px;">▾</span>
-        </button>
-        <div class="archived-details" style="display:none; margin-top:12px;">${detailsHtml}</div>
-      `;
-    }else{
-      card.innerHTML = detailsHtml;
-    }
-    list.appendChild(card);
+  return 'altro';
+}
+function getDishCourse(d){
+  if(d && COURSE_KEYS.includes(d.course)) return d.course;
+  const r = d && d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+  return courseFromRecipe(r);
+}
+// Migrazione (idempotente): i piatti salvati prima della Fase 4 ricevono la portata, dedotta dai tag della ricetta o "Altro";
+// i contributi in euro del conto (uno per persona) diventano voci di "Chi porta cosa" solo quando si usa la nuova lista.
+function migrateEventsFase4(list){
+  let changed = 0;
+  (list || []).forEach(ev=>{
+    (ev.dishes || []).forEach(d=>{
+      if(!COURSE_KEYS.includes(d.course)){ d.course = getDishCourse(d); changed++; }
+    });
   });
+  return changed;
+}
+function ensureEventBringList(ev){
+  if(Array.isArray(ev.bring)) return ev.bring;
+  ev.bring = [];
+  const bs = ev.billSplit || {};
+  const contribs = bs.contributions || {};
+  const cdish = bs.contributionDish || {};
+  Object.keys(contribs).forEach(pid=>{
+    const amount = parseFloat(contribs[pid]) || 0;
+    if(amount <= 0) return;
+    const dish = (ev.dishes || []).find(d => d.id === cdish[pid]);
+    ev.bring.push({ id: uid(), what: dish ? `Spesa per ${dish.name}` : 'Contributo', personId: pid, dishId: dish ? dish.id : '', amount });
+  });
+  return ev.bring;
+}
+function eventHeadcount(ev){ return (ev.adultsCount || 0) + (ev.childrenCount || 0); }
+function isCenaPast(ev){
+  if((ev.status || 'draft') === 'archived') return true;
+  if(!ev.date) return false;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(ev.date + 'T00:00:00');
+  return !isNaN(d) && d < today;
+}
+function shortDateLabel(dateStr, withWeekday){
+  if(!dateStr) return '';
+  try{
+    const d = new Date(dateStr + 'T00:00:00');
+    const t = d.toLocaleDateString('it-IT', withWeekday === false ? { day:'numeric', month:'long' } : { weekday:'long', day:'numeric', month:'long' });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }catch(e){ return dateStr; }
+}
+function suggestEventTitle(ev){
+  if(!ev.date) return 'Nuova cena';
+  let meal = 'Cena';
+  if(appSettings.mealTypeFromTime !== false && ev.time){
+    const h = parseInt(ev.time.split(':')[0], 10);
+    if(!isNaN(h)) meal = h < 11 ? 'Colazione' : (h < 16 ? 'Pranzo' : 'Cena');
+  }
+  try{
+    const d = new Date(ev.date + 'T00:00:00');
+    const txt = appSettings.dateFormatStyle === 'numeric'
+      ? d.toLocaleDateString('it-IT', { day:'numeric', month:'numeric' })
+      : d.toLocaleDateString('it-IT', { weekday:'long' });
+    return `${meal} di ${txt}`;
+  }catch(e){ return meal; }
+}
+
+// Semaforo di UN piatto per ogni persona: stessa logica del riepilogo allergeni dell'evento
+// (componenti a gruppi con composeEvaluate, altrimenti evaluateFriend sul testo con i componenti attuali).
+function getDishVerdicts(d, people){
+  const per = {};
+  const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+  const parsed = parseRecipe(getDishCheckText(d));
+  if(r && r.components && r.components.length){
+    const ce = composeEvaluate(r, d.componentRecipeIds || [], people, getDishBaseText(d));
+    people.forEach(p=>{
+      const o = ce.perPerson[p.id];
+      if(!o){ per[p.id] = { status:'ok', reasons:[] }; return; }
+      if(o.blocked.length){
+        // motivi raggruppati: "glutine (Besciamella, Sfoglia)" invece di ripetere il motivo per ogni componente
+        const byReason = new Map();
+        o.blocked.forEach(b=>{
+          const whys = b.isBase ? [shortProblemReason(b.text)] : String(b.why || shortProblemReason(b.text)).split(', ');
+          whys.forEach(w => { if(!byReason.has(w)) byReason.set(w, new Set()); if(!b.isBase) byReason.get(w).add(componentShortName({ name: b.source })); });
+        });
+        per[p.id] = { status:'block', reasons: [...byReason].map(([w, src]) => src.size ? `${w} (${[...src].join(', ')})` : w) };
+        return;
+      }
+      const v = o.variants.map(x => `senza ${componentShortName({ name: x.name })}`).concat(o.warnings.map(w => w.replace(/^Non gli piace:\s*/, 'non ama ')));
+      per[p.id] = { status: v.length ? 'warn' : 'ok', reasons: v };
+    });
+  }else{
+    people.forEach(p=>{
+      const e = evaluateFriend(p, parsed);
+      const reasons = e.status === 'block'
+        ? [...new Set((e.problems || []).map(x => shortProblemReason(x.text)))]
+        : (e.warnings || []).map(w => w.replace(/^Non gli piace:\s*/, 'non ama ').replace(/^Da verificare \(non nel dizionario\):\s*/, 'da verificare: '));
+      per[p.id] = { status: e.status, reasons };
+    });
+  }
+  const blocked = people.filter(p => per[p.id].status === 'block');
+  const warned = people.filter(p => per[p.id].status === 'warn');
+  const unknown = (parsed.unrecognizedLines || []);
+  let status = 'ok';
+  if(!people.length) status = unknown.length ? 'check' : 'none';
+  else if(blocked.length) status = 'block';
+  else if(warned.length) status = 'warn';
+  return { per, blocked, warned, unknown, status };
+}
+function dishVerdictLine(v, people){
+  const n = people.length;
+  if(!n) return v.unknown.length ? { cls:'check', text:`Da verificare: ${v.unknown.slice(0, 3).join(', ')} non nel dizionario` } : { cls:'none', text:'Aggiungi chi viene per vedere a chi va bene' };
+  if(v.blocked.length){
+    const who = v.blocked.map(p => `${p.name}: ${v.per[p.id].reasons.join(', ')}`).join(' · ');
+    return { cls:'block', text:`✕ Va bene per ${n - v.blocked.length} su ${n} — ${who}` };
+  }
+  if(v.warned.length){
+    // stesso avviso per più persone = una riga sola ("da verificare: olio" vale per il piatto, non per la persona)
+    const byReason = new Map();
+    v.warned.forEach(p => v.per[p.id].reasons.forEach(r => { if(!byReason.has(r)) byReason.set(r, []); byReason.get(r).push(p.name); }));
+    const parts = [...byReason].map(([r, names]) => /^da verificare/.test(r) ? r : `${names.join(', ')}: ${r}`);
+    return { cls:'warn', text:'! ' + parts.join(' · ') };
+  }
+  return { cls:'ok', text: n === 1 ? '✓ Va bene' : `✓ Va bene per tutti e ${n}` };
+}
+const LIGHT_GLYPH = { ok:'✓', warn:'!', check:'?', block:'✕', none:'·' };
+
+// Esigenze del gruppo in breve: "2 × Senza glutine", "Vegano", "Frutta a guscio", "Non ama coriandolo"
+function summarizeNeeds(people){
+  const map = new Map();
+  const add = (label, cls) => { const k = cls + '|' + label.toLowerCase(); const cur = map.get(k) || { label, cls, n: 0 }; cur.n++; map.set(k, cur); };
+  people.forEach(p=>{
+    (p.allergies || []).forEach(a => add(a, 'allergy'));
+    (p.intolerances || []).forEach(i => add(`Senza ${String(i).toLowerCase()}`, 'intolerance'));
+    if(p.diet && p.diet !== 'Onnivoro') add(p.diet, 'diet');
+    (p.dislikes || []).forEach(x => add(`Non ama ${String(x).toLowerCase()}`, 'dislike'));
+  });
+  const order = { allergy:0, intolerance:1, diet:2, dislike:3 };
+  return [...map.values()].sort((a, b) => order[a.cls] - order[b.cls] || b.n - a.n);
+}
+function personNeedTags(p){
+  const tags = [];
+  (p.allergies || []).forEach(a => tags.push(`<span class="tag allergy">${escapeHtml(a)}</span>`));
+  (p.intolerances || []).forEach(i => tags.push(`<span class="tag intolerance">Senza ${escapeHtml(String(i).toLowerCase())}</span>`));
+  if(p.diet && p.diet !== 'Onnivoro') tags.push(`<span class="tag diet">${escapeHtml(p.diet)}</span>`);
+  (p.dislikes || []).forEach(x => tags.push(`<span class="tag dislike">Non ama ${escapeHtml(String(x).toLowerCase())}</span>`));
+  return tags.length ? `<div class="tag-row">${tags.join('')}</div>` : '<span class="field-hint" style="margin:0;">nessuna esigenza</span>';
+}
+
+// Stato di una cena per la card e per la sezione Menù
+function getCenaOverview(ev){
+  const people = getEventPeople(ev);
+  const dishes = ev.dishes || [];
+  const verdicts = new Map();
+  dishes.forEach(d => verdicts.set(d.id, getDishVerdicts(d, people)));
+  const toCheck = dishes.filter(d => ['block','check'].includes(verdicts.get(d.id).status) || (people.length && verdicts.get(d.id).warned.some(p => (verdicts.get(d.id).per[p.id].reasons || []).some(r => /^da verificare/.test(r))))).length;
+  const coursesUsed = new Set(dishes.map(getDishCourse).filter(c => c !== 'altro'));
+  return { people, dishes, verdicts, toCheck, coursesUsed };
+}
+
+function renderDinnerSummariesList(){
+  const ev = openCenaId ? dinnerSummaries.find(x => x.id === openCenaId) : null;
+  if(openCenaId && !ev) openCenaId = null;
+  document.body.classList.toggle('cena-page-open', currentSection === 'riepiloghi' && !!ev);
+  $('ceneListView').style.display = ev ? 'none' : 'block';
+  $('cenaPageView').style.display = ev ? 'block' : 'none';
+  if(typeof updateFabVisibility === 'function' && currentSection === 'riepiloghi') updateFabVisibility();
+  if(ev) renderCenaPage(ev); else renderCeneList();
+  updateSpesaBadge();
+}
+
+function renderCeneList(){
+  const showArchived = $('showArchivedEventsCheckbox').checked;
+  const all = dinnerSummaries.filter(s => showArchived || s.status !== 'archived');
+  const upcoming = all.filter(s => !isCenaPast(s)).sort((a, b) => (a.date || '9999') < (b.date || '9999') ? -1 : ((a.date || '9999') > (b.date || '9999') ? 1 : 0));
+  const past = all.filter(isCenaPast).sort((a, b) => (b.date || b.createdAt || '') < (a.date || a.createdAt || '') ? -1 : 1);
+  const cardHtml = (s, isPast)=>{
+    const o = getCenaOverview(s);
+    const n = eventHeadcount(s);
+    const when = [s.date ? shortDateLabel(s.date) : 'Data da scegliere', s.time || ''].filter(Boolean).join(' · ');
+    if(isPast){
+      return `<button type="button" class="cena-card past" data-open-cena="${escapeHtml(s.id)}"><h3>${s.status === 'archived' ? '📦 ' : ''}${escapeHtml(s.title || 'Cena')}</h3>
+        <div class="cena-meta">${escapeHtml([s.date ? shortDateLabel(s.date, false) : '', n ? `${n} persone` : '', `${o.dishes.length} piatt${o.dishes.length === 1 ? 'o' : 'i'}`].filter(Boolean).join(' · '))}</div></button>`;
+    }
+    const stats = [];
+    stats.push(`<span class="cena-stat">👥 ${n} person${n === 1 ? 'a' : 'e'}</span>`);
+    stats.push(`<span class="cena-stat">🍽️ ${o.dishes.length} piatt${o.dishes.length === 1 ? 'o' : 'i'}${o.coursesUsed.size ? ` · ${o.coursesUsed.size}/5 portate` : ''}</span>`);
+    if(o.toCheck) stats.push(`<span class="cena-stat warn">! ${o.toCheck} da controllare</span>`);
+    else if(o.dishes.length && n) stats.push(`<span class="cena-stat ok">✓ va bene a tutti</span>`);
+    if(Array.isArray(s.bring) && s.bring.length) stats.push(`<span class="cena-stat">🧺 ${s.bring.length} da portare</span>`);
+    if((s.status || 'draft') === 'done') stats.push(`<span class="cena-stat">🔒 bloccata</span>`);
+    return `<button type="button" class="cena-card" data-open-cena="${escapeHtml(s.id)}"><h3>${escapeHtml(s.title || 'Cena')}</h3>
+      <div class="cena-meta">${escapeHtml(when)}</div><div class="cena-stats">${stats.join('')}</div></button>`;
+  };
+  $('ceneUpcomingList').innerHTML = upcoming.map(s => cardHtml(s, false)).join('');
+  $('cenePastList').innerHTML = past.map(s => cardHtml(s, true)).join('');
+  $('cenePastBlock').style.display = past.length ? 'block' : 'none';
+  $('dinnerSummariesEmpty').style.display = (!all.length && dinnerSummaries.length) ? 'block' : 'none';
+  renderCeneFirstRun();
+  document.querySelectorAll('#ceneListView [data-open-cena]').forEach(btn=>{
+    btn.addEventListener('click', ()=> openCenaPage(btn.getAttribute('data-open-cena')));
+  });
+}
+
+// Primo avvio: tre passi chiari invece di una scheda vuota
+function renderCeneFirstRun(){
+  const box = $('ceneFirstRun');
+  if(dinnerSummaries.length){ box.innerHTML = ''; return; }
+  const me = friends.find(f => f.isMe);
+  const others = friends.filter(f => !f.isMe).length;
+  box.innerHTML = `<div class="first-run">
+    <h3>Benvenuto in Da Me</h3>
+    <p class="field-hint" style="margin:0;">Tre passi e la prima cena è pronta. I dati restano solo su questo telefono.</p>
+    <button type="button" class="first-run-step${me ? ' done' : ''}" data-first-run="me"><span class="n">${me ? '✓' : '1'}</span><span>Crea il tuo profilo<span class="sub">${me ? `Sei ${escapeHtml(me.name)}` : 'Le tue allergie e i tuoi gusti contano come quelli degli altri'}</span></span></button>
+    <button type="button" class="first-run-step${others ? ' done' : ''}" data-first-run="friends"><span class="n">${others ? '✓' : '2'}</span><span>Aggiungi un amico o importa il suo codice<span class="sub">${others ? `${others} amic${others === 1 ? 'o' : 'i'} in rubrica` : 'Nome, allergie, intolleranze e gusti'}</span></span></button>
+    <button type="button" class="first-run-step" data-first-run="cena"><span class="n">3</span><span>Crea la prima cena<span class="sub">Data, chi viene, menù per portate, spesa e conto</span></span></button>
+  </div>`;
+  box.querySelectorAll('[data-first-run]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const k = btn.getAttribute('data-first-run');
+      if(k === 'me'){ if(me){ openEdit(me.id); } else { $('createMyProfileBtn').click(); } }
+      else if(k === 'friends'){ showSection('chicosa'); }
+      else createNewCenaFromUI();
+    });
+  });
+}
+
+function openCenaPage(id){
+  const ev = dinnerSummaries.find(x => x.id === id);
+  if(!ev) return;
+  if(openCenaId !== id){
+    openCenaId = id;
+    cenaOpenSections = new Set([!ev.date ? 'quando' : (!(ev.guestIds || []).length ? 'chi' : 'menu')]);
+  }
+  if(currentSection !== 'riepiloghi') showSection('riepiloghi'); else renderDinnerSummariesList();
+  window.scrollTo(0, 0);
+}
+function closeCenaPage(){
+  openCenaId = null;
+  renderDinnerSummariesList();
+  updateFabVisibility();
+  window.scrollTo(0, 0);
+}
+$('cenaBackBtn').addEventListener('click', closeCenaPage);
+
+// "+ Nuova cena": nasce subito, senza chiedere il nome (si cambia toccando il titolo); "Io" è già tra chi viene
+async function createNewCenaFromUI(){
+  const ev = await createBlankEvent('Nuova cena', { quiet: true });
+  const me = friends.find(f => f.isMe);
+  if(me){
+    ev.guestIds = [me.id];
+    ev.childrenCount = me.isChild ? 1 : 0;
+    ev.adultsCount = 1 - ev.childrenCount;
+    ev.guestNames = [me.name];
+  }
+  ev.autoTitle = true;
+  ev.autoQty = true; // porzioni applicate da sole al numero di ospiti
+  ev.bring = [];
+  await saveDinnerSummaries();
+  openCenaId = null;
+  openCenaPage(ev.id);
+  showToast('Cena creata: scegli giorno, ospiti e menù');
+}
+
+// Porzioni già applicate: per le cene nate nella Fase 4 ogni piatto "a persone" segue il numero di ospiti,
+// finché non lo cambi a mano; i piatti senza base entrano nel carrello così come sono (×1).
+async function autoApplyEventQuantities(ev){
+  if(!ev || !ev.autoQty || (ev.status || 'draft') !== 'draft') return 0;
+  const n = eventHeadcount(ev);
+  let changed = 0;
+  for(const d of (ev.dishes || [])){
+    const isIngredientRef = d.refType === 'ingrediente' && d.baseServings;
+    const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
+    let target;
+    if(!isIngredientRef && hasBase){
+      if(d.qtyManual && d.quantitiesSet) continue;
+      if(!n) continue;
+      target = n;
+    }else{
+      if(d.quantitiesSet) continue;
+      target = isIngredientRef ? parseFloat(String(d.baseServings).replace(',', '.')) : 1;
+    }
+    if(d.quantitiesSet && Number(d.targetValue) === target) continue;
+    const co = d.cartOptions || { alsoMain: appSettings.alsoMainCartDefault === true, includeBasics: false };
+    await applyDishQuantities(ev, d, target, { alsoMain: !!co.alsoMain, includeBasics: !!co.includeBasics });
+    changed++;
+  }
+  if(changed) renderCartList();
+  return changed;
+}
+
+function cenaSection(ev, key, num, title, summary, sumCls, numCls, body){
+  const open = cenaOpenSections.has(key);
+  return `<div class="cacc${open ? ' open' : ''}" data-cena-section="${key}">
+    <button type="button" class="cacc-head" data-cena-toggle="${key}" aria-expanded="${open ? 'true' : 'false'}">
+      <span class="cacc-num ${numCls || ''}">${numCls === 'done' ? '✓' : num}</span>
+      <span class="cacc-txt"><span class="cacc-title">${escapeHtml(title)}</span><span class="cacc-sum ${sumCls || ''}">${escapeHtml(summary)}</span></span>
+      <span class="cacc-chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cacc-body">${body}</div>
+  </div>`;
+}
+
+function renderCenaPage(ev){
+  const list = $('dinnerSummariesList');
+  const status = ev.status || 'draft';
+  const editable = status === 'draft';
+  const o = getCenaOverview(ev);
+  const people = o.people;
+  const n = eventHeadcount(ev);
+  // Fase 1: riepilogo allergeni sempre ricalcolato
+  ev.allergenSummary = getLiveEventAllergenSummary(ev).map(x => x.text);
+
+  const subBits = [ev.date ? shortDateLabel(ev.date) : 'Data da scegliere', ev.time || '', n ? `${n} person${n === 1 ? 'a' : 'e'}` : ''].filter(Boolean);
+  let html = `<div class="cena-head"><div class="grow">
+      <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal);">● Cena</div>
+      <input type="text" class="summary-title-input cena-title-input" data-summary-id="${escapeHtml(ev.id)}" value="${escapeHtml(ev.title || 'Cena')}" aria-label="Nome della cena">
+      <div class="cena-sub">${escapeHtml(subBits.join(' · '))}</div>
+    </div>
+    <button type="button" class="cena-round more-btn" id="cenaMoreBtn" aria-label="Altre azioni sulla cena">⋯</button></div>
+    <div class="more-menu" id="cenaMoreMenu">
+      ${status !== 'archived' ? `<button type="button" data-repropose-event="${ev.id}">Duplica la cena</button>` : `<button type="button" data-repropose-event="${ev.id}">Riproponi (nuova cena uguale)</button>`}
+      ${status === 'draft' ? `<button type="button" data-archive-event="${ev.id}">Segna come fatta (archivia)</button>` : ''}
+      ${status === 'done' ? `<button type="button" data-unlock-event="${ev.id}">Sblocca</button><button type="button" data-archive-event="${ev.id}">Archivia</button>` : ''}
+      ${status === 'archived' ? `<button type="button" data-unarchive-event="${ev.id}">Togli dall'archivio</button>` : ''}
+      ${ev.cartId ? `<button type="button" data-goto-cart="${ev.cartId}">Apri la spesa</button>` : ''}
+      <button type="button" data-delete-summary="${ev.id}" style="color:var(--brick);">Elimina la cena</button>
+    </div>`;
+  if(status === 'archived') html += `<div class="cena-banner">Cena archiviata: la puoi consultare, il conto resta modificabile.</div>`;
+  if(status === 'done') html += `<div class="cena-banner">Cena bloccata: menù e ospiti non si modificano. Sbloccala dal menu ⋯.</div>`;
+
+  // 1) Quando
+  const w = ev.weather && ev.weather.date === ev.date && (ev.weather.time || '') === (ev.time || '') ? ev.weather : null;
+  const whenSum = ev.date ? [shortDateLabel(ev.date).replace(/^(\w{3})\w*/, '$1'), ev.time || '', w ? `${w.emoji} ${w.label.toLowerCase()}, ${Math.round(w.temp)}°` : ''].filter(Boolean).join(' · ') : 'Scegli il giorno';
+  const body1 = status !== 'archived' ? `
+    <div class="cena-when">
+      <label style="flex:1.4;"><span class="field-label" style="margin-top:0; display:block;">Data</span><input type="date" class="summary-date-input search-input" data-summary-id="${ev.id}" value="${escapeHtml(ev.date || '')}" style="margin-bottom:0;"></label>
+      <label style="flex:1;"><span class="field-label" style="margin-top:0; display:block;">Ora</span><input type="time" class="summary-time-input search-input" data-summary-id="${ev.id}" value="${escapeHtml(ev.time || '')}" style="margin-bottom:0;"></label>
+    </div>
+    ${ev.date ? `<div class="status-line" style="margin-top:6px;">${escapeHtml(formatSummaryDate(ev.date))}${ev.time ? ' alle ' + escapeHtml(ev.time) : ''}</div>` : `<div class="field-hint" style="margin-top:6px;">Data non ancora scelta: l'invito la ometterà.</div>`}
+    ${w ? `<div class="cena-weather"><span class="big">${w.emoji}</span><span><b>${escapeHtml(w.label)}, ${Math.round(w.temp)}°C</b><br>Pioggia ${w.precip}% · previsione delle ${escapeHtml(w.shownTime || '')}${w.note ? ' · ' + escapeHtml(w.note) : ''}</span></div>` : ''}
+    ${ev.date ? `<button type="button" class="btn ghost" data-cena-weather="${ev.id}" style="width:100%; margin-top:10px;">${w ? 'Aggiorna il meteo' : 'Controlla il meteo'}</button><div class="field-hint" id="cenaWeatherMsg"></div>` : ''}`
+    : `<div class="status-line">${escapeHtml(ev.date ? formatSummaryDate(ev.date) : 'Senza data')}${ev.time ? ' alle ' + escapeHtml(ev.time) : ''}</div>`;
+  html += cenaSection(ev, 'quando', 1, 'Quando', whenSum, ev.date ? '' : 'warn', ev.date ? 'done' : '', body1);
+
+  // 2) Chi viene
+  const needs = summarizeNeeds(people);
+  const needsText = needs.slice(0, 4).map(x => `${x.n > 1 ? x.n + ' ' : ''}${x.label.toLowerCase()}`).join(' · ');
+  const chiSum = people.length ? `${n} person${n === 1 ? 'a' : 'e'}${needsText ? ' · ' + needsText : ' · nessuna esigenza'}` : 'Ancora nessuno';
+  const tempIds = new Set((ev.tempGuests || []).map(g => g.id));
+  const body2 = `
+    ${needs.length ? `<div class="cena-needs">${needs.map(x => `<span class="tag ${x.cls}">${x.n > 1 ? x.n + ' × ' : ''}${escapeHtml(x.label)}</span>`).join('')}</div>` : ''}
+    ${people.map(p => `<div class="cena-person"><span class="pn">${escapeHtml(p.name)}${p.isChild ? ' 🧒' : ''}${tempIds.has(p.id) || p.isGuest ? ' <span class="field-hint" style="margin:0;">(ospite)</span>' : ''}</span>${personNeedTags(p)}</div>`).join('') || '<div class="field-hint">Nessun ospite ancora: aggiungili per vedere subito cosa va bene a tutti.</div>'}
+    ${getEventConflictWarningHtml(ev)}
+    ${editable ? `<button type="button" class="btn ghost" data-edit-participants="${ev.id}" style="width:100%; margin-top:10px;">${people.length ? 'Modifica chi viene' : 'Scegli chi viene'}</button>` : ''}`;
+  html += cenaSection(ev, 'chi', 2, 'Chi viene', chiSum, people.length ? '' : 'warn', people.length ? 'done' : '', body2);
+
+  // 3) Menù per portate
+  const byCourse = {};
+  COURSE_KEYS.forEach(k => byCourse[k] = []);
+  o.dishes.forEach(d => byCourse[getDishCourse(d)].push(d));
+  const bringByDish = {};
+  (Array.isArray(ev.bring) ? ev.bring : []).forEach(b => { if(b.dishId) (bringByDish[b.dishId] = bringByDish[b.dishId] || []).push(b); });
+  const unknownAll = [];
+  const dishRow = (d)=>{
+    const v = o.verdicts.get(d.id);
+    v.unknown.forEach(u => { if(!unknownAll.some(x => x.line === u)) unknownAll.push({ line: u, dish: d.name }); });
+    const line = dishVerdictLine(v, people);
+    const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+    const emoji = r && r.emoji ? r.emoji + ' ' : '';
+    const recap = (r && r.components && r.components.length)
+      ? composeRecapHtml(r, d.componentRecipeIds || [], people, `data-compose-dish="${escapeHtml(d.id)}" data-compose-event="${escapeHtml(ev.id)}"`, status === 'archived') : '';
+    const missing = (d.componentRecipeIds || []).filter(id => !savedRecipes.find(x => x.id === id)).length;
+    const by = (bringByDish[d.id] || []).map(b => `Lo porta ${escapeHtml((findPersonById(b.personId) || {}).name || '?')}`).join(' · ');
+    const nameHtml = d.recipeId
+      ? `<button type="button" class="cena-dish-name" data-open-dish-recipe="${escapeHtml(d.recipeId)}" data-open-dish-id="${escapeHtml(d.id)}" data-open-dish-event="${escapeHtml(ev.id)}">${escapeHtml(emoji + getDishSummaryLabel(d, ev.dishes))} ›</button>`
+      : `<span class="cena-dish-name" style="cursor:default;">${escapeHtml(d.name)}</span>`;
+    const courseSel = editable ? `<select class="cena-course-sel" data-course-dish="${escapeHtml(d.id)}" aria-label="Portata di ${escapeHtml(d.name)}">${COURSES.map(([k, l]) => `<option value="${k}"${getDishCourse(d) === k ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '';
+    return `<div class="cena-dish${d.ready ? ' ready' : ''}" data-dish-row="${escapeHtml(d.id)}">
+      <span class="cena-light ${v.status}" aria-label="${escapeHtml(line.text)}">${LIGHT_GLYPH[v.status] || '·'}</span>
+      <div class="cena-dish-main">${nameHtml}
+        ${recap}
+        ${missing && !recap ? `<div class="cena-dish-why block">${escapeHtml(MISSING_COMPONENT_LINE)}</div>` : ''}
+        ${by ? `<div class="cena-dish-by">${by}</div>` : ''}
+        <div class="cena-dish-why ${line.cls}">${escapeHtml(line.text)}</div>
+        ${editable ? `<div class="cena-dish-tools">${courseSel}<button type="button" class="cena-mini-btn danger" data-remove-dish="${escapeHtml(d.id)}" data-summary-id-2="${escapeHtml(ev.id)}" aria-label="Togli ${escapeHtml(d.name)} dal menù">Togli</button></div>` : ''}
+      </div>
+      <button type="button" class="cena-ready-btn" data-dish-ready="${escapeHtml(d.id)}" aria-pressed="${d.ready ? 'true' : 'false'}" aria-label="${escapeHtml(d.name)} pronto"><span>${d.ready ? '✓' : ''}</span></button>
+    </div>`;
+  };
+  let menuBody = `<p class="field-hint" style="margin-top:0;">Tocca un piatto per aprirlo; la casella a destra lo segna come pronto.</p>`;
+  let emptyCourses = [];
+  COURSES.forEach(([k, label])=>{
+    const ds = byCourse[k];
+    if(k === 'altro' && !ds.length) return;
+    let cover = '';
+    if(!ds.length){ cover = '<span class="course-cover">vuota</span>'; emptyCourses.push(label.toLowerCase()); }
+    else if(people.length){
+      const nobody = people.filter(p => ds.every(d => o.verdicts.get(d.id).per[p.id] && o.verdicts.get(d.id).per[p.id].status === 'block'));
+      cover = nobody.length ? `<span class="course-cover block">✕ niente per ${escapeHtml(nobody.map(p => p.name).join(', '))}</span>` : `<span class="course-cover ok">✓ c'è un piatto per tutti</span>`;
+    }
+    menuBody += `<div class="course-block" data-course="${k}"><div class="course-head"><span class="course-name">${label}</span>${cover}</div>
+      ${ds.map(dishRow).join('')}
+      ${editable && k !== 'altro' ? `<button type="button" class="cena-add-dish" data-cena-add-course="${k}">+ Aggiungi ${label.toLowerCase()}</button>` : ''}</div>`;
+  });
+  if(editable) menuBody += `<button type="button" class="btn ghost" data-cena-add-course="" style="width:100%; margin-top:14px;">✨ Suggerisci piatti adatti a tutti</button>`;
+  if(unknownAll.length){
+    const shown = unknownAll.slice(0, 6);
+    menuBody += `<div class="cena-unknown"><b>! ${unknownAll.length} ingredient${unknownAll.length === 1 ? 'e' : 'i'} da verificare</b>Non sono nel dizionario: non so se contengono allergeni. Tocca per collegarli o crearli:<br>
+      ${shown.map(u => `<button type="button" class="unrecognized-link-btn" data-unrecognized-line="${escapeHtml(u.line)}">${escapeHtml(u.line)}</button> <span style="opacity:.8;">(${escapeHtml(u.dish)})</span>`).join(', ')}${unknownAll.length > shown.length ? ` e altri ${unknownAll.length - shown.length}` : ''}</div>`;
+  }
+  if(o.dishes.length && people.length){
+    menuBody += `<details class="cena-matrix-wrap" style="margin-top:10px;"${cenaOpenSections.has('matrix') ? ' open' : ''}><summary data-cena-matrix>Vedi la tabella piatti × persone</summary>
+      <table class="cena-matrix"><thead><tr><th class="dn">Piatto</th>${people.map(p => `<th title="${escapeHtml(p.name)}">${escapeHtml(p.name.slice(0, 4))}</th>`).join('')}</tr></thead><tbody>
+      ${o.dishes.map(d => `<tr><td class="dn" title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</td>${people.map(p => { const x = o.verdicts.get(d.id).per[p.id]; const st = x ? x.status : 'ok';
+        return `<td class="m-${st}" title="${escapeHtml(p.name + ': ' + (x && x.reasons.length ? x.reasons.join(', ') : 'ok'))}">${st === 'block' ? '✕' : (st === 'warn' ? '!' : '✓')}</td>`; }).join('')}</tr>`).join('')}
+      </tbody></table><div class="field-hint">✓ va bene · ! con riserva (gusti o da verificare) · ✕ non può mangiarlo</div></details>`;
+  }
+  if(!o.dishes.length && people.length === 0) menuBody += `<div class="cena-note">Consiglio: scegli prima chi viene, così le ricette ti arrivano già ordinate per compatibilità.</div>`;
+  const blockedDishes = o.dishes.filter(d => o.verdicts.get(d.id).status === 'block').length;
+  const menuSumBits = [o.dishes.length ? `${o.dishes.length} piatt${o.dishes.length === 1 ? 'o' : 'i'}` : 'Nessun piatto'];
+  const missingMain = emptyCourses.filter(c => c !== 'altro');
+  if(o.dishes.length && missingMain.length && missingMain.length < 5) menuSumBits.push(`manca: ${missingMain.join(', ')}`);
+  if(o.toCheck) menuSumBits.push(`${o.toCheck} da controllare`);
+  else if(o.dishes.length && people.length) menuSumBits.push('✓ va bene a tutti');
+  const menuNum = !o.dishes.length ? '' : (blockedDishes ? 'block' : (o.toCheck ? 'warn' : 'done'));
+  html += cenaSection(ev, 'menu', 3, 'Menù', menuSumBits.join(' · '), blockedDishes ? 'block' : (o.toCheck ? 'warn' : ''), menuNum, menuBody);
+
+  // 4) Quantità e spesa
+  const cart = ev.cartId ? carts.find(c => c.id === ev.cartId) : null;
+  const cartCount = cart ? (cart.items || []).length : 0;
+  const cartLeft = cart ? (cart.items || []).filter(i => !i.checked).length : 0;
+  const notSet = o.dishes.filter(d => !d.quantitiesSet);
+  const qtyRow = (d)=>{
+    const isIngredientRef = d.refType === 'ingrediente' && d.baseServings;
+    const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
+    let pre, post, val;
+    if(isIngredientRef){ pre = ''; post = `${escapeHtml(d.refIngredientUnit || '')} ${escapeHtml(d.refIngredientName || '')}`; val = d.targetValue != null ? d.targetValue : ''; }
+    else if(hasBase){ pre = 'per'; post = ''; val = d.targetValue != null ? d.targetValue : ''; }
+    else { pre = '×'; post = ''; val = d.targetValue != null ? d.targetValue : ''; }
+    const sub = isIngredientRef ? `ricetta pensata per ${escapeHtml(d.baseServings)}${escapeHtml(d.refIngredientUnit || '')} di ${escapeHtml(d.refIngredientName || '')}` : (hasBase ? `ricetta pensata per ${escapeHtml(d.baseServings)}` : 'nessuna base: moltiplicatore libero');
+    return `<div class="cena-row"><span class="grow">${escapeHtml(getDishSummaryLabel(d, ev.dishes))}<div class="sub">${sub}${d.quantitiesSet ? '' : ' · <span style="color:var(--mustard);">non ancora nella spesa</span>'}</div></span>
+      <span class="field-hint" style="margin:0;">${pre}</span>${status !== 'archived' ? `<input type="text" inputmode="decimal" class="qty search-input" data-cena-qty="${escapeHtml(d.id)}" value="${escapeHtml(String(val).replace('.', ','))}" placeholder="${hasBase && !isIngredientRef ? (n || '') : ''}" aria-label="Quantità per ${escapeHtml(d.name)}">` : `<span class="amt">${escapeHtml(String(val))}</span>`}${post ? `<span class="field-hint" style="margin:0;">${post}</span>` : ''}</div>`;
+  };
+  const qtyBody = `
+    <p class="field-hint" style="margin-top:0;">${ev.autoQty ? `Le porzioni partono da <b>${n} person${n === 1 ? 'a' : 'e'}</b> e si aggiornano da sole quando cambi chi viene o il menù. Se ne cambi una a mano, quella resta come l'hai scritta.` : 'Scrivi per quante persone fai ogni piatto: la spesa si aggiorna subito, senza "Applica".'}</p>
+    ${o.dishes.map(qtyRow).join('') || '<div class="field-hint">Aggiungi prima qualche piatto al menù.</div>'}
+    ${notSet.length && status !== 'archived' && n ? `<button type="button" class="btn ghost" data-cena-qty-all="${ev.id}" style="width:100%; margin-top:10px;">Porzioni per ${n} su tutti i piatti</button>` : ''}
+    ${cart ? `<button type="button" class="btn primary" data-goto-cart="${ev.cartId}" style="width:100%; margin-top:12px;">Apri la spesa (${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${cartCount && cartLeft !== cartCount ? `, ${cartLeft} da prendere` : ''})</button>` : ''}
+    ${status !== 'archived' && o.dishes.length ? `<button type="button" class="btn ghost" data-open-multiplier="${ev.id}" style="width:100%; margin-top:8px;">Extra, condimenti e carrello principale…</button>` : ''}`;
+  const qtySum = o.dishes.length ? (notSet.length ? `${notSet.length} piatt${notSet.length === 1 ? 'o' : 'i'} senza quantità` : `${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${n ? `, porzioni per ${n}` : ''}`) : 'Prima il menù';
+  html += cenaSection(ev, 'spesa', 4, 'Quantità e spesa', qtySum, notSet.length && o.dishes.length ? 'warn' : '', o.dishes.length && !notSet.length ? 'done' : '', qtyBody);
+
+  // 5) Chi porta cosa
+  const bring = Array.isArray(ev.bring) ? ev.bring : [];
+  const legacyContrib = !Array.isArray(ev.bring) && ev.billSplit && Object.values(ev.billSplit.contributions || {}).some(v => parseFloat(v) > 0);
+  const bringRows = bring.map(b=>{
+    const who = (findPersonById(b.personId) || {}).name || '?';
+    const dish = b.dishId ? (ev.dishes || []).find(d => d.id === b.dishId) : null;
+    const amt = parseFloat(b.amount) || 0;
+    const kind = dish ? `<span class="tag inbill">nel conto${amt ? ' · ' + formatEuro(Math.round(amt * 100)) : ''}</span>` : `<span class="tag extra">extra · fuori conto</span>`;
+    return `<div class="cena-row"><span class="grow"><b>${escapeHtml(b.what || 'Qualcosa')}</b><div class="sub">${escapeHtml(who)}${dish ? ' · serve per ' + escapeHtml(dish.name) : ' · extra'}${!dish && amt ? ' · ' + formatEuro(Math.round(amt * 100)) : ''}</div></span>${kind}
+      ${status !== 'archived' ? `<button type="button" class="del-btn" data-bring-del="${escapeHtml(b.id)}" aria-label="Togli ${escapeHtml(b.what || '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ''}</div>`;
+  }).join('');
+  const guestOptions = people.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+  const dishOpts = (ev.dishes || []).map(d => `<option value="${escapeHtml(d.id)}">Serve per: ${escapeHtml(getDishSummaryLabel(d, ev.dishes))} (entra nel conto)</option>`).join('');
+  const body5 = `
+    ${bringRows || '<div class="field-hint" style="margin-top:0;">Nessuno porta niente, per ora. Facoltativo: serve per grigliate e cene condivise.</div>'}
+    ${legacyContrib ? `<div class="cena-note">I contributi già scritti nel conto diventano voci di questa lista appena ne aggiungi una.</div>` : ''}
+    <div class="cena-note">Regola: se fa parte di un piatto (il pane delle bruschette) entra nel conto e chi l'ha comprato riceve la differenza. Se è un extra (vino, un dolce già pronto) resta fuori dal conto.</div>
+    ${status !== 'archived' ? (people.length ? `<div class="cena-bring-form" id="cenaBringForm" style="display:${cenaOpenSections.has('bringForm') ? 'block' : 'none'};">
+        <label class="field-label" for="cenaBringWhat" style="margin-top:0;">Cosa</label>
+        <input type="text" id="cenaBringWhat" placeholder="Es. vino rosso, pane senza glutine">
+        <label class="field-label" for="cenaBringWho">Chi lo porta</label>
+        <select id="cenaBringWho" class="search-input" style="margin-bottom:0;">${guestOptions}</select>
+        <label class="field-label" for="cenaBringDish">È parte di un piatto?</label>
+        <select id="cenaBringDish" class="search-input" style="margin-bottom:0;"><option value="">No, è un extra (fuori dal conto)</option>${dishOpts}</select>
+        <label class="field-label" for="cenaBringAmount">Quanto ha speso (facoltativo, €)</label>
+        <input type="text" inputmode="decimal" id="cenaBringAmount" placeholder="Es. 4,50">
+        <div class="sheet-buttons" style="margin-top:10px;"><button type="button" class="btn ghost" id="cenaBringCancel" style="flex:1;">Annulla</button><button type="button" class="btn primary" id="cenaBringSave" style="flex:1;">Aggiungi</button></div>
+      </div>
+      <button type="button" class="btn ghost" id="cenaBringOpen" style="width:100%; margin-top:10px; display:${cenaOpenSections.has('bringForm') ? 'none' : 'flex'};">+ Assegna qualcosa a qualcuno</button>` : '<div class="field-hint">Scegli prima chi viene.</div>') : ''}`;
+  const bringSum = bring.length ? bring.slice(0, 3).map(b => `${(findPersonById(b.personId) || {}).name || '?'} ${String(b.what || '').toLowerCase()}`).join(' · ') + (bring.length > 3 ? ` +${bring.length - 3}` : '') : 'Facoltativo';
+  html += cenaSection(ev, 'porta', 5, 'Chi porta cosa', bringSum, '', bring.length ? 'done' : '', body5);
+
+  // 6) Invito
+  const inviteText = cenaInviteDirty[ev.id] != null ? cenaInviteDirty[ev.id] : generateInviteMessageForEvent(ev);
+  const body6 = `
+    ${!ev.date ? `<div class="cena-banner">Manca la data: l'invito la ometterà. Sceglila in "Quando".</div>` : ''}
+    <textarea id="cenaInviteText" rows="6">${escapeHtml(inviteText)}</textarea>
+    ${cenaInviteDirty[ev.id] != null ? `<button type="button" class="cena-mini-btn" id="cenaInviteRegen" style="margin-top:6px;">Rigenera dal menù</button>` : ''}
+    <div class="sheet-buttons" style="margin-top:10px;">
+      <button type="button" class="btn primary" id="cenaInviteShare" style="flex:1;">Condividi</button>
+      <button type="button" class="btn ghost" id="cenaInviteIcs" style="flex:1;">📅 Promemoria</button>
+    </div>
+    <div class="field-hint">Il testo segue il modello in Impostazioni. Puoi modificarlo qui prima di mandarlo.</div>`;
+  const invSum = !o.dishes.length ? 'Prima il menù' : (ev.date ? 'Pronto da mandare, con data e menù' : 'Manca la data');
+  html += cenaSection(ev, 'invito', 6, 'Invito', invSum, ev.date || !o.dishes.length ? '' : 'warn', '', body6);
+
+  // 7) Conto
+  let contoSum = 'Da impostare', contoBody;
+  const billPeople = getBillParticipants(ev);
+  if(!billPeople.length){
+    contoBody = `<div class="field-hint" style="margin-top:0;">Scegli prima chi viene: il conto si divide tra gli adulti.</div>`;
+  }else if(!(ev.billSplit && ev.billSplit.mode)){
+    const cartTotal = computeCartBasedTotal(ev);
+    contoBody = `<div class="field-hint" style="margin-top:0;">${cartTotal > 0 ? `Dalla spesa risultano ${formatEuro(Math.round(cartTotal * 100))}.` : 'Puoi dividere a testa, un totale o i prezzi della spesa.'} Chi non può mangiare un piatto non ne paga la quota (si può cambiare).</div>
+      <button type="button" class="btn primary" data-open-billsplit="${ev.id}" style="width:100%; margin-top:8px;">Imposta il conto</button>`;
+  }else{
+    const split = computeBillSplit(ev);
+    const paid = (ev.billSplit.paidIds || []);
+    const nameOf = (id) => id === split.EXTERNAL ? 'chi ha fatto la spesa' : ((findPersonById(id) || {}).name || '?');
+    const shares = Object.values(split.shares);
+    const maxS = shares.length ? Math.max(...shares) : 0, minS = shares.length ? Math.min(...shares) : 0;
+    const toSettle = billPeople.filter(p => !paid.includes(p.id) && (split.balances[p.id] || 0) > 0).length;
+    contoSum = `${formatEuro(split.grandCents)} · ${minS === maxS ? formatEuro(maxS) : formatEuro(minS) + '–' + formatEuro(maxS)} a testa · ${toSettle ? toSettle + ' da saldare' : 'tutti in pari'}`;
+    const extras = Object.keys(split.extrasBy || {}).map(id => nameOf(id));
+    contoBody = `
+      <div class="cena-row"><span class="grow"><b>Totale</b><div class="sub">diviso tra ${billPeople.length} adult${billPeople.length === 1 ? 'o' : 'i'}${split.advancesCents ? `, con ${formatEuro(split.advancesCents)} anticipati per i piatti` : ''}</div></span><span class="amt">${formatEuro(split.grandCents)}</span></div>
+      ${split.exclusions && split.excludeOn && split.exclusions.parts.some(p => p.skipped.length && p.costCents > 0) ? `<div class="field-hint">Chi non può mangiare un piatto non ne paga la quota: le quote non sono tutte uguali.</div>` : ''}
+      ${extras.length ? `<div class="field-hint">Fuori dal conto: gli extra di ${escapeHtml(extras.join(', '))}.</div>` : ''}
+      <label class="field-label">Chi dà quanto a chi</label>
+      ${split.transfers.map(t => `<button type="button" class="cena-transfer${paid.includes(t.from) ? ' paid' : ''}" data-cena-paid="${escapeHtml(t.from)}" aria-pressed="${paid.includes(t.from) ? 'true' : 'false'}"><b>${escapeHtml(nameOf(t.from))}</b> → ${escapeHtml(nameOf(t.to))}<span class="amt">${formatEuro(t.cents)}</span></button>`).join('') || '<div class="field-hint">Nessun passaggio di soldi: siete già in pari.</div>'}
+      ${split.transfers.length ? '<div class="field-hint">Tocca una riga quando quella persona ha pagato.</div>' : ''}
+      <button type="button" class="btn ghost" data-open-billsplit="${ev.id}" style="width:100%; margin-top:8px;">Apri il conto completo</button>`;
+  }
+  html += cenaSection(ev, 'conto', 7, 'Conto', contoSum, '', ev.billSplit && ev.billSplit.mode ? 'done' : '', contoBody);
+
+  html += `<label class="field-label" style="margin-top:14px;">Nota</label>
+    <textarea class="summary-note-input" data-summary-id="${ev.id}" rows="2" placeholder="Una nota per te (facoltativa)...">${escapeHtml(ev.note || '')}</textarea>`;
+
+  list.innerHTML = html;
+  bindCenaPageHandlers(ev, list);
+  bindEventActionHandlers(list);
+}
+
+function bindCenaPageHandlers(ev, list){
+  wireMoreMenu('cenaMoreBtn', 'cenaMoreMenu');
+  list.querySelectorAll('[data-cena-toggle]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const k = btn.getAttribute('data-cena-toggle');
+      const sec = btn.closest('.cacc');
+      const open = !sec.classList.contains('open');
+      sec.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open) cenaOpenSections.add(k); else cenaOpenSections.delete(k);
+    });
+  });
+  const det = list.querySelector('.cena-matrix-wrap');
+  if(det) det.addEventListener('toggle', ()=>{ if(det.open) cenaOpenSections.add('matrix'); else cenaOpenSections.delete('matrix'); });
+  list.querySelectorAll('[data-cena-add-course]').forEach(btn=>{
+    btn.addEventListener('click', ()=> openCenaAddSheet(ev.id, btn.getAttribute('data-cena-add-course') || null));
+  });
+  list.querySelectorAll('[data-course-dish]').forEach(sel=>{
+    sel.addEventListener('change', async ()=>{
+      const d = (ev.dishes || []).find(x => x.id === sel.getAttribute('data-course-dish'));
+      if(!d) return;
+      d.course = sel.value;
+      await saveDinnerSummaries();
+      renderDinnerSummariesList();
+    });
+  });
+  list.querySelectorAll('[data-dish-ready]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const d = (ev.dishes || []).find(x => x.id === btn.getAttribute('data-dish-ready'));
+      if(!d) return;
+      d.ready = !d.ready;
+      await saveDinnerSummaries();
+      renderDinnerSummariesList();
+    });
+  });
+  list.querySelectorAll('[data-cena-weather]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const msg = $('cenaWeatherMsg');
+      btn.disabled = true;
+      if(msg) msg.textContent = '📡 Recupero la posizione e le previsioni...';
+      try{
+        const w = await fetchWeatherForecast(ev.date, ev.time || '19:00');
+        ev.weather = { date: ev.date, time: ev.time || '', emoji: w.info.emoji, label: w.info.label, temp: w.temp, precip: w.precip, shownTime: w.shownTime, note: w.daysAhead > 7 ? 'indicativa, mancano più di 7 giorni' : '' };
+        await saveDinnerSummaries();
+        renderDinnerSummariesList();
+      }catch(err){
+        if(msg){ msg.style.color = 'var(--brick)'; msg.textContent = `Meteo non disponibile (${err.message || 'errore'}). Serve la posizione e la connessione; le previsioni arrivano fino a 16 giorni.`; }
+        btn.disabled = false;
+      }
+    });
+  });
+  list.querySelectorAll('[data-cena-qty]').forEach(inp=>{
+    inp.addEventListener('change', async ()=>{
+      const d = (ev.dishes || []).find(x => x.id === inp.getAttribute('data-cena-qty'));
+      if(!d) return;
+      const v = parseFloat((inp.value || '').replace(',', '.'));
+      if(isNaN(v) || v <= 0){ showToast('Scrivi un numero valido'); return; }
+      const co = d.cartOptions || { alsoMain: appSettings.alsoMainCartDefault === true, includeBasics: false };
+      const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.'))) && d.refType !== 'ingrediente';
+      d.qtyManual = hasBase ? v !== eventHeadcount(ev) : true;
+      const factor = await applyDishQuantities(ev, d, v, { alsoMain: !!co.alsoMain, includeBasics: !!co.includeBasics });
+      renderCartList();
+      renderDinnerSummariesList();
+      showToast(`"${d.name}" aggiornata (×${parseFloat(factor.toFixed(2)).toString().replace('.', ',')}): spesa ricalcolata`);
+    });
+  });
+  list.querySelectorAll('[data-cena-qty-all]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const n = eventHeadcount(ev);
+      for(const d of (ev.dishes || []).filter(x => !x.quantitiesSet)){
+        const isIngredientRef = d.refType === 'ingrediente' && d.baseServings;
+        const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
+        const target = (!isIngredientRef && hasBase) ? n : (isIngredientRef ? parseFloat(String(d.baseServings).replace(',', '.')) : 1);
+        const co = d.cartOptions || { alsoMain: appSettings.alsoMainCartDefault === true, includeBasics: false };
+        await applyDishQuantities(ev, d, target, { alsoMain: !!co.alsoMain, includeBasics: !!co.includeBasics });
+      }
+      renderCartList();
+      renderDinnerSummariesList();
+      showToast('Porzioni applicate: la spesa è pronta');
+    });
+  });
+  // Chi porta cosa
+  const openBtn = $('cenaBringOpen');
+  if(openBtn) openBtn.addEventListener('click', ()=>{ cenaOpenSections.add('bringForm'); $('cenaBringForm').style.display = 'block'; openBtn.style.display = 'none'; $('cenaBringWhat').focus(); });
+  const cancelBtn = $('cenaBringCancel');
+  if(cancelBtn) cancelBtn.addEventListener('click', ()=>{ cenaOpenSections.delete('bringForm'); renderDinnerSummariesList(); });
+  const saveBtn = $('cenaBringSave');
+  if(saveBtn) saveBtn.addEventListener('click', async ()=>{
+    const what = $('cenaBringWhat').value.trim();
+    if(!what){ showToast('Scrivi cosa porta'); return; }
+    const raw = $('cenaBringAmount').value.trim().replace(',', '.');
+    const amount = raw && !isNaN(parseFloat(raw)) && parseFloat(raw) > 0 ? parseFloat(raw) : 0;
+    ensureEventBringList(ev).push({ id: uid(), what, personId: $('cenaBringWho').value, dishId: $('cenaBringDish').value || '', amount });
+    cenaOpenSections.delete('bringForm');
+    await saveDinnerSummaries();
+    renderDinnerSummariesList();
+    showToast('Aggiunto a "Chi porta cosa"');
+  });
+  list.querySelectorAll('[data-bring-del]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      ev.bring = (ev.bring || []).filter(b => b.id !== btn.getAttribute('data-bring-del'));
+      await saveDinnerSummaries();
+      renderDinnerSummariesList();
+    });
+  });
+  // Invito
+  const ta = $('cenaInviteText');
+  if(ta) ta.addEventListener('input', ()=>{ cenaInviteDirty[ev.id] = ta.value; });
+  const regen = $('cenaInviteRegen');
+  if(regen) regen.addEventListener('click', ()=>{ delete cenaInviteDirty[ev.id]; renderDinnerSummariesList(); });
+  const share = $('cenaInviteShare');
+  if(share) share.addEventListener('click', ()=> shareOrCopyText($('cenaInviteText').value.trim()));
+  const ics = $('cenaInviteIcs');
+  if(ics) ics.addEventListener('click', ()=>{
+    if(!ev.date){ showToast('Scegli prima la data in "Quando"'); return; }
+    downloadIcsFile(generateIcsContent(ev.title || 'Cena con amici', $('cenaInviteText').value.trim(), ev.date, ev.time || '19:00'), 'promemoria-cena.ics');
+  });
+  // Conto: un tocco segna chi ha pagato
+  list.querySelectorAll('[data-cena-paid]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const pid = btn.getAttribute('data-cena-paid');
+      if(!ev.billSplit) return;
+      const paid = Array.isArray(ev.billSplit.paidIds) ? ev.billSplit.paidIds : [];
+      ev.billSplit.paidIds = paid.includes(pid) ? paid.filter(x => x !== pid) : [...paid, pid];
+      await saveDinnerSummaries();
+      renderDinnerSummariesList();
+    });
+  });
+}
+
+// ---- Foglio "Aggiungi piatti": ricette ordinate per compatibilità con gli ospiti, scelta multipla ----
+let cenaAddState = { eventId: null, course: null, selected: new Set() };
+function openCenaAddSheet(eventId, course){
+  cenaAddState = { eventId, course: course || null, selected: new Set() };
+  $('cenaAddSearch').value = '';
+  $('cenaAddTitle').textContent = course ? `Aggiungi ${COURSE_LABEL[course].toLowerCase()}` : 'Piatti adatti a tutti';
+  renderCenaAddList();
+  $('cenaAddSheetOverlay').classList.add('open');
+}
+function recipeIsUsedAsComponent(id){ return savedRecipes.some(r => (r.components || []).some(c => c.recipeId === id)); }
+function renderCenaAddList(){
+  const ev = dinnerSummaries.find(x => x.id === cenaAddState.eventId);
+  if(!ev) return;
+  const people = getEventPeople(ev);
+  const term = $('cenaAddSearch').value.trim().toLowerCase();
+  const showComp = $('cenaAddShowComponents').checked;
+  const course = cenaAddState.course;
+  const inMenu = new Set((ev.dishes || []).map(d => d.recipeId).filter(Boolean));
+  $('cenaAddHint').textContent = people.length
+    ? `Ordinate per compatibilità con ${people.length === 1 ? 'chi viene' : `gli ${people.length} ospiti`}. Puoi sceglierne più di una.`
+    : 'Scegli chi viene per vederle ordinate per compatibilità. Puoi sceglierne più di una.';
+  let items = savedRecipes.filter(r => (showComp || !recipeIsUsedAsComponent(r.id) || cenaAddState.selected.has(r.id)) && (!term || r.name.toLowerCase().includes(term)));
+  const rank = { ok: 0, warn: 1, block: 2 };
+  items = items.map(r => ({ r, e: people.length ? evaluateRecipeForPeople(r, people) : null, c: courseFromRecipe(r) }));
+  if(!course && people.length) items = items.filter(x => x.e.status !== 'block' || cenaAddState.selected.has(x.r.id) || term);
+  items.sort((a, b)=>{
+    if(course){ const am = a.c === course ? 0 : 1, bm = b.c === course ? 0 : 1; if(am !== bm) return am - bm; }
+    if(a.e && b.e && rank[a.e.status] !== rank[b.e.status]) return rank[a.e.status] - rank[b.e.status];
+    if(a.e && b.e){ const ai = a.e.blockers.length + a.e.warns.length, bi = b.e.blockers.length + b.e.warns.length; if(ai !== bi) return ai - bi; }
+    return a.r.name.localeCompare(b.r.name, 'it');
+  });
+  const n = people.length;
+  $('cenaAddList').innerHTML = items.map(({ r, e, c })=>{
+    let why = '', cls = 'ok';
+    if(e){
+      cls = e.status;
+      if(e.status === 'ok') why = n === 1 ? '✓ Va bene' : `✓ Va bene per tutti e ${n}`;
+      else if(e.adapt) why = `! ${e.adapt.label}`;
+      else if(e.status === 'warn') why = '! ' + e.warns.map(w => `${w.friend.name}: ${w.warnings.map(x => x.replace(/^Non gli piace:\s*/, 'non ama ').replace(/^Da verificare \(non nel dizionario\):\s*/, 'da verificare ')).join(', ')}`).join(' · ');
+      else why = `✕ Va bene per ${n - e.blockers.length} su ${n} — ` + e.blockers.map(b => `${b.friend.name}: ${[...new Set(b.problems.map(p => shortProblemReason(p.text)))].join(', ')}`).join(' · ');
+    }
+    const sel = cenaAddState.selected.has(r.id);
+    return `<button type="button" class="cena-sug${sel ? ' sel' : ''}" data-cena-pick="${escapeHtml(r.id)}" role="checkbox" aria-checked="${sel ? 'true' : 'false'}">
+      <span class="box">${sel ? '✓' : ''}</span>
+      <span class="sug-main"><span class="sug-name">${r.emoji ? escapeHtml(r.emoji) + ' ' : ''}${escapeHtml(r.name)}</span> ${c !== 'altro' ? `<span class="tag recipetag">${COURSE_LABEL[c]}</span>` : ''}${inMenu.has(r.id) ? ' <span class="field-hint" style="margin:0;">· già nel menù</span>' : ''}
+      ${why ? `<div class="sug-why ${cls}">${escapeHtml(why)}</div>` : ''}</span>
+      ${e ? `<span class="cena-light ${cls}">${LIGHT_GLYPH[cls]}</span>` : ''}
+    </button>`;
+  }).join('') || `<div class="field-hint" style="text-align:center; padding:16px 0;">${savedRecipes.length ? 'Nessuna ricetta trovata.' : 'Non hai ancora ricette salvate: creane una qui sotto.'}</div>`;
+  $('cenaAddList').querySelectorAll('[data-cena-pick]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-cena-pick');
+      if(cenaAddState.selected.has(id)) cenaAddState.selected.delete(id); else cenaAddState.selected.add(id);
+      const on = cenaAddState.selected.has(id);
+      btn.classList.toggle('sel', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.querySelector('.box').textContent = on ? '✓' : '';
+      updateCenaAddConfirm();
+    });
+  });
+  updateCenaAddConfirm();
+}
+function updateCenaAddConfirm(){
+  const k = cenaAddState.selected.size;
+  $('cenaAddConfirmBtn').disabled = k === 0;
+  $('cenaAddConfirmBtn').textContent = k ? `Aggiungi (${k})` : 'Aggiungi';
+}
+$('cenaAddSearch').addEventListener('input', renderCenaAddList);
+$('cenaAddShowComponents').addEventListener('change', renderCenaAddList);
+$('cenaAddCancelBtn').addEventListener('click', ()=> $('cenaAddSheetOverlay').classList.remove('open'));
+$('cenaAddSheetOverlay').addEventListener('click', (e)=>{ if(e.target.id === 'cenaAddSheetOverlay') $('cenaAddSheetOverlay').classList.remove('open'); });
+$('cenaAddNewRecipeBtn').addEventListener('click', ()=>{
+  $('cenaAddSheetOverlay').classList.remove('open');
+  openAddRecipeTab();
+});
+$('cenaAddConfirmBtn').addEventListener('click', async ()=>{
+  const ev = dinnerSummaries.find(x => x.id === cenaAddState.eventId);
+  if(!ev || !cenaAddState.selected.size) return;
+  const ids = savedRecipes.filter(r => cenaAddState.selected.has(r.id)).map(r => r.id);
+  for(const rid of ids){
+    const r = savedRecipes.find(x => x.id === rid);
+    await addRecipeDirectlyToEvent(ev.id, rid, { course: cenaAddState.course || courseFromRecipe(r), quiet: true });
+  }
+  await autoApplyEventQuantities(ev);
+  await saveDinnerSummaries();
+  $('cenaAddSheetOverlay').classList.remove('open');
+  cenaOpenSections.add('menu');
+  renderDinnerSummariesList();
+  showToast(ids.length === 1 ? 'Piatto aggiunto al menù' : `${ids.length} piatti aggiunti al menù`);
+});
+
+// Scelta della cena a cui aggiungere una ricetta (da Verifica o dalla scheda ricetta)
+function chooseCenaThen(cb){
+  const drafts = dinnerSummaries.filter(x => (x.status || 'draft') === 'draft');
+  const listEl = $('chooseEventList');
+  listEl.innerHTML = drafts.map(ev => `<button type="button" class="btn ghost" data-choose-cena="${ev.id}" style="width:100%; margin-bottom:8px; text-align:left;">${escapeHtml(ev.title)}${ev.date ? ' · ' + escapeHtml(shortDateLabel(ev.date, false)) : ''} (${ev.dishes.length} piatt${ev.dishes.length === 1 ? 'o' : 'i'})</button>`).join('')
+    || '<div class="field-hint">Nessuna cena aperta: ne creo una nuova.</div>';
+  listEl.querySelectorAll('[data-choose-cena]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ $('chooseEventSheetOverlay').classList.remove('open'); chooseCenaPending = null; cb(btn.getAttribute('data-choose-cena')); });
+  });
+  chooseCenaPending = cb;
+  $('chooseEventSheetOverlay').classList.add('open');
+}
+let chooseCenaPending = null;
+
+function updateSpesaBadge(){
+  const badge = $('navSpesaBadge');
+  if(!badge) return;
+  const cart = (typeof getActiveCart === 'function') ? getActiveCart() : null;
+  const left = cart ? (cart.items || []).filter(i => !i.checked).length : 0;
+  badge.textContent = left > 99 ? '99+' : String(left);
+  badge.style.display = left ? '' : 'none';
+}
+
+// Azioni comuni della cena (piatti, stato, carrello, invito, conto, titolo, data, nota, eliminazione):
+// gli stessi attributi data-* di prima, ora collegati alla pagina della cena.
+function bindEventActionHandlers(list){
   list.querySelectorAll('[data-archived-toggle]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const details = btn.nextElementSibling;
@@ -5719,6 +6644,7 @@ function renderDinnerSummariesList(){
     btn.addEventListener('click', ()=>{
       activeCartId = btn.getAttribute('data-goto-cart');
       showSection('carrello');
+      window.scrollTo(0, 0);
       renderCartList();
     });
   });
@@ -5737,10 +6663,13 @@ function renderDinnerSummariesList(){
     btn.addEventListener('click', ()=> openBillSplitSheet(btn.getAttribute('data-open-billsplit')));
   });
   list.querySelectorAll('.summary-title-input').forEach(input=>{
+    input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); input.blur(); } });
     input.addEventListener('blur', async ()=>{
       const s = dinnerSummaries.find(x => x.id === input.getAttribute('data-summary-id'));
       if(s){
-        s.title = input.value.trim() || 'Cena';
+        const newTitle = input.value.trim() || 'Cena';
+        if(newTitle !== s.title) s.autoTitle = false; // Fase 4: un titolo scritto a mano non si cambia più da solo
+        s.title = newTitle;
         input.value = s.title;
         await saveDinnerSummaries();
         if(s.cartId){
@@ -5761,6 +6690,14 @@ function renderDinnerSummariesList(){
       if(!s) return;
       if(inp.classList.contains('summary-date-input')) s.date = inp.value || '';
       else s.time = inp.value || '';
+      // Fase 4: finché il titolo è quello automatico, segue la data ("Cena di sabato")
+      if(s.autoTitle){
+        s.title = suggestEventTitle(s);
+        const linkedCart = s.cartId ? carts.find(c => c.id === s.cartId) : null;
+        if(linkedCart){ linkedCart.name = s.title; await saveCart(); }
+      }
+      // Fase 4: con data e ora scelte si apre anche "Chi viene", se è ancora da fare
+      if(openCenaId === s.id && s.date && s.time && (s.guestIds || []).length <= 1) cenaOpenSections.add('chi');
       await saveDinnerSummaries();
       renderDinnerSummariesList();
     });
@@ -5774,14 +6711,16 @@ function renderDinnerSummariesList(){
   list.querySelectorAll('[data-delete-summary]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
       const id = btn.getAttribute('data-delete-summary');
-      const ok = await askConfirm('Eliminare questo riepilogo? Il carrello collegato resta intatto e lo trovi ancora in Carrello. Non si può recuperare.');
+      const ok = await askConfirm('Eliminare questa cena? La sua lista della spesa resta e la trovi ancora in Spesa. La cena non si può recuperare.');
       if(!ok) return;
       dinnerSummaries = dinnerSummaries.filter(x => x.id !== id);
       if(activeDraftEventId === id) activeDraftEventId = null;
+      if(openCenaId === id) openCenaId = null;
       await saveDinnerSummaries();
       renderDinnerSummariesList();
+      updateFabVisibility();
       updateActiveEventStatusText();
-      showToast('Riepilogo eliminato');
+      showToast('Cena eliminata');
     });
   });
 }
@@ -5790,8 +6729,9 @@ function renderDinnerSummariesList(){
 let cenaMode = 'diretto';
 
 function applyCenaMode(){
-  $('accEvento').style.display = cenaMode === 'evento' ? 'block' : 'none';
-  $('accInvito').style.display = cenaMode === 'diretto' ? 'block' : 'none';
+  // Fase 4: evento, invito e meteo stanno nella pagina della cena; qui resta solo la verifica
+  $('accEvento').style.display = 'none';
+  $('accInvito').style.display = 'none';
   $('cenaModeHint').textContent = cenaMode === 'evento'
     ? 'Più ricette insieme: le aggiungi una alla volta a un evento, poi generi l\'invito da "Tutto deciso".'
     : 'Una ricetta sola, verifichi e mandi subito l\'invito.';
@@ -5836,6 +6776,13 @@ $('openPinnedTagsBtn').addEventListener('click', ()=>{
 });
 $('closePinnedTagsBtn').addEventListener('click', ()=> $('pinnedTagsSheetOverlay').classList.remove('open'));
 $('pinnedTagsSheetOverlay').addEventListener('click', (e)=>{ if(e.target.id==='pinnedTagsSheetOverlay') $('pinnedTagsSheetOverlay').classList.remove('open'); });
+// Fase 4: il dizionario ingredienti si apre da Impostazioni (non è più una sotto-scheda di Amici)
+$('openDizionarioBtn').addEventListener('click', ()=>{
+  $('settingsOverlay').classList.remove('open');
+  $('gearBtn').classList.remove('open');
+  showSection('dizionario');
+  window.scrollTo(0, 0);
+});
 $('settingsCloseBtn').addEventListener('click', ()=>{
   $('settingsOverlay').classList.remove('open');
   $('gearBtn').classList.remove('open');
@@ -7280,8 +8227,10 @@ function renderSavedRecipesList(){
         ${tagsHtml ? `<div class="tag-row" style="margin-top:4px;">${tagsHtml}</div>` : ''}
       </div>
       <button class="use-btn" data-use-recipe="${r.id}">Usa</button>
-      <button class="del-btn" data-del-recipe="${r.id}">Elimina</button>
     `;
+    // Fase 4: niente "Elimina" accanto a "Usa"; tutta la riga sceglie la ricetta (si elimina dall'editor della ricetta)
+    row.style.cursor = 'pointer';
+    row.addEventListener('click', (e)=>{ if(!e.target.closest('[data-use-recipe]')) useRecipe(r.id); });
     list.appendChild(row);
   });
   list.querySelectorAll('[data-use-recipe]').forEach(btn=>{
@@ -7331,7 +8280,8 @@ let directAddToEventId = null;
 
 // Aggiunge una ricetta salvata (con i suoi componenti di default) direttamente al menù di un evento,
 // senza passare da "Che si fa?". Le quantità restano quelle base: si aggiustano dopo con "Quanto serve?".
-async function addRecipeDirectlyToEvent(eventId, recipeId){
+async function addRecipeDirectlyToEvent(eventId, recipeId, opts){
+  const o = opts || {};
   const ev = dinnerSummaries.find(x => x.id === eventId);
   const r = savedRecipes.find(x => x.id === recipeId);
   if(!ev || !r) return;
@@ -7350,12 +8300,17 @@ async function addRecipeDirectlyToEvent(eventId, recipeId){
     extras: [...(r.extras || [])],
     selectedExtras: [],
     recipeId: r.id,
-    componentRecipeIds: defaultComponentIds
+    componentRecipeIds: defaultComponentIds,
+    course: COURSE_KEYS.includes(o.course) ? o.course : courseFromRecipe(r)
   });
   ev.allergenSummary = getLiveEventAllergenSummary(ev).map(x => x.text);
+  if(!o.quiet) await autoApplyEventQuantities(ev);
   await saveDinnerSummaries();
-  renderDinnerSummariesList();
-  showToast(`"${r.name}" aggiunta all'evento`);
+  if(!o.quiet){
+    renderDinnerSummariesList();
+    showToast(`"${r.name}" aggiunta a "${ev.title}"`);
+  }
+  return ev.dishes[ev.dishes.length - 1];
 }
 
 function useRecipe(id){
@@ -7401,6 +8356,7 @@ function useRecipe(id){
   $('recipeTimesInfoVerifica').textContent = timesText;
 
   $('recipeSheetOverlay').classList.remove('open');
+  $('verificaAddToCenaBtn').style.display = $('modeVerifica').style.display !== 'none' ? 'flex' : 'none';
   showToast('Ricetta caricata');
 }
 
@@ -7436,6 +8392,33 @@ $('recipeTagFilter').addEventListener('change', (e)=>{
 });
 
 $('openRecipesBtnVerifica').addEventListener('click', ()=> openRecipeSheet('verifica'));
+$('pickRecipeBtnVerifica').addEventListener('click', ()=> openRecipeSheet('verifica'));
+// Fase 4: dalla verifica la ricetta (con i componenti scelti) entra in una cena, nuova o già aperta
+$('recipeIngredientsInput').addEventListener('input', ()=>{
+  $('verificaAddToCenaBtn').style.display = $('modeVerifica').style.display !== 'none' && $('recipeIngredientsInput').value.trim() ? 'flex' : 'none';
+});
+$('verificaAddToCenaBtn').addEventListener('click', ()=>{
+  const recipeText = $('recipeIngredientsInput').value;
+  const recipeName = $('recipeNameInput').value.trim() || 'Piatto';
+  if(!recipeText.trim()){ showToast('Scegli o incolla prima una ricetta'); return; }
+  const selectedPeople = getVerificaSelectedPeople();
+  chooseCenaThen(async (eventId)=>{
+    const ev = dinnerSummaries.find(x => x.id === eventId);
+    if(!ev) return;
+    // cena appena creata: chi è spuntato in Verifica diventa chi viene
+    if(!ev.dishes.length && (ev.guestIds || []).length <= 1 && selectedPeople.length){
+      ev.guestIds = selectedPeople.map(p => p.id);
+      ev.childrenCount = selectedPeople.filter(p => p.isChild).length;
+      ev.adultsCount = selectedPeople.length - ev.childrenCount;
+      ev.guestNames = selectedPeople.map(p => p.name);
+    }
+    pendingDishAddition = { recipeText, recipeName, selectedPeople };
+    await addDishToEvent(eventId);
+    await autoApplyEventQuantities(ev);
+    await saveDinnerSummaries();
+    openCenaPage(eventId);
+  });
+});
 $('closeRecipeSheetBtn').addEventListener('click', ()=> $('recipeSheetOverlay').classList.remove('open'));
 $('recipeSheetOverlay').addEventListener('click', (e)=>{ if(e.target.id==='recipeSheetOverlay') $('recipeSheetOverlay').classList.remove('open'); });
 
@@ -7731,6 +8714,7 @@ function openRecipeView(id, eventCtx){
   const r = savedRecipes.find(x=>x.id===id);
   if(!r) return;
   recipeViewEventCtx = eventCtx || null;
+  $('recipeViewAddToCenaBtn').style.display = eventCtx ? 'none' : 'flex';
   $('recipeViewTitle').textContent = (r.emoji ? r.emoji + ' ' : '') + r.name;
   $('recipeViewTagsRow').innerHTML = (r.tags || []).map(t => `<span class="tag recipetag">${escapeHtml(t)}</span>`).join('');
   if(r.origin){
@@ -8716,6 +9700,17 @@ $('recipeViewStepsToggle').addEventListener('click', ()=>{
   $('recipeViewStepsArrow').textContent = isOpen ? '▶' : '▼';
 });
 $('recipeViewOverlay').addEventListener('click', (e)=>{ if(e.target.id==='recipeViewOverlay') $('recipeViewOverlay').classList.remove('open'); });
+// Fase 4: dalla scheda ricetta all'evento in un tocco (più la scelta della cena)
+$('recipeViewAddToCenaBtn').addEventListener('click', ()=>{
+  const id = $('recipeViewEditBtn').getAttribute('data-view-edit-id');
+  const r = savedRecipes.find(x => x.id === id);
+  if(!r) return;
+  $('recipeViewOverlay').classList.remove('open');
+  chooseCenaThen(async (eventId)=>{
+    await addRecipeDirectlyToEvent(eventId, id, { course: courseFromRecipe(r) });
+    openCenaPage(eventId);
+  });
+});
 $('recipeViewEditBtn').addEventListener('click', ()=>{
   const id = $('recipeViewEditBtn').getAttribute('data-view-edit-id');
   $('recipeViewOverlay').classList.remove('open');
@@ -9025,7 +10020,14 @@ $('recipeIngredientsInput').addEventListener('input', ()=>{
 
 // ---- Persone selezionate → suggerimento moltiplicatore (solo riferimento "persone") ----
 function findPersonById(id){
-  return [...friends, ...guestFriends].find(p => p.id === id);
+  const p = [...friends, ...guestFriends].find(x => x.id === id);
+  if(p) return p;
+  // Fase 4: gli ospiti temporanei di una cena sono salvati nella cena stessa
+  for(const ev of (dinnerSummaries || [])){
+    const g = (ev.tempGuests || []).find(x => x.id === id);
+    if(g) return g;
+  }
+  return undefined;
 }
 
 function updateMultiplierFromSelectedCount(){
@@ -10602,6 +11604,7 @@ function openImportShareSheet(){
   $('importShareSheetOverlay').classList.add('open');
 }
 $('openImportShareBtnAmici').addEventListener('click', openImportShareSheet);
+$('emptyImportCodeBtn').addEventListener('click', openImportShareSheet);
 $('openImportShareBtnCarrello').addEventListener('click', openImportShareSheet);
 $('openImportShareBtnRicette').addEventListener('click', openImportShareSheet);
 
@@ -11193,6 +12196,13 @@ function normalizeEvent(ev, strict){
     refType: nAsStr(d.refType, ''), refIngredientName: nAsStr(d.refIngredientName, ''), refIngredientUnit: nAsStr(d.refIngredientUnit, ''),
     extras: nAsStrArr(d.extras), selectedExtras: Array.isArray(d.selectedExtras) ? d.selectedExtras.filter(nIsObj).map(x => ({ name: nAsStr(x.name, ''), amount: nAsNum(x.amount), unit: nAsStr(x.unit, '') })) : [],
     recipeId: (typeof d.recipeId === 'string' || typeof d.recipeId === 'number') ? String(d.recipeId) : null, componentRecipeIds: nAsStrArr(d.componentRecipeIds) }));
+  // Fase 4: portata del piatto (quella mancante si deduce dopo, dai tag della ricetta), "chi porta cosa" e ospiti temporanei
+  out.dishes.forEach(d => { if(d.course !== undefined && !COURSE_KEYS.includes(d.course)) delete d.course; if(d.ready !== undefined) d.ready = !!d.ready; if(d.qtyManual !== undefined) d.qtyManual = !!d.qtyManual; });
+  if(ev.bring !== undefined) out.bring = (Array.isArray(ev.bring) ? ev.bring : []).filter(nIsObj).map(b => ({ id: nId(b.id), what: nAsStr(b.what, '').slice(0, 200),
+    personId: nAsStr(b.personId, ''), dishId: nAsStr(b.dishId, ''), amount: Math.max(0, nAsNum(b.amount) || 0) }));
+  if(ev.tempGuests !== undefined) out.tempGuests = (Array.isArray(ev.tempGuests) ? ev.tempGuests : []).map(g => normalizeFriend(g, strict)).filter(Boolean).map(g => ({ ...g, isGuest: true }));
+  if(ev.weather !== undefined && !nIsObj(ev.weather)) delete out.weather;
+  ['autoTitle','autoQty'].forEach(k => { if(ev[k] !== undefined) out[k] = !!ev[k]; });
   if(ev.billSplit !== undefined){
     const bs = nIsObj(ev.billSplit) ? ev.billSplit : {};
     out.billSplit = { ...bs, mode: ['perPerson','total','cart'].includes(bs.mode) ? bs.mode : 'perPerson', perPersonAmount: nAsNum(bs.perPersonAmount) || 0,
@@ -11441,7 +12451,7 @@ $('importFileInput').addEventListener('change', (e)=>{
 // ---- Impostazioni ----
 const SETTINGS_STORAGE_KEY = 'app-settings';
 const DEFAULT_INVITE_TEMPLATE = 'Vieni a cena da me {data} alle {ora}! Si cucina: {ricetta}. Fammi sapere se ci sei 🍽️';
-let appSettings = { showStepsByDefault: false, defaultSection: 'chicosa', theme: 'reserve', pinnedTags: [], ocrEnabled: false, inviteTemplate: DEFAULT_INVITE_TEMPLATE, summaryFields: { date: true, names: true, allergens: true, cost: true, paymentNames: true, conflicts: true }, dinnerNameMode: 'auto', mealTypeFromTime: true, dateFormatStyle: 'weekday', alsoMainCartDefault: false, defaultCheSiFaMode: 'verifica', unitConversion: { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 }, enableBringList: false, bringList: '', enablePriceInInvite: false, stepsCookingEnabled: true, stepsAvviaMode: 'fullscreen' };
+let appSettings = { showStepsByDefault: false, defaultSection: 'riepiloghi', theme: 'reserve', pinnedTags: [], ocrEnabled: false, inviteTemplate: DEFAULT_INVITE_TEMPLATE, summaryFields: { date: true, names: true, allergens: true, cost: true, paymentNames: true, conflicts: true }, dinnerNameMode: 'auto', mealTypeFromTime: true, dateFormatStyle: 'weekday', alsoMainCartDefault: false, defaultCheSiFaMode: 'verifica', unitConversion: { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 }, enableBringList: false, bringList: '', enablePriceInInvite: false, stepsCookingEnabled: true, stepsAvviaMode: 'fullscreen' };
 
 const APP_SETTINGS_DEFAULTS = JSON.parse(JSON.stringify(appSettings)); // Fase 2: per validare le impostazioni importate
 
@@ -11460,12 +12470,20 @@ async function loadSettings(){
         appSettings.migratedFase3a = true;
         settingsNeedSaveAfterLoad = true;
       }
+      // Fase 4: la scheda di apertura predefinita diventa "Cene" (chi aveva il vecchio predefinito "Chi & Cosa");
+      // una scelta diversa resta, con le nuove etichette (Verifica, Amici, Spesa)
+      if(!appSettings.migratedFase4){
+        if(!appSettings.defaultSection || appSettings.defaultSection === 'chicosa') appSettings.defaultSection = 'riepiloghi';
+        appSettings.migratedFase4 = true;
+        settingsNeedSaveAfterLoad = true;
+      }
     }else{
       appSettings.migratedFase3a = true; // prima installazione: valgono già i nuovi predefiniti
+      appSettings.migratedFase4 = true;
     }
   }catch(e){ /* uso i valori di default */ }
   $('settingShowStepsCheckbox').checked = !!appSettings.showStepsByDefault;
-  $('settingDefaultSectionSelect').value = appSettings.defaultSection || 'chicosa';
+  $('settingDefaultSectionSelect').value = appSettings.defaultSection || 'riepiloghi';
   $('settingDefaultCheSiFaModeSelect').value = appSettings.defaultCheSiFaMode || 'verifica';
   const uc = appSettings.unitConversion || { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 };
   $('unitConversionEnabledCheckbox').checked = uc.enabled !== false;
@@ -11804,7 +12822,7 @@ async function initApp(){
   await updateLastBackupText();
   refreshSmartBackupUI();
   initRecipeTagPickers();
-  showSection(appSettings.defaultSection || 'chicosa');
+  showSection(appSettings.defaultSection || 'riepiloghi');
   renderStorageAlerts();
   renderBackupReminder();
   registerServiceWorker();
