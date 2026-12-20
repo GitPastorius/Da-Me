@@ -1003,6 +1003,8 @@
   .cena-sheet-foot{ position:sticky; bottom:-24px; background: var(--bg); padding:10px 0 6px; margin-top:6px; }
   .cena-bring-form{ background: var(--bg); border-radius:12px; padding:12px; margin-top:10px; }
   .cena-bring-form .field-label{ margin-top:8px; }
+  #sectionCheSiFa .sub-tab-bar .sub-tab-btn{ flex:1 1 0; min-width:0; font-size:13px; padding-left:4px; padding-right:4px; white-space:nowrap; }
+  #sectionCheSiFa .sub-tab-bar .sub-tab-btn .icon-inline{ display:none; }
   .verifica-add-cena{ margin:4px 0 16px; }
 </style>
 </head>
@@ -1081,7 +1083,7 @@
   <div class="sub-tab-bar">
     <button class="sub-tab-btn active" id="modeBtnVerifica"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5.4"/></svg></span> Chi può?</button>
     <button class="sub-tab-btn" id="modeBtnAbbinamento"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.8-9.5-9.3C1.2 7.5 3 4.5 6.2 4.2c2-.2 3.6 1 4.8 2.6 1.2-1.6 2.8-2.8 4.8-2.6 3.2.3 5 3.3 3.7 6.5C19.5 15.2 12 20 12 20Z"/></svg></span> Chi apprezza?</button>
-    <button class="sub-tab-btn" id="modeBtnReverse"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span> Chi viene?</button>
+    <button class="sub-tab-btn" id="modeBtnReverse"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span> Quale ricetta?</button>
   </div>
   <p class="field-hint" style="margin:0 0 18px;">Scegli cosa vuoi sapere, poi la ricetta e chi c'è qui sotto.</p>
 
@@ -1155,7 +1157,7 @@
       <div class="filter-bar" id="verificaGroupFilterBar" style="margin-bottom:10px;"></div>
       <div id="verificaConflictWarning"></div>
       <div id="verificaFriendChecklist"></div>
-      <div id="verificaNoFriends" class="field-hint" style="display:none;">Aggiungi prima qualche amico nella scheda "Chi &amp; Cosa".</div>
+      <div id="verificaNoFriends" class="field-hint" style="display:none;">Aggiungi prima qualche amico nella scheda "Amici".</div>
       <button class="btn ghost" id="openAddGuestBtn" style="width:100%; margin-top:12px;">+ Ospite temporaneo</button>
     </div></div>
   </div>
@@ -1449,7 +1451,7 @@
         <input type="checkbox" id="enablePriceInInviteCheckbox">
         <span>Abilita il prezzo a persona nell'invito, se calcolato in "Dividiamo il conto"</span>
       </label>
-      <p class="field-hint" style="margin:6px 0 0;">Diventa "il costo sarà di X€ a persona" dove metti il segnaposto {prezzo} — solo per gli inviti generati da un evento in "Tutto deciso".</p>
+      <p class="field-hint" style="margin:6px 0 0;">Diventa "il costo sarà di X€ a persona" dove metti il segnaposto {prezzo} — solo per gli inviti generati da una cena (scheda Cene).</p>
     </div>
 
     <div class="card">
@@ -1564,12 +1566,12 @@
     </div>
 
     <div class="card">
-      <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5.4"/></svg></span> Apertura di "Che si fa?"</h3>
-      <p class="field-hint" style="margin:0 0 10px;">Quale delle tre modalità vuoi già selezionata e pronta quando entri in "Che si fa?".</p>
+      <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5.4"/></svg></span> Apertura di "Verifica"</h3>
+      <p class="field-hint" style="margin:0 0 10px;">Quale delle tre domande vuoi già selezionata quando entri in "Verifica".</p>
       <select id="settingDefaultCheSiFaModeSelect" class="search-input" style="margin-bottom:0;">
         <option value="verifica">Chi può?</option>
         <option value="abbinamento">Chi apprezza?</option>
-        <option value="reverse">Chi viene?</option>
+        <option value="reverse">Quale ricetta?</option>
       </select>
     </div>
 
@@ -6131,8 +6133,14 @@ function renderCenaPage(ev){
   const dishRow = (d)=>{
     const v = o.verdicts.get(d.id);
     v.unknown.forEach(u => { if(!unknownAll.some(x => x.line === u)) unknownAll.push({ line: u, dish: d.name }); });
-    const line = dishVerdictLine(v, people);
     const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+    let line = dishVerdictLine(v, people);
+    // piatto a componenti: le varianti ("senza Chashu") sono già nel riepilogo; qui restano solo gli altri avvisi
+    if(line.cls === 'warn' && r && r.components && r.components.length){
+      const vv = { ...v, per: {}, warned: [] };
+      people.forEach(p => { const x = v.per[p.id]; const rest = (x.reasons || []).filter(t => !/^senza /.test(t)); vv.per[p.id] = { status: x.status === 'warn' && !rest.length ? 'ok' : x.status, reasons: rest }; if(vv.per[p.id].status === 'warn') vv.warned.push(p); });
+      line = vv.warned.length ? dishVerdictLine(vv, people) : { cls:'ok', text: `✓ Va bene per tutti e ${people.length}, con le varianti qui sopra` };
+    }
     const emoji = r && r.emoji ? r.emoji + ' ' : '';
     const recap = (r && r.components && r.components.length)
       ? composeRecapHtml(r, d.componentRecipeIds || [], people, `data-compose-dish="${escapeHtml(d.id)}" data-compose-event="${escapeHtml(ev.id)}"`, status === 'archived') : '';
@@ -6476,7 +6484,12 @@ function renderCenaAddList(){
       cls = e.status;
       if(e.status === 'ok') why = n === 1 ? '✓ Va bene' : `✓ Va bene per tutti e ${n}`;
       else if(e.adapt) why = `! ${e.adapt.label}`;
-      else if(e.status === 'warn') why = '! ' + e.warns.map(w => `${w.friend.name}: ${w.warnings.map(x => x.replace(/^Non gli piace:\s*/, 'non ama ').replace(/^Da verificare \(non nel dizionario\):\s*/, 'da verificare ')).join(', ')}`).join(' · ');
+      else if(e.status === 'warn'){
+        // stesso avviso per più persone = una voce sola
+        const byReason = new Map();
+        e.warns.forEach(w => w.warnings.forEach(x => { const t = x.replace(/^Non gli piace:\s*/, 'non ama ').replace(/^Da verificare \(non nel dizionario\):\s*/, 'da verificare: '); if(!byReason.has(t)) byReason.set(t, []); byReason.get(t).push(w.friend.name); }));
+        why = '! ' + [...byReason].map(([t, names]) => /^da verificare/.test(t) ? t : `${names.join(', ')}: ${t}`).join(' · ');
+      }
       else why = `✕ Va bene per ${n - e.blockers.length} su ${n} — ` + e.blockers.map(b => `${b.friend.name}: ${[...new Set(b.problems.map(p => shortProblemReason(p.text)))].join(', ')}`).join(' · ');
     }
     const sel = cenaAddState.selected.has(r.id);
