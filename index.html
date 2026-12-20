@@ -6175,6 +6175,12 @@ function renderCenaPage(ev){
     menuBody += `<div class="cena-unknown"><b>! ${unknownAll.length} ingredient${unknownAll.length === 1 ? 'e' : 'i'} da verificare</b>Non sono nel dizionario: non so se contengono allergeni. Tocca per collegarli o crearli:<br>
       ${shown.map(u => `<button type="button" class="unrecognized-link-btn" data-unrecognized-line="${escapeHtml(u.line)}">${escapeHtml(u.line)}</button> <span style="opacity:.8;">(${escapeHtml(u.dish)})</span>`).join(', ')}${unknownAll.length > shown.length ? ` e altri ${unknownAll.length - shown.length}` : ''}</div>`;
   }
+  // Fase 1/3b: il riepilogo allergeni persona per persona resta, con i testi di sicurezza ("servire SENZA … attenzione alla contaminazione")
+  const liveSummary = getLiveEventAllergenSummary(ev);
+  if(liveSummary.length){
+    menuBody += `<details class="cena-matrix-wrap cena-allergen-wrap" style="margin-top:10px;"${cenaOpenSections.has('allergenClosed') ? '' : ' open'}><summary>Attenzione, persona per persona (${liveSummary.length})</summary>
+      <div class="result-card ${liveSummary.some(a => a.level === 'block') ? 'block' : 'warn'}" style="margin:0;"><ul style="margin:0;">${liveSummary.map(a => `<li class="${a.level === 'block' ? 'reason-block' : 'reason-warn'}">${escapeHtml(a.text)}</li>`).join('')}</ul></div></details>`;
+  }
   if(o.dishes.length && people.length){
     menuBody += `<details class="cena-matrix-wrap" style="margin-top:10px;"${cenaOpenSections.has('matrix') ? ' open' : ''}><summary data-cena-matrix>Vedi la tabella piatti × persone</summary>
       <table class="cena-matrix"><thead><tr><th class="dn">Piatto</th>${people.map(p => `<th title="${escapeHtml(p.name)}">${escapeHtml(p.name.slice(0, 4))}</th>`).join('')}</tr></thead><tbody>
@@ -6312,8 +6318,10 @@ function bindCenaPageHandlers(ev, list){
       if(open) cenaOpenSections.add(k); else cenaOpenSections.delete(k);
     });
   });
-  const det = list.querySelector('.cena-matrix-wrap');
+  const det = list.querySelector('.cena-matrix-wrap:not(.cena-allergen-wrap)');
   if(det) det.addEventListener('toggle', ()=>{ if(det.open) cenaOpenSections.add('matrix'); else cenaOpenSections.delete('matrix'); });
+  const adet = list.querySelector('.cena-allergen-wrap');
+  if(adet) adet.addEventListener('toggle', ()=>{ if(adet.open) cenaOpenSections.delete('allergenClosed'); else cenaOpenSections.add('allergenClosed'); });
   list.querySelectorAll('[data-cena-add-course]').forEach(btn=>{
     btn.addEventListener('click', ()=> openCenaAddSheet(ev.id, btn.getAttribute('data-cena-add-course') || null));
   });
@@ -9909,9 +9917,11 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
 $('recipeEditDeleteBtn').addEventListener('click', async ()=>{
   const r = savedRecipes.find(x=>x.id===editingRecipeTabId);
   const usedByRecipes = savedRecipes.filter(x => (x.components || []).some(c => c.recipeId === editingRecipeTabId));
-  const warning = usedByRecipes.length
+  // Fase 4: unico punto di eliminazione (il selettore non ha più "Elimina"): avvisa anche delle cene che la usano
+  const usedInEvents = dinnerSummaries.filter(ev => (ev.dishes || []).some(d => d.recipeId === editingRecipeTabId || (d.componentRecipeIds || []).includes(editingRecipeTabId))).map(ev => ev.title || 'Cena').filter((t, i, arr) => arr.indexOf(t) === i);
+  const warning = (usedByRecipes.length
     ? `Questa ricetta è usata come componente di: ${usedByRecipes.map(x => x.name).join(', ')} — verrà tolta anche da lì. `
-    : '';
+    : '') + (usedInEvents.length ? `È nel menù di: ${usedInEvents.join(', ')}; lì resterà il piatto, segnalato da verificare. ` : '');
   const ok = await askConfirm(`${warning}Eliminare la ricetta "${r ? r.name : ''}"? L'operazione non è reversibile.`);
   if(!ok) return;
   savedRecipes = savedRecipes.filter(x=>x.id!==editingRecipeTabId);
