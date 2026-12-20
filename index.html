@@ -2751,7 +2751,7 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Avena', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Avena certificata senza glutine'], synonyms:['Fiocchi d\'avena','Fiocchi di avena','Latte d\'avena','Latte di avena','Bevanda all\'avena']},
   {name:'Birra', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Birra senza glutine','Brodo vegetale'], synonyms:[]},
   {name:'Birra senza glutine', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
-  {name:'Lievito', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Lievito di birra','Lievito per dolci','Lievito istantaneo','Lievito madre','Bicarbonato']},
+  {name:'Lievito', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Lievito di birra','Lievito per dolci','Lievito istantaneo','Lievito madre','Bicarbonato','Lievito alimentare','Lievito alimentare in scaglie']},
   {name:'Biscotti', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Biscotti senza glutine'], synonyms:['Biscotto','Frollini','Pan di Spagna','Wafer']},
   {name:'Savoiardi', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Savoiardi senza glutine'], synonyms:['Savoiardo','Pavesini']},
   {name:'Amaretti', diet:'derivato', allergies:['Frutta a guscio','Uova'], intolerances:[], alternatives:[], synonyms:['Amaretto','Amaretti morbidi']},
@@ -2777,7 +2777,7 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Gnocchi', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Gnocchi senza glutine e senza uova'], synonyms:['Gnocchi di patate','Gnocchetti','Chicche']},
   {name:'Pesce', diet:'pesce', allergies:['Pesce'], intolerances:[], alternatives:['Tofu marinato','Ceci'], synonyms:['Merluzzo','Baccalà','Stoccafisso','Orata','Branzino','Spigola','Sogliola','Trota','Pesce spada','Sgombro','Sardine','Sarde','Nasello','Platessa','Cernia','Rombo','Dentice','Filetti di pesce','Surimi','Bottarga']},
   {name:'Dado da brodo', diet:'vegetale', allergies:['Sedano'], intolerances:[], alternatives:['Brodo fatto in casa senza sedano'], synonyms:['Dado vegetale','Dado di carne','Brodo granulare','Brodo pronto']},
-  {name:'Aceto', diet:'vegetale', allergies:['Solfiti'], intolerances:[], alternatives:['Succo di limone'], synonyms:['Aceto di vino','Aceto balsamico','Aceto di mele','Glassa di aceto balsamico']},
+  {name:'Aceto', diet:'vegetale', allergies:['Solfiti'], intolerances:[], alternatives:['Succo di limone'], synonyms:['Aceto di vino','Aceto balsamico','Aceto di mele','Glassa di aceto balsamico','Aceto di riso','Aceto bianco','Aceto di vino bianco','Aceto di vino rosso','Aceto di Modena']},
   {name:'Gelatina', diet:'carne', allergies:[], intolerances:[], alternatives:['Agar agar'], synonyms:['Colla di pesce','Gelatina in fogli']},
   {name:'Tacchino', diet:'carne', allergies:[], intolerances:[], alternatives:['Tofu','Seitan (contiene glutine)'], synonyms:['Fesa di tacchino','Petto di tacchino']},
   {name:'Agnello', diet:'carne', allergies:[], intolerances:[], alternatives:['Funghi'], synonyms:['Abbacchio','Capretto']},
@@ -2786,11 +2786,13 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Peperoni', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Peperone','Peperoncino','Peperoncini']},
   {name:'Zucchero', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Zucchero a velo','Zucchero di canna','Zucchero semolato']},
   {name:'Acqua', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], isBasic:true, synonyms:[]},
-  {name:'Olio di semi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Olio di girasole','Olio di mais','Olio d\'oliva','Olio di oliva']},
-  {name:'Erbe aromatiche', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Basilico','Prezzemolo','Rosmarino','Salvia','Origano','Timo','Alloro','Menta','Maggiorana','Erba cipollina','Aneto','Coriandolo','Zenzero','Curcuma','Cannella','Vaniglia','Paprika','Curry','Zafferano','Chiodi di garofano']},
-  {name:'Verdure', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Carote','Carota','Zucchine','Zucchina','Melanzane','Melanzana','Spinaci','Bietole','Insalata','Lattuga','Rucola','Radicchio','Cavolo','Cavolfiore','Broccoli','Finocchio','Finocchi','Carciofi','Carciofo','Asparagi','Porri','Porro','Zucca','Cetrioli','Cetriolo','Fagiolini','Verza','Pak choi','Pak choy','Bok choy','Cavolo cinese']},
+  // Fase 3c-bis: l'olio di semi generico ("vari", per friggere) può contenere olio di arachidi → Arachidi (prudente).
+  // Gli oli di un seme solo e quello d'oliva sono nella voce "Olio di girasole", senza allergeni.
+  {name:'Olio di semi', diet:'vegetale', allergies:['Arachidi'], intolerances:[], alternatives:['Olio di girasole','Olio extravergine d\'oliva'], synonyms:['Olio di semi vari','Olio per friggere','Olio per frittura']},
+  {name:'Erbe aromatiche', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Basilico','Prezzemolo','Rosmarino','Salvia','Origano','Timo','Alloro','Menta','Maggiorana','Erba cipollina','Aneto','Coriandolo','Zenzero','Curcuma','Cannella','Vaniglia','Paprika','Curry','Zafferano','Chiodi di garofano','Erbe','Spezie','Cumino','Semi di cumino','Cardamomo','Anice','Anice stellato','Semi di finocchio','Finocchietto','Ginepro','Bacche di ginepro','Dragoncello','Cerfoglio','Melissa','Citronella','Lemongrass','Garam masala','Erbe di Provenza','Pimento','Sommacco','Sumac','Galanga','Mentuccia','Nepitella','Santoreggia','Peperoncino in polvere','Peperoncino in fiocchi','Pepe di Cayenna']},
+  {name:'Verdure', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Carote','Carota','Zucchine','Zucchina','Melanzane','Melanzana','Spinaci','Bietole','Insalata','Lattuga','Rucola','Radicchio','Cavolo','Cavolfiore','Broccoli','Finocchio','Finocchi','Carciofi','Carciofo','Asparagi','Porri','Porro','Zucca','Cetrioli','Cetriolo','Fagiolini','Verza','Pak choi','Pak choy','Bok choy','Cavolo cinese','Verdura','Cavolini di Bruxelles','Cavolo nero','Cavolo cappuccio','Cavolo rosso','Scarola','Indivia','Valeriana','Songino','Catalogna','Cicoria','Puntarelle','Cime di rapa','Friarielli','Rapa','Rape','Barbabietola','Barbabietole','Ravanelli','Ravanello','Rapanelli','Daikon','Germogli','Germogli di bambù','Bambù','Topinambur','Patate dolci','Patata dolce','Fiori di zucca','Taccole','Erbette','Cetriolini']},
   {name:'Legumi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Ceci','Fagioli','Lenticchie','Piselli','Fave','Cannellini','Borlotti']},
-  {name:'Frutta', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Limone','Limoni','Arancia','Arance','Mela','Mele','Pera','Pere','Banana','Banane','Fragole','Frutti di bosco','Mirtilli','Lamponi','Pesche','Albicocche','Ananas','Uvetta','Uva sultanina']},
+  {name:'Frutta', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Limone','Limoni','Arancia','Arance','Mela','Mele','Pera','Pere','Banana','Banane','Fragole','Frutti di bosco','Mirtilli','Lamponi','Pesche','Albicocche','Ananas','Uvetta','Uva sultanina','Lime','Succo di lime','Pompelmo','Mandarini','Mandarino','Clementine','Clementina','Kiwi','Melone','Anguria','Cocomero','Ciliegie','Ciliegia','Amarene','Prugne','Prugna','Susine','Fichi','Fico','Fichi secchi','Melograno','Mango','Avocado','Datteri','Dattero','Uva bianca','Uva nera','Acini d\'uva','Papaya','Cachi','Kaki','Ribes','Frutto della passione','Maracuja','Litchi','Castagne','Castagna','Mela verde','Scorza di limone','Scorza d\'arancia','Arancia rossa','Pesca','Albicocca','Fragola','Lampone','Mirtillo']},
   {name:'Quinoa', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
   // Fase 1-bis (cucina giapponese, valori prudenti):
   // noodles/udon/ramen di grano = glutine; soba quasi sempre grano + grano saraceno = glutine;
@@ -2805,25 +2807,56 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Dashi istantaneo', diet:'pesce', allergies:['Pesce'], intolerances:['Lattosio','Glutine'], alternatives:['Dashi vegetale (kombu e funghi shiitake)'], synonyms:['Hondashi','Dashi in polvere','Dashi granulare']},
   {name:'Dashi vegetale', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Dashi di kombu','Kombu dashi']}
 ];
+// Fase 3c (N4): voci comuni che restavano "da verificare" (olio, brodi, olive, capperi, alghe, mais, salse pronte).
+// Scelte prudenti: brodo vegetale e brodo di carne pronti = sedano (spesso nel brodo e nei dadi); salsa barbecue = senape,
+// solfiti e glutine (aceto di malto); Worcestershire = pesce (acciughe) e glutine; teriyaki = soia e glutine;
+// hoisin = soia, glutine e sesamo; salsa di ostriche = molluschi e glutine.
+const SEED_INGREDIENTS_V3 = [
+  {name:'Olio', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], isBasic:true, synonyms:['Olio evo','Olio extravergine','Olio extra vergine','Olio extravergine di oliva','Olio extra vergine di oliva']},
+  {name:'Olio di girasole', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Olio di semi di girasole','Olio di mais','Olio di semi di mais','Olio d\'oliva','Olio di oliva','Olio di riso','Olio di vinaccioli']},
+  {name:'Olive', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Oliva','Olive nere','Olive verdi','Olive taggiasche','Olive denocciolate','Olive di Gaeta']},
+  {name:'Capperi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Cappero','Capperi sotto sale','Capperi sott\'aceto','Cucunci']},
+  {name:'Brodo vegetale', diet:'vegetale', allergies:['Sedano'], intolerances:[], alternatives:['Brodo fatto in casa senza sedano'], synonyms:['Brodo di verdure','Brodo vegetale fatto in casa']},
+  {name:'Brodo di carne', diet:'carne', allergies:['Sedano'], intolerances:[], alternatives:['Brodo vegetale senza sedano'], synonyms:['Brodo di pollo','Brodo di manzo','Brodo di gallina','Brodo di vitello','Brodo di cappone','Brodo di maiale','Fondo bruno','Fondo di carne']},
+  {name:'Alghe', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Alga','Alga kombu','Kombu','Alga nori','Alghe nori','Nori','Fogli di nori','Alga wakame','Wakame','Alga dulse','Alga hijiki','Hijiki','Spirulina','Agar agar','Agar']},
+  {name:'Mais', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Mais dolce','Mais in scatola','Pannocchia','Pannocchie','Popcorn']},
+  {name:'Salsa barbecue', diet:'vegetale', allergies:['Senape','Solfiti'], intolerances:['Glutine'], alternatives:['Salsa barbecue fatta in casa'], synonyms:['Salsa bbq','Barbecue sauce','Bbq sauce']},
+  {name:'Ketchup', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Salsa ketchup']},
+  {name:'Salsa Worcestershire', diet:'pesce', allergies:['Pesce'], intolerances:['Glutine'], alternatives:[], synonyms:['Worcestershire','Salsa worcester','Worcester']},
+  {name:'Salsa teriyaki', diet:'vegetale', allergies:['Soia'], intolerances:['Glutine'], alternatives:['Teriyaki con tamari senza glutine'], synonyms:['Teriyaki']},
+  {name:'Salsa hoisin', diet:'vegetale', allergies:['Soia','Sesamo'], intolerances:['Glutine'], alternatives:[], synonyms:['Hoisin']},
+  {name:'Salsa di pesce', diet:'pesce', allergies:['Pesce'], intolerances:[], alternatives:[], synonyms:['Fish sauce','Nuoc mam','Nam pla']},
+  {name:'Salsa di ostriche', diet:'pesce', allergies:['Molluschi'], intolerances:['Glutine'], alternatives:[], synonyms:['Oyster sauce']},
+  {name:'Sake', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Saké']},
+  {name:'Funghi shiitake', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Shiitake','Enoki','Shimeji','Pleurotus','Finferli','Chiodini','Gallinacci','Cardoncelli']}
+];
 SEED_INGREDIENTS.forEach(s=>{
   const extra = SEED_EXTRA_SYNONYMS[s.name];
   if(extra) s.synonyms = [...(s.synonyms || []), ...extra.filter(x => !(s.synonyms || []).includes(x))];
 });
-SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V2);
+SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V2, ...SEED_INGREDIENTS_V3);
 // Sinonimi introdotti dal dizionario ampliato: nel carrello mantengono il proprio nome (vedi addIngredientsToCart)
 const PHASE1_SYNONYMS = new Set([
   ...Object.values(SEED_EXTRA_SYNONYMS).flat(),
-  ...SEED_INGREDIENTS_V2.flatMap(s => s.synonyms || [])
+  ...SEED_INGREDIENTS_V2.flatMap(s => s.synonyms || []),
+  ...SEED_INGREDIENTS_V3.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 4; // 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
+const SEED_DICTIONARY_VERSION = 6; // 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
 // Fase 2: allergeni corretti nelle voci iniziali. Si aggiornano nei dizionari salvati SOLO se l'utente non li ha cambiati
 // (cioè se sono ancora uguali al valore iniziale precedente).
+// v = versione del seed che introduce la correzione: si applica a chi ha un dizionario salvato con una versione precedente.
 const SEED_ALLERGEN_UPDATES = [
-  { name: 'Pinoli', from: ['Pinoli'], to: ['Frutta a guscio'] },
-  { name: 'Pesto', from: ['Latte','Frutta a guscio','Pinoli'], to: ['Latte','Frutta a guscio'] },
-  { name: 'Cioccolato fondente', from: [], to: ['Latte'] }
+  { v: 4, name: 'Pinoli', from: ['Pinoli'], to: ['Frutta a guscio'] },
+  { v: 4, name: 'Pesto', from: ['Latte','Frutta a guscio','Pinoli'], to: ['Latte','Frutta a guscio'] },
+  { v: 4, name: 'Cioccolato fondente', from: [], to: ['Latte'] },
+  { v: 6, name: 'Olio di semi', from: [], to: ['Arachidi'] }
 ];
-const SEED_SYNONYMS_REMOVED = { 'Cioccolato fondente': ['Cacao','Cacao amaro'] };
+// Sinonimi tolti da una voce (di solito perché passano a un'altra voce, che li riprende subito dopo)
+const SEED_SYNONYMS_REMOVED = [
+  { v: 4, name: 'Cioccolato fondente', syns: ['Cacao','Cacao amaro'] },
+  { v: 6, name: 'Olio di semi', syns: ['Olio di girasole','Olio di mais','Olio d\'oliva','Olio di oliva'] },
+  { v: 6, name: 'Olio', syns: ['Olio per friggere','Olio per frittura'] }
+];
 const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
 
 let friends = [];
@@ -4009,6 +4042,20 @@ function setupWeatherDateDefaults(){
 }
 setupWeatherDateDefaults();
 
+// Fase 3c (N1): la data di oggi e le 19:00 in "Quando facciamo?" sono solo valori di partenza per il meteo.
+// Finché l'utente non tocca quei campi, un evento NON li prende: resta "data da decidere" e l'invito la omette.
+const weatherWhenTouched = { date: false, time: false };
+['input','change'].forEach(evName=>{
+  $('weatherDateInput').addEventListener(evName, ()=>{ weatherWhenTouched.date = true; });
+  $('weatherTimeInput').addEventListener(evName, ()=>{ weatherWhenTouched.time = true; });
+});
+function getChosenWhenDate(){
+  return weatherWhenTouched.date ? ($('weatherDateInput').value || '') : '';
+}
+function getChosenWhenTime(){
+  return (weatherWhenTouched.time || weatherWhenTouched.date) ? ($('weatherTimeInput').value || '') : '';
+}
+
 let cachedUserCoords = null;
 function getUserCoords(){
   return new Promise((resolve, reject)=>{
@@ -4340,7 +4387,7 @@ function getMealTypeWord(){
 }
 
 function suggestDinnerName(){
-  const dateStr = $('weatherDateInput').value;
+  const dateStr = getChosenWhenDate();
   const meal = getMealTypeWord();
   if(dateStr){
     try{
@@ -4482,8 +4529,8 @@ function generateInviteMessage(){
   const name = dishes.join(', ');
   const dishesWithComponents = getAllDishNamesWithComponents();
   const nameWithComponents = dishesWithComponents.join(', ');
-  const dateStr = $('weatherDateInput').value;
-  const timeStr = $('weatherTimeInput').value || '19:00';
+  const dateStr = getChosenWhenDate();
+  const timeStr = getChosenWhenTime();
   let dateText = '';
   if(dateStr){
     try{
@@ -4556,7 +4603,7 @@ function generateIcsContent(title, description, dateStr, timeStr){
 }
 
 $('addInviteReminderBtn').addEventListener('click', ()=>{
-  const dateStr = $('weatherDateInput').value;
+  const dateStr = getChosenWhenDate();
   if(!dateStr){ showToast('Scegli prima una data in "Quando facciamo?"'); return; }
   const timeStr = $('weatherTimeInput').value || '19:00';
   const name = $('recipeNameInput').value.trim();
@@ -4833,8 +4880,8 @@ async function addDishToEvent(eventId, forcedTitle){
       status: 'draft',
       title: title,
       cartId: eventCart.id,
-      date: $('weatherDateInput').value || '',
-      time: $('weatherTimeInput').value || '',
+      date: getChosenWhenDate(),
+      time: getChosenWhenTime(),
       dishes: [],
       guestIds: [],
       adultsCount: 0,
@@ -4871,8 +4918,9 @@ async function addDishToEvent(eventId, forcedTitle){
       : []
   });
   // Fase 3a: su un evento già esistente la data scelta nella card non viene più sovrascritta
-  if(!ev.date) ev.date = $('weatherDateInput').value || '';
-  if(!ev.time) ev.time = $('weatherTimeInput').value || '';
+  // Fase 3c (N1): solo se l'utente ha davvero scelto data/ora in "Quando facciamo?", mai i valori di partenza.
+  if(!ev.date) ev.date = getChosenWhenDate();
+  if(!ev.time && ev.date) ev.time = getChosenWhenTime();
   // Gli invitati si impostano solo quando l'evento è appena nato. Su un evento già esistente
   // NON li tocco più: si gestiscono da "Chi c'è?" sulla card evento, non aggiungendo una ricetta.
   if(isNewEvent){
@@ -4920,6 +4968,11 @@ function renderEventMultiplierList(ev){
     }
     // Fase 3a (R6): riaprendo il pannello si vede il valore applicato, non il numero degli ospiti
     if(d.targetValue != null && d.targetValue !== '') prefillValue = String(d.targetValue).replace('.', ',');
+    // Fase 3c (N2): i componenti serviti a parte si comprano solo per chi li mangia
+    const servedApart = getDishServedApartInfo(ev, d);
+    const servedApartHtml = servedApart.length
+      ? `<div class="field-hint served-apart-hint" style="margin:0 0 8px;">Serviti a parte, la spesa è solo per chi li mangia: ${servedApart.map(x => `<b>${escapeHtml(componentShortName({ name: x.name }))}</b> per ${x.eaters} su ${x.of}${x.skipNames.length ? ` (senza: ${escapeHtml(x.skipNames.join(', '))})` : ''}`).join(' · ')}</div>`
+      : '';
     const extrasHtml = (d.extras && d.extras.length)
       ? `<label class="field-label" style="margin-top:10px;">Extra a scelta</label>
          <div id="event-extras-${d.id}">${d.extras.map(exName => {
@@ -4931,6 +4984,7 @@ function renderEventMultiplierList(ev){
       <div class="card" style="margin-bottom:10px; padding:14px; ${d.quantitiesSet ? 'border-left:4px solid var(--teal);' : 'border-left:4px solid var(--line);'}">
         <h4 style="margin:0 0 4px; font-family:'Fraunces',serif; font-size:16px; display:flex; align-items:center; gap:6px;">${escapeHtml(d.name)}${d.quantitiesSet ? '<span style="font-size:12px; font-weight:600; color:var(--teal);">✓ quantità impostate</span>' : ''}</h4>
         <div class="field-hint" style="margin:0 0 8px; color:var(--teal);">${basisText}</div>
+        ${servedApartHtml}
         <label class="field-label" style="margin-top:0; font-weight:normal; font-size:13px; color:var(--ink-soft);">${labelText}</label>
         <div style="display:flex; gap:8px; margin-top:6px;">
           <input type="text" class="event-multiplier-input search-input" data-dish-id="${d.id}" placeholder="${placeholder}" value="${prefillValue}" style="flex:1; margin-bottom:0;">
@@ -5005,6 +5059,54 @@ function restoreEventMultiplierInputs(container, snap){
   });
 }
 
+// Fase 3c (N2): componenti "serviti a parte" (opzioni scelte di un gruppo "più a scelta") che qualcuno tra chi mangia il
+// piatto salta (variante: blocco o "non mi piace"). Si comprano solo per chi li mangia: [{ compId, name, eaters, of, skipNames, ratio }].
+function getDishServedApartInfo(ev, dish){
+  const r = dish && dish.recipeId ? savedRecipes.find(x => x.id === dish.recipeId) : null;
+  if(!r || !r.components || !r.components.length) return [];
+  const people = ((ev && ev.guestIds) || []).map(id => findPersonById(id)).filter(Boolean);
+  if(!people.length) return [];
+  const ce = composeEvaluate(r, dish.componentRecipeIds || [], people, getDishBaseText(dish));
+  const diners = people.filter(p => !ce.perPerson[p.id].blocked.length);
+  if(!diners.length) return [];
+  const out = [];
+  ce.groups.filter(g => g.mode === 'many').forEach(g => g.items.forEach(it=>{
+    if(!it.recipe || !ce.selected.has(it.c.recipeId)) return;
+    const skip = diners.filter(p => ce.perPerson[p.id].variants.some(v => v.compId === it.c.recipeId));
+    if(!skip.length) return;
+    const eaters = diners.length - skip.length;
+    out.push({ compId: it.c.recipeId, name: it.recipe.name, eaters, of: diners.length, skipNames: skip.map(p => p.name), ratio: eaters / diners.length });
+  }));
+  return out;
+}
+// Scala il testo di un piatto per sezioni: tutto per "factor", le sezioni dei componenti serviti a parte (e i loro
+// sotto-componenti) per factor × chi lo mangia / chi mangia il piatto. Una sezione che non mangia nessuno non si compra.
+function scaleDishTextBySection(text, r, factor, servedApart){
+  if(!servedApart || !servedApart.length) return scaleIngredientText(text, factor);
+  const secMap = getDishSectionToComponentMap(r);
+  const ratioOf = {};
+  servedApart.forEach(x => { ratioOf[x.compId] = x.ratio; });
+  const chunks = [];
+  let cur = { ratio: 1, lines: [] };
+  String(text || '').split('\n').forEach(line=>{
+    const hm = line.trim().match(/^—\s+(.+?)\s+—$/);
+    if(hm){
+      chunks.push(cur);
+      const cid = secMap[hm[1]];
+      cur = { ratio: (cid && ratioOf[cid] != null) ? ratioOf[cid] : 1, lines: [line] };
+      return;
+    }
+    cur.lines.push(line);
+  });
+  chunks.push(cur);
+  return chunks.filter(c => c.ratio > 0 && c.lines.length).map(c=>{
+    const hasHeader = /^—\s+.+\s+—$/.test((c.lines[0] || '').trim());
+    const head = hasHeader ? [c.lines[0]] : [];
+    const body = (hasHeader ? c.lines.slice(1) : c.lines).join('\n');
+    return [...head, scaleIngredientText(body, factor * c.ratio)].join('\n');
+  }).join('\n');
+}
+
 // Fase 3a: imposta le quantità di UN piatto dell'evento e ricalcola i carrelli.
 // Le voci del carrello sono legate all'id del piatto (R5): due "Ramen" nello stesso evento non si sovrascrivono.
 async function applyDishQuantities(ev, dish, rawValue, opts){
@@ -5017,6 +5119,10 @@ async function applyDishQuantities(ev, dish, rawValue, opts){
   const alsoMain = !!o.alsoMain;
   const includeBasics = !!o.includeBasics;
   const label = getDishSummaryLabel(dish, ev.dishes);
+  // Fase 3c (N2): nel carrello i componenti serviti a parte valgono solo per chi li mangia
+  const dishRecipe = dish.recipeId ? savedRecipes.find(x => x.id === dish.recipeId) : null;
+  const servedApart = getDishServedApartInfo(ev, dish);
+  const cartText = servedApart.length ? scaleDishTextBySection(baseline, dishRecipe, factor, servedApart) : newText;
 
   removeDishFromCart(ev.cartId, dish.id, dish.name);
   // tolgo dal principale anche se stavolta non lo aggiorno: niente quantità vecchie rimaste lì
@@ -5039,11 +5145,11 @@ async function applyDishQuantities(ev, dish, rawValue, opts){
   if(Array.isArray(o.extras)) dish.selectedExtras = o.extras;
   const previousActiveCartId = activeCartId;
   activeCartId = ev.cartId;
-  addIngredientsToCart(label, newText, includeBasics, dish.id);
+  addIngredientsToCart(label, cartText, includeBasics, dish.id);
   checkedExtras.forEach(ex => addExtraItemToCart(ex.name, label, ex.amount, ex.unit, dish.id));
   if(alsoMain){
     activeCartId = 'main';
-    addIngredientsToCart(label, newText, includeBasics, dish.id);
+    addIngredientsToCart(label, cartText, includeBasics, dish.id);
     checkedExtras.forEach(ex => addExtraItemToCart(ex.name, label, ex.amount, ex.unit, dish.id));
   }
   activeCartId = previousActiveCartId;
@@ -5291,14 +5397,16 @@ function computeBillExclusions(ev, participants, grandCents, advancesByDish){
   ids.forEach(id => { exact[id] = ids.length ? commonCents / ids.length : 0; });
   parts.forEach(p => p.eaters.forEach(id => { exact[id] += p.costCents / p.eaters.length; }));
   const shares = largestRemainderShares(exact, grandCents, ids);
-  const skippedBy = {}, couldSkip = {};
-  ids.forEach(id => { skippedBy[id] = []; });
+  const skippedBy = {}, couldSkip = {}, savedBy = {};
+  ids.forEach(id => { skippedBy[id] = []; savedBy[id] = 0; });
   parts.forEach(p=>{
     if(p.costCents <= 0) return;
     p.blocked.forEach(id => { if(ids.includes(id)) couldSkip[id] = true; });
-    p.skipped.forEach(id => skippedBy[id].push(p.label));
+    // Fase 3c (N7): quanto risparmia = la quota che pagherebbe se mangiasse anche lui quel piatto
+    p.skipped.forEach(id => { skippedBy[id].push(p.label); savedBy[id] += p.costCents / (p.eaters.length + 1); });
   });
-  return { parts, commonCents, shares, skippedBy, couldSkip, join, scaled };
+  ids.forEach(id => { savedBy[id] = Math.round(savedBy[id]); });
+  return { parts, commonCents, shares, skippedBy, couldSkip, savedBy, join, scaled };
 }
 
 function computeBillSplit(ev){
@@ -5406,7 +5514,7 @@ function renderBillSplitSummary(){
     if(split.excludeOn && ex){
       const sk = ex.skippedBy[p.id] || [];
       const joined = ex.join.has(p.id);
-      if(sk.length) note += `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Non paga: ${escapeHtml(sk.join(', '))} (quota ${formatEuro(split.shares[p.id])})</span>`;
+      if(sk.length) note += `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Non paga: ${escapeHtml(sk.join(', '))}${ex.savedBy && ex.savedBy[p.id] > 0 ? ` (risparmia ${formatEuro(ex.savedBy[p.id])})` : ''} · la sua quota è ${formatEuro(split.shares[p.id])}</span>`;
       else if(joined) note += `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Partecipa a tutto, anche a quello che non mangia</span>`;
       if(ex.couldSkip[p.id] || joined) note += `<div style="padding-left:30px;"><button type="button" class="bill-join-btn${joined ? ' on' : ''}" data-join-anyway="${escapeHtml(p.id)}" aria-pressed="${joined ? 'true' : 'false'}">${joined ? '✓ Partecipa comunque' : 'Partecipa comunque'}</button></div>`;
     }
@@ -5659,6 +5767,11 @@ function removeDishFromCart(cartId, dishKey, dishName){
     item.srcs = remaining;
     const remainingNames = remaining.map(k => (item.srcNames && item.srcNames[k]) || k);
     if(Array.isArray(item.recipes) && !remainingNames.includes(removedName)) item.recipes = item.recipes.filter(r => r !== removedName);
+    // Fase 3c (N3): una voce scritta a mano che aveva assorbito le righe di un piatto torna com'era, senza quantità
+    if(!remaining.length && item.manualKeep){
+      item.amount = null; item.price = null; item.contributions = {}; item.partContrib = {}; delete item.manualKeep;
+      return true;
+    }
     return remaining.length > 0;
   });
 }
@@ -5945,7 +6058,7 @@ function renderCeneList(){
   const cardHtml = (s, isPast)=>{
     const o = getCenaOverview(s);
     const n = eventHeadcount(s);
-    const when = [s.date ? shortDateLabel(s.date) : 'Data da scegliere', s.time || ''].filter(Boolean).join(' · ');
+    const when = [s.date ? shortDateLabel(s.date) : 'Data da decidere', s.time || ''].filter(Boolean).join(' · ');
     if(isPast){
       return `<button type="button" class="cena-card past" data-open-cena="${escapeHtml(s.id)}"><h3>${s.status === 'archived' ? '📦 ' : ''}${escapeHtml(s.title || 'Cena')}</h3>
         <div class="cena-meta">${escapeHtml([s.date ? shortDateLabel(s.date, false) : '', n ? `${n} persone` : '', `${o.dishes.length} piatt${o.dishes.length === 1 ? 'o' : 'i'}`].filter(Boolean).join(' · '))}</div></button>`;
@@ -6079,7 +6192,7 @@ function renderCenaPage(ev){
   // Fase 1: riepilogo allergeni sempre ricalcolato
   ev.allergenSummary = getLiveEventAllergenSummary(ev).map(x => x.text);
 
-  const subBits = [ev.date ? shortDateLabel(ev.date) : 'Data da scegliere', ev.time || '', n ? `${n} person${n === 1 ? 'a' : 'e'}` : ''].filter(Boolean);
+  const subBits = [ev.date ? shortDateLabel(ev.date) : 'Data da decidere', ev.time || '', n ? `${n} person${n === 1 ? 'a' : 'e'}` : ''].filter(Boolean);
   let html = `<div class="cena-head"><div class="grow">
       <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal);">● Cena</div>
       <input type="text" class="summary-title-input cena-title-input" data-summary-id="${escapeHtml(ev.id)}" value="${escapeHtml(ev.title || 'Cena')}" aria-label="Nome della cena">
@@ -6099,13 +6212,13 @@ function renderCenaPage(ev){
 
   // 1) Quando
   const w = ev.weather && ev.weather.date === ev.date && (ev.weather.time || '') === (ev.time || '') ? ev.weather : null;
-  const whenSum = ev.date ? [shortDateLabel(ev.date).replace(/^(\w{3})\w*/, '$1'), ev.time || '', w ? `${w.emoji} ${w.label.toLowerCase()}, ${Math.round(w.temp)}°` : ''].filter(Boolean).join(' · ') : 'Scegli il giorno';
+  const whenSum = ev.date ? [shortDateLabel(ev.date).replace(/^(\w{3})\w*/, '$1'), ev.time || '', w ? `${w.emoji} ${w.label.toLowerCase()}, ${Math.round(w.temp)}°` : ''].filter(Boolean).join(' · ') : 'Data da decidere';
   const body1 = status !== 'archived' ? `
     <div class="cena-when">
       <label style="flex:1.4;"><span class="field-label" style="margin-top:0; display:block;">Data</span><input type="date" class="summary-date-input search-input" data-summary-id="${ev.id}" value="${escapeHtml(ev.date || '')}" style="margin-bottom:0;"></label>
       <label style="flex:1;"><span class="field-label" style="margin-top:0; display:block;">Ora</span><input type="time" class="summary-time-input search-input" data-summary-id="${ev.id}" value="${escapeHtml(ev.time || '')}" style="margin-bottom:0;"></label>
     </div>
-    ${ev.date ? `<div class="status-line" style="margin-top:6px;">${escapeHtml(formatSummaryDate(ev.date))}${ev.time ? ' alle ' + escapeHtml(ev.time) : ''}</div>` : `<div class="field-hint" style="margin-top:6px;">Data non ancora scelta: l'invito la ometterà.</div>`}
+    ${ev.date ? `<div class="status-line" style="margin-top:6px;">${escapeHtml(formatSummaryDate(ev.date))}${ev.time ? ' alle ' + escapeHtml(ev.time) : ''}</div>` : `<div class="field-hint" style="margin-top:6px;">Data da decidere: l'invito la ometterà.</div>`}
     ${w ? `<div class="cena-weather"><span class="big">${w.emoji}</span><span><b>${escapeHtml(w.label)}, ${Math.round(w.temp)}°C</b><br>Pioggia ${w.precip}% · previsione delle ${escapeHtml(w.shownTime || '')}${w.note ? ' · ' + escapeHtml(w.note) : ''}</span></div>` : ''}
     ${ev.date ? `<button type="button" class="btn ghost" data-cena-weather="${ev.id}" style="width:100%; margin-top:10px;">${w ? 'Aggiorna il meteo' : 'Controlla il meteo'}</button><div class="field-hint" id="cenaWeatherMsg"></div>` : ''}`
     : `<div class="status-line">${escapeHtml(ev.date ? formatSummaryDate(ev.date) : 'Senza data')}${ev.time ? ' alle ' + escapeHtml(ev.time) : ''}</div>`;
@@ -6185,9 +6298,23 @@ function renderCenaPage(ev){
   }
   // Fase 1/3b: il riepilogo allergeni persona per persona resta, con i testi di sicurezza ("servire SENZA … attenzione alla contaminazione")
   const liveSummary = getLiveEventAllergenSummary(ev);
-  if(liveSummary.length){
-    menuBody += `<details class="cena-matrix-wrap cena-allergen-wrap" style="margin-top:10px;"${cenaOpenSections.has('allergenClosed') ? '' : ' open'}><summary>Attenzione, persona per persona (${liveSummary.length})</summary>
-      <div class="result-card ${liveSummary.some(a => a.level === 'block') ? 'block' : 'warn'}" style="margin:0;"><ul style="margin:0;">${liveSummary.map(a => `<li class="${a.level === 'block' ? 'reason-block' : 'reason-warn'}">${escapeHtml(a.text)}</li>`).join('')}</ul></div></details>`;
+  // Raggruppato per persona: una riga per chi non può mangiare qualcosa (prima i rossi), gli avvisi gialli in fondo, richiudibili.
+  // I testi gialli restano quelli della Fase 3b ("servire SENZA … — attenzione alla contaminazione").
+  const redRows = people.map(p=>{
+    const bad = o.dishes.filter(d => { const x = o.verdicts.get(d.id).per[p.id]; return x && x.status === 'block'; })
+      .map(d => `${getDishSummaryLabel(d, ev.dishes)} (${o.verdicts.get(d.id).per[p.id].reasons.join(', ')})`);
+    return bad.length ? `<li class="reason-block"><b>${escapeHtml(p.name)}</b> non può: ${escapeHtml(bad.join(' · '))}</li>` : '';
+  }).filter(Boolean);
+  const warnRows = people.map(p=>{
+    const items = liveSummary.filter(a => a.level !== 'block' && a.text.startsWith(p.name + ': ')).map(a => a.text.slice(p.name.length + 2));
+    return items.length ? { name: p.name, html: `<li class="reason-warn"><b>${escapeHtml(p.name)}</b>: ${escapeHtml(items.join(' · '))}</li>` } : null;
+  }).filter(Boolean);
+  if(redRows.length || warnRows.length){
+    menuBody += `<details class="cena-matrix-wrap cena-allergen-wrap" style="margin-top:10px;"${cenaOpenSections.has('allergenClosed') ? '' : ' open'}><summary>Attenzione, persona per persona</summary>
+      ${redRows.length ? `<div class="result-card block" style="margin:0 0 8px;"><ul style="margin:0;">${redRows.join('')}</ul></div>` : '<div class="field-hint" style="margin-top:0;">Nessuno resta senza un piatto per allergie, intolleranze o dieta.</div>'}
+      ${warnRows.length ? `<details class="cena-warn-wrap"${cenaOpenSections.has('warnOpen') ? ' open' : ''}><summary class="field-hint" style="color:var(--mustard); font-weight:600; cursor:pointer; min-height:44px; display:flex; align-items:center;">! Avvisi per ${warnRows.length} person${warnRows.length === 1 ? 'a' : 'e'}: ${escapeHtml(warnRows.map(w => w.name).join(', '))}</summary>
+        <div class="result-card warn" style="margin:0;"><ul style="margin:0;">${warnRows.map(w => w.html).join('')}</ul></div></details>` : ''}
+    </details>`;
   }
   if(o.dishes.length && people.length){
     menuBody += `<details class="cena-matrix-wrap" style="margin-top:10px;"${cenaOpenSections.has('matrix') ? ' open' : ''}><summary data-cena-matrix>Vedi la tabella piatti × persone</summary>
@@ -6330,6 +6457,8 @@ function bindCenaPageHandlers(ev, list){
   if(det) det.addEventListener('toggle', ()=>{ if(det.open) cenaOpenSections.add('matrix'); else cenaOpenSections.delete('matrix'); });
   const adet = list.querySelector('.cena-allergen-wrap');
   if(adet) adet.addEventListener('toggle', ()=>{ if(adet.open) cenaOpenSections.delete('allergenClosed'); else cenaOpenSections.add('allergenClosed'); });
+  const wdet = list.querySelector('.cena-warn-wrap');
+  if(wdet) wdet.addEventListener('toggle', (e)=>{ e.stopPropagation(); if(wdet.open) cenaOpenSections.add('warnOpen'); else cenaOpenSections.delete('warnOpen'); });
   list.querySelectorAll('[data-cena-add-course]').forEach(btn=>{
     btn.addEventListener('click', ()=> openCenaAddSheet(ev.id, btn.getAttribute('data-cena-add-course') || null));
   });
@@ -6879,20 +7008,32 @@ async function loadIngredients(){
         migrated = true;
       }
     });
-    SEED_INGREDIENTS.forEach(seed=>{
-      const exists = ingredients.some(ing => ing.name.toLowerCase() === seed.name.toLowerCase());
-      if(!exists){
-        ingredients.push({ id: uid(), synonyms: [], ...seed });
-        migrated = true;
-      }
-    });
-    // Fase 1: una sola volta, aggiunge ai dizionari già salvati i nuovi sinonimi degli ingredienti iniziali
-    // (senza toccare allergeni, prezzi o altro che l'utente può aver personalizzato).
     let seedVersion = 1;
     try{
       const sv = await appStorage.get(SEED_VERSION_STORAGE_KEY, false);
       if(sv && sv.value) seedVersion = parseInt(sv.value, 10) || 1;
     }catch(e){ /* resta 1 */ }
+    // Fase 3c-bis: correzioni per versione (prima si tolgono i sinonimi che cambiano voce, così la voce nuova li può riprendere)
+    SEED_SYNONYMS_REMOVED.filter(u => seedVersion < u.v).forEach(u=>{
+      const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
+      if(!ing || !Array.isArray(ing.synonyms)) return;
+      const before = ing.synonyms.length;
+      ing.synonyms = ing.synonyms.filter(sy => !u.syns.some(r => normalizeMatchText(r) === normalizeMatchText(sy)));
+      if(ing.synonyms.length !== before) migrated = true;
+    });
+    // Fase 3c: un termine (nome o sinonimo) che l'utente ha già in un'altra voce resta suo: la voce nuova non lo riprende
+    const termOwner = (term, self) => ingredients.find(x => x !== self && [x.name, ...(Array.isArray(x.synonyms) ? x.synonyms : [])].some(t => normalizeMatchText(t) === normalizeMatchText(term)));
+    SEED_INGREDIENTS.forEach(seed=>{
+      const exists = ingredients.some(ing => ing.name.toLowerCase() === seed.name.toLowerCase());
+      if(!exists){
+        const fresh = { id: uid(), synonyms: [], ...seed };
+        fresh.synonyms = (seed.synonyms || []).filter(sy => !termOwner(sy, null));
+        ingredients.push(fresh);
+        migrated = true;
+      }
+    });
+    // Fase 1: una sola volta, aggiunge ai dizionari già salvati i nuovi sinonimi degli ingredienti iniziali
+    // (senza toccare allergeni, prezzi o altro che l'utente può aver personalizzato).
     if(seedVersion < SEED_DICTIONARY_VERSION){
       SEED_INGREDIENTS.forEach(seed=>{
         if(!Array.isArray(seed.synonyms) || seed.synonyms.length === 0) return;
@@ -6900,24 +7041,17 @@ async function loadIngredients(){
         if(!ing) return;
         if(!Array.isArray(ing.synonyms)) ing.synonyms = [];
         seed.synonyms.forEach(syn=>{
+          if(termOwner(syn, ing)) return; // Fase 3c: già usato dall'utente in un'altra voce
           if(!ing.synonyms.some(x => normalizeMatchText(x) === normalizeMatchText(syn))){ ing.synonyms.push(syn); migrated = true; }
         });
       });
     }
-    if(seedVersion < 4){
-      const sameList = (a, b) => a.length === b.length && a.every(x => b.some(y => normalizeMatchText(y) === normalizeMatchText(x)));
-      SEED_ALLERGEN_UPDATES.forEach(u=>{
-        const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
-        if(ing && sameList(ing.allergies || [], u.from)){ ing.allergies = [...u.to]; migrated = true; }
-      });
-      Object.keys(SEED_SYNONYMS_REMOVED).forEach(name=>{
-        const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(name));
-        if(!ing || !Array.isArray(ing.synonyms)) return;
-        const before = ing.synonyms.length;
-        ing.synonyms = ing.synonyms.filter(sy => !SEED_SYNONYMS_REMOVED[name].some(r => normalizeMatchText(r) === normalizeMatchText(sy)));
-        if(ing.synonyms.length !== before) migrated = true;
-      });
-    }
+    // Allergeni corretti, per versione: solo se l'utente non li ha cambiati (ancora uguali al valore iniziale precedente)
+    const sameList = (a, b) => a.length === b.length && a.every(x => b.some(y => normalizeMatchText(y) === normalizeMatchText(x)));
+    SEED_ALLERGEN_UPDATES.filter(u => seedVersion < u.v).forEach(u=>{
+      const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
+      if(ing && sameList(ing.allergies || [], u.from)){ ing.allergies = [...u.to]; migrated = true; }
+    });
     if(migrated) await saveIngredients();
     if(seedVersion < SEED_DICTIONARY_VERSION) await appStorage.set(SEED_VERSION_STORAGE_KEY, String(SEED_DICTIONARY_VERSION), false);
   }
@@ -8887,7 +9021,7 @@ function renderIngredientRowsView(containerEl, text){
   containerEl.innerHTML = lines.map(line=>{
     const parsed = parseIngredientLine(line);
     if(parsed.amount != null){
-      const qtyLabel = `${parsed.amount}${parsed.unit ? ' ' + parsed.unit : ''}`;
+      const qtyLabel = `${formatQtyNumber(parsed.amount)}${parsed.unit ? ' ' + parsed.unit : ''}`;
       return `<div class="ing-view-row"><span class="ing-view-qty">${escapeHtml(qtyLabel)}</span><span class="ing-view-name">${escapeHtml(parsed.name)}</span></div>`;
     }
     return `<div class="ing-view-row"><span class="ing-view-name">${escapeHtml(line)}</span></div>`;
@@ -8946,22 +9080,57 @@ function buildCookPlan(state){
     if(visited.has(comp.id)) return;
     visited.add(comp.id);
     (comp.components || []).filter(c => c.includedByDefault).forEach(nc => { const n = savedRecipes.find(x => x.id === nc.recipeId); if(n) visit(n); });
-    sections.push({ recipe: comp, name: comp.name, ingText: scaledComponentText(comp, state.targetPeopleCount) });
+    const cb = parseFloat(comp.baseServings);
+    const compFactor = (state.targetPeopleCount != null && comp.refType !== 'ingrediente' && cb > 0 && state.targetPeopleCount !== cb) ? state.targetPeopleCount / cb : null;
+    sections.push({ recipe: comp, name: comp.name, ingText: scaledComponentText(comp, state.targetPeopleCount), factor: compFactor });
   };
   (r.components || []).forEach(c=>{
     if(!state.componentIds.includes(c.recipeId)) return;
     const comp = savedRecipes.find(x => x.id === c.recipeId);
     if(comp) visit(comp);
   });
-  sections.push({ recipe: r, name: r.name, ingText: state.masterText, isBase: true });
+  sections.push({ recipe: r, name: r.name, ingText: state.masterText, isBase: true, factor: state.factor });
   const steps = [];
   let sectionsWithSteps = 0;
   sections.forEach(sec=>{
     const list = getRecipeSteps(sec.recipe);
     if(list.length) sectionsWithSteps++;
-    list.forEach((text, i) => steps.push({ key: `${sec.recipe.id}:${i}`, text, sectionName: sec.name, sectionIndex: i, sectionLength: list.length, ingText: sec.ingText, isBase: !!sec.isBase }));
+    // Fase 3c (N5): le quantità scritte nel passo seguono la stessa scala delle etichette ("Tostare 640 g riso")
+    list.forEach((text, i) => steps.push({ key: `${sec.recipe.id}:${i}`, text: scaleStepText(text, sec.recipe.ingredientsText || '', sec.factor), sectionName: sec.name, sectionIndex: i, sectionLength: list.length, ingText: sec.ingText, isBase: !!sec.isBase }));
   });
   return { steps, multiSection: sectionsWithSteps > 1 };
+}
+
+// Fase 3c (N5): scala le quantità scritte nel testo di un passo. Cambia solo un numero che si riferisce a un ingrediente
+// della ricetta: seguito (con l'eventuale unità e "di") dal nome di un ingrediente, oppure uguale a "quantità + unità" di
+// una riga degli ingredienti ("320 g"). Tempi e temperature ("12 ore", "180 gradi") non si toccano.
+function scaleStepText(stepText, origIngText, factor){
+  if(factor == null || !isFinite(factor) || factor === 1 || !stepText) return stepText;
+  const lines = String(origIngText || '').split('\n').map(l => l.trim()).filter(l => l && !/^—\s+.+\s+—$/.test(l));
+  const known = lines.map(l=>{
+    const pl = parseIngredientLine(l);
+    if(pl.amount == null) return null;
+    const first = (pl.name || '').replace(/^(di|d')\s+/i, '').trim().split(/[\s,]+/)[0] || '';
+    return { amount: pl.amount, unit: normalizeMatchText(pl.unit || ''), first: normalizeMatchText(first) };
+  }).filter(Boolean);
+  if(!known.length) return stepText;
+  const numRe = /(\d+(?:[.,]\d+)?)(\s*)([a-zA-Zà-ùÀ-Ù]+)?(\s+(?:di\s+|d')?([a-zA-Zà-ùÀ-Ù]+))?/g;
+  return stepText.replace(numRe, (whole, num, sp, word, tail, tailWord, offset, full)=>{
+    const prev = full.slice(Math.max(0, offset - 1), offset);
+    if(/[\d.,\/:-]/.test(prev)) return whole; // parte di un altro numero, di un orario o di un intervallo
+    const n = parseFloat(num.replace(',', '.'));
+    if(!isFinite(n)) return whole;
+    const w = normalizeMatchText(word || '');
+    const isUnit = !!word && isKnownIngredientUnit(word, (tail || '').trim());
+    const unit = isUnit ? w : '';
+    const nameWord = isUnit ? normalizeMatchText(tailWord || '') : w;
+    const stemOf = (t) => t.length > 4 ? t.slice(0, -1) : t;
+    const hit = known.find(k => k.first && nameWord && (stemOf(k.first) === stemOf(nameWord)) && (!unit || normalizeMatchText(UNIT_TO_SINGULAR[unit] || unit) === normalizeMatchText(UNIT_TO_SINGULAR[k.unit] || k.unit)))
+      || (unit && known.find(k => Math.abs(k.amount - n) < 1e-9 && normalizeMatchText(UNIT_TO_SINGULAR[unit] || unit) === normalizeMatchText(UNIT_TO_SINGULAR[k.unit] || k.unit)));
+    if(!hit) return whole;
+    const scaled = roundQuantity(n * factor, quantityKind(unit));
+    return formatQtyNumber(scaled) + whole.slice(num.length);
+  });
 }
 
 // Cerca, tra gli ingredienti (già scalati) della ricetta a cui appartiene il passo, quali sono nominati nel passo —
@@ -10005,8 +10174,43 @@ function scaleIngredientText(text, factor){
     const lo = roundQuantity(q.lo * factor, kind);
     const hi = roundQuantity(q.hi * factor, kind);
     const numText = q.isRange && hi !== lo ? `${formatQtyNumber(lo)}-${formatQtyNumber(hi)}` : formatQtyNumber(hi);
-    return leadingSpace + numText + remainder;
+    return leadingSpace + numText + agreeQtyRemainder(remainder, unitWord, q.hi, hi);
   }).join('\n');
+}
+// Fase 3c: accordo del plurale dopo la scala ("1 carota" ×2 → "2 carote", "1 costa di sedano" → "2 coste", "2 cucchiai" ×0,5 →
+// "1 cucchiaio"). Solo i casi semplici: l'unità (elenco noto) nei due sensi; il nome solo dal singolare al plurale, e solo se
+// il dizionario lo riconosce allo stesso modo (altrimenti resta com'era, per non creare righe "da verificare").
+const NOUN_PLURAL_EXCEPTIONS = { uovo: 'uova', avocado: 'avocado', lime: 'lime', kiwi: 'kiwi', mango: 'manghi', ananas: 'ananas', tuorlo: 'tuorli', albume: 'albumi' };
+function italianNounPlural(w){
+  if(Object.prototype.hasOwnProperty.call(NOUN_PLURAL_EXCEPTIONS, w)) return NOUN_PLURAL_EXCEPTIONS[w];
+  if(w.length < 4 || !/^[a-z]+$/.test(w)) return w;
+  if(/(ca|ga)$/.test(w)) return w.slice(0, -1) + 'he';   // albicocca → albicocche
+  if(/(cia|gia|co|go)$/.test(w)) return w;                // arancia/arance, fico/fichi: incerti, li lascio
+  if(/io$/.test(w)) return w.slice(0, -1);                // finocchio → finocchi
+  if(/a$/.test(w)) return w.slice(0, -1) + 'e';
+  if(/[oe]$/.test(w)) return w.slice(0, -1) + 'i';
+  return w;
+}
+function agreeQtyRemainder(remainder, unitWord, oldHi, newHi){
+  try{
+    if(unitWord){
+      const u = normalizeMatchText(unitWord);
+      let target = null;
+      if(newHi > 1 && UNIT_TO_PLURAL[u]) target = UNIT_TO_PLURAL[u];
+      else if(newHi <= 1 && UNIT_TO_SINGULAR[u] && UNIT_TO_SINGULAR[u] !== u) target = UNIT_TO_SINGULAR[u];
+      if(!target || target === u || unitWord !== unitWord.toLowerCase()) return remainder;
+      const i = remainder.indexOf(unitWord);
+      return i < 0 ? remainder : remainder.slice(0, i) + target + remainder.slice(i + unitWord.length);
+    }
+    if(!(oldHi <= 1 && newHi > 1)) return remainder;
+    const m = remainder.match(/^(\s*)([a-z]+)(?![a-zà-ù'])(.*)$/);
+    if(!m) return remainder;
+    const pl = italianNounPlural(m[2]);
+    if(!pl || pl === m[2]) return remainder;
+    const out = m[1] + pl + m[3];
+    const names = (t) => matchLineIngredients(t).map(x => x.name).join('|');
+    return names(out) === names(remainder) ? out : remainder;
+  }catch(e){ return remainder; }
 }
 
 let recipeRefContext = { verifica: null, match: null };
@@ -10303,13 +10507,27 @@ function addCartLine(line, items){
   const key = cartMergeKey(name, unit);
   const srcKey = line.srcKey || line.srcName || '';
   const srcName = line.srcName || srcKey;
-  const existing = list.find(it => !it.checked && it.key === key);
+  // Fase 3c (N3): cerco una voce compatibile con la stessa chiave ("limone" e "limoni"), non solo la prima trovata:
+  // prima una con la quantità dello stesso tipo, poi una voce scritta a mano senza quantità, che assorbe la riga del piatto.
+  const sameKey = list.filter(it => !it.checked && it.key === key);
+  let existing = sameKey.find(it => (amount == null) === (it.amount == null));
+  if(!existing && amount != null){
+    const bare = sameKey.find(it => it.amount == null && cartItemSources(it).filter(Boolean).length === 0);
+    if(bare){
+      bare.amount = 0;
+      bare.srcs = []; bare.srcNames = {};
+      bare.manualKeep = true; // se il piatto se ne va, la voce scritta a mano resta (senza quantità)
+      bare.contributions = {};
+      existing = bare;
+    }
+  }
+  if(!existing && amount == null) existing = sameKey[0] || null; // una riga senza quantità si appoggia a quella che c'è
   const priceFor = (amt) => {
     let p = estimatePriceForCartLine(name, amt, unit);
     if(p == null && line.ingName) p = estimatePriceForCartLine(line.ingName, amt, unit);
     return p;
   };
-  if(existing && (amount == null) === (existing.amount == null)){
+  if(existing && (amount == null || existing.amount != null)){
     if(amount != null){
       existing.amount = parseFloat((existing.amount + amount).toFixed(3));
       if(!existing.contributions) existing.contributions = {};
@@ -10665,7 +10883,22 @@ function setCartItemChecked(cart, item, checked){
   if(srcs.length === 0) return;
   const shares = (other) => other.key === item.key && cartItemSources(other).some(x => srcs.includes(x));
   if(cart.isMain){
-    carts.filter(c => !c.isMain).forEach(c => c.items.forEach(other => { if(shares(other)) other.checked = checked; }));
+    // Fase 3c (N3): principale → evento solo per la STESSA voce: la voce dell'evento si spunta quando le voci spuntate
+    // del principale coprono tutte le sue fonti con almeno la stessa quantità ("limoni 6" non spunta "limone 8").
+    const mainChecked = carts.filter(c => c.isMain).flatMap(c => c.items).filter(x => x.checked && x.key === item.key);
+    const covers = (other) => cartItemSources(other).every(src=>{
+      const holders = mainChecked.filter(x => cartItemSources(x).includes(src));
+      if(!holders.length) return false;
+      const need = other.contributions && other.contributions[src] != null ? parseFloat(other.contributions[src]) : null;
+      if(need == null || other.amount == null) return true;
+      const have = holders.reduce((a, x) => a + ((x.contributions && x.contributions[src] != null) ? parseFloat(x.contributions[src]) || 0 : 0), 0);
+      return have >= need - 1e-6;
+    });
+    carts.filter(c => !c.isMain).forEach(c => c.items.forEach(other=>{
+      if(!shares(other)) return;
+      if(!checked){ other.checked = false; return; }
+      if(covers(other)) other.checked = true;
+    }));
   }else{
     carts.filter(c => c.isMain).forEach(c => c.items.forEach(other => {
       if(!shares(other)) return;
@@ -11546,9 +11779,14 @@ let lastShareCode = '';
 async function generateShareQr(){
   const code = lastShareCode;
   if(!code) return;
+  // Fase 3c (N6): un QR contiene al massimo 2953 byte (livello L). Oltre, il problema è la lunghezza, non la rete.
+  const tooLongHtml = '<div class="field-hint qr-too-long">Troppo lungo per un QR: usa il codice di testo qui sotto (copialo o mandalo con «Condividi»).</div>';
+  if(new TextEncoder().encode(code).length > 2953){ $('shareQrContainer').innerHTML = tooLongHtml; return; }
   $('shareQrContainer').innerHTML = '<div class="field-hint">Genero il codice QR...</div>';
+  let libReady = false;
   try{
     await loadQRCodeLib();
+    libReady = true;
     $('shareQrContainer').innerHTML = '';
     new QRCode($('shareQrContainer'), {
       text: code,
@@ -11557,6 +11795,7 @@ async function generateShareQr(){
       correctLevel: QRCode.CorrectLevel.L
     });
   }catch(e){
+    if(libReady){ $('shareQrContainer').innerHTML = tooLongHtml; return; }
     $('shareQrContainer').innerHTML = '<div class="field-hint">QR non disponibile al momento (serve connessione, riprova tra poco). Usa comunque il codice qui sotto.</div><button type="button" class="btn ghost" id="retryQrBtn" style="width:100%; margin-top:8px;">Riprova a generare il QR</button>';
     const retryBtn = document.getElementById('retryQrBtn');
     if(retryBtn) retryBtn.addEventListener('click', generateShareQr);
