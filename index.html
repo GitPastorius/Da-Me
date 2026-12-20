@@ -2404,7 +2404,7 @@ const SEED_INGREDIENTS = [
 // ---- Fase 1 (sicurezza allergeni): dizionario ampliato ----
 // Sinonimi aggiuntivi per ingredienti già presenti nel dizionario iniziale (aggiunti anche ai dizionari già salvati, una volta sola).
 const SEED_EXTRA_SYNONYMS = {
-  'Farina 00': ['Farina','Farina 0','Farina integrale','Farina di grano','Farina manitoba','Farina di farro','Farina di segale','Semola','Semola rimacinata'],
+  'Farina 00': ['Frumento','Grano','Grano tenero','Grano duro','Germe di grano','Crusca','Farina','Farina 0','Farina integrale','Farina di grano','Farina manitoba','Farina di farro','Farina di segale','Semola','Semola rimacinata'],
   'Pasta di semola': ['Pasta','Spaghetti','Spaghettini','Penne','Fusilli','Rigatoni','Maccheroni','Linguine','Bucatini','Paccheri','Farfalle','Orecchiette','Mezze maniche','Ditalini','Conchiglie','Trofie','Vermicelli','Sedanini','Tortiglioni','Strozzapreti','Gnocchi'],
   'Pane': ['Panino','Panini','Pagnotta','Pancarrè','Pan carrè','Focaccia','Piadina','Crostini','Bruschette','Baguette','Fette biscottate','Crackers','Cracker','Grissini','Taralli','Friselle'],
   'Latte': ['Latte intero','Latte parzialmente scremato','Latte scremato','Latte in polvere'],
@@ -2421,7 +2421,7 @@ const SEED_EXTRA_SYNONYMS = {
   'Pistacchi': ['Pistacchio','Granella di pistacchi','Pasta di pistacchio'],
   'Anacardi': ['Anacardo'],
   'Sesamo': ['Semi di sesamo','Tahina','Tahin','Gomasio','Olio di sesamo'],
-  'Soia': ['Edamame','Miso','Tempeh','Lecitina di soia','Germogli di soia','Fagioli di soia'],
+  'Soia': ['Edamame','Tempeh','Lecitina di soia','Germogli di soia','Fagioli di soia'],
   'Salsa di soia': ['Shoyu'],
   'Tofu': ['Tofu affumicato'],
   'Gamberi': ['Gambero','Gamberetto','Mazzancolla','Scampo','Gamberone','Astice','Aragosta','Granchio','Granseola','Crostacei'],
@@ -2505,10 +2505,22 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Acqua', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], isBasic:true, synonyms:[]},
   {name:'Olio di semi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Olio di girasole','Olio di mais','Olio d\'oliva','Olio di oliva']},
   {name:'Erbe aromatiche', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Basilico','Prezzemolo','Rosmarino','Salvia','Origano','Timo','Alloro','Menta','Maggiorana','Erba cipollina','Aneto','Coriandolo','Zenzero','Curcuma','Cannella','Vaniglia','Paprika','Curry','Zafferano','Chiodi di garofano']},
-  {name:'Verdure', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Carote','Carota','Zucchine','Zucchina','Melanzane','Melanzana','Spinaci','Bietole','Insalata','Lattuga','Rucola','Radicchio','Cavolo','Cavolfiore','Broccoli','Finocchio','Finocchi','Carciofi','Carciofo','Asparagi','Porri','Porro','Zucca','Cetrioli','Cetriolo','Fagiolini','Verza']},
+  {name:'Verdure', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Carote','Carota','Zucchine','Zucchina','Melanzane','Melanzana','Spinaci','Bietole','Insalata','Lattuga','Rucola','Radicchio','Cavolo','Cavolfiore','Broccoli','Finocchio','Finocchi','Carciofi','Carciofo','Asparagi','Porri','Porro','Zucca','Cetrioli','Cetriolo','Fagiolini','Verza','Pak choi','Pak choy','Bok choy','Cavolo cinese']},
   {name:'Legumi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Ceci','Fagioli','Lenticchie','Piselli','Fave','Cannellini','Borlotti']},
   {name:'Frutta', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Limone','Limoni','Arancia','Arance','Mela','Mele','Pera','Pere','Banana','Banane','Fragole','Frutti di bosco','Mirtilli','Lamponi','Pesche','Albicocche','Ananas','Uvetta','Uva sultanina']},
-  {name:'Quinoa', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]}
+  {name:'Quinoa', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:[]},
+  // Fase 1-bis (cucina giapponese, valori prudenti):
+  // noodles/udon/ramen di grano = glutine; soba quasi sempre grano + grano saraceno = glutine;
+  // miso spesso fermentato con orzo o grano = soia + glutine; mirin industriale spesso con sciroppi/alcol da cereali = glutine
+  // (esiste certificato senza glutine); dashi = brodo di pesce (bonito), quello istantaneo contiene spesso anche lattosio e frumento.
+  {name:'Noodles', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Noodles di riso','Soba 100% grano saraceno certificata'], synonyms:['Noodles di grano','Noodles di frumento','Ramen noodles','Noodles per ramen','Noodle','Ramen','Udon','Somen','Spaghetti cinesi','Tagliolini cinesi']},
+  {name:'Noodles all\'uovo', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Noodles di riso'], synonyms:['Egg noodles','Noodles con uovo']},
+  {name:'Soba', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Soba 100% grano saraceno certificata','Noodles di riso'], synonyms:['Noodles di grano saraceno','Spaghetti di grano saraceno']},
+  {name:'Miso', diet:'vegetale', allergies:['Soia'], intolerances:['Glutine'], alternatives:['Miso di riso certificato senza glutine'], synonyms:['Pasta di miso','Miso bianco','Miso rosso','Shiro miso']},
+  {name:'Mirin', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Mirin certificato senza glutine','Aceto di riso con un po\' di zucchero'], synonyms:['Aji mirin','Vino di riso dolce']},
+  {name:'Dashi', diet:'pesce', allergies:['Pesce'], intolerances:[], alternatives:['Dashi vegetale (kombu e funghi shiitake)'], synonyms:['Brodo dashi','Katsuobushi','Bonito','Fiocchi di bonito']},
+  {name:'Dashi istantaneo', diet:'pesce', allergies:['Pesce'], intolerances:['Lattosio','Glutine'], alternatives:['Dashi vegetale (kombu e funghi shiitake)'], synonyms:['Hondashi','Dashi in polvere','Dashi granulare']},
+  {name:'Dashi vegetale', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Dashi di kombu','Kombu dashi']}
 ];
 SEED_INGREDIENTS.forEach(s=>{
   const extra = SEED_EXTRA_SYNONYMS[s.name];
@@ -2520,7 +2532,7 @@ const PHASE1_SYNONYMS = new Set([
   ...Object.values(SEED_EXTRA_SYNONYMS).flat(),
   ...SEED_INGREDIENTS_V2.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 2;
+const SEED_DICTIONARY_VERSION = 3; // 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento)
 const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
 
 let friends = [];
@@ -4118,38 +4130,59 @@ function getDishCheckText(d){
   let text = d.ingredientsText || '';
   const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
   if(r && Array.isArray(d.componentRecipeIds) && d.componentRecipeIds.length){
+    // Fase 1-bis: tengo la parte "base" del piatto (fino alla prima intestazione "— Componente —") e al posto della copia
+    // salvata dei componenti metto il loro testo attuale: niente voci doppie e i componenti eliminati vengono segnalati.
+    const lines = text.split('\n');
+    const firstHeader = lines.findIndex(l => /^—\s+.+\s+—$/.test(l.trim()));
+    if(firstHeader >= 0) text = lines.slice(0, firstHeader).join('\n');
     const compText = assembleRecipeWithComponentIds(r, '', null, d.componentRecipeIds);
     if(compText.trim()) text += '\n' + compText;
   }
   return text;
 }
 
-// Riepilogo allergeni di un evento, piatto per piatto. Si ricalcola ogni volta che serve (non è una fotografia):
-// tiene conto di amici, dizionario e componenti aggiornati.
-function buildAllergenSummary(selectedPeople, dishes){
+// Nome del piatto nel riepilogo: se nell'evento ci sono più piatti con lo stesso nome, aggiungo i componenti scelti
+function getDishSummaryLabel(dish, allDishes){
+  const name = dish.name || 'Piatto';
+  const sameName = (allDishes || []).filter(x => (x.name || 'Piatto') === name).length > 1;
+  if(!sameName) return name;
+  const compNames = (dish.componentRecipeIds || []).map(id => { const r = savedRecipes.find(x => x.id === id); return r ? r.name : 'componente mancante'; });
+  return compNames.length ? `${name} (${compNames.join(', ')})` : `${name} (senza componenti)`;
+}
+
+// Riepilogo allergeni di un evento, una voce per persona e piatto, con il livello: 'block' (rosso) o 'warn' (giallo).
+// Si ricalcola ogni volta che serve (non è una fotografia): tiene conto di amici, dizionario e componenti aggiornati.
+function buildAllergenSummaryDetailed(selectedPeople, dishes){
   const dishList = (dishes || []).filter(d => (d.ingredientsText || '').trim() || d.recipeId);
   if(dishList.length === 0){
     // nessuna ricetta ancora collegata: non possiamo verificare nulla di reale, meglio non mostrare falsi allarmi
     return [];
   }
-  const parsedByDish = dishList.map(d => ({ dish: d, parsed: parseRecipe(getDishCheckText(d)) }));
+  const parsedByDish = dishList.map(d => ({ dish: d, label: getDishSummaryLabel(d, dishList), parsed: parseRecipe(getDishCheckText(d)) }));
   const results = [];
+  const seenTexts = new Set();
   (selectedPeople || []).forEach(p=>{
-    const dishParts = [];
-    parsedByDish.forEach(({ dish, parsed })=>{
+    parsedByDish.forEach(({ label, parsed })=>{
       const evalResult = evaluateFriend(p, parsed);
       const parts = [];
-      if(evalResult.problems && evalResult.problems.length) parts.push(...evalResult.problems.map(pr => pr.text));
-      if(evalResult.warnings && evalResult.warnings.length) parts.push(...evalResult.warnings);
-      if(parts.length) dishParts.push(`${dish.name || 'Piatto'} — ${parts.join('; ')}`);
+      (evalResult.problems || []).forEach(pr => { if(!parts.includes(pr.text)) parts.push(pr.text); });
+      (evalResult.warnings || []).forEach(w => { if(!parts.includes(w)) parts.push(w); });
+      if(!parts.length) return;
+      const text = `${p.name}: ${label} — ${parts.join('; ')}`;
+      if(seenTexts.has(text)) return;
+      seenTexts.add(text);
+      results.push({ text, level: evalResult.status === 'block' ? 'block' : 'warn' });
     });
-    if(dishParts.length) results.push(`${p.name}: ${dishParts.join(' · ')}`);
   });
-  return results;
+  // prima i blocchi, poi gli avvisi
+  return results.sort((a, b) => (a.level === b.level ? 0 : (a.level === 'block' ? -1 : 1)));
+}
+function buildAllergenSummary(selectedPeople, dishes){
+  return buildAllergenSummaryDetailed(selectedPeople, dishes).map(x => x.text);
 }
 function getLiveEventAllergenSummary(ev){
   const people = (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean);
-  return buildAllergenSummary(people, ev.dishes);
+  return buildAllergenSummaryDetailed(people, ev.dishes);
 }
 
 let activeDraftEventId = null;
@@ -4880,8 +4913,8 @@ function renderDinnerSummariesList(){
     }
 
     // Fase 1: riepilogo allergeni sempre ricalcolato (amici, dizionario e componenti attuali), piatto per piatto
-    const liveAllergenSummary = Array.isArray(s.dishes) ? getLiveEventAllergenSummary(s) : (s.allergenSummary || []);
-    s.allergenSummary = liveAllergenSummary;
+    const liveAllergenSummary = Array.isArray(s.dishes) ? getLiveEventAllergenSummary(s) : (s.allergenSummary || []).map(t => ({ text: t, level: 'warn' }));
+    s.allergenSummary = liveAllergenSummary.map(x => x.text);
     const detailsHtml = `
       <label class="field-label" style="margin-top:0;">Titolo (modificabile)</label>
       <input type="text" class="summary-title-input" data-summary-id="${s.id}" value="${escapeHtml(title)}" style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin-bottom:10px;">
@@ -4895,7 +4928,10 @@ function renderDinnerSummariesList(){
           </div>
           ${(d.componentRecipeIds || []).map(compId=>{
             const compRecipe = savedRecipes.find(r => r.id === compId);
-            if(!compRecipe) return '';
+            if(!compRecipe) return `<div class="cart-row" style="padding-left:24px; background:none;">
+              <span class="field-hint" style="margin:0 6px 0 0;">↳</span>
+              <span class="cart-item-name" style="font-size:14px; color:var(--brick);">${escapeHtml(MISSING_COMPONENT_LINE)}</span>
+            </div>`;
             return `<div class="cart-row" style="padding-left:24px; background:none;">
               <span class="field-hint" style="margin:0 6px 0 0;">↳</span>
               <span class="cart-item-name" data-open-dish-recipe="${compId}" style="cursor:pointer; color:var(--teal); font-size:14px;">${escapeHtml(compRecipe.name)} ›</span>
@@ -4907,7 +4943,7 @@ function renderDinnerSummariesList(){
       ${sf.date !== false && (s.date || s.time) ? `<div class="status-line" style="margin-top:8px;">${s.date ? escapeHtml(formatSummaryDate(s.date)) : ''}${s.time ? ' alle ' + escapeHtml(s.time) : ''}</div>` : ''}
       <div class="status-line">${peopleText}</div>
       ${sf.names !== false && s.guestNames && s.guestNames.length ? `<div class="status-line">Invitati: ${s.guestNames.map(escapeHtml).join(', ')}</div>` : ''}
-      ${sf.allergens !== false && liveAllergenSummary.length ? `<ul>${liveAllergenSummary.map(a => `<li class="reason-warn">${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
+      ${sf.allergens !== false && liveAllergenSummary.length ? `<ul>${liveAllergenSummary.map(a => `<li class="${a.level === 'block' ? 'reason-block' : 'reason-warn'}">${escapeHtml(a.text)}</li>`).join('')}</ul>` : ''}
       ${sf.conflicts !== false ? getEventConflictWarningHtml(s) : ''}
       ${sf.cost !== false && getBestAvailableEventCost(s) ? `<div class="status-line" style="font-weight:700; font-size:15px; color:var(--teal); margin-top:2px;">Costo totale: ${getBestAvailableEventCost(s).toFixed(2).replace('.', ',')}€</div>` : ''}
       ${sf.cost !== false ? renderPaymentStatusBlock(s, sf) : ''}
@@ -5834,8 +5870,10 @@ function parseRecipe(text){
   const lines = text.split('\n').map(l=>l.trim()).filter(l=>l.length>0);
   const matchedIngredients = [];
   const lineMatches = [];
+  let missingComponents = 0;
   lines.forEach(line=>{
     if(/^—\s+.+\s+—$/.test(line)) return; // intestazione di un componente (es. "— Chashu —"), non un ingrediente
+    if(line === MISSING_COMPONENT_LINE){ missingComponents++; return; } // Fase 1-bis: componente eliminato
     const matches = matchLineIngredients(line);
     lineMatches.push({ line, matches, matchedTerms: matches.matchedTerms });
     matches.forEach(m=>{
@@ -5851,7 +5889,7 @@ function parseRecipe(text){
     if(m.diet !== 'vegetale') dietTypesPresent.add(m.diet);
   });
   const unrecognizedLines = lineMatches.filter(lm => lm.matches.length === 0).map(lm => lm.line);
-  return { lines, lineMatches, matchedIngredients, allergensPresent, intolerancesPresent, dietTypesPresent, unrecognizedLines };
+  return { lines, lineMatches, matchedIngredients, allergensPresent, intolerancesPresent, dietTypesPresent, unrecognizedLines, missingComponents };
 }
 
 function dietConflict(friendDiet, dietTypesPresent){
@@ -5987,7 +6025,17 @@ function evaluateFriend(friend, parsed){
 
   // Righe che il dizionario non conosce: per chi ha allergie, intolleranze o una dieta non si può dire "va bene"
   const hasRestrictions = (friend.allergies || []).length > 0 || (friend.intolerances || []).length > 0 || ['Vegano','Vegetariano','Pescetariano'].includes(diet);
-  const unknown = parsed.unrecognizedLines || [];
+  // righe uguali a meno della quantità (es. "8 fogli di nori" e "4 fogli di nori") contano una volta sola
+  const unknownKeys = new Set();
+  const unknown = (parsed.unrecognizedLines || []).filter(l => {
+    const k = normalizeMatchText(l).replace(/^[\d.,\/\s]+/, '');
+    if(unknownKeys.has(k)) return false;
+    unknownKeys.add(k);
+    return true;
+  });
+  if(parsed.missingComponents && problems.length === 0){
+    warnings.push(`Componente mancante: ${parsed.missingComponents === 1 ? 'un componente di questa ricetta è stato eliminato' : parsed.missingComponents + ' componenti di questa ricetta sono stati eliminati'}, verifica a mano`);
+  }
   if(hasRestrictions && unknown.length && problems.length === 0){
     const shown = unknown.slice(0, 5).join(', ');
     warnings.push(`Da verificare (non nel dizionario): ${shown}${unknown.length > 5 ? ` e altre ${unknown.length - 5}` : ''}`);
@@ -6527,7 +6575,11 @@ function renderSavedRecipesList(){
     btn.addEventListener('click', async ()=>{
       const rid = btn.getAttribute('data-del-recipe');
       const rec = savedRecipes.find(r => r.id === rid);
-      const ok = await askConfirm(`Eliminare la ricetta "${rec ? rec.name : ''}"? L'operazione non è reversibile.`);
+      // Fase 1-bis: avviso se la ricetta è usata come componente o in un evento (dopo resterà "componente mancante")
+      const usedIn = [...new Set(savedRecipes.filter(x => (x.components || []).some(c => c.recipeId === rid)).map(x => x.name))];
+      const usedInEvents = dinnerSummaries.filter(ev => (ev.dishes || []).some(d => d.recipeId === rid || (d.componentRecipeIds || []).includes(rid))).map(ev => ev.title || 'Cena').filter((t, i, arr) => arr.indexOf(t) === i);
+      const usageWarning = (usedIn.length ? `È un componente di: ${usedIn.join(', ')}. ` : '') + (usedInEvents.length ? `È usata negli eventi: ${usedInEvents.join(', ')}. ` : '') + ((usedIn.length || usedInEvents.length) ? 'Lì comparirà come "componente mancante" da verificare. ' : '');
+      const ok = await askConfirm(`${usageWarning}Eliminare la ricetta "${rec ? rec.name : ''}"? L'operazione non è reversibile.`);
       if(!ok) return;
       savedRecipes = savedRecipes.filter(r => r.id !== rid);
       await saveRecipesToStorage();
@@ -6545,7 +6597,7 @@ function renderVerificaComponentsList(r){
   block.style.display = 'block';
   $('verificaComponentsList').innerHTML = r.components.map(c=>{
     const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
-    const name = compRecipe ? compRecipe.name : '(ricetta non trovata)';
+    const name = compRecipe ? compRecipe.name : MISSING_COMPONENT_LINE;
     return `
       <label class="component-row">
         <input type="checkbox" class="component-view-check" data-component-id="${c.recipeId}" ${c.includedByDefault ? 'checked' : ''}>
@@ -6591,7 +6643,7 @@ async function addRecipeDirectlyToEvent(eventId, recipeId){
     recipeId: r.id,
     componentRecipeIds: defaultComponentIds
   });
-  ev.allergenSummary = getLiveEventAllergenSummary(ev);
+  ev.allergenSummary = getLiveEventAllergenSummary(ev).map(x => x.text);
   await saveDinnerSummaries();
   renderDinnerSummariesList();
   showToast(`"${r.name}" aggiunta all'evento`);
@@ -6716,7 +6768,7 @@ function renderRecipeComponentsList(){
   const list = $('recipeEditComponentsList');
   list.innerHTML = currentRecipeComponentsEdit.map(c=>{
     const r = savedRecipes.find(x => x.id === c.recipeId);
-    const name = r ? r.name : '(ricetta non trovata)';
+    const name = r ? r.name : MISSING_COMPONENT_LINE + ' — toglilo o ricollegalo';
     return `
       <div class="component-row">
         <span class="component-name">${escapeHtml(name)}</span>
@@ -7188,7 +7240,7 @@ function assembleRecipeWithComponentIds(r, masterText, targetPeopleCount, compon
     if(!idSet.has(c.recipeId)) return;
     if(visited.has(c.recipeId)) return;
     const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
-    if(!compRecipe) return;
+    if(!compRecipe){ parts.push(MISSING_COMPONENT_LINE); return; } // Fase 1-bis: segnalato, non saltato in silenzio
     visited.add(compRecipe.id);
     let compText = compRecipe.ingredientsText || '';
     if(targetPeopleCount != null && compRecipe.refType !== 'ingrediente' && compRecipe.baseServings){
@@ -7206,6 +7258,8 @@ function assembleRecipeWithComponentIds(r, masterText, targetPeopleCount, compon
 }
 
 // Fase 1: testo completo di una ricetta salvata (madre + componenti inclusi di default, anche annidati), per le verifiche
+// Riga segnaposto per un componente che punta a una ricetta eliminata: le verifiche la trasformano in "giallo"
+const MISSING_COMPONENT_LINE = '⚠️ Componente mancante (ricetta eliminata)';
 function getRecipeFullIngredientsText(r, componentIds){
   if(!r) return '';
   const ids = componentIds || (r.components || []).filter(c => c.includedByDefault).map(c => c.recipeId);
@@ -7225,7 +7279,7 @@ function renderRecipeViewComponentsList(r){
   block.style.display = 'block';
   $('recipeViewComponentsList').innerHTML = r.components.map(c=>{
     const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
-    const name = compRecipe ? compRecipe.name : '(ricetta non trovata)';
+    const name = compRecipe ? compRecipe.name : MISSING_COMPONENT_LINE;
     return `
       <label class="component-row" style="cursor:pointer;">
         <input type="checkbox" class="component-view-check" data-component-id="${c.recipeId}" ${c.includedByDefault ? 'checked' : ''}>
@@ -7668,6 +7722,18 @@ async function saveCart(){
   }
 }
 
+const KNOWN_INGREDIENT_UNITS = new Set(['g','gr','grammo','grammi','hg','etto','etti','kg','chilo','chili','mg','ml','cl','dl','l','lt','litro','litri',
+  'cucchiaio','cucchiai','cucchiaino','cucchiaini','tazza','tazze','tazzina','tazzine','bicchiere','bicchieri','pizzico','pizzichi',
+  'spicchio','spicchi','fetta','fette','pezzo','pezzi','pz','manciata','manciate','noce','noci','bustina','bustine','foglio','fogli',
+  'foglia','foglie','rametto','rametti','mazzetto','mazzetti','ciuffo','ciuffi','scatola','scatole','lattina','lattine','barattolo','barattoli',
+  'vasetto','vasetti','confezione','confezioni','panetto','panetti','cubetto','cubetti','goccio','gocce','filo','fili','bottiglia','bottiglie',
+  'cespo','cespi','gambo','gambi','costa','coste','testa','teste','vaschetta','vaschette','busta','buste','cup','tbsp','tsp','oz','lb']);
+function isKnownIngredientUnit(word, rest){
+  const w = normalizeMatchText(word);
+  if(!KNOWN_INGREDIENT_UNITS.has(w)) return false;
+  if(w === 'noce' || w === 'noci') return /^(di|d')\b/i.test(String(rest || '').trim()) || /^d'/i.test(String(rest || '').trim());
+  return true;
+}
 function parseIngredientLine(line){
   const trimmed = line.trim();
   let m = trimmed.match(/^(\d+)\s*\/\s*(\d+)\s+(.+)$/);
@@ -7676,12 +7742,19 @@ function parseIngredientLine(line){
   }
   m = trimmed.match(/^(\d+(?:[.,]\d+)?)\s*([a-zA-Zà-ùÀ-Ù]*)\s+(.+)$/);
   if(m){
-    return { amount: parseFloat(m[1].replace(',', '.')), unit: (m[2] || '').trim(), name: m[3].trim() };
+    const amount = parseFloat(m[1].replace(',', '.'));
+    const word = (m[2] || '').trim();
+    // Fase 1-bis: la parola dopo il numero è un'unità solo se è un'unità nota ("2 pak choi" → nome "pak choi", non unità "pak").
+    // "noce/noci" è un'unità solo se seguita da "di" ("1 noce di burro"), altrimenti è l'ingrediente ("2 noci tritate").
+    if(word && !isKnownIngredientUnit(word, m[3])){
+      return { amount, unit: '', name: (word + ' ' + m[3]).trim() };
+    }
+    return { amount, unit: word, name: m[3].trim() };
   }
   // Quantità implicita "1" quando la riga comincia direttamente con un'unità nota, senza numero
   // (es. "Cucchiaino di Sale" = 1 cucchiaino, non "0" o "niente").
   m = trimmed.match(/^(cucchiaino|cucchiaini|cucchiaio|cucchiai|tazza|tazze|bicchiere|bicchieri|pizzico|pizzichi|spicchio|spicchi|fetta|fette|pezzo|pezzi|manciata|manciate|noce|noci|bustina|bustine)\s+(.+)$/i);
-  if(m){
+  if(m && isKnownIngredientUnit(m[1], m[2])){
     return { amount: 1, unit: m[1].trim(), name: m[2].trim() };
   }
   return { amount: null, unit: '', name: trimmed };
@@ -8767,7 +8840,26 @@ function buildRecipeSharePackage(recipe){
   return {
     type: 'recipe',
     v: 1,
-    data: {
+    data: buildRecipeShareData(recipe, new Set())
+  };
+}
+// Fase 1-bis: i dati condivisi di una ricetta comprendono anche i componenti (ricette complete, anche annidate),
+// con la loro spunta "incluso di default". Un componente che non esiste più viaggia come { missing: true }.
+function buildRecipeShareData(recipe, visited){
+  visited.add(recipe.id);
+  const data = buildRecipeShareBaseData(recipe);
+  if(Array.isArray(recipe.components) && recipe.components.length){
+    data.components = recipe.components.map(c=>{
+      const comp = savedRecipes.find(x => x.id === c.recipeId);
+      if(!comp) return { includedByDefault: !!c.includedByDefault, missing: true };
+      if(visited.has(comp.id)) return null; // ciclo: lo interrompo
+      return { includedByDefault: !!c.includedByDefault, recipe: buildRecipeShareData(comp, new Set(visited)) };
+    }).filter(Boolean);
+  }
+  return data;
+}
+function buildRecipeShareBaseData(recipe){
+  return {
       name: recipe.name,
       emoji: recipe.emoji || '',
       tags: recipe.tags || [],
@@ -8784,7 +8876,6 @@ function buildRecipeSharePackage(recipe){
       restTime: recipe.restTime || '',
       brands: recipe.brands || [],
       extras: recipe.extras || []
-    }
   };
 }
 
@@ -8933,6 +9024,7 @@ function renderImportSharePreview(pkg){
         <ul>${ingLines.slice(0,8).map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ul>
         ${ingLines.length > 8 ? `<div class="field-hint">+ altri ${ingLines.length - 8} ingredienti</div>` : ''}
         ${d.stepsText ? '<div class="field-hint" style="margin-top:6px;">Include anche il procedimento.</div>' : ''}
+        ${(()=>{ const rows = describeSharedComponents(d, 0); return rows.length ? `<div class="status-line" style="margin-top:6px;">Componenti (✔ = inclusi di default):</div><ul>${rows.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''; })()}
       </div>
     `;
   }else if(pkg.type === 'multi'){
@@ -8945,7 +9037,7 @@ function renderImportSharePreview(pkg){
         return `
           <label class="people-row-label" style="padding:9px 2px;">
             <input type="checkbox" class="multi-import-cb" value="${idx}" checked>
-            <span class="people-row-name">${escapeHtml(typeLabel)}: ${escapeHtml(name)}</span>
+            <span class="people-row-name">${escapeHtml(typeLabel)}: ${escapeHtml(name)}${(it.data && Array.isArray(it.data.components) && it.data.components.length) ? ` (+${it.data.components.length} component${it.data.components.length === 1 ? 'e' : 'i'})` : ''}</span>
           </label>
         `;
       }).join('') || '<div class="field-hint">Nessun elemento trovato in questo codice.</div>'}
@@ -8968,6 +9060,84 @@ $('importShareBackBtn').addEventListener('click', ()=>{
   $('importSharePasteStep').style.display = 'block';
   $('importSharePreviewStep').style.display = 'none';
 });
+
+// ---- Fase 1-bis: importazione dei componenti condivisi ----
+function newRecipeFromShareData(d, nameOverride){
+  return {
+    id: uid(),
+    name: nameOverride || String(d.name),
+    emoji: d.emoji || '',
+    tags: Array.isArray(d.tags) ? [...d.tags] : [],
+    origin: d.origin || '',
+    ingredientsText: d.ingredientsText || '',
+    stepsText: d.stepsText || '',
+    baseServings: d.baseServings || '',
+    refType: d.refType || 'persone',
+    refIngredientName: d.refIngredientName || '',
+    refIngredientAmount: d.refIngredientAmount || '',
+    refIngredientUnit: d.refIngredientUnit || '',
+    prepTime: d.prepTime || '',
+    cookTime: d.cookTime || '',
+    restTime: d.restTime || '',
+    brands: Array.isArray(d.brands) ? [...d.brands] : [],
+    extras: Array.isArray(d.extras) ? [...d.extras] : []
+  };
+}
+function sameRecipeContent(r, d){
+  return normalizeMatchText(r.ingredientsText || '') === normalizeMatchText(d.ingredientsText || '');
+}
+// Dove finirà un componente condiviso: una ricetta già presente con lo stesso nome E gli stessi ingredienti viene riusata;
+// se il nome c'è ma gli ingredienti sono diversi, il componente entra come "Nome (condivisa)", senza toccare la ricetta dell'utente.
+function planSharedComponent(d){
+  const name = String(d.name || 'Componente');
+  const same = savedRecipes.find(r => normalizeMatchText(r.name) === normalizeMatchText(name));
+  if(!same) return { action: 'new', name };
+  if(sameRecipeContent(same, d)) return { action: 'reuse', name, recipe: same };
+  let candidate = `${name} (condivisa)`;
+  let n = 2;
+  while(true){
+    const other = savedRecipes.find(r => normalizeMatchText(r.name) === normalizeMatchText(candidate));
+    if(!other) return { action: 'new', name: candidate, renamedFrom: name };
+    if(sameRecipeContent(other, d)) return { action: 'reuse', name: candidate, recipe: other };
+    candidate = `${name} (condivisa ${n++})`;
+  }
+}
+// Crea (o riusa) i componenti di una ricetta condivisa e restituisce l'elenco { recipeId, includedByDefault }
+function importSharedComponents(d, depth){
+  if(!Array.isArray(d.components) || (depth || 0) > 6) return [];
+  const result = [];
+  d.components.forEach(c=>{
+    if(!c || !c.recipe || !c.recipe.name){
+      // componente che chi ha condiviso non aveva più: resta un riferimento mancante, che le verifiche segnalano in giallo
+      if(c && c.missing) result.push({ recipeId: 'mancante_' + uid(), includedByDefault: !!c.includedByDefault });
+      return;
+    }
+    const plan = planSharedComponent(c.recipe);
+    let target = plan.recipe;
+    if(plan.action === 'new'){
+      target = newRecipeFromShareData(c.recipe, plan.name);
+      savedRecipes.push(target);
+      const nested = importSharedComponents(c.recipe, (depth || 0) + 1);
+      if(nested.length) target.components = nested;
+    }
+    result.push({ recipeId: target.id, includedByDefault: !!c.includedByDefault });
+  });
+  return result;
+}
+function describeSharedComponents(d, depth){
+  if(!Array.isArray(d.components) || !d.components.length || (depth || 0) > 6) return [];
+  const rows = [];
+  d.components.forEach(c=>{
+    const indent = '— '.repeat(depth || 0);
+    if(!c || !c.recipe){ rows.push(`${indent}⚠️ componente mancante (non era più presente in chi ha condiviso)`); return; }
+    const plan = planSharedComponent(c.recipe);
+    const note = plan.action === 'reuse' ? ' — già presente, uguale: verrà riusata'
+      : (plan.renamedFrom ? ` — esiste già "${plan.renamedFrom}" con ingredienti diversi: entra come "${plan.name}"` : '');
+    rows.push(`${indent}${c.includedByDefault ? '✔' : '○'} ${c.recipe.name}${note}`);
+    rows.push(...describeSharedComponents(c.recipe, (depth || 0) + 1));
+  });
+  return rows;
+}
 
 async function importOneSharePackage(pkg){
   if(pkg.type === 'profile'){
@@ -9041,8 +9211,12 @@ async function importOneSharePackage(pkg){
       existing.restTime = d.restTime || existing.restTime;
       existing.brands = Array.isArray(d.brands) ? [...d.brands] : existing.brands;
       existing.extras = Array.isArray(d.extras) ? [...d.extras] : existing.extras;
+      // Fase 1-bis: se il codice porta i componenti, sostituiscono quelli della ricetta aggiornata
+      if(Array.isArray(d.components)) existing.components = importSharedComponents(d, 0);
     }else{
+      const importedComponents = Array.isArray(d.components) ? importSharedComponents(d, 0) : [];
       savedRecipes.push({
+        components: importedComponents,
         id: uid(),
         name: d.name,
         emoji: d.emoji || '',
@@ -9180,10 +9354,15 @@ function mergeImportedIngredients(importedIngredients){
 function mergeImportedRecipes(importedRecipes){
   if(!Array.isArray(importedRecipes)) return 0;
   let count = 0;
+  // Fase 1-bis: id della ricetta nel file → id locale (esistente per nome o nuovo), per ricollegare i componenti
+  const idMap = new Map();
+  const withComponents = [];
   importedRecipes.forEach(imp=>{
     if(!imp || !imp.name) return;
-    const existing = savedRecipes.find(r => r.name.toLowerCase() === imp.name.toLowerCase());
+    const existing = savedRecipes.find(r => r.name.toLowerCase() === String(imp.name).toLowerCase());
+    if(Array.isArray(imp.components)) withComponents.push({ imp, localName: String(imp.name) });
     if(existing){
+      if(imp.id != null) idMap.set(String(imp.id), existing.id);
       existing.ingredientsText = imp.ingredientsText || existing.ingredientsText;
       existing.stepsText = imp.stepsText || existing.stepsText || '';
       if(imp.emoji !== undefined) existing.emoji = imp.emoji;
@@ -9200,8 +9379,10 @@ function mergeImportedRecipes(importedRecipes){
       if(Array.isArray(imp.brands)) existing.brands = [...imp.brands];
       if(Array.isArray(imp.extras)) existing.extras = [...imp.extras];
     }else{
+      const newId = uid();
+      if(imp.id != null) idMap.set(String(imp.id), newId);
       savedRecipes.push({
-        id: uid(),
+        id: newId,
         name: imp.name,
         emoji: imp.emoji || '',
         ingredientsText: imp.ingredientsText || '',
@@ -9221,6 +9402,16 @@ function mergeImportedRecipes(importedRecipes){
       });
     }
     count++;
+  });
+  // Ricollego i componenti agli id locali. Un componente che non è nel file né qui resta come riferimento mancante
+  // (le verifiche lo segnalano in giallo "componente mancante") invece di sparire in silenzio.
+  withComponents.forEach(({ imp, localName })=>{
+    const local = savedRecipes.find(r => r.name.toLowerCase() === localName.toLowerCase());
+    if(!local) return;
+    local.components = imp.components.filter(c => c && c.recipeId != null).map(c => ({
+      recipeId: idMap.get(String(c.recipeId)) || String(c.recipeId),
+      includedByDefault: !!c.includedByDefault
+    })).filter(c => c.recipeId !== local.id);
   });
   return count;
 }
