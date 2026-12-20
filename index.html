@@ -834,6 +834,55 @@
   .cart-row .cart-edit-btn{ background:none; color: var(--ink-soft); border:none; border-radius:8px; width:28px; height:28px; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:0; }
   .cart-row .cart-edit-btn svg{ width:15px; height:15px; fill:none; }
   .cart-row{ cursor:pointer; }
+  /* Fase 3b: componenti a gruppi, foglio "Componi", riepilogo delle scelte, conto per piatto */
+  .compose-recap{ display:flex; align-items:center; gap:8px; width:100%; text-align:left; background: var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 13px; margin:4px 0 8px; font-family:'Public Sans',sans-serif; color: var(--ink); cursor:pointer; min-height:44px; }
+  .compose-recap:active{ background: var(--teal-soft); }
+  .compose-recap.static{ cursor:default; }
+  .compose-recap .recap-main{ flex:1; min-width:0; }
+  .compose-recap .recap-line{ display:block; font-size:14px; font-weight:600; line-height:1.35; }
+  .compose-recap .recap-var{ display:block; font-size:12.5px; color: var(--teal); margin-top:2px; line-height:1.35; }
+  .compose-recap .recap-var.block{ color: var(--brick); }
+  .compose-recap .recap-chev{ color: var(--teal); font-size:20px; flex-shrink:0; }
+  .compose-status{ border-radius:14px; padding:12px 14px; margin:6px 0 10px; font-size:13.5px; line-height:1.45; background: var(--teal-soft); color: var(--teal); }
+  .compose-status.block{ background: var(--brick-soft); color: var(--brick); }
+  .compose-status.warn{ background: var(--mustard-soft); color: var(--mustard); }
+  .compose-status.none{ background: var(--paper); color: var(--ink-soft); border:1px solid var(--line); }
+  .compose-status b{ display:block; font-size:15px; margin-bottom:2px; }
+  .compose-status .vars{ color: var(--ink); margin-top:6px; font-size:13px; }
+  .compose-grp-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:16px 2px 6px; }
+  .compose-grp-name{ font-family:'Fraunces',serif; font-weight:600; font-size:16px; color: var(--ink); }
+  .compose-grp-mode{ font-size:12px; color: var(--ink-soft); }
+  .compose-opt{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background: var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px; font-family:'Public Sans',sans-serif; color: var(--ink); cursor:pointer; min-height:52px; }
+  .compose-opt[aria-checked="true"]{ border-color: var(--teal); background: var(--teal-soft); }
+  .compose-opt .box{ width:24px; height:24px; border-radius:6px; border:2px solid var(--line); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; font-weight:700; }
+  .compose-opt .box.round{ border-radius:50%; }
+  .compose-opt[aria-checked="true"] .box{ background: var(--teal); border-color: var(--teal); }
+  .compose-opt .opt-main{ flex:1; min-width:0; }
+  .compose-opt .opt-name{ display:block; font-size:15px; font-weight:600; }
+  .compose-opt .opt-why{ display:block; font-size:12.5px; margin-top:1px; line-height:1.35; }
+  .opt-why.ok{ color: var(--teal); } .opt-why.warn{ color: var(--mustard); } .opt-why.block{ color: var(--brick); } .opt-why.none{ color: var(--ink-soft); }
+  .compose-light{ width:26px; height:26px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+  .compose-light.ok{ background: var(--teal-soft); color: var(--teal); }
+  .compose-light.warn{ background: var(--mustard-soft); color: var(--mustard); }
+  .compose-light.block{ background: var(--brick-soft); color: var(--brick); }
+  .compose-light.none{ display:none; }
+  .compose-foot{ position:sticky; bottom:-28px; background: var(--bg); padding:10px 0 28px; margin:12px 0 -28px; border-top:1px solid var(--line); z-index:2; }
+  .compose-foot .compose-recap{ margin-top:0; }
+  .component-row .del-btn, .component-group-row .del-btn{ background: var(--brick-soft); color: var(--brick); border:none; border-radius:8px; width:28px; height:28px; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:0; position:relative; }
+  .component-row.edit{ flex-wrap:wrap; row-gap:6px; column-gap:12px; }
+  .component-row.edit .component-name{ flex:1 1 100%; font-weight:600; }
+  .component-row.edit select{ flex:1 1 120px; min-width:0; margin-bottom:0; padding:6px 8px; font-size:13px; }
+  .component-group-row{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .component-group-row input{ flex:1 1 auto; min-width:0; margin-bottom:0; }
+  .component-group-row select{ flex:0 0 auto; width:auto; margin-bottom:0; padding:6px 8px; font-size:13px; }
+  .bill-part-row{ display:flex; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px solid var(--line); }
+  .bill-part-row .grow{ flex:1; min-width:0; font-size:14px; }
+  .bill-part-row .sub{ display:block; font-size:12.5px; color: var(--ink-soft); margin-top:1px; }
+  .bill-part-row .amt{ font-weight:600; font-size:14px; white-space:nowrap; }
+  .bill-part-row input{ width:72px; margin-bottom:0; padding:6px 8px; font-size:13px; text-align:right; }
+  .bill-join-btn{ display:inline-flex; align-items:center; min-height:36px; margin-top:6px; padding:4px 12px; border-radius:99px; border:1px solid var(--teal); background: var(--paper); color: var(--teal); font-size:13px; font-weight:600; cursor:pointer; font-family:'Public Sans',sans-serif; position:relative; }
+  .bill-join-btn::after{ content:''; position:absolute; left:0; right:0; top:50%; height:44px; transform:translateY(-50%); }
+  .bill-join-btn.on{ background: var(--teal-soft); }
 </style>
 </head>
 <body>
@@ -930,7 +979,7 @@
 
       <div id="verificaComponentsBlock" style="display:none; margin-top:12px;">
         <label class="field-label" style="margin-top:0;">Componenti (altre ricette)</label>
-        <div class="field-hint" style="margin-top:-4px;">Spunta quelli da includere in questa cena — i loro ingredienti entrano nella lista qui sotto, già alla dose giusta.</div>
+        <div class="field-hint" style="margin-top:-4px;">Tocca il riepilogo per scegliere cosa preparare: gli ingredienti entrano nella lista qui sotto, già alla dose giusta.</div>
         <div id="verificaComponentsList"></div>
       </div>
 
@@ -1824,6 +1873,13 @@
     <div id="recipeEditComponentsSection">
       <input type="text" id="recipeEditComponentSearchInput" class="search-input" placeholder="Cerca una ricetta da collegare...">
       <div id="recipeEditComponentSuggestions"></div>
+      <div id="recipeEditComponentGroupsBlock" style="display:none; margin:8px 0 10px;">
+        <span class="field-label" style="margin-top:0; display:block;">Gruppi</span>
+        <div class="field-hint" style="margin-top:-4px;">Es. Brodo (uno a scelta), Guarnizioni (più a scelta). I componenti senza gruppo restano «parte della ricetta»: se non vanno bene per qualcuno, il piatto è rosso.</div>
+        <div id="recipeEditUngroupedHint" class="field-hint" style="display:none; color:var(--teal);">Vuoi rendere i componenti sceglibili? Crea dei gruppi (es. Brodo, Proteina, Guarnizioni).</div>
+        <div id="recipeEditComponentGroupsList"></div>
+        <button type="button" class="btn ghost" id="recipeEditAddGroupBtn" style="width:100%; font-size:13.5px;">+ Aggiungi gruppo</button>
+      </div>
       <div id="recipeEditComponentsList"></div>
     </div>
 
@@ -1916,7 +1972,7 @@
 
     <div id="recipeViewComponentsBlock" style="display:none; margin-bottom:16px;">
       <label class="field-label" style="margin-top:0;">Componenti (altre ricette)</label>
-      <div class="field-hint" style="margin-top:-4px;">Spunta quelli da includere questa volta — restano una tua ricetta a sé, apribile anche da sola.</div>
+      <div class="field-hint" style="margin-top:-4px;">Tocca il riepilogo per scegliere cosa preparare questa volta: ogni componente resta una tua ricetta a sé.</div>
       <div id="recipeViewComponentsList"></div>
     </div>
 
@@ -1994,6 +2050,15 @@
     <label class="field-label" for="billSplitPayerSelect" style="margin-top:10px;">Chi ha pagato la spesa (il totale qui sopra)</label>
     <select id="billSplitPayerSelect" class="search-input" style="margin-bottom:0;"></select>
     <div class="field-hint" style="margin-top:6px;">Le spese anticipate per un piatto dell'evento entrano nel conto e si scalano a chi le ha fatte; le cose extra portate da un ospite restano fuori.</div>
+    <label class="friend-check-row" style="border-bottom:none; padding:10px 0 0; min-height:44px;">
+      <input type="checkbox" id="billSplitExcludeToggle" checked>
+      <span style="flex:1;">Chi non può mangiare un piatto non ne paga la quota</span>
+    </label>
+    <div class="field-hint" style="margin-top:2px;">Vale per allergie, intolleranze e dieta; i "non mi piace" non contano. Ogni piatto si divide tra chi lo mangia, il resto tra tutti.</div>
+    <div id="billSplitPartsBlock" style="display:none;">
+      <label class="field-label" style="margin-top:10px;">Come si divide</label>
+      <div id="billSplitPartsList"></div>
+    </div>
     <label class="field-label" style="margin-top:10px;">Quote e contributi (spunta chi ha già saldato)</label>
     <div id="billSplitParticipantsList"></div>
     <label class="field-label" style="margin-top:14px;">Chi dà quanto a chi</label>
@@ -2221,6 +2286,12 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="sheet-overlay" id="composeSheetOverlay">
+  <div class="sheet" id="composeSheet" role="dialog" aria-labelledby="composeSheetTitle">
+    <div class="sheet-handle"></div>
+    <div id="composeSheetIn"></div>
+  </div>
+</div>
 <div class="toast undo-toast" id="undoToast" role="status"><span id="undoToastText"></span><button type="button" id="undoToastBtn">Annulla</button></div>
 
 <script>
@@ -4348,8 +4419,27 @@ function buildAllergenSummaryDetailed(selectedPeople, dishes){
   const parsedByDish = dishList.map(d => ({ dish: d, label: getDishSummaryLabel(d, dishList), parsed: parseRecipe(getDishCheckText(d)) }));
   const results = [];
   const seenTexts = new Set();
+  // Fase 3b: per i piatti a componenti la valutazione segue i gruppi: un componente "più a scelta" che blocca qualcuno
+  // diventa "senza X" (giallo: gli si serve a parte), il rosso resta per la base e per le scelte "uno a scelta"
+  const composeByDish = new Map();
+  dishList.forEach(d=>{
+    const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+    if(r && r.components && r.components.length) composeByDish.set(d, composeEvaluate(r, d.componentRecipeIds || [], selectedPeople || [], getDishBaseText(d)));
+  });
+  const pushLine = (text, level) => { if(seenTexts.has(text)) return; seenTexts.add(text); results.push({ text, level }); };
   (selectedPeople || []).forEach(p=>{
-    parsedByDish.forEach(({ label, parsed })=>{
+    parsedByDish.forEach(({ dish, label, parsed })=>{
+      const ce = composeByDish.get(dish);
+      if(ce){
+        const o = ce.perPerson[p.id];
+        if(!o) return;
+        const parts = [];
+        o.blocked.forEach(b => parts.push(b.isBase ? b.text : `${b.text} (nel componente ${b.source})`));
+        if(parts.length){ pushLine(`${p.name}: ${label} — ${parts.join('; ')}`, 'block'); return; } // come prima: chi non può mangiarlo non riceve anche gli avvisi
+        const vparts = o.variants.map(v => v.kind === 'block' ? variantServeText(v) : `senza ${v.name} (${v.why})`).concat(o.warnings);
+        if(vparts.length) pushLine(`${p.name}: ${label} — ${vparts.join('; ')}`, 'warn');
+        return;
+      }
       const evalResult = evaluateFriend(p, parsed);
       const parts = [];
       (evalResult.problems || []).forEach(pr => { if(!parts.includes(pr.text)) parts.push(pr.text); });
@@ -4848,6 +4938,146 @@ function splitCentsLargestRemainder(totalCents, n){
   const rest = totalCents - base * n;
   return Array.from({ length: n }, (_, i) => base + (i < rest ? 1 : 0));
 }
+// ---- Fase 3b: conto per piatto. Chi non può mangiare un piatto (allergia, intolleranza, dieta: solo il rosso) non ne paga
+// la quota, a meno che scelga "Partecipa comunque". Ogni piatto si divide tra chi lo mangia, le spese comuni tra tutti.
+// Le varianti valgono anche qui: chi mangia il ramen senza Chashu non paga il Chashu.
+// Costo di un piatto: dai prezzi del carrello dell'evento. Ogni voce sa da quale piatto viene (srcs) e quanto ne ha
+// chiesto ciascun piatto (contributions): una voce condivisa tra più piatti si divide in proporzione alle quantità
+// (in parti uguali se le quantità mancano). Dentro un piatto la parte di ogni componente viene da partContrib.
+// Le voci senza piatto (aggiunte a mano, o registrate prima della Fase 3b) vanno nelle spese comuni.
+function getDishSectionToComponentMap(r){
+  const map = {};
+  (r && r.components || []).forEach(c=>{
+    const visit = (rec, depth, seen) => {
+      if(!rec || depth > 6 || seen.has(rec.id)) return;
+      seen.add(rec.id);
+      if(!(rec.name in map)) map[rec.name] = c.recipeId;
+      (rec.components || []).filter(n => n.includedByDefault).forEach(n => visit(savedRecipes.find(x => x.id === n.recipeId), depth + 1, seen));
+    };
+    visit(savedRecipes.find(x => x.id === c.recipeId), 0, new Set([r.id]));
+  });
+  return map;
+}
+// { [dishId]: { [sezione]: euro } } dove la sezione è '' per la base o il nome del componente; più le spese senza piatto
+function getEventCartCostBreakdown(ev){
+  const dishIds = new Set((ev.dishes || []).map(d => d.id));
+  const byDish = {};
+  let unattributed = 0;
+  const cart = ev.cartId ? carts.find(c => c.id === ev.cartId) : null;
+  const entries = [...(Array.isArray(ev.priceLog) ? ev.priceLog : []), ...(cart ? (cart.items || []) : [])];
+  const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  entries.forEach(it=>{
+    const price = parseFloat(it && it.price) || 0;
+    if(price <= 0) return;
+    const srcs = (Array.isArray(it.srcs) ? it.srcs : []).filter(s => dishIds.has(s));
+    if(!srcs.length){ unattributed += price; return; }
+    const contrib = isObj(it.contributions) ? it.contributions : {};
+    const weights = srcs.map(s => Math.max(0, parseFloat(contrib[s]) || 0));
+    const totW = weights.reduce((a, b) => a + b, 0);
+    srcs.forEach((s, i)=>{
+      const share = totW > 0 ? price * weights[i] / totW : price / srcs.length;
+      if(share <= 0) return;
+      const bucket = byDish[s] || (byDish[s] = {});
+      const parts = isObj(it.partContrib) && isObj(it.partContrib[s]) ? it.partContrib[s] : null;
+      const keys = parts ? Object.keys(parts) : [];
+      if(!keys.length){ bucket[''] = (bucket[''] || 0) + share; return; }
+      const pw = keys.map(k => Math.max(0, parseFloat(parts[k]) || 0));
+      const tp = pw.reduce((a, b) => a + b, 0);
+      keys.forEach((k, j) => { bucket[k] = (bucket[k] || 0) + (tp > 0 ? share * pw[j] / tp : share / keys.length); });
+    });
+  });
+  return { byDish, unattributed };
+}
+// Le "parti" del conto che qualcuno non può mangiare: il piatto intero, oppure un componente "più a scelta" (variante)
+function getBillExclusionParts(ev, participants){
+  const parts = [];
+  const breakdown = getEventCartCostBreakdown(ev);
+  (ev.dishes || []).forEach(d=>{
+    const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+    const label = getDishSummaryLabel(d, ev.dishes);
+    const sections = breakdown.byDish[d.id] || {};
+    if(r && r.components && r.components.length){
+      const ce = composeEvaluate(r, d.componentRecipeIds || [], participants, getDishBaseText(d));
+      const secMap = getDishSectionToComponentMap(r);
+      const costOfComp = {};
+      let mainCost = 0;
+      Object.entries(sections).forEach(([sec, eur]) => {
+        const cid = sec ? secMap[sec] : null;
+        if(cid && (d.componentRecipeIds || []).includes(cid)) costOfComp[cid] = (costOfComp[cid] || 0) + eur; else mainCost += eur;
+      });
+      const mainBlocked = participants.filter(p => ce.perPerson[p.id].blocked.length).map(p => p.id);
+      const compBlocked = {};
+      participants.forEach(p => ce.perPerson[p.id].variants.filter(v => v.kind === 'block').forEach(v => { (compBlocked[v.compId] = compBlocked[v.compId] || []).push(p.id); }));
+      const compIds = Object.keys(compBlocked);
+      // il costo dei componenti che nessuno salta resta nel piatto
+      Object.keys(costOfComp).forEach(cid => { if(!compBlocked[cid]) mainCost += costOfComp[cid]; });
+      parts.push({ key: d.id, dishId: d.id, label, blocked: mainBlocked, cartCost: mainCost });
+      compIds.forEach(cid=>{
+        const cr = savedRecipes.find(x => x.id === cid);
+        parts.push({ key: d.id + ':' + cid, dishId: d.id, compId: cid, label: `${label} · ${cr ? cr.name : 'componente'}`,
+          blocked: [...new Set([...mainBlocked, ...compBlocked[cid]])], cartCost: costOfComp[cid] || 0 });
+      });
+    }else{
+      const parsed = parseRecipe(getDishCheckText(d));
+      const blocked = participants.filter(p => evaluateFriend(p, parsed).status === 'block').map(p => p.id);
+      parts.push({ key: d.id, dishId: d.id, label, blocked, cartCost: Object.values(sections).reduce((a, b) => a + b, 0) });
+    }
+  });
+  return parts;
+}
+// Quote esatte al centesimo: ogni persona ha la sua quota "vera" (in frazioni di centesimo); arrotondo per difetto e
+// distribuisco i centesimi che mancano a chi ha i resti più grandi (a parità, nell'ordine degli invitati)
+function largestRemainderShares(exact, totalCents, ids){
+  const floors = ids.map(id => Math.floor(exact[id] + 1e-7));
+  let left = totalCents - floors.reduce((a, b) => a + b, 0);
+  const order = ids.map((id, i) => ({ i, rem: exact[id] - floors[i] })).sort((a, b) => (b.rem - a.rem) || (a.i - b.i));
+  for(let k = 0; left > 0 && order.length; k = (k + 1) % order.length){ floors[order[k].i]++; left--; }
+  for(let k = order.length - 1; left < 0 && order.length; k = (k - 1 + order.length) % order.length){ if(floors[order[k].i] > 0){ floors[order[k].i]--; left++; } }
+  const out = {};
+  ids.forEach((id, i) => { out[id] = floors[i]; });
+  return out;
+}
+function computeBillExclusions(ev, participants, grandCents, advancesByDish){
+  const bs = ev.billSplit || {};
+  const ids = participants.map(p => p.id);
+  const join = new Set(Array.isArray(bs.joinAnyway) ? bs.joinAnyway.filter(x => typeof x === 'string') : []);
+  const manual = (bs.partCosts && typeof bs.partCosts === 'object') ? bs.partCosts : {};
+  const isCart = bs.mode === 'cart';
+  const parts = getBillExclusionParts(ev, participants).filter(p => p.blocked.length).map(p=>{
+    const cartCents = isCart ? Math.round((p.cartCost || 0) * 100) : 0;
+    const manualVal = parseFloat(manual[p.key]);
+    const hasManual = !isNaN(manualVal) && manualVal >= 0 && String(manual[p.key]) !== '';
+    let costCents = cartCents, source = cartCents > 0 ? 'cart' : 'none';
+    if(cartCents <= 0 && hasManual){ costCents = Math.round(manualVal * 100); source = 'manual'; }
+    if(!p.compId && advancesByDish[p.dishId]){ costCents += advancesByDish[p.dishId]; if(source === 'none') source = 'advance'; }
+    let eaters = ids.filter(id => !p.blocked.includes(id) || join.has(id));
+    if(!eaters.length) eaters = ids.slice(); // nessuno può mangiarlo: lo pagano tutti, per non perdere la spesa
+    return { ...p, costCents, source, eaters, skipped: ids.filter(id => !eaters.includes(id)) };
+  });
+  let partsCents = parts.reduce((a, p) => a + p.costCents, 0);
+  let scaled = false;
+  if(partsCents > grandCents && partsCents > 0){
+    // i costi per piatto superano il totale: li riduco in proporzione, così il totale resta quello scelto
+    const f = grandCents / partsCents;
+    parts.forEach(p => { p.costCents = Math.floor(p.costCents * f); });
+    partsCents = parts.reduce((a, p) => a + p.costCents, 0);
+    scaled = true;
+  }
+  const commonCents = grandCents - partsCents;
+  const exact = {};
+  ids.forEach(id => { exact[id] = ids.length ? commonCents / ids.length : 0; });
+  parts.forEach(p => p.eaters.forEach(id => { exact[id] += p.costCents / p.eaters.length; }));
+  const shares = largestRemainderShares(exact, grandCents, ids);
+  const skippedBy = {}, couldSkip = {};
+  ids.forEach(id => { skippedBy[id] = []; });
+  parts.forEach(p=>{
+    if(p.costCents <= 0) return;
+    p.blocked.forEach(id => { if(ids.includes(id)) couldSkip[id] = true; });
+    p.skipped.forEach(id => skippedBy[id].push(p.label));
+  });
+  return { parts, commonCents, shares, skippedBy, couldSkip, join, scaled };
+}
+
 function computeBillSplit(ev){
   const bs = ev.billSplit || {};
   const participants = getBillParticipants(ev);
@@ -4867,7 +5097,16 @@ function computeBillSplit(ev){
   const advancesCents = Object.values(advancesBy).reduce((a, b) => a + b, 0);
   const grandCents = baseCents + advancesCents;
   const sharesArr = splitCentsLargestRemainder(grandCents, participants.length);
-  const shares = {}; ids.forEach((id, i) => { shares[id] = sharesArr[i]; });
+  let shares = {}; ids.forEach((id, i) => { shares[id] = sharesArr[i]; });
+  // Fase 3b: chi non può mangiare un piatto non ne paga la quota (interruttore acceso di default)
+  const excludeOn = bs.excludeBlocked !== false;
+  let exclusions = null;
+  if(excludeOn && participants.length){
+    const advancesByDish = {};
+    ids.forEach(id => { if(advancesBy[id]) advancesByDish[contributionDish[id]] = (advancesByDish[contributionDish[id]] || 0) + advancesBy[id]; });
+    exclusions = computeBillExclusions(ev, participants, grandCents, advancesByDish);
+    if(exclusions.parts.some(p => p.costCents > 0 && p.skipped.length)) shares = exclusions.shares;
+  }
   const payerId = getBillPayerId(ev, participants);
   const balances = {}; // > 0: deve dare; < 0: deve ricevere
   ids.forEach(id => { balances[id] = shares[id] - (advancesBy[id] || 0) - (id === payerId ? baseCents : 0); });
@@ -4889,7 +5128,7 @@ function computeBillSplit(ev){
       if(c.cents === 0) ci++;
     }
   });
-  return { participants, baseCents, advancesCents, grandCents, grandTotal: grandCents / 100, shares, advancesBy, extrasBy, balances, payerId, transfers, EXTERNAL };
+  return { participants, baseCents, advancesCents, grandCents, grandTotal: grandCents / 100, shares, advancesBy, extrasBy, balances, payerId, transfers, EXTERNAL, excludeOn, exclusions };
 }
 
 function renderBillSplitSummary(){
@@ -4927,6 +5166,15 @@ function renderBillSplitSummary(){
     let note = '';
     if(split.advancesBy[p.id]) note = `<span class="field-hint" style="color:var(--teal); margin:2px 0 0; padding-left:30px; display:block;">Anticipo di ${formatEuro(split.advancesBy[p.id])} scalato dalla sua quota (${formatEuro(split.shares[p.id])})</span>`;
     else if(split.extrasBy[p.id]) note = `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Extra portato (${formatEuro(split.extrasBy[p.id])}): non entra nel conto</span>`;
+    // Fase 3b: cosa non paga e "Partecipa comunque"
+    const ex = split.exclusions;
+    if(split.excludeOn && ex){
+      const sk = ex.skippedBy[p.id] || [];
+      const joined = ex.join.has(p.id);
+      if(sk.length) note += `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Non paga: ${escapeHtml(sk.join(', '))} (quota ${formatEuro(split.shares[p.id])})</span>`;
+      else if(joined) note += `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Partecipa a tutto, anche a quello che non mangia</span>`;
+      if(ex.couldSkip[p.id] || joined) note += `<div style="padding-left:30px;"><button type="button" class="bill-join-btn${joined ? ' on' : ''}" data-join-anyway="${escapeHtml(p.id)}" aria-pressed="${joined ? 'true' : 'false'}">${joined ? '✓ Partecipa comunque' : 'Partecipa comunque'}</button></div>`;
+    }
     return `
       <div style="padding:9px 2px; border-bottom:1px solid var(--line);">
         <label class="friend-check-row" style="padding:0; border-bottom:none; min-height:44px;">
@@ -4952,10 +5200,22 @@ function renderBillSplitSummary(){
     sel.value = [...sel.options].some(o => o.value === v) ? v : '';
   });
 
+  renderBillSplitParts(ev, split);
+
   $('billSplitTransfers').innerHTML = split.transfers.length
     ? split.transfers.map(t => `<div class="bill-transfer-row" style="padding:7px 2px; border-bottom:1px solid var(--line); font-size:14px;"><strong>${escapeHtml(nameOf(t.from))}</strong> dà <strong>${formatEuro(t.cents)}</strong> a ${escapeHtml(nameOf(t.to))}</div>`).join('')
     : (people.length && split.grandCents ? '<div class="field-hint">Nessun passaggio di soldi: siete già in pari.</div>' : '');
 
+  participantsList.querySelectorAll('[data-join-anyway]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const pid = btn.getAttribute('data-join-anyway');
+      const list = Array.isArray(ev.billSplit.joinAnyway) ? ev.billSplit.joinAnyway.filter(x => typeof x === 'string') : [];
+      ev.billSplit.joinAnyway = list.includes(pid) ? list.filter(x => x !== pid) : [...list, pid];
+      await saveDinnerSummaries();
+      renderBillSplitSummary();
+      renderDinnerSummariesList();
+    });
+  });
   participantsList.querySelectorAll('.bill-split-paid-cb').forEach(cb=>{
     cb.addEventListener('change', async ()=>{
       if(!Array.isArray(ev.billSplit.paidIds)) ev.billSplit.paidIds = [];
@@ -4990,6 +5250,56 @@ function renderBillSplitSummary(){
     });
   });
 }
+// Fase 3b: "Come si divide": i piatti (o i componenti) che qualcuno non mangia, con il loro costo, e le spese comuni
+function renderBillSplitParts(ev, split){
+  const block = $('billSplitPartsBlock');
+  $('billSplitExcludeToggle').checked = split.excludeOn;
+  const ex = split.exclusions;
+  if(!split.excludeOn || !ex || !split.participants.length){ block.style.display = 'none'; $('billSplitPartsList').innerHTML = ''; return; }
+  const n = split.participants.length;
+  const nameOf = (id) => (findPersonById(id) || {}).name || '?';
+  const isCart = (ev.billSplit || {}).mode === 'cart';
+  const manual = (ev.billSplit && ev.billSplit.partCosts) || {};
+  if(!ex.parts.length){
+    block.style.display = 'block';
+    $('billSplitPartsList').innerHTML = '<div class="field-hint">Tutti possono mangiare tutti i piatti: si divide in parti uguali.</div>';
+    return;
+  }
+  block.style.display = 'block';
+  let h = ex.parts.map(p=>{
+    const who = p.skipped.length ? `tra ${p.eaters.length} — non lo mangiano: ${p.skipped.map(nameOf).join(', ')}` : `tra tutti e ${n} (partecipano comunque)`;
+    const editable = p.source !== 'cart';
+    const manualVal = manual[p.key] != null && manual[p.key] !== '' ? String(manual[p.key]).replace('.', ',') : '';
+    const srcHint = p.source === 'cart' ? 'dai prezzi del carrello' : (p.source === 'manual' ? 'costo scritto a mano' : (p.source === 'advance' ? 'spesa anticipata' : (isCart ? 'nessun prezzo nel carrello: scrivi il costo' : 'scrivi il costo per escluderlo')));
+    return `<div class="bill-part-row"><span class="grow">${escapeHtml(p.label)}<span class="sub">${escapeHtml(who)} · ${escapeHtml(srcHint)}</span></span>
+      ${editable ? `<input type="text" inputmode="decimal" class="search-input" data-part-cost="${escapeHtml(p.key)}" value="${escapeHtml(manualVal)}" placeholder="€" aria-label="Costo di ${escapeHtml(p.label)} in euro">` : ''}
+      <span class="amt">${formatEuro(p.costCents)}</span></div>`;
+  }).join('');
+  h += `<div class="bill-part-row"><span class="grow">Spese comuni<span class="sub">tra tutti e ${n}</span></span><span class="amt">${formatEuro(ex.commonCents)}</span></div>`;
+  if(ex.scaled) h += `<div class="field-hint" style="color:var(--brick);">I costi dei piatti superavano il totale: li ho ridotti in proporzione.</div>`;
+  $('billSplitPartsList').innerHTML = h;
+  $('billSplitPartsList').querySelectorAll('[data-part-cost]').forEach(input=>{
+    input.addEventListener('change', async ()=>{
+      const key = input.getAttribute('data-part-cost');
+      const raw = input.value.trim().replace(',', '.');
+      if(!ev.billSplit.partCosts || typeof ev.billSplit.partCosts !== 'object') ev.billSplit.partCosts = {};
+      const v = parseFloat(raw);
+      if(raw && !isNaN(v) && v >= 0) ev.billSplit.partCosts[key] = v; else delete ev.billSplit.partCosts[key];
+      await saveDinnerSummaries();
+      renderBillSplitSummary();
+      renderDinnerSummariesList();
+    });
+  });
+}
+$('billSplitExcludeToggle').addEventListener('change', async ()=>{
+  const ev = dinnerSummaries.find(x => x.id === billSplitEventId);
+  if(!ev) return;
+  if(!ev.billSplit) ev.billSplit = { mode: 'perPerson', perPersonAmount: 0, totalAmount: 0, paidIds: [], contributions: {} };
+  ev.billSplit.excludeBlocked = $('billSplitExcludeToggle').checked;
+  await saveDinnerSummaries();
+  renderBillSplitSummary();
+  renderDinnerSummariesList();
+});
 $('billSplitPayerSelect').addEventListener('change', async ()=>{
   const ev = dinnerSummaries.find(x => x.id === billSplitEventId);
   if(!ev) return;
@@ -5104,6 +5414,7 @@ function removeDishFromCart(cartId, dishKey, dishName){
       if(item.amount < 0) item.amount = 0;
     }
     if(item.contributions) delete item.contributions[key];
+    if(item.partContrib && typeof item.partContrib === 'object') delete item.partContrib[key];
     const remaining = srcs.filter(x => x !== key);
     const removedName = (item.srcNames && item.srcNames[key]) || dishName || key;
     if(item.srcNames) delete item.srcNames[key];
@@ -5261,8 +5572,15 @@ function renderDinnerSummariesList(){
             ${d.recipeId ? `<span class="cart-item-name" data-open-dish-recipe="${d.recipeId}" data-open-dish-id="${d.id}" data-open-dish-event="${s.id}" style="cursor:pointer; color:var(--teal); font-weight:600;">${escapeHtml(getDishSummaryLabel(d, s.dishes))} ›</span>` : `<span class="cart-item-name">${escapeHtml(d.name)}</span>`}
             ${status === 'draft' ? `<button class="del-btn" data-remove-dish="${d.id}" data-summary-id-2="${s.id}" aria-label="Rimuovi ${escapeHtml(d.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ''}
           </div>
+          ${(()=>{ // Fase 3b: riepilogo compatto delle scelte; toccandolo si riapre il foglio "Componi"
+            const dr = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+            if(!dr || !dr.components || !dr.components.length) return '';
+            return `<div style="padding-left:12px;">${composeRecapHtml(dr, d.componentRecipeIds || [], getEventPeople(s), `data-compose-dish="${escapeHtml(d.id)}" data-compose-event="${escapeHtml(s.id)}"`, status === 'archived')}</div>`;
+          })()}
           ${(d.componentRecipeIds || []).map(compId=>{
             const compRecipe = savedRecipes.find(r => r.id === compId);
+            const dr = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+            if(compRecipe && dr && dr.components && dr.components.length) return ''; // già nel riepilogo
             if(!compRecipe) return `<div class="cart-row" style="padding-left:24px; background:none;">
               <span class="field-hint" style="margin:0 6px 0 0;">↳</span>
               <span class="cart-item-name" style="font-size:14px; color:var(--brick);">${escapeHtml(MISSING_COMPONENT_LINE)}</span>
@@ -5318,6 +5636,9 @@ function renderDinnerSummariesList(){
       directAddToEventId = btn.getAttribute('data-add-recipe-direct');
       openRecipeSheet('directEventAdd');
     });
+  });
+  list.querySelectorAll('[data-compose-dish]').forEach(el=>{
+    el.addEventListener('click', ()=> openComposeForEventDish(el.getAttribute('data-compose-event'), el.getAttribute('data-compose-dish')));
   });
   list.querySelectorAll('[data-open-dish-recipe]').forEach(el=>{
     // Fase 3a (R2): il piatto si apre con la variante dell'evento (componenti e persone), non con i default
@@ -6129,7 +6450,7 @@ function updateVerificaLiveBadges(){
   badges.forEach(b=>{
     const f = allPeople.find(p => p.id === b.getAttribute('data-badge-for'));
     if(!f){ b.innerHTML = ''; return; }
-    const evalResult = evaluateFriend(f, parsed);
+    const evalResult = adjustVerdictsForComposition([evaluateFriend(f, parsed)])[0];
     const liked = evalResult.status === 'ok' && evalResult.positives && evalResult.positives.length > 0;
     const iconKey = liked ? 'okLiked' : evalResult.status;
     b.className = 'verifica-live-badge ' + evalResult.status;
@@ -6149,7 +6470,7 @@ function refreshVerificaResultsIfShown(){
   if(!recipeText.trim() || selectedIds.length === 0){ clearVerificaResults(); return; }
   const parsed = parseRecipe(recipeText);
   const selectedFriends = [...friends, ...guestFriends].filter(f => selectedIds.includes(f.id));
-  lastVerificaResults = selectedFriends.map(f => evaluateFriend(f, parsed));
+  lastVerificaResults = adjustVerdictsForComposition(selectedFriends.map(f => evaluateFriend(f, parsed)));
   lastVerificaUnrecognized = parsed.unrecognizedLines;
   drawVerificaResults();
 }
@@ -6523,7 +6844,7 @@ $('runCheckBtn').addEventListener('click', ()=>{
   if(selectedIds.length === 0){ showToast('Seleziona almeno un amico'); clearVerificaResults(); return; }
   const parsed = parseRecipe(recipeText);
   const selectedFriends = [...friends, ...guestFriends].filter(f => selectedIds.includes(f.id));
-  const results = selectedFriends.map(f => evaluateFriend(f, parsed));
+  const results = adjustVerdictsForComposition(selectedFriends.map(f => evaluateFriend(f, parsed)));
   renderVerificaResults(results, parsed.unrecognizedLines);
 });
 
@@ -6774,7 +7095,16 @@ function evaluateRecipeForPeople(recipe, selectedFriends){
   const perPerson = selectedFriends.map(f => evaluateFriend(f, parsed));
   const blockers = perPerson.filter(r => r.status === 'block');
   const warns = perPerson.filter(r => r.status === 'warn');
-  const status = blockers.length > 0 ? 'block' : (warns.length > 0 ? 'warn' : 'ok');
+  let status = blockers.length > 0 ? 'block' : (warns.length > 0 ? 'warn' : 'ok');
+  // Fase 3b: se a bloccare sono solo componenti di default e c'è una scelta che va bene a tutti, stato intermedio
+  // "va bene senza Chashu" / "va bene con Vegetale" invece del rosso
+  if(status === 'block' && recipe.components && recipe.components.length){
+    const adapt = composeAdaptForPeople(recipe, selectedFriends);
+    if(adapt && adapt.ok){
+      const adaptWarns = perPerson.filter(r => r.status !== 'block' && r.warnings.length);
+      return { recipe, perPerson, status: 'warn', blockers: [], warns: adaptWarns, adapt };
+    }
+  }
   return { recipe, perPerson, status, blockers, warns };
 }
 
@@ -6822,8 +7152,8 @@ function drawReverseResults(peopleCount){
   const statusOrder = { ok:0, warn:1, block:2 };
   const sorted = [...filtered].sort((a,b)=>{
     if(statusOrder[a.status] !== statusOrder[b.status]) return statusOrder[a.status] - statusOrder[b.status];
-    const aIssues = a.blockers.length + a.warns.length;
-    const bIssues = b.blockers.length + b.warns.length;
+    const aIssues = a.blockers.length + a.warns.length + (a.adapt ? a.adapt.lines.length : 0);
+    const bIssues = b.blockers.length + b.warns.length + (b.adapt ? b.adapt.lines.length : 0);
     if(aIssues !== bIssues) return aIssues - bIssues;
     return a.recipe.name.localeCompare(b.recipe.name, 'it');
   });
@@ -6844,9 +7174,11 @@ function drawReverseResults(peopleCount){
     e.warns.forEach(w=>{
       itemsHtml += `<li class="reason-warn">${escapeHtml(w.friend.name)}: ${w.warnings.map(x=>escapeHtml(x)).join(', ')}</li>`;
     });
+    if(e.adapt) itemsHtml = e.adapt.lines.map(l => `<li class="reason-warn">${escapeHtml(l)}</li>`).join('') + itemsHtml;
     const tagsHtml = (e.recipe.tags || []).map(t => `<span class="tag recipetag">${escapeHtml(t)}</span>`).join('');
     card.innerHTML = `
       <h4>${icons[e.status]} ${e.recipe.emoji ? escapeHtml(e.recipe.emoji) + ' ' : ''}${escapeHtml(e.recipe.name)}</h4>
+      ${e.adapt ? `<div class="status-line" data-adapt-verdict style="color:var(--mustard); font-weight:700;">${escapeHtml(e.adapt.label)}</div>` : ''}
       ${tagsHtml ? `<div class="tag-row" style="margin-bottom:8px;">${tagsHtml}</div>` : ''}
       ${itemsHtml ? `<ul>${itemsHtml}</ul>` : `<div class="status-line">Va bene per tutti i ${peopleCount} selezionati.</div>`}
     `;
@@ -6979,19 +7311,12 @@ function renderVerificaComponentsList(r){
   // Fase 1: svuoto anche l'elenco, non solo lo nascondo, così non restano spunte di una ricetta caricata prima
   if(!r.components || r.components.length === 0){ block.style.display = 'none'; $('verificaComponentsList').innerHTML = ''; return; }
   block.style.display = 'block';
-  $('verificaComponentsList').innerHTML = r.components.map(c=>{
-    const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
-    const name = compRecipe ? compRecipe.name : MISSING_COMPONENT_LINE;
-    return `
-      <label class="component-row">
-        <input type="checkbox" class="component-view-check" data-component-id="${c.recipeId}" ${c.includedByDefault ? 'checked' : ''}>
-        <span class="component-name">${escapeHtml(name)}</span>
-      </label>
-    `;
-  }).join('');
+  // Fase 3b: le caselle restano (nascoste) come fonte dei dati; a video c'è il riepilogo che apre il foglio "Componi"
+  $('verificaComponentsList').innerHTML = componentChecklistHtml(r);
   $('verificaComponentsList').querySelectorAll('.component-view-check').forEach(cb=>{
-    cb.addEventListener('change', ()=> recomputeVerificaCombinedIngredients(r));
+    cb.addEventListener('change', ()=>{ recomputeVerificaCombinedIngredients(r); refreshComposeRecap('verifica'); });
   });
+  refreshComposeRecap('verifica');
 }
 
 function recomputeVerificaCombinedIngredients(r){
@@ -7010,7 +7335,7 @@ async function addRecipeDirectlyToEvent(eventId, recipeId){
   const ev = dinnerSummaries.find(x => x.id === eventId);
   const r = savedRecipes.find(x => x.id === recipeId);
   if(!ev || !r) return;
-  const defaultComponentIds = (r.components || []).filter(c => c.includedByDefault).map(c => c.recipeId);
+  const defaultComponentIds = getDefaultComponentIds(r); // Fase 3b: al massimo un predefinito per gruppo "uno a scelta"
   const masterBase = (r.refType !== 'ingrediente' && r.baseServings) ? parseFloat(r.baseServings) : null;
   const combinedText = assembleRecipeWithComponentIds(r, r.ingredientsText || '', masterBase, defaultComponentIds);
   ev.dishes.push({
@@ -7148,19 +7473,88 @@ function isRecipeUsedAsComponent(recipeId){
   return savedRecipes.some(r => (r.components || []).some(c => c.recipeId === recipeId));
 }
 
+let currentRecipeGroupsEdit = [];
+// Fase 3b: l'editor dichiara i gruppi (nome e "uno/più a scelta") e assegna ogni componente a un gruppo.
+// Nei gruppi "uno a scelta" può esserci al massimo una opzione predefinita.
+function enforceSingleDefaultPerGroup(keepRecipeId){
+  currentRecipeGroupsEdit.filter(g => g.mode === 'one').forEach(g=>{
+    const inGroup = currentRecipeComponentsEdit.filter(c => c.groupId === g.id && c.includedByDefault);
+    if(inGroup.length <= 1) return;
+    const keep = inGroup.find(c => c.recipeId === keepRecipeId) || inGroup[0];
+    inGroup.forEach(c => { if(c !== keep) c.includedByDefault = false; });
+  });
+}
+function renderRecipeComponentGroupsEdit(){
+  const block = $('recipeEditComponentGroupsBlock');
+  block.style.display = currentRecipeComponentsEdit.length || currentRecipeGroupsEdit.length ? 'block' : 'none';
+  const ungrouped = currentRecipeComponentsEdit.some(c => !currentRecipeGroupsEdit.some(g => g.id === c.groupId));
+  $('recipeEditUngroupedHint').style.display = ungrouped ? 'block' : 'none';
+  $('recipeEditComponentGroupsList').innerHTML = currentRecipeGroupsEdit.map(g => `
+    <div class="component-group-row">
+      <input type="text" class="search-input" data-group-name="${escapeHtml(g.id)}" value="${escapeHtml(g.name)}" placeholder="Nome del gruppo (es. Brodo)" aria-label="Nome del gruppo">
+      <select class="search-input" data-group-mode="${escapeHtml(g.id)}" aria-label="Quante opzioni si possono scegliere">
+        <option value="one" ${g.mode === 'one' ? 'selected' : ''}>uno a scelta</option>
+        <option value="many" ${g.mode !== 'one' ? 'selected' : ''}>più a scelta</option>
+      </select>
+      <button type="button" class="del-btn" data-group-remove="${escapeHtml(g.id)}" aria-label="Elimina il gruppo ${escapeHtml(g.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>`).join('');
+  $('recipeEditComponentGroupsList').querySelectorAll('[data-group-name]').forEach(input=>{
+    input.addEventListener('input', ()=>{
+      const g = currentRecipeGroupsEdit.find(x => x.id === input.getAttribute('data-group-name'));
+      if(g) g.name = input.value.slice(0, 40);
+    });
+    input.addEventListener('change', ()=> renderRecipeComponentsList());
+  });
+  $('recipeEditComponentGroupsList').querySelectorAll('[data-group-mode]').forEach(sel=>{
+    sel.addEventListener('change', ()=>{
+      const g = currentRecipeGroupsEdit.find(x => x.id === sel.getAttribute('data-group-mode'));
+      if(g) g.mode = sel.value === 'one' ? 'one' : 'many';
+      enforceSingleDefaultPerGroup();
+      renderRecipeComponentsList();
+    });
+  });
+  $('recipeEditComponentGroupsList').querySelectorAll('[data-group-remove]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-group-remove');
+      currentRecipeGroupsEdit = currentRecipeGroupsEdit.filter(g => g.id !== id);
+      currentRecipeComponentsEdit.forEach(c => { if(c.groupId === id) delete c.groupId; }); // tornano "parte della ricetta"
+      renderRecipeComponentsList();
+    });
+  });
+}
+$('recipeEditAddGroupBtn').addEventListener('click', ()=>{
+  currentRecipeGroupsEdit.push({ id: newComponentGroupId(), name: '', mode: 'one' });
+  renderRecipeComponentsList();
+  const inputs = $('recipeEditComponentGroupsList').querySelectorAll('[data-group-name]');
+  if(inputs.length) inputs[inputs.length - 1].focus();
+});
+
 function renderRecipeComponentsList(){
+  renderRecipeComponentGroupsEdit();
   const list = $('recipeEditComponentsList');
-  list.innerHTML = currentRecipeComponentsEdit.map(c=>{
+  const groupOrder = currentRecipeGroupsEdit.map(g => g.id);
+  const known = (c) => groupOrder.includes(c.groupId);
+  const sorted = [...currentRecipeComponentsEdit].sort((a, b) => {
+    const ia = known(a) ? groupOrder.indexOf(a.groupId) : groupOrder.length;
+    const ib = known(b) ? groupOrder.indexOf(b.groupId) : groupOrder.length;
+    return ia - ib;
+  });
+  list.innerHTML = sorted.map(c=>{
     const r = savedRecipes.find(x => x.id === c.recipeId);
     const name = r ? r.name : MISSING_COMPONENT_LINE + ' — toglilo o ricollegalo';
+    const g = currentRecipeGroupsEdit.find(x => x.id === c.groupId);
     return `
-      <div class="component-row">
+      <div class="component-row edit">
         <span class="component-name">${escapeHtml(name)}</span>
+        ${currentRecipeGroupsEdit.length ? `<select class="search-input" data-component-group="${escapeHtml(c.recipeId)}" aria-label="Gruppo di ${escapeHtml(name)}">
+          ${currentRecipeGroupsEdit.map(x => `<option value="${escapeHtml(x.id)}" ${c.groupId === x.id ? 'selected' : ''}>${escapeHtml(x.name || 'Gruppo senza nome')}</option>`).join('')}
+          <option value="" ${known(c) ? '' : 'selected'}>Parte della ricetta (senza gruppo)</option>
+        </select>` : ''}
         <label class="component-default-label">
-          <input type="checkbox" data-component-default="${c.recipeId}" ${c.includedByDefault ? 'checked' : ''}>
-          incluso di default
+          <input type="checkbox" data-component-default="${escapeHtml(c.recipeId)}" ${c.includedByDefault ? 'checked' : ''}>
+          ${g && g.mode === 'one' ? 'predefinito' : 'incluso di default'}
         </label>
-        <button class="del-btn" data-remove-component="${c.recipeId}" aria-label="Rimuovi componente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button class="del-btn" data-remove-component="${escapeHtml(c.recipeId)}" aria-label="Rimuovi componente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
     `;
   }).join('');
@@ -7174,6 +7568,16 @@ function renderRecipeComponentsList(){
     cb.addEventListener('change', ()=>{
       const comp = currentRecipeComponentsEdit.find(c => c.recipeId === cb.getAttribute('data-component-default'));
       if(comp) comp.includedByDefault = cb.checked;
+      if(cb.checked){ enforceSingleDefaultPerGroup(comp && comp.recipeId); renderRecipeComponentsList(); }
+    });
+  });
+  list.querySelectorAll('[data-component-group]').forEach(sel=>{
+    sel.addEventListener('change', ()=>{
+      const comp = currentRecipeComponentsEdit.find(c => c.recipeId === sel.getAttribute('data-component-group'));
+      if(!comp) return;
+      if(sel.value) comp.groupId = sel.value; else delete comp.groupId;
+      enforceSingleDefaultPerGroup();
+      renderRecipeComponentsList();
     });
   });
 }
@@ -7395,6 +7799,7 @@ function openRecipeView(id, eventCtx){
   }
   applyRecipeViewEventVariant(r);
   updateRecipeViewLiveIngredients();
+  refreshComposeRecap('view');
   $('recipeViewOverlay').classList.add('open');
 }
 
@@ -7441,11 +7846,14 @@ function updateRecipeViewEventBanner(){
 async function saveRecipeViewComponentsToEvent(){
   const found = getRecipeViewEventDish();
   if(!found) return;
-  const { ev, dish } = found;
+  await setEventDishComponents(found.ev, found.dish, getRecipeViewCheckedComponentIds());
+  updateRecipeViewEventBanner();
+}
+// Fase 3b: salva i componenti scelti per un piatto dell'evento (dalla scheda o dal foglio "Componi")
+async function setEventDishComponents(ev, dish, ids, quiet){
   const r = savedRecipes.find(x => x.id === dish.recipeId);
   if(!r) return;
-  const ids = getRecipeViewCheckedComponentIds();
-  dish.componentRecipeIds = ids;
+  dish.componentRecipeIds = [...ids];
   const masterBase = (r.refType !== 'ingrediente' && r.baseServings) ? parseFloat(r.baseServings) : null;
   const baseline = assembleRecipeWithComponentIds(r, r.ingredientsText || '', masterBase, ids);
   dish.baselineText = baseline;
@@ -7460,8 +7868,7 @@ async function saveRecipeViewComponentsToEvent(){
   await saveDinnerSummaries();
   renderDinnerSummariesList();
   renderCartList();
-  updateRecipeViewEventBanner();
-  showToast(dish.quantitiesSet ? 'Componenti salvati nell\'evento e carrello ricalcolato' : 'Componenti salvati nell\'evento');
+  if(!quiet) showToast(dish.quantitiesSet ? 'Componenti salvati nell\'evento e carrello ricalcolato' : 'Componenti salvati nell\'evento');
 }
 $('recipeViewSaveEventComponentsBtn').addEventListener('click', saveRecipeViewComponentsToEvent);
 
@@ -7843,7 +8250,7 @@ function assembleRecipeWithComponentIds(r, masterText, targetPeopleCount, compon
 const MISSING_COMPONENT_LINE = '⚠️ Componente mancante (ricetta eliminata)';
 function getRecipeFullIngredientsText(r, componentIds){
   if(!r) return '';
-  const ids = componentIds || (r.components || []).filter(c => c.includedByDefault).map(c => c.recipeId);
+  const ids = componentIds || getDefaultComponentIds(r);
   return assembleRecipeWithComponentIds(r, r.ingredientsText || '', null, ids);
 }
 
@@ -7854,22 +8261,436 @@ function assembleRecipeWithComponents(r, masterText, targetPeopleCount, checklis
   return assembleRecipeWithComponentIds(r, masterText, targetPeopleCount, checkedIds);
 }
 
+// ---- Fase 3b: componenti a GRUPPI ("uno a scelta" / "più a scelta"), foglio "Componi", riepilogo e varianti ----
+// Dati: recipe.componentGroups = [{ id, name, mode: 'one'|'many' }], e ogni componente può avere groupId.
+// I componenti senza gruppo (tutti quelli salvati prima) formano il gruppo implicito "Parte della ricetta" (mode 'part'):
+// fanno parte del piatto come nella Fase 1. Se uno scelto blocca qualcuno la ricetta è rossa per quella persona e non
+// nascono varianti (le lasagne restano rosse per un celiaco). Quelli non inclusi di default restano opzionali.
+// Solo nei gruppi dichiarati dall'utente: in "uno a scelta" un'opzione che blocca esclude dal piatto (ma "Scegli per tutti"
+// può cambiarla); in "più a scelta" diventa una variante ("Vera senza Chashu"). Un "non mi piace" non esclude mai.
+// I livelli annidati (la Tare dentro il Chashu) restano nel calcolo: contano dentro l'opzione che li contiene.
+const COMPONENT_OTHER_GROUP_ID = '__altro';
+function withComponentGroupId(c, groupId){
+  if((typeof groupId === 'string' || typeof groupId === 'number') && String(groupId)) c.groupId = String(groupId).replace(/[^A-Za-z0-9_-]/g, '_');
+  return c;
+}
+function normalizeComponentGroups(list){
+  const seen = new Set();
+  const out = [];
+  (Array.isArray(list) ? list : []).forEach(g=>{
+    if(!g || typeof g !== 'object' || Array.isArray(g)) return;
+    const id = (typeof g.id === 'string' || typeof g.id === 'number') ? String(g.id).replace(/[^A-Za-z0-9_-]/g, '_') : '';
+    if(!id || id === COMPONENT_OTHER_GROUP_ID || seen.has(id)) return;
+    seen.add(id);
+    out.push({ id, name: (typeof g.name === 'string' ? g.name : '').trim().slice(0, 40) || 'Gruppo', mode: g.mode === 'one' ? 'one' : 'many' });
+  });
+  return out.slice(0, 12);
+}
+function newComponentGroupId(){ return 'g' + Math.random().toString(36).slice(2, 7); }
+function componentGroupModeLabel(mode){ return mode === 'one' ? 'uno a scelta' : (mode === 'part' ? 'parte della ricetta' : 'più a scelta'); }
+// Gruppi con le loro opzioni, nell'ordine dichiarato; "Parte della ricetta" (senza gruppo) in fondo se serve
+function getComponentGroups(r){
+  const comps = (r && Array.isArray(r.components)) ? r.components : [];
+  const groups = normalizeComponentGroups(r && r.componentGroups).map(g => ({ ...g, items: [] }));
+  const other = { id: COMPONENT_OTHER_GROUP_ID, name: 'Parte della ricetta', mode: 'part', items: [], isOther: true };
+  comps.forEach(c=>{
+    const g = groups.find(x => x.id === c.groupId) || other;
+    g.items.push({ c, recipe: savedRecipes.find(x => x.id === c.recipeId) || null });
+  });
+  if(other.items.length) groups.push(other);
+  return groups.filter(g => g.items.length);
+}
+function getDefaultComponentIds(r){
+  const ids = [];
+  getComponentGroups(r).forEach(g=>{
+    const defs = g.items.filter(it => it.c.includedByDefault);
+    (g.mode === 'one' ? defs.slice(0, 1) : defs).forEach(it => ids.push(it.c.recipeId));
+  });
+  return ids;
+}
+function componentShortName(recipe){
+  if(!recipe) return '⚠️ componente eliminato';
+  return String(recipe.name || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim() || recipe.name;
+}
+// "Allergia: Uova (da Uova)" → "uova"; "Regime Vegetariano: contiene carne (Maiale)" → "carne"
+function shortProblemReason(text){
+  const t = String(text || '');
+  let m = t.match(/^Regime [^:]+:\s*contiene ([^(]+)/i);
+  if(m) return m[1].trim();
+  m = t.match(/^(?:Allergia|Intolleranza):\s*([^(]+)/i);
+  if(m) return m[1].trim().toLowerCase();
+  return t.split(' (')[0].toLowerCase();
+}
+// Variante per un blocco vero: "servire SENZA Uovo marinato (allergia: uova) — attenzione alla contaminazione"
+function variantServeText(v){
+  const probs = v.problems || [v.text || v.why];
+  const kinds = probs.map(t => /^Allergia:/i.test(t) ? 'allergia' : (/^Intolleranza:/i.test(t) ? 'intolleranza' : 'dieta'));
+  const labels = [...new Set(probs.map((t, i) => `${kinds[i]}: ${shortProblemReason(t)}`))].join(', ');
+  const risky = kinds.some(k => k !== 'dieta');
+  return `servire SENZA ${v.name} (${labels})${risky ? ' — attenzione alla contaminazione' : ''}`;
+}
+function isDislikeWarning(w){ return /^Non gli piace/.test(w); }
+function joinWithE(list){
+  const l = list.filter(Boolean);
+  return l.length <= 1 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+}
+// Parte "base" del testo di un piatto dell'evento: fino alla prima intestazione "— Componente —"
+function getDishBaseText(d){
+  const lines = String(d.ingredientsText || '').split('\n');
+  const firstHeader = lines.findIndex(l => /^—\s+.+\s+—$/.test(l.trim()));
+  return firstHeader >= 0 ? lines.slice(0, firstHeader).join('\n') : lines.join('\n');
+}
+
+// Valuta una composizione per un gruppo di persone.
+// perPerson[id] = { blocked:[{source, why, text}], variants:[{compId, name, kind:'block'|'warn', why}], warnings:[], status }
+function composeEvaluate(r, selectedIds, people, baseText){
+  const sel = new Set(selectedIds || []);
+  const groups = getComponentGroups(r);
+  const ppl = people || [];
+  const baseParsed = parseRecipe(baseText != null ? baseText : (r.ingredientsText || ''));
+  const optEval = {};
+  groups.forEach(g => g.items.forEach(it=>{
+    const map = {};
+    if(it.recipe){
+      const parsed = parseRecipe(getRecipeFullIngredientsText(it.recipe));
+      ppl.forEach(p => { map[p.id] = evaluateFriend(p, parsed); });
+    }
+    optEval[it.c.recipeId] = map;
+  }));
+  const perPerson = {};
+  ppl.forEach(p=>{
+    const base = evaluateFriend(p, baseParsed);
+    const o = { friend: p, blocked: [], variants: [], warnings: [] };
+    const addWarn = (w) => { if(!o.warnings.includes(w)) o.warnings.push(w); };
+    base.problems.forEach(pr => o.blocked.push({ source: r.name, isBase: true, why: shortProblemReason(pr.text), text: pr.text }));
+    base.warnings.forEach(addWarn);
+    groups.forEach(g => g.items.forEach(it=>{
+      if(!sel.has(it.c.recipeId)) return;
+      if(!it.recipe){ addWarn('Componente mancante: un componente scelto è stato eliminato, verifica a mano'); return; }
+      const ev = optEval[it.c.recipeId][p.id];
+      if(!ev) return;
+      const name = it.recipe.name;
+      if(ev.status === 'block'){
+        const why = [...new Set(ev.problems.map(pr => shortProblemReason(pr.text)))].join(', ');
+        if(g.mode !== 'many') o.blocked.push({ source: name, compId: it.c.recipeId, groupId: g.id, isPart: g.mode === 'part', why, text: ev.problems.map(x => x.text).join('; ') });
+        else o.variants.push({ compId: it.c.recipeId, name, kind: 'block', why, text: ev.problems.map(x => x.text).join('; '), problems: ev.problems.map(x => x.text) });
+        return;
+      }
+      const dislikes = ev.warnings.filter(isDislikeWarning);
+      if(dislikes.length){
+        const why = 'non gli piace: ' + dislikes.map(w => w.replace(/^Non gli piace:\s*/, '')).join(', ');
+        if(g.mode === 'many') o.variants.push({ compId: it.c.recipeId, name, kind: 'warn', why });
+        else addWarn(`${name}: ${why}`);
+      }
+      ev.warnings.filter(w => !isDislikeWarning(w)).forEach(w => addWarn(`${name}: ${w}`));
+    }));
+    o.status = o.blocked.length ? 'block' : ((o.variants.length || o.warnings.length) ? 'warn' : 'ok');
+    perPerson[p.id] = o;
+  });
+  const okCount = ppl.filter(p => !perPerson[p.id].blocked.length).length;
+  return { r, groups, optEval, perPerson, okCount, total: ppl.length, selected: sel };
+}
+// Semaforo di una singola opzione, sulle persone pertinenti
+function composeOptionStatus(g, it, ce, people){
+  if(!it.recipe) return { s: 'warn', t: 'ricetta eliminata: toglila o ricollegala' };
+  if(!people.length) return { s: 'none', t: '' };
+  const map = ce.optEval[it.c.recipeId] || {};
+  const blocked = people.filter(p => map[p.id] && map[p.id].status === 'block');
+  if(blocked.length){
+    const why = [...new Set(blocked.flatMap(p => map[p.id].problems.map(pr => shortProblemReason(pr.text))))].join(', ');
+    return { s: 'block', t: `no per ${blocked.map(p => p.name).join(', ')}: ${why}${g.mode === 'many' ? ' → servito a parte' : ''}` };
+  }
+  const dis = people.filter(p => map[p.id] && map[p.id].warnings.some(isDislikeWarning));
+  if(dis.length) return { s: 'warn', t: `a ${dis.map(p => p.name).join(', ')} non piace${g.mode === 'many' ? ' → a parte' : ''}` };
+  if(people.some(p => map[p.id] && map[p.id].status === 'warn')) return { s: 'warn', t: 'da verificare: ingredienti non nel dizionario' };
+  return { s: 'ok', t: 'va bene per tutti' };
+}
+// "Scegli per tutti": nei gruppi "uno a scelta" sostituisce l'opzione che blocca qualcuno con quella che blocca meno persone
+// (a parità, meno avvisi; a parità ancora, l'ordine della ricetta). I gruppi "più a scelta" non cambiano: diventano varianti.
+function composeChooseForAll(r, ids, people){
+  const ce = composeEvaluate(r, ids, people);
+  const next = new Set(ids);
+  const score = (it) => {
+    if(!it.recipe) return [999, 999];
+    const m = ce.optEval[it.c.recipeId] || {};
+    return [people.filter(p => m[p.id] && m[p.id].status === 'block').length, people.filter(p => m[p.id] && m[p.id].status === 'warn').length];
+  };
+  ce.groups.filter(g => g.mode === 'one').forEach(g=>{
+    const cur = g.items.find(it => next.has(it.c.recipeId));
+    if(!cur) return;
+    const curScore = score(cur);
+    if(curScore[0] === 0) return;
+    let best = null, bestScore = null;
+    g.items.forEach(it=>{
+      const sc = score(it);
+      if(!best || sc[0] < bestScore[0] || (sc[0] === bestScore[0] && sc[1] < bestScore[1])){ best = it; bestScore = sc; }
+    });
+    if(!best || bestScore[0] >= curScore[0]) return;
+    g.items.forEach(it => next.delete(it.c.recipeId));
+    next.add(best.c.recipeId);
+  });
+  return [...next];
+}
+// Testi delle varianti: "Vera senza Chashu e Uovo marinato"
+function composeVariantTexts(ce){
+  return Object.values(ce.perPerson).filter(o => !o.blocked.length && o.variants.length)
+    .map(o => `${o.friend.name} senza ${joinWithE(o.variants.map(v => componentShortName({ name: v.name })))}`);
+}
+// Riepilogo compatto: «Vegetale · Shio · Riso · Tofu, Uovo · Nori, Cipollotto» + riga delle varianti
+function composeRecapData(r, ids, people){
+  const sel = new Set(ids || []);
+  const groups = getComponentGroups(r);
+  const main = groups.map(g=>{
+    const names = g.items.filter(it => sel.has(it.c.recipeId)).map(it => componentShortName(it.recipe));
+    if(!names.length) return g.mode === 'one' ? `${g.name}: —` : null;
+    return names.join(', ');
+  }).filter(Boolean).join(' · ') || 'Solo la base, senza componenti';
+  let varLine = '', blockLine = '';
+  if(people && people.length){
+    const ce = composeEvaluate(r, ids, people);
+    const vt = composeVariantTexts(ce);
+    const blocked = Object.values(ce.perPerson).filter(o => o.blocked.length).map(o => o.friend.name);
+    varLine = vt.length ? 'Varianti: ' + vt.join(' · ') : 'Nessuna variante: tutti mangiano lo stesso piatto';
+    if(blocked.length) blockLine = 'Non va bene per: ' + blocked.join(', ');
+  }
+  return { main, varLine, blockLine };
+}
+function composeRecapHtml(r, ids, people, attrs, isStatic){
+  const d = composeRecapData(r, ids, people);
+  const tag = isStatic ? 'div' : 'button';
+  return `<${tag} ${isStatic ? '' : 'type="button" '}class="compose-recap${isStatic ? ' static' : ''}" ${attrs || ''}${isStatic ? '' : ' aria-label="Riepilogo delle scelte: ' + escapeHtml(d.main) + '. Tocca per cambiarle"'}>
+    <span class="recap-main"><span class="recap-line">${r.emoji ? escapeHtml(r.emoji) + ' ' : ''}${escapeHtml(d.main)}</span>
+    ${d.blockLine ? `<span class="recap-var block">${escapeHtml(d.blockLine)}</span>` : ''}
+    ${d.varLine ? `<span class="recap-var">${escapeHtml(d.varLine)}</span>` : ''}</span>${isStatic ? '' : '<span class="recap-chev" aria-hidden="true">›</span>'}</${tag}>`;
+}
+
+// Persone pertinenti per il semaforo
+function getVerificaSelectedPeople(){
+  const ids = [...document.querySelectorAll('#verificaFriendChecklist .verifica-friend-cb:checked')].map(cb => cb.value);
+  return ids.map(id => findPersonById(id)).filter(Boolean);
+}
+function getEventPeople(ev){ return (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean); }
+function getRecipeViewComposePeople(){
+  const found = (typeof getRecipeViewEventDish === 'function') ? getRecipeViewEventDish() : null;
+  if(found) return { people: getEventPeople(found.ev), label: `${getEventPeople(found.ev).length} ospiti di «${found.ev.title}»` };
+  const sel = getVerificaSelectedPeople();
+  if(sel.length) return { people: sel, label: `${sel.length} person${sel.length === 1 ? 'a selezionata' : 'e selezionate'} in Verifica` };
+  return { people: [], label: '' };
+}
+
+// ---- Foglio "Componi" ----
+let composeCtx = null; // { r, ids, people, peopleLabel, apply(ids) }
+function openComposeSheet(ctx){
+  composeCtx = { ...ctx, ids: [...(ctx.ids || [])] };
+  renderComposeSheet();
+  $('composeSheetOverlay').classList.add('open');
+  $('composeSheet').scrollTop = 0;
+}
+function closeComposeSheet(){ $('composeSheetOverlay').classList.remove('open'); }
+async function composeSetIds(ids){
+  if(!composeCtx) return;
+  composeCtx.ids = [...ids];
+  const sheet = $('composeSheet');
+  const top = sheet.scrollTop;
+  renderComposeSheet();
+  sheet.scrollTop = top;
+  if(composeCtx.apply) await composeCtx.apply([...ids]);
+}
+function renderComposeSheet(){
+  const ctx = composeCtx;
+  if(!ctx) return;
+  const r = ctx.r;
+  const people = ctx.people || [];
+  const ce = composeEvaluate(r, ctx.ids, people);
+  const blockedList = Object.values(ce.perPerson).filter(o => o.blocked.length);
+  const vt = composeVariantTexts(ce);
+  const fixable = people.length && blockedList.some(o => o.blocked.some(b => !b.isBase && !b.isPart)) &&
+    composeChooseForAll(r, ctx.ids, people).sort().join('|') !== [...ctx.ids].sort().join('|');
+  let statusHtml;
+  if(!people.length){
+    statusHtml = `<div class="compose-status none"><b>Scegli cosa preparare</b>Seleziona le persone in Verifica, o apri il piatto da un evento, per vedere a chi va bene ogni opzione.</div>`;
+  }else{
+    const cls = blockedList.length ? 'block' : (vt.length || Object.values(ce.perPerson).some(o => o.warnings.length) ? 'warn' : 'ok');
+    statusHtml = `<div class="compose-status ${cls}" id="composeStatusLine"><b>${blockedList.length ? `Con queste scelte: va bene per ${ce.okCount} su ${ce.total}` : `Con queste scelte: va bene per tutti e ${ce.total}`}</b>
+      ${blockedList.map(o => `${escapeHtml(o.friend.name)}: ${escapeHtml(o.blocked.map(b => b.isBase ? `${b.why} (nella base)` : `${b.why} (${componentShortName({ name: b.source })})`).join(', '))}`).join(' · ')}
+      ${vt.length ? `<div class="vars">Varianti: ${escapeHtml(vt.join(' · '))}</div>` : ''}</div>`;
+  }
+  let h = `<h2 id="composeSheetTitle" style="margin-bottom:4px;">${r.emoji ? escapeHtml(r.emoji) + ' ' : ''}Componi: ${escapeHtml(r.name)}</h2>
+    <div class="field-hint" style="margin-top:0;">Scegli le preparazioni per gruppo.${people.length ? ` Il semaforo è calcolato su ${escapeHtml(ctx.peopleLabel || people.length + ' persone')}.` : ''}</div>
+    ${statusHtml}
+    ${fixable ? `<button type="button" class="btn primary" id="composeForAllBtn" style="width:100%;">Scegli per tutti</button>
+      <div class="field-hint">Cambia le scelte "uno a scelta" che escludono qualcuno con quelle adatte a tutti. Le altre restano: chi non può le riceve a parte.</div>` : ''}
+    ${blockedList.some(o => o.blocked.some(b => b.isBase || b.isPart)) ? `<div class="field-hint" style="color:var(--brick);">Per qualcuno il problema è nella ricetta base o in una sua parte: serve un piatto alternativo (o togli quella parte).</div>` : ''}`;
+  ce.groups.forEach(g=>{
+    h += `<div class="compose-grp-head"><span class="compose-grp-name">${escapeHtml(g.name)}</span><span class="compose-grp-mode">${componentGroupModeLabel(g.mode)}</span></div>`;
+    g.items.forEach(it=>{
+      const sel = ce.selected.has(it.c.recipeId);
+      const st = composeOptionStatus(g, it, ce, people);
+      const sym = st.s === 'ok' ? '✓' : (st.s === 'block' ? '✕' : '!');
+      h += `<button type="button" class="compose-opt" role="${g.mode === 'one' ? 'radio' : 'checkbox'}" aria-checked="${sel ? 'true' : 'false'}" data-compose-opt="${escapeHtml(it.c.recipeId)}" data-compose-group="${escapeHtml(g.id)}">
+        <span class="box${g.mode === 'one' ? ' round' : ''}" aria-hidden="true">${sel ? '✓' : ''}</span>
+        <span class="opt-main"><span class="opt-name">${escapeHtml(it.recipe ? it.recipe.name : MISSING_COMPONENT_LINE)}</span>${st.t ? `<span class="opt-why ${st.s}">${escapeHtml(st.t)}</span>` : ''}</span>
+        <span class="compose-light ${st.s}" aria-hidden="true">${sym}</span></button>`;
+    });
+  });
+  h += `<div class="compose-foot">${composeRecapHtml(r, ctx.ids, people, 'id="composeRecapFoot"', true)}
+    <button type="button" class="btn primary" id="composeDoneBtn" style="width:100%;">Fatto</button></div>`;
+  $('composeSheetIn').innerHTML = h;
+  $('composeSheetIn').querySelectorAll('[data-compose-opt]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-compose-opt');
+      const g = ce.groups.find(x => x.id === btn.getAttribute('data-compose-group'));
+      if(!g) return;
+      let ids = [...composeCtx.ids];
+      if(g.mode === 'one'){
+        if(ids.includes(id)) return; // un "uno a scelta" si cambia scegliendo un'altra opzione
+        const groupIds = g.items.map(it => it.c.recipeId);
+        ids = ids.filter(x => !groupIds.includes(x));
+        ids.push(id);
+      }else{
+        ids = ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id];
+      }
+      composeSetIds(ids);
+    });
+  });
+  const forAll = $('composeForAllBtn');
+  if(forAll) forAll.addEventListener('click', async ()=>{
+    const before = [...composeCtx.ids];
+    const ctxRef = composeCtx;
+    await composeSetIds(composeChooseForAll(r, before, people));
+    $('composeSheet').scrollTop = 0;
+    showUndoToast('Scelte adatte a tutti', async ()=>{
+      if(composeCtx !== ctxRef) return;
+      await composeSetIds(before);
+    });
+  });
+  $('composeDoneBtn').addEventListener('click', closeComposeSheet);
+}
+
+// Contesti: le caselle nascoste di Verifica e della scheda ricetta restano la fonte dei dati (il resto del codice le legge)
+function applyIdsToChecklist(containerId, ids){
+  const want = new Set(ids);
+  let last = null;
+  document.querySelectorAll(`#${containerId} .component-view-check`).forEach(cb=>{
+    const v = want.has(cb.getAttribute('data-component-id'));
+    if(cb.checked !== v){ cb.checked = v; last = cb; }
+  });
+  if(last) last.dispatchEvent(new Event('change'));
+}
+function getChecklistIds(containerId){
+  return [...document.querySelectorAll(`#${containerId} .component-view-check:checked`)].map(cb => cb.getAttribute('data-component-id'));
+}
+function componentChecklistHtml(r){
+  const ids = getDefaultComponentIds(r);
+  return `<div class="compose-hidden-checks" hidden>${(r.components || []).map(c => `<input type="checkbox" class="component-view-check" data-component-id="${escapeHtml(c.recipeId)}" ${ids.includes(c.recipeId) ? 'checked' : ''} tabindex="-1" aria-hidden="true">`).join('')}</div>
+    <div class="compose-recap-slot"></div>`;
+}
+function refreshComposeRecap(kind){
+  if(kind === 'verifica' || !kind){
+    const r = loadedRecipeIdVerifica ? savedRecipes.find(x => x.id === loadedRecipeIdVerifica) : null;
+    const slot = document.querySelector('#verificaComponentsList .compose-recap-slot');
+    if(r && slot && r.components && r.components.length){
+      slot.innerHTML = composeRecapHtml(r, getChecklistIds('verificaComponentsList'), getVerificaSelectedPeople(), 'data-compose-open="verifica"');
+      slot.querySelector('[data-compose-open]').addEventListener('click', ()=> openComposeFor('verifica'));
+    }
+  }
+  if(kind === 'view' || !kind){
+    const id = $('recipeViewEditBtn').getAttribute('data-view-edit-id');
+    const r = id ? savedRecipes.find(x => x.id === id) : null;
+    const slot = document.querySelector('#recipeViewComponentsList .compose-recap-slot');
+    if(r && slot && r.components && r.components.length){
+      slot.innerHTML = composeRecapHtml(r, getChecklistIds('recipeViewComponentsList'), getRecipeViewComposePeople().people, 'data-compose-open="view"');
+      slot.querySelector('[data-compose-open]').addEventListener('click', ()=> openComposeFor('view'));
+    }
+  }
+}
+function openComposeFor(kind){
+  if(kind === 'verifica'){
+    const r = savedRecipes.find(x => x.id === loadedRecipeIdVerifica);
+    if(!r) return;
+    const people = getVerificaSelectedPeople();
+    openComposeSheet({ r, ids: getChecklistIds('verificaComponentsList'), people,
+      peopleLabel: `${people.length} person${people.length === 1 ? 'a selezionata' : 'e selezionate'}`,
+      apply: (ids) => { applyIdsToChecklist('verificaComponentsList', ids); refreshComposeRecap('verifica'); } });
+  }else if(kind === 'view'){
+    const r = savedRecipes.find(x => x.id === $('recipeViewEditBtn').getAttribute('data-view-edit-id'));
+    if(!r) return;
+    const pp = getRecipeViewComposePeople();
+    openComposeSheet({ r, ids: getChecklistIds('recipeViewComponentsList'), people: pp.people, peopleLabel: pp.label,
+      apply: (ids) => { applyIdsToChecklist('recipeViewComponentsList', ids); refreshComposeRecap('view'); } });
+  }
+}
+// Piatto dell'evento: le scelte si salvano subito nel piatto (carrello ricalcolato se le quantità erano già impostate)
+function openComposeForEventDish(eventId, dishId){
+  const ev = dinnerSummaries.find(x => x.id === eventId);
+  const dish = ev && (ev.dishes || []).find(d => d.id === dishId);
+  const r = dish && dish.recipeId ? savedRecipes.find(x => x.id === dish.recipeId) : null;
+  if(!r) return;
+  const people = getEventPeople(ev);
+  openComposeSheet({ r, ids: dish.componentRecipeIds || [], people, peopleLabel: `${people.length} ospiti di «${ev.title}»`,
+    apply: (ids) => setEventDishComponents(ev, dish, ids, true) });
+}
+
+// Verdetto per "Quale ricetta?": se a bloccare sono solo componenti scelti di default, esiste una scelta che va bene?
+// Restituisce null se non serve, altrimenti { ok, label, lines, ids }
+function composeAdaptForPeople(r, people){
+  if(!r || !r.components || !r.components.length || !people.length) return null;
+  const defaults = getDefaultComponentIds(r);
+  const best = composeChooseForAll(r, defaults, people);
+  const ce = composeEvaluate(r, best, people);
+  const still = Object.values(ce.perPerson).filter(o => o.blocked.length);
+  if(still.length) return { ok: false, ce };
+  const groups = ce.groups;
+  const withParts = [];
+  groups.filter(g => g.mode === 'one').forEach(g=>{
+    const before = g.items.find(it => defaults.includes(it.c.recipeId));
+    const after = g.items.find(it => best.includes(it.c.recipeId));
+    if(after && (!before || before.c.recipeId !== after.c.recipeId)) withParts.push(componentShortName(after.recipe));
+  });
+  const withoutNames = [...new Set(Object.values(ce.perPerson).flatMap(o => o.variants.filter(v => v.kind === 'block').map(v => componentShortName({ name: v.name }))))];
+  const bits = [];
+  if(withoutNames.length) bits.push('senza ' + joinWithE(withoutNames));
+  if(withParts.length) bits.push('con ' + joinWithE(withParts));
+  if(!bits.length) return null;
+  const ce0 = composeEvaluate(r, defaults, people);
+  const lines = [];
+  people.forEach(p=>{
+    const o0 = ce0.perPerson[p.id], o1 = ce.perPerson[p.id];
+    o0.blocked.forEach(b => lines.push(`${p.name}: ${componentShortName({ name: b.source })} — ${b.why} → con ${joinWithE(withParts) || 'un\'altra scelta'}`));
+    o1.variants.filter(v => v.kind === 'block').forEach(v => lines.push(`${p.name}: ${componentShortName({ name: v.name })} — ${v.why} → servito senza`));
+  });
+  return { ok: true, label: 'Va bene ' + bits.join(', '), lines: [...new Set(lines)], ids: best };
+}
+// Verifica ("Chi può?"): per una ricetta a componenti caricata e non ritoccata a mano, chi è bloccato solo da un
+// componente "più a scelta" passa a "Attenzione: va bene senza …" invece di "Non va bene"
+function getVerificaComposeContext(){
+  if(!loadedRecipeIdVerifica) return null;
+  const r = savedRecipes.find(x => x.id === loadedRecipeIdVerifica);
+  if(!r || !r.components || !r.components.length) return null;
+  if($('recipeIngredientsInput').value !== recipeIngredientsBaseline.verifica) return null;
+  return { r, ids: getChecklistIds('verificaComponentsList') };
+}
+function adjustVerdictsForComposition(results){
+  const ctx = getVerificaComposeContext();
+  if(!ctx || !results.length) return results;
+  const ce = composeEvaluate(ctx.r, ctx.ids, results.map(x => x.friend));
+  return results.map(res=>{
+    const o = ce.perPerson[res.friend.id];
+    if(res.status !== 'block' || !o || o.blocked.length) return res;
+    const vb = o.variants.filter(v => v.kind === 'block');
+    if(!vb.length) return res;
+    return { ...res, status: 'warn', composeVariant: true, problems: [],
+      warnings: [`Va bene senza ${joinWithE(vb.map(v => componentShortName({ name: v.name })))} (servito a parte): ${vb.map(v => v.text || v.why).join('; ')}`, ...res.warnings] };
+  });
+}
+
 function renderRecipeViewComponentsList(r){
   const block = $('recipeViewComponentsBlock');
   if(!r.components || r.components.length === 0){ block.style.display = 'none'; $('recipeViewComponentsList').innerHTML = ''; return; }
   block.style.display = 'block';
-  $('recipeViewComponentsList').innerHTML = r.components.map(c=>{
-    const compRecipe = savedRecipes.find(x => x.id === c.recipeId);
-    const name = compRecipe ? compRecipe.name : MISSING_COMPONENT_LINE;
-    return `
-      <label class="component-row" style="cursor:pointer;">
-        <input type="checkbox" class="component-view-check" data-component-id="${c.recipeId}" ${c.includedByDefault ? 'checked' : ''}>
-        <span class="component-name">${escapeHtml(name)}</span>
-      </label>
-    `;
-  }).join('');
+  $('recipeViewComponentsList').innerHTML = componentChecklistHtml(r);
   $('recipeViewComponentsList').querySelectorAll('.component-view-check').forEach(cb=>{
-    cb.addEventListener('change', ()=>{ updateRecipeViewLiveIngredients(); updateRecipeViewEventBanner(); });
+    cb.addEventListener('change', ()=>{ updateRecipeViewLiveIngredients(); updateRecipeViewEventBanner(); refreshComposeRecap('view'); });
   });
 }
 
@@ -7943,6 +8764,7 @@ function openAddRecipeTab(){
   currentRecipeBrandsEdit = [];
   currentRecipeExtrasEdit = [];
   currentRecipeComponentsEdit = [];
+  currentRecipeGroupsEdit = [];
   $('recipeEditComponentsLockedHint').style.display = 'none';
   $('recipeEditComponentsSection').style.display = 'block';
   renderRecipeComponentsList();
@@ -7976,6 +8798,7 @@ function openEditRecipeTab(id){
   currentRecipeBrandsEdit = [...(r.brands || [])];
   currentRecipeExtrasEdit = [...(r.extras || [])];
   currentRecipeComponentsEdit = JSON.parse(JSON.stringify(r.components || []));
+  currentRecipeGroupsEdit = normalizeComponentGroups(r.componentGroups);
   const lockedAsComponent = isRecipeUsedAsComponent(id);
   $('recipeEditComponentsLockedHint').style.display = lockedAsComponent ? 'block' : 'none';
   $('recipeEditComponentsSection').style.display = lockedAsComponent ? 'none' : 'block';
@@ -8055,7 +8878,10 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
     r.tags = [...currentRecipeTagsEdit];
     r.brands = [...currentRecipeBrandsEdit];
     r.extras = [...currentRecipeExtrasEdit];
-    if($('recipeEditComponentsSection').style.display !== 'none') r.components = JSON.parse(JSON.stringify(currentRecipeComponentsEdit));
+    if($('recipeEditComponentsSection').style.display !== 'none'){
+      r.components = JSON.parse(JSON.stringify(currentRecipeComponentsEdit));
+      r.componentGroups = normalizeComponentGroups(currentRecipeGroupsEdit);
+    }
   }else{
     savedRecipes.push({
       id: uid(),
@@ -8075,7 +8901,8 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
       tags: [...currentRecipeTagsEdit],
       brands: [...currentRecipeBrandsEdit],
       extras: [...currentRecipeExtrasEdit],
-      components: JSON.parse(JSON.stringify(currentRecipeComponentsEdit))
+      components: JSON.parse(JSON.stringify(currentRecipeComponentsEdit)),
+      componentGroups: normalizeComponentGroups(currentRecipeGroupsEdit)
     });
   }
   await saveRecipesToStorage();
@@ -8242,6 +9069,7 @@ $('verificaFriendChecklist').addEventListener('change', (e)=>{
     updateMultiplierFromSelectedCount();
     updateVerificaSelectedCount();
     refreshVerificaResultsIfShown();
+    refreshComposeRecap('verifica');
     if($('showOnlySelectedCheckbox').checked || $('hideSelectedCheckbox').checked) applyVerificaPeopleFilters();
   }
 });
@@ -8464,6 +9292,7 @@ function addCartLine(line, items){
       const estimated = priceFor(existing.amount);
       if(estimated != null) existing.price = parseFloat(estimated.toFixed(2));
     }
+    if(line.part != null) addCartPartContribution(existing, srcKey, line.part, amount);
     existing.srcs = cartItemSources(existing).slice();
     if(!existing.srcs.includes(srcKey)) existing.srcs.push(srcKey);
     existing.srcNames = { ...(existing.srcNames || {}), [srcKey]: srcName };
@@ -8477,8 +9306,15 @@ function addCartLine(line, items){
   const item = { id: uid(), key, name, ingName: line.ingName || '', emoji: line.emoji || (suggestEmojiCandidates(name)[0] || ''), amount: amount != null ? amount : null, unit,
     price: estimatedPrice != null ? parseFloat(estimatedPrice.toFixed(2)) : null, checked: false,
     recipes: [srcName], srcs: [srcKey], srcNames: { [srcKey]: srcName }, contributions: amount != null ? { [srcKey]: amount } : {} };
+  if(line.part != null) addCartPartContribution(item, srcKey, line.part, amount);
   list.push(item);
   return item;
+}
+// Fase 3b: quanto di questa voce chiede ogni sezione del piatto (base '' o componente), per il conto per piatto
+function addCartPartContribution(item, srcKey, part, amount){
+  if(!item.partContrib || typeof item.partContrib !== 'object' || Array.isArray(item.partContrib)) item.partContrib = {};
+  const m = item.partContrib[srcKey] || (item.partContrib[srcKey] = {});
+  m[part] = parseFloat(((m[part] || 0) + (amount != null ? amount : 0)).toFixed(3));
 }
 
 function extraRowHtml(name, adhoc){
@@ -8539,9 +9375,19 @@ $('extraAdhocInputView').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e
 // Il dizionario serve solo per allergeni, emoji e prezzi (ingName). sourceKey = id del piatto dell'evento, se c'è.
 function addIngredientsToCart(sourceName, ingredientsText, includeBasics, sourceKey){
   const parsed = parseRecipe(ingredientsText || '');
+  // Fase 3b: per ogni riga ricordo la sezione ("— Chashu —") da cui viene, così il conto sa quanto costa ogni componente.
+  // Stesso filtro di parseRecipe: righe non vuote, senza intestazioni e senza segnaposto dei componenti mancanti.
+  const sectionOfLine = [];
+  let currentSection = '';
+  String(ingredientsText || '').split('\n').map(l => l.trim()).filter(l => l.length > 0).forEach(l=>{
+    const hm = l.match(/^—\s+(.+?)\s+—$/);
+    if(hm){ currentSection = hm[1]; return; }
+    if(l === MISSING_COMPONENT_LINE) return;
+    sectionOfLine.push(currentSection);
+  });
   let count = 0;
   let skippedBasics = 0;
-  parsed.lineMatches.forEach(lm=>{
+  parsed.lineMatches.forEach((lm, lineIdx)=>{
     if(!lm.line.trim()) return;
     const matchedIng = lm.matches.length > 0 ? lm.matches[0] : null;
     if(matchedIng && matchedIng.isBasic && !includeBasics){
@@ -8557,7 +9403,8 @@ function addIngredientsToCart(sourceName, ingredientsText, includeBasics, source
       amount: parsedLine.amount,
       unit: parsedLine.unit,
       srcKey: sourceKey || sourceName,
-      srcName: sourceName
+      srcName: sourceName,
+      part: sectionOfLine[lineIdx] || ''
     });
     count++;
   });
@@ -8584,7 +9431,12 @@ function logRemovedItemPriceToEvent(item){
   const ev = dinnerSummaries.find(x => x.cartId === activeCartId);
   if(!ev) return;
   if(!Array.isArray(ev.priceLog)) ev.priceLog = [];
-  ev.priceLog.push({ name: item.name, price: item.price, amount: item.amount, unit: item.unit, loggedAt: new Date().toISOString() });
+  // Fase 3b: la spesa registrata ricorda da quali piatti (e componenti) viene, per il conto per piatto
+  const entry = { name: item.name, price: item.price, amount: item.amount, unit: item.unit, loggedAt: new Date().toISOString() };
+  if(Array.isArray(item.srcs)) entry.srcs = item.srcs.slice();
+  if(item.contributions) entry.contributions = { ...item.contributions };
+  if(item.partContrib) entry.partContrib = JSON.parse(JSON.stringify(item.partContrib));
+  ev.priceLog.push(entry);
 }
 
 // ---- Unione unità approssimative (cucchiaio/cucchiaino/tazza/bicchiere) con ml/l/cl, solo su richiesta ----
@@ -9611,10 +10463,13 @@ function buildRecipeShareData(recipe, visited){
   if(Array.isArray(recipe.components) && recipe.components.length){
     data.components = recipe.components.map(c=>{
       const comp = savedRecipes.find(x => x.id === c.recipeId);
-      if(!comp) return { includedByDefault: !!c.includedByDefault, missing: true };
+      if(!comp) return withComponentGroupId({ includedByDefault: !!c.includedByDefault, missing: true }, c.groupId);
       if(visited.has(comp.id)) return null; // ciclo: lo interrompo
-      return { includedByDefault: !!c.includedByDefault, recipe: buildRecipeShareData(comp, new Set(visited)) };
+      return withComponentGroupId({ includedByDefault: !!c.includedByDefault, recipe: buildRecipeShareData(comp, new Set(visited)) }, c.groupId);
     }).filter(Boolean);
+    // Fase 3b: i gruppi viaggiano con la ricetta; un codice vecchio senza gruppi resta valido ("parte della ricetta")
+    const groups = normalizeComponentGroups(recipe.componentGroups);
+    if(groups.length) data.componentGroups = groups;
   }
   return data;
 }
@@ -9828,8 +10683,9 @@ function normalizeShareRecipeData(d, depth){
   if(Array.isArray(d.components) && (depth || 0) < 6){
     out.components = d.components.filter(nIsObj).map(c => {
       const rec = normalizeShareRecipeData(c.recipe, (depth || 0) + 1);
-      return rec ? { includedByDefault: !!c.includedByDefault, recipe: rec } : { includedByDefault: !!c.includedByDefault, missing: true };
+      return withComponentGroupId(rec ? { includedByDefault: !!c.includedByDefault, recipe: rec } : { includedByDefault: !!c.includedByDefault, missing: true }, c.groupId);
     });
+    if(d.componentGroups !== undefined) out.componentGroups = normalizeComponentGroups(d.componentGroups);
   }
   return out;
 }
@@ -9922,7 +10778,7 @@ function importSharedComponents(d, depth){
   d.components.forEach(c=>{
     if(!c || !c.recipe || !c.recipe.name){
       // componente che chi ha condiviso non aveva più: resta un riferimento mancante, che le verifiche segnalano in giallo
-      if(c && c.missing) result.push({ recipeId: 'mancante_' + uid(), includedByDefault: !!c.includedByDefault });
+      if(c && c.missing) result.push(withComponentGroupId({ recipeId: 'mancante_' + uid(), includedByDefault: !!c.includedByDefault }, c.groupId));
       return;
     }
     const plan = planSharedComponent(c.recipe);
@@ -9931,9 +10787,9 @@ function importSharedComponents(d, depth){
       target = newRecipeFromShareData(c.recipe, plan.name);
       savedRecipes.push(target);
       const nested = importSharedComponents(c.recipe, (depth || 0) + 1);
-      if(nested.length) target.components = nested;
+      if(nested.length){ target.components = nested; target.componentGroups = normalizeComponentGroups(c.recipe.componentGroups); }
     }
-    result.push({ recipeId: target.id, includedByDefault: !!c.includedByDefault });
+    result.push(withComponentGroupId({ recipeId: target.id, includedByDefault: !!c.includedByDefault }, c.groupId));
   });
   return result;
 }
@@ -10027,11 +10883,12 @@ async function importOneSharePackage(pkg){
       existing.brands = Array.isArray(d.brands) ? [...d.brands] : existing.brands;
       existing.extras = Array.isArray(d.extras) ? [...d.extras] : existing.extras;
       // Fase 1-bis: se il codice porta i componenti, sostituiscono quelli della ricetta aggiornata
-      if(Array.isArray(d.components)) existing.components = importSharedComponents(d, 0);
+      if(Array.isArray(d.components)){ existing.components = importSharedComponents(d, 0); existing.componentGroups = normalizeComponentGroups(d.componentGroups); }
     }else{
       const importedComponents = Array.isArray(d.components) ? importSharedComponents(d, 0) : [];
       savedRecipes.push({
         components: importedComponents,
+        componentGroups: normalizeComponentGroups(d.componentGroups),
         id: uid(),
         name: d.name,
         emoji: d.emoji || '',
@@ -10223,10 +11080,11 @@ function mergeImportedRecipes(importedRecipes){
   withComponents.forEach(({ imp, localName })=>{
     const local = savedRecipes.find(r => r.name.toLowerCase() === localName.toLowerCase());
     if(!local) return;
-    local.components = imp.components.filter(c => c && c.recipeId != null).map(c => ({
+    local.components = imp.components.filter(c => c && c.recipeId != null).map(c => withComponentGroupId({
       recipeId: idMap.get(String(c.recipeId)) || String(c.recipeId),
       includedByDefault: !!c.includedByDefault
-    })).filter(c => c.recipeId !== local.id);
+    }, c.groupId)).filter(c => c.recipeId !== local.id);
+    local.componentGroups = normalizeComponentGroups(imp.componentGroups); // Fase 3b: backup vecchi senza gruppi → "parte della ricetta"
   });
   return count;
 }
@@ -10295,8 +11153,10 @@ function normalizeRecipe(r, strict){
     refIngredientAmount: nAsStr(r.refIngredientAmount, ''), refIngredientUnit: nAsStr(r.refIngredientUnit, ''), origin: nAsStr(r.origin, ''),
     prepTime: nAsStr(r.prepTime, ''), cookTime: nAsStr(r.cookTime, ''), restTime: nAsStr(r.restTime, '') };
   out.components = Array.isArray(r.components)
-    ? r.components.filter(c => nIsObj(c) && (typeof c.recipeId === 'string' || typeof c.recipeId === 'number')).map(c => ({ recipeId: String(c.recipeId), includedByDefault: !!c.includedByDefault }))
+    ? r.components.filter(c => nIsObj(c) && (typeof c.recipeId === 'string' || typeof c.recipeId === 'number')).map(c => withComponentGroupId({ recipeId: String(c.recipeId), includedByDefault: !!c.includedByDefault }, c.groupId))
     : [];
+  // Fase 3b: gruppi dei componenti (i dati vecchi non li hanno: i componenti restano "parte della ricetta")
+  if(r.componentGroups !== undefined) out.componentGroups = normalizeComponentGroups(r.componentGroups);
   if(r.cookingState && !nIsObj(r.cookingState)) delete out.cookingState;
   return out;
 }
@@ -10337,6 +11197,9 @@ function normalizeEvent(ev, strict){
     const bs = nIsObj(ev.billSplit) ? ev.billSplit : {};
     out.billSplit = { ...bs, mode: ['perPerson','total','cart'].includes(bs.mode) ? bs.mode : 'perPerson', perPersonAmount: nAsNum(bs.perPersonAmount) || 0,
       totalAmount: nAsNum(bs.totalAmount) || 0, paidIds: nAsStrArr(bs.paidIds), contributions: nNumMap(bs.contributions) };
+    if(bs.joinAnyway !== undefined) out.billSplit.joinAnyway = nAsStrArr(bs.joinAnyway);
+    if(bs.partCosts !== undefined) out.billSplit.partCosts = nNumMap(bs.partCosts);
+    if(bs.excludeBlocked !== undefined) out.billSplit.excludeBlocked = bs.excludeBlocked !== false;
   }
   if(ev.priceLog !== undefined) out.priceLog = Array.isArray(ev.priceLog) ? ev.priceLog.filter(nIsObj).map(p => ({ ...p, name: nAsStr(p.name, ''), price: nAsNum(p.price) || 0 })) : [];
   return out;
