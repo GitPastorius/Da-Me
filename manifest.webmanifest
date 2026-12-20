@@ -1,0 +1,16 @@
+{
+  "name": "Da Me",
+  "short_name": "Da Me",
+  "description": "Verifica ricette, allergie e gusti dei tuoi amici",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F4EC",
+  "theme_color": "#2F6B5E",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
