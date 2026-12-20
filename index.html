@@ -9933,7 +9933,7 @@ $('recipeEditDeleteBtn').addEventListener('click', async ()=>{
   // Fase 4: unico punto di eliminazione (il selettore non ha più "Elimina"): avvisa anche delle cene che la usano
   const usedInEvents = dinnerSummaries.filter(ev => (ev.dishes || []).some(d => d.recipeId === editingRecipeTabId || (d.componentRecipeIds || []).includes(editingRecipeTabId))).map(ev => ev.title || 'Cena').filter((t, i, arr) => arr.indexOf(t) === i);
   const warning = (usedByRecipes.length
-    ? `Questa ricetta è usata come componente di: ${usedByRecipes.map(x => x.name).join(', ')} — verrà tolta anche da lì. `
+    ? `Questa ricetta è usata come componente di: ${[...new Set(usedByRecipes.map(x => x.name))].join(', ')} — verrà tolta anche da lì. `
     : '') + (usedInEvents.length ? `È nel menù di: ${usedInEvents.join(', ')}; lì resterà il piatto, segnalato da verificare. ` : '');
   const ok = await askConfirm(`${warning}Eliminare la ricetta "${r ? r.name : ''}"? L'operazione non è reversibile.`);
   if(!ok) return;
