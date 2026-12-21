@@ -1073,6 +1073,24 @@
   .cena-portions-kids{ margin:0 0 6px; }
   .qty-manual-warn{ color:var(--mustard); }
   .bill-band-row .grow{ font-size:14px; }
+  /* Fase 6: Amici › Riepilogo delle esigenze, per problema */
+  .needs-group{ margin: 4px 0 16px; }
+  .needs-group-title{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-soft); margin: 0 0 4px; }
+  .needs-row{ display:flex; align-items:baseline; gap:10px; width:100%; text-align:left; background: var(--paper); border:none; border-bottom:1px solid var(--line); padding: 12px 10px; min-height:44px; font-family:'Public Sans',sans-serif; color: var(--ink); cursor:pointer; }
+  .needs-group .needs-row:first-of-type{ border-radius: 12px 12px 0 0; }
+  .needs-group .needs-row:last-of-type{ border-radius: 0 0 12px 12px; border-bottom:none; }
+  .needs-group .needs-row:only-of-type{ border-radius: 12px; }
+  .needs-row .dot{ width:10px; height:10px; border-radius:50%; flex:0 0 10px; align-self:center; background: var(--line); }
+  .needs-row.red .dot{ background: var(--brick); }
+  .needs-row.yellow .dot{ background: var(--mustard); }
+  .needs-row .what{ font-weight:700; font-size:15px; flex: 0 1 auto; }
+  .needs-row.red .what{ color: var(--brick); }
+  .needs-row.grey .what{ color: var(--ink-soft); font-weight:600; }
+  .needs-row .who{ flex:1 1 auto; text-align:right; font-size:14px; color: var(--ink); }
+  .needs-row .n{ font-size:12px; color: var(--ink-soft); margin-left:4px; }
+  .needs-none{ font-size:13px; color: var(--ink-soft); margin: 6px 2px 18px; }
+  .need-filter-chip{ display:flex; align-items:center; justify-content:space-between; gap:8px; background: var(--paper); border:1.5px solid var(--ink); border-radius:12px; padding:8px 8px 8px 14px; margin: 0 0 12px; font-size:14px; }
+  .need-filter-chip button{ background:none; border:none; font-size:14px; font-weight:700; color: var(--teal); cursor:pointer; min-height:36px; padding: 0 8px; font-family:'Public Sans',sans-serif; }
 </style>
 </head>
 <body>
@@ -1092,6 +1110,17 @@
 
   <div id="tabAmici">
 
+  <div class="sub-tab-bar" id="amiciViewBar" role="tablist">
+    <button type="button" class="sub-tab-btn active" id="amiciViewElencoBtn" role="tab" aria-selected="true">Elenco</button>
+    <button type="button" class="sub-tab-btn" id="amiciViewRiepilogoBtn" role="tab" aria-selected="false">Riepilogo</button>
+  </div>
+
+  <div id="amiciRiepilogo" style="display:none;">
+    <div class="filter-bar" id="needsGroupFilterBar" style="display:none;"></div>
+    <div id="needsSummary"></div>
+  </div>
+
+  <div id="amiciElenco">
   <div class="search-row">
     <input type="text" id="friendSearchInput" class="search-input" placeholder="🔎 Cerca per nome, allergia, gusto...">
     <button type="button" class="more-btn" id="moreBtnAmici" aria-label="Altre azioni">⋯</button>
@@ -1108,6 +1137,7 @@
   </div>
 
   <div class="filter-bar" id="amiciGroupFilterBar" style="display:none;"></div>
+  <div class="need-filter-chip" id="amiciNeedFilterChip" style="display:none;"><span id="amiciNeedFilterText"></span><button type="button" id="amiciNeedFilterClear">Mostra tutti ✕</button></div>
 
   <div id="friendList"></div>
 
@@ -1116,6 +1146,7 @@
     <h3>Ancora nessun amico in rubrica</h3>
     <p>Aggiungi il primo amico per iniziare a segnare intolleranze, allergie e gusti. Se ti ha mandato il suo codice, importalo.</p>
     <button type="button" class="btn ghost" id="emptyImportCodeBtn" style="margin-top:12px;">Ho ricevuto un codice</button>
+  </div>
   </div>
   </div>
 
@@ -3334,6 +3365,100 @@ function friendMatchesSearch(f, term){
 
 let friendGroupFilter = 'all';
 
+// ---- Fase 6: Amici › Riepilogo. Le esigenze rovesciate per problema: "Glutine — Sara, Marco".
+// Rosso: allergie e intolleranze · giallo: diete · grigio: gusti ("non ama"). Si mostrano anche le voci scritte a mano.
+const NEEDS_KINDS = [
+  { kind: 'allergies', title: 'Allergie', color: 'red', field: 'allergies', what: 'allergia' },
+  { kind: 'intolerances', title: 'Intolleranze', color: 'red', field: 'intolerances', what: 'intolleranza' },
+  { kind: 'diet', title: 'Diete', color: 'yellow', field: 'diet', what: 'dieta' },
+  { kind: 'dislikes', title: 'Non ama', color: 'grey', field: 'dislikes', what: 'non ama' }
+];
+function personNeedValues(p, kind){
+  if(kind === 'diet'){
+    const d = String(p.diet || '').trim();
+    return d && d.toLowerCase() !== 'onnivoro' ? [d] : [];
+  }
+  const k = NEEDS_KINDS.find(x => x.kind === kind);
+  return ((p && p[k.field]) || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
+}
+// Funzione pura: per ogni tipo, l'elenco { key, label, people } ordinato per numero di persone e poi per nome
+function buildPeopleNeedsIndex(people){
+  const out = {};
+  NEEDS_KINDS.forEach(({ kind })=>{
+    const map = new Map();
+    people.forEach(p => personNeedValues(p, kind).forEach(v => {
+      const key = v.toLowerCase();
+      if(!map.has(key)) map.set(key, { key, label: v, people: [] });
+      const e = map.get(key);
+      if(!e.people.includes(p)) e.people.push(p);
+    }));
+    out[kind] = [...map.values()].sort((a, b) => b.people.length - a.people.length || a.label.localeCompare(b.label, 'it'));
+  });
+  out.withoutNeeds = people.filter(p => NEEDS_KINDS.every(({ kind }) => !personNeedValues(p, kind).length));
+  return out;
+}
+let amiciView = 'elenco';
+let amiciNeedFilter = null; // { kind, key, label }
+function personHasNeed(p, nf){
+  if(!nf) return true;
+  return personNeedValues(p, nf.kind).some(v => v.toLowerCase() === nf.key);
+}
+function renderAmiciNeedFilterChip(){
+  const chip = $('amiciNeedFilterChip');
+  if(!amiciNeedFilter){ chip.style.display = 'none'; return; }
+  const k = NEEDS_KINDS.find(x => x.kind === amiciNeedFilter.kind);
+  $('amiciNeedFilterText').textContent = `Solo: ${amiciNeedFilter.label} (${k ? k.what : ''})`;
+  chip.style.display = 'flex';
+}
+function showAmiciView(view){
+  amiciView = view === 'riepilogo' ? 'riepilogo' : 'elenco';
+  const r = amiciView === 'riepilogo';
+  $('amiciViewElencoBtn').classList.toggle('active', !r);
+  $('amiciViewRiepilogoBtn').classList.toggle('active', r);
+  $('amiciViewElencoBtn').setAttribute('aria-selected', String(!r));
+  $('amiciViewRiepilogoBtn').setAttribute('aria-selected', String(r));
+  $('amiciElenco').style.display = r ? 'none' : 'block';
+  $('amiciRiepilogo').style.display = r ? 'block' : 'none';
+  if(r) renderNeedsSummary(); else render();
+}
+function renderNeedsSummary(){
+  const bar = $('needsGroupFilterBar');
+  const groups = getUsedGroupsAmong(friends);
+  if(groups.length){
+    bar.style.display = 'flex';
+    bar.innerHTML = `<button class="filter-pill ${friendGroupFilter==='all'?'active':''}" data-nfilter="all">Tutti</button>` +
+      groups.map(g => `<button class="filter-pill ${friendGroupFilter===g?'active':''}" data-nfilter="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join('');
+    bar.querySelectorAll('[data-nfilter]').forEach(btn => btn.addEventListener('click', ()=>{ friendGroupFilter = btn.getAttribute('data-nfilter'); renderNeedsSummary(); }));
+  } else { bar.style.display = 'none'; bar.innerHTML = ''; }
+  const people = friends.filter(f => friendGroupFilter === 'all' || (f.groups || []).includes(friendGroupFilter));
+  const box = $('needsSummary');
+  if(!friends.length){
+    box.innerHTML = `<div class="empty-state"><div class="glyph">🍽️</div><h3>Ancora nessun amico in rubrica</h3><p>Le esigenze compariranno qui appena aggiungi un amico.</p></div>`;
+    return;
+  }
+  const idx = buildPeopleNeedsIndex(people);
+  const nameList = ps => ps.map(p => p.name).join(', ');
+  let html = '';
+  NEEDS_KINDS.forEach(({ kind, title, color })=>{
+    const rows = idx[kind];
+    if(!rows.length) return;
+    html += `<div class="needs-group" data-needs-kind="${kind}"><div class="needs-group-title">${title}</div>` + rows.map(e =>
+      `<button type="button" class="needs-row ${color}" data-need-kind="${kind}" data-need-key="${escapeHtml(e.key)}" aria-label="${escapeHtml(e.label)}: ${escapeHtml(nameList(e.people))}. Tocca per vedere solo loro">
+        <span class="dot"></span><span class="what">${escapeHtml(e.label)}</span><span class="who">${escapeHtml(nameList(e.people))}</span></button>`).join('') + `</div>`;
+  });
+  if(!html) html = `<div class="needs-none" style="margin-top:0;">Nessuna esigenza segnata${friendGroupFilter !== 'all' ? ' in questo gruppo' : ''}. Le vedrai qui appena le aggiungi a un amico; prima di una cena, chiedi comunque.</div>`;
+  else if(idx.withoutNeeds.length) html += `<div class="needs-none">Nessuna esigenza segnata per: ${escapeHtml(nameList(idx.withoutNeeds))}. Non vuol dire che non ne abbiano: chiedi prima della cena.</div>`;
+  box.innerHTML = html;
+  box.querySelectorAll('[data-need-kind]').forEach(btn => btn.addEventListener('click', ()=>{
+    const kind = btn.getAttribute('data-need-kind'), key = btn.getAttribute('data-need-key');
+    const e = idx[kind].find(x => x.key === key);
+    amiciNeedFilter = { kind, key, label: e ? e.label : key };
+    friendSearchTerm = ''; $('friendSearchInput').value = '';
+    showAmiciView('elenco');
+    window.scrollTo(0, 0);
+  }));
+}
+
 function renderAmiciGroupFilterBar(){
   const bar = $('amiciGroupFilterBar');
   const groups = getUsedGroupsAmong(friends);
@@ -3355,6 +3480,7 @@ function renderAmiciGroupFilterBar(){
 
 function render(){
   populateWhoAreYouSelect();
+  if(amiciView === 'riepilogo') renderNeedsSummary(); // Fase 6: il riepilogo segue le modifiche agli amici
   const list = $('friendList');
   const empty = $('emptyState');
   list.innerHTML = '';
@@ -3365,9 +3491,11 @@ function render(){
     empty.querySelector('p').textContent = 'Aggiungi il primo amico per iniziare a segnare intolleranze, allergie e gusti.';
     return;
   }
+  renderAmiciNeedFilterChip();
   const visibleFriends = reorderModeAmici ? [...friends] : friends.filter(f =>
     friendMatchesSearch(f, friendSearchTerm) &&
-    (friendGroupFilter === 'all' || (f.groups || []).includes(friendGroupFilter))
+    (friendGroupFilter === 'all' || (f.groups || []).includes(friendGroupFilter)) &&
+    personHasNeed(f, amiciNeedFilter)
   );
   if(visibleFriends.length === 0){
     empty.style.display = 'block';
@@ -4155,6 +4283,9 @@ function showChiCosaSub(view){
   updateFabVisibility();
 }
 $('subBtnAmici').addEventListener('click', ()=> showChiCosaSub('amici'));
+$('amiciViewElencoBtn').addEventListener('click', ()=> showAmiciView('elenco'));
+$('amiciViewRiepilogoBtn').addEventListener('click', ()=> showAmiciView('riepilogo'));
+$('amiciNeedFilterClear').addEventListener('click', ()=>{ amiciNeedFilter = null; render(); });
 $('dizionarioBackBtn').addEventListener('click', ()=>{ showSection('chicosa'); $('gearBtn').click(); });
 $('subBtnIngredienti').addEventListener('click', ()=> showChiCosaSub('ingredienti'));
 
