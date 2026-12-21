@@ -1353,6 +1353,10 @@
     <p>Aggiungi ingredienti dalle ricette: quelli uguali si sommano da soli.</p>
   </header>
 
+  <button type="button" class="btn primary shop-mode-btn" id="shopModeBtn" aria-pressed="false">🛒 Al supermercato: tutta la spesa insieme</button>
+  <div id="shopModeView" style="display:none;"></div>
+
+  <div id="cartNormalView">
   <div class="search-row">
     <select id="cartSelector" class="search-input"></select>
     <button type="button" class="more-btn" id="moreBtnCarrello" aria-label="Altre azioni">⋯</button>
@@ -1385,6 +1389,7 @@
   <div class="sheet-buttons" style="margin-top:10px;">
     <button class="btn ghost" id="cartClearCheckedBtn" style="flex:1;">Rimuovi spuntati</button>
     <button class="btn danger" id="cartClearAllBtn" style="flex:1;">Svuota tutto</button>
+  </div>
   </div>
   </div>
 
@@ -11017,6 +11022,14 @@ function mergeCartItemGroup(nameKey){
 }
 
 function renderCartList(){
+  // Fase 5 (B): modalità supermercato, i carrelli insieme senza copiarli
+  const shopOn = !!appSettings.shopModeOn;
+  $('shopModeView').style.display = shopOn ? 'block' : 'none';
+  $('cartNormalView').style.display = shopOn ? 'none' : 'block';
+  $('shopModeBtn').style.display = shopOn ? 'none' : 'block';
+  $('shopModeBtn').setAttribute('aria-pressed', shopOn ? 'true' : 'false');
+  updateSpesaBadgeSafe();
+  if(shopOn){ renderShopMode(); return; }
   populateCartSelector();
   const list = $('cartList');
   const empty = $('cartEmpty');
@@ -11122,6 +11135,136 @@ function renderCartList(){
     });
   });
 }
+
+// ---- Fase 5 (B): modalità supermercato ----
+// Un tocco mostra insieme il carrello principale e quelli delle cene aperte, senza copiarli. Le voci uguali (stessa chiave
+// di unione) diventano una riga sola con le quantità sommate; la spunta passa alle voci di origine. Raggruppate per reparto.
+const SHOP_DEPTS = [
+  { key: 'frutta', label: '🥬 Frutta e verdura' },
+  { key: 'carne', label: '🥩 Carne e pesce' },
+  { key: 'frigo', label: '🧀 Latticini, uova e frigo' },
+  { key: 'pane', label: '🍞 Pane, pasta e cereali' },
+  { key: 'dispensa', label: '🥫 Dispensa' },
+  { key: 'bevande', label: '🍷 Bevande' },
+  { key: 'altro', label: '🛍️ Altro' }
+];
+const SHOP_DEPT_BY_ING = {
+  frutta: ['patate','pomodoro','cipolla','aglio','funghi','funghi shiitake','peperoni','verdure','frutta','erbe aromatiche','sedano','cocco','mais'],
+  frigo: ['latte','panna','burro','parmigiano','formaggio','mozzarella','ricotta','uova','mascarpone','yogurt','latte senza lattosio','tofu','seitan','pasta sfoglia','pasta frolla','pasta brisée','gnocchi','pesto','besciamella','miso','pasta all\'uovo'],
+  pane: ['farina 00','pasta di semola','pane','riso','pasta di riso','pasta di mais','pasta senza glutine','pane senza glutine','farina di riso','farina di mais','farina di ceci','farina di grano saraceno','farina di mandorle','farina di cocco','mix di farine senza glutine','pangrattato','orzo','farro','couscous','segale','avena','quinoa','noodles','noodles all\'uovo','soba','lievito'],
+  bevande: ['vino','birra','birra senza glutine','acqua','sake'],
+  dispensa: ['brodo di carne','gelatina','dashi','dashi istantaneo','salsa worcestershire','salsa di pesce','salsa di ostriche','dado da brodo']
+};
+function cartItemDept(it){
+  let ing = null;
+  try{ ing = (it.ingName && findIngredientByName(it.ingName)) || findIngredientByName(it.name) || matchLineIngredients(it.name)[0] || null; }catch(e){ ing = null; }
+  const n = normalizeMatchText(ing ? ing.name : '');
+  if(ing){
+    for(const k of Object.keys(SHOP_DEPT_BY_ING)) if(SHOP_DEPT_BY_ING[k].some(x => normalizeMatchText(x) === n)) return k;
+    if(ing.diet === 'carne' || ing.diet === 'pesce') return 'carne';
+    return 'dispensa';
+  }
+  const t = normalizeMatchText(it.name);
+  if(/\b(vino|birra|acqua|succo|bibita)/.test(t)) return 'bevande';
+  return 'altro';
+}
+// Carrelli da mostrare: il principale e quelli delle cene aperte (non passate, non archiviate)
+function getShopCarts(){
+  const out = carts.filter(c => c.isMain).map(c => ({ cart: c, ev: null, label: 'Principale' }));
+  (dinnerSummaries || []).filter(ev => ev.cartId && !isCenaPast(ev) && (ev.status || 'draft') !== 'archived').forEach(ev=>{
+    const c = carts.find(x => x.id === ev.cartId);
+    if(c && !c.archived && !c.isMain) out.push({ cart: c, ev, label: ev.title || c.name || 'Cena' });
+  });
+  return out;
+}
+function buildShopRows(){
+  const excluded = new Set(Array.isArray(appSettings.shopExcludedCarts) ? appSettings.shopExcludedCarts : []);
+  const list = getShopCarts().filter(x => !excluded.has(x.cart.id));
+  const evDishIds = new Set(list.filter(x => x.ev).flatMap(x => (x.ev.dishes || []).map(d => d.id)));
+  const groups = new Map();
+  const copies = [];
+  list.forEach(x => (x.cart.items || []).forEach(it=>{
+    const srcs = cartItemSources(it);
+    // una voce del principale copiata da una cena inclusa è già contata nel carrello della cena: non la sommo due volte
+    if(x.cart.isMain && srcs.length && srcs.every(s => evDishIds.has(s))){ copies.push({ cart: x.cart, item: it }); return; }
+    // voce del principale in parte copiata da una cena inclusa: tolgo la parte già contata, se so quanto vale
+    let amount = it.amount;
+    const dup = x.cart.isMain ? srcs.filter(s => evDishIds.has(s)) : [];
+    if(dup.length && amount != null && it.contributions && dup.every(s => it.contributions[s] != null)){
+      amount = Math.max(0, amount - dup.reduce((a, s) => a + (parseFloat(it.contributions[s]) || 0), 0));
+    }
+    const k = it.key || cartMergeKey(it.name, it.unit);
+    let g = groups.get(k);
+    if(!g){ g = { key: k, name: it.name, emoji: it.emoji || '', unit: it.unit, amount: null, refs: [], copies: [], labels: [], dept: cartItemDept(it) }; groups.set(k, g); }
+    if(amount != null) g.amount = (g.amount || 0) + amount;
+    if(!g.unit && it.unit) g.unit = it.unit;
+    g.refs.push({ cart: x.cart, item: it });
+    if(!g.labels.includes(x.label)) g.labels.push(x.label);
+  }));
+  copies.forEach(c=>{ const g = groups.get(c.item.key); if(g) g.copies.push(c); });
+  const rows = [...groups.values()];
+  rows.forEach(g => { g.checked = g.refs.every(r => r.item.checked); });
+  return { rows, carts: getShopCarts(), excluded };
+}
+function renderShopMode(){
+  const box = $('shopModeView');
+  const { rows, carts: shopCarts, excluded } = buildShopRows();
+  const todo = rows.filter(r => !r.checked), done = rows.filter(r => r.checked);
+  const rowHtml = (g) => {
+    const i = rows.indexOf(g);
+    const amt = formatCartAmount(g.amount, g.unit);
+    const from = g.labels.length > 1 || shopCarts.length > 1 ? g.labels.join(' · ') : '';
+    return `<button type="button" class="shop-row${g.checked ? ' done' : ''}" data-shop-row="${i}" aria-pressed="${g.checked ? 'true' : 'false'}" aria-label="${escapeHtml(g.name)}${amt ? ' ' + escapeHtml(amt) : ''}: ${g.checked ? 'preso, tocca per toglierlo' : 'tocca quando lo prendi'}">
+      <span class="tick" aria-hidden="true">${g.checked ? '✓' : ''}</span>
+      <span class="nm">${g.emoji ? escapeHtml(g.emoji) + ' ' : ''}${escapeHtml(g.name)}${from ? `<small>${escapeHtml(from)}</small>` : ''}</span>
+      <span class="qt">${escapeHtml(amt)}</span></button>`;
+  };
+  let h = `<div class="shop-head"><span class="grow">Al supermercato</span><button type="button" class="btn ghost" id="shopModeExitBtn" style="min-height:44px;">Esci</button></div>
+    <div class="shop-carts" role="group" aria-label="Carrelli inclusi">${shopCarts.map(x => `<button type="button" class="shop-cart-pill${excluded.has(x.cart.id) ? '' : ' on'}" data-shop-cart="${escapeHtml(x.cart.id)}" aria-pressed="${excluded.has(x.cart.id) ? 'false' : 'true'}">${excluded.has(x.cart.id) ? '' : '✓ '}${escapeHtml(x.label)} (${(x.cart.items || []).filter(i => !i.checked).length})</button>`).join('')}</div>
+    <div class="summary-line" id="shopSummaryLine">${rows.length ? `${todo.length} da prendere · ${done.length} pres${done.length === 1 ? 'o' : 'i'}` : 'Niente da comprare nei carrelli scelti.'}</div>`;
+  SHOP_DEPTS.forEach(d=>{
+    const inDept = todo.filter(r => r.dept === d.key).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+    if(inDept.length) h += `<div class="shop-dept">${escapeHtml(d.label)} · ${inDept.length}</div>` + inDept.map(rowHtml).join('');
+  });
+  if(done.length) h += `<div class="shop-dept">✓ Presi · ${done.length}</div>` + done.sort((a, b) => a.name.localeCompare(b.name, 'it')).map(rowHtml).join('');
+  box.innerHTML = h;
+  $('shopModeExitBtn').addEventListener('click', async ()=>{ appSettings.shopModeOn = false; await saveSettings(); renderCartList(); });
+  box.querySelectorAll('[data-shop-cart]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const id = btn.getAttribute('data-shop-cart');
+      const ex = new Set(Array.isArray(appSettings.shopExcludedCarts) ? appSettings.shopExcludedCarts : []);
+      if(ex.has(id)) ex.delete(id); else ex.add(id);
+      appSettings.shopExcludedCarts = [...ex];
+      await saveSettings();
+      renderShopMode();
+    });
+  });
+  box.querySelectorAll('[data-shop-row]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const g = rows[parseInt(btn.getAttribute('data-shop-row'), 10)];
+      if(!g) return;
+      // per "Annulla": lo stato di tutte le voci prima del tocco (la spunta si propaga anche ad altri carrelli)
+      const before = new Map();
+      carts.forEach(c => (c.items || []).forEach(it => before.set(it, !!it.checked)));
+      const val = !g.checked;
+      [...g.refs, ...g.copies].forEach(r => setCartItemChecked(r.cart, r.item, val));
+      await saveCart();
+      renderCartList();
+      showUndoToast(`${val ? 'Preso' : 'Tolto'}: ${g.name}`, async ()=>{
+        before.forEach((v, it) => { it.checked = v; });
+        await saveCart();
+        renderCartList();
+      });
+    });
+  });
+}
+$('shopModeBtn').addEventListener('click', async ()=>{
+  appSettings.shopModeOn = true;
+  await saveSettings();
+  renderCartList();
+  window.scrollTo(0, 0);
+});
+function updateSpesaBadgeSafe(){ if(typeof updateSpesaBadge === 'function') updateSpesaBadge(); }
 
 // Fase 3a: una voce è "collegata" se il suo nome o l'ingrediente del dizionario da cui viene è riconosciuto
 function isCartItemLinked(item){
