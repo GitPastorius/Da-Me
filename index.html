@@ -1006,6 +1006,40 @@
   #sectionCheSiFa .sub-tab-bar .sub-tab-btn{ flex:1 1 0; min-width:0; font-size:13px; padding-left:4px; padding-right:4px; white-space:nowrap; }
   #sectionCheSiFa .sub-tab-bar .sub-tab-btn .icon-inline{ display:none; }
   .verifica-add-cena{ margin:4px 0 16px; }
+  /* Fase 5: modalità supermercato */
+  .shop-mode-btn{ width:100%; margin:0 0 12px; min-height:48px; font-size:15px; }
+  .shop-head{ display:flex; align-items:center; gap:10px; margin:0 0 8px; }
+  .shop-head .btn{ flex:0 0 auto; width:auto; padding:0 20px; }
+  .shop-head .grow{ flex:1; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .shop-carts{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+  .shop-cart-pill{ min-height:40px; padding:6px 12px; border-radius:99px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink-soft); font-size:13.5px; cursor:pointer; }
+  .shop-cart-pill.on{ border-color:var(--teal); background:var(--teal-soft); color:var(--ink); font-weight:600; }
+  .shop-dept{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:16px 2px 4px; }
+  .shop-row{ display:flex; align-items:center; gap:14px; width:100%; min-height:62px; padding:10px 12px; margin:0; background:var(--paper); color:var(--ink); border:none; border-bottom:1px solid var(--line); text-align:left; font:inherit; cursor:pointer; }
+  .shop-row:first-of-type{ border-top-left-radius:12px; border-top-right-radius:12px; }
+  .shop-row .tick{ flex:0 0 28px; height:28px; border-radius:50%; border:2px solid var(--teal); display:flex; align-items:center; justify-content:center; color:var(--on-ink); font-size:16px; font-weight:700; }
+  .shop-row .nm{ flex:1; min-width:0; font-size:17px; font-weight:600; line-height:1.25; }
+  .shop-row .nm small{ display:block; font-size:12.5px; font-weight:400; color:var(--ink-soft); margin-top:2px; }
+  .shop-row .qt{ flex:0 0 auto; font-size:16px; font-weight:600; color:var(--ink); }
+  .shop-row.done .tick{ background:var(--teal); }
+  .shop-row.done .nm, .shop-row.done .qt{ text-decoration:line-through; color:var(--ink-soft); }
+  /* Fase 5: conferma con elenco */
+  .confirm-detail{ margin:10px 0 0; padding:10px 12px; border-radius:10px; background:var(--bg); font-size:14px; }
+  .confirm-detail .cd-title{ font-weight:600; margin-top:4px; }
+  .confirm-detail ul{ margin:4px 0 6px; padding-left:20px; }
+  /* Fase 5: fasce d'età */
+  .band-set{ padding:8px 0; border-bottom:1px solid var(--line); }
+  .band-set:last-of-type{ border-bottom:none; }
+  .band-title{ font-weight:600; font-size:15px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .band-fields{ display:flex; gap:14px; flex-wrap:wrap; margin-top:6px; font-size:13.5px; color:var(--ink-soft, var(--ink)); }
+  .band-fields label{ display:flex; align-items:center; gap:6px; }
+  .band-pct{ display:inline-flex; align-items:center; gap:3px; }
+  input.band-num{ width:54px; min-height:40px; margin:0; padding:6px 8px; text-align:center; font-size:15px; }
+  .band-hint{ color:var(--mustard) !important; font-size:12px; }
+  .band-inline{ font-size:12.5px; font-weight:400; }
+  .cena-portions-kids{ margin:0 0 6px; }
+  .qty-manual-warn{ color:var(--mustard); }
+  .bill-band-row .grow{ font-size:14px; }
 </style>
 </head>
 <body>
@@ -1506,6 +1540,28 @@
       </label>
     </div>
 
+    <div class="card" id="ageBandsCard">
+      <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="2.6"/><circle cx="17" cy="10" r="2"/><path d="M4 20c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2"/><path d="M14.5 20c0-2.2 1.1-3.8 2.5-3.8s2.5 1.6 2.5 3.8"/></svg></span> Bambini: quote e porzioni</h3>
+      <p class="field-hint" style="margin:0 0 10px;">Per chi è segnato come bambino/a. L'età si calcola dall'anno di nascita alla data della cena; senza anno vale la fascia di mezzo.</p>
+      <div class="band-set">
+        <div class="band-title">Sotto i <input type="text" inputmode="numeric" class="search-input band-num" id="ageYoungUnderInput" aria-label="Età limite della prima fascia"> anni</div>
+        <div class="band-fields">
+          <label>Quota del conto <span class="band-pct"><input type="text" inputmode="numeric" class="search-input band-num" id="ageYoungBillInput" aria-label="Quota del conto sotto il limite, in percentuale"> %</span></label>
+          <label>Porzione <span class="band-pct"><input type="text" inputmode="numeric" class="search-input band-num" id="ageYoungPortionInput" aria-label="Porzione sotto il limite, in percentuale"> %</span></label>
+        </div>
+      </div>
+      <div class="band-set">
+        <div class="band-title">Da <span id="ageMidFromLabel">6</span> a <input type="text" inputmode="numeric" class="search-input band-num" id="ageMidMaxInput" aria-label="Età massima della seconda fascia"> anni</div>
+        <div class="band-fields">
+          <label>Quota del conto <span class="band-pct"><input type="text" inputmode="numeric" class="search-input band-num" id="ageMidBillInput" aria-label="Quota del conto della seconda fascia, in percentuale"> %</span></label>
+          <label>Porzione <span class="band-pct"><input type="text" inputmode="numeric" class="search-input band-num" id="ageMidPortionInput" aria-label="Porzione della seconda fascia, in percentuale"> %</span></label>
+        </div>
+      </div>
+      <div class="band-set"><div class="band-title"><span>Da <span id="ageAdultFromLabel">17</span> anni in su: come un adulto (100% e 100%)</span></div></div>
+      <div class="field-hint" id="ageBandsExample"></div>
+      <button type="button" class="btn ghost" id="ageBandsResetBtn" style="width:100%; margin-top:8px;">Rimetti i valori proposti</button>
+    </div>
+
     <div class="card">
       <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.2-1.8-.3-.6-.1-1.4.5-1.7.4-.2.8-.2 1.2 0 1.6.7 3.1-.9 2.4-2.6A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="12" r="1.1"/><circle cx="9.5" cy="8" r="1.1"/><circle cx="14.5" cy="8" r="1.1"/><circle cx="16.5" cy="12" r="1.1"/></svg></span> Tema colori</h3>
       <p class="field-hint" style="margin:0 0 10px;">Prova i temi dal vivo: cambia subito in tutta l'app.</p>
@@ -1697,7 +1753,7 @@
         <button type="button" class="info-btn" id="profileIconsInfoBtn" aria-label="Info">ⓘ</button>
       </div>
     </div>
-    <p class="field-hint" id="alwaysSelectedHint" style="display:none; margin-top:6px;">Icona casa — Sempre presente: sarà già spuntato di default ogni volta che apri la lista "Chi c'è?" in "Che si fa?" — utile per te stesso o per chi vive sempre con te. Resta comunque deselezionabile quando serve.<br>Icona stella — Preferito: compare sempre in cima alla lista "Chi c'è?".<br>"È un bambino/a": resta selezionabile per allergie e gusti, ma non conta nel numero automatico di porzioni — decidi tu a parte cosa preparare per lui.<br>"Bambini al seguito": selezionandoli, verranno spuntati insieme a te in "Chi c'è?" — restano comunque deselezionabili singolarmente.<br>"Sempre con": se due persone vengono sempre insieme (una coppia, coinquilini...), selezionarne una spunterà anche l'altra in "Chi c'è?" — resta comunque deselezionabile a parte.</p>
+    <p class="field-hint" id="alwaysSelectedHint" style="display:none; margin-top:6px;">Icona casa — Sempre presente: sarà già spuntato di default ogni volta che apri la lista "Chi c'è?" in "Che si fa?" — utile per te stesso o per chi vive sempre con te. Resta comunque deselezionabile quando serve.<br>Icona stella — Preferito: compare sempre in cima alla lista "Chi c'è?".<br>"È un bambino/a": resta selezionabile per allergie e gusti; porzioni e quota del conto seguono la sua fascia d'età (dall'anno di nascita, in Impostazioni → Bambini).<br>"Bambini al seguito": selezionandoli, verranno spuntati insieme a te in "Chi c'è?" — restano comunque deselezionabili singolarmente.<br>"Sempre con": se due persone vengono sempre insieme (una coppia, coinquilini...), selezionarne una spunterà anche l'altra in "Chi c'è?" — resta comunque deselezionabile a parte.</p>
 
     <label class="field-label">Nome</label>
     <input type="text" id="nameInput" placeholder="Es. Giulia">
@@ -1714,6 +1770,11 @@
       <input type="checkbox" id="isChildCheckbox">
       <span>È un bambino/a</span>
     </label>
+    <div id="birthYearRow" style="display:none; margin:0 0 6px 30px;">
+      <label class="field-label" for="birthYearInput" style="margin-top:0;">Anno di nascita (facoltativo)</label>
+      <input type="text" inputmode="numeric" maxlength="4" id="birthYearInput" class="search-input" placeholder="Es. 2019" style="width:120px; margin-bottom:4px;">
+      <div class="field-hint" id="birthYearBandHint" style="margin-top:0;"></div>
+    </div>
 
     <div id="linkedChildrenSection">
       <label class="field-label">Bambini al seguito (facoltativo)</label>
@@ -3232,6 +3293,8 @@ function render(){
     card.className = 'card friend-card';
     const tags = [];
     (f.groups || []).forEach(g => tags.push(`<span class="tag group">${escapeHtml(g)}</span>`));
+    // Fase 5: età del bambino (oggi) e, se manca l'anno, il suggerimento per calcolare la fascia
+    if(f.isChild) tags.push(`<span class="tag diet">🧒 ${personBirthYear(f) != null ? getPersonAgeBand(f, null).age + ' anni' : 'bambino/a'}</span>`);
     if(f.diet && f.diet !== 'Onnivoro') tags.push(`<span class="tag diet">${escapeHtml(f.diet)}</span>`);
     (f.allergies || []).forEach(a => tags.push(`<span class="tag allergy">${escapeHtml(a)}</span>`));
     (f.intolerances || []).forEach(i => tags.push(`<span class="tag intolerance">${escapeHtml(i)}</span>`));
@@ -3255,6 +3318,7 @@ function render(){
         </div>
       </div>
       <div class="tag-row">${tags.length ? tags.join('') : '<span style="color:var(--ink-soft);font-size:13px;">Nessuna informazione ancora</span>'}</div>
+      ${f.isChild && personBirthYear(f) == null ? `<div class="field-hint band-hint" style="margin:6px 0 0;">Aggiungi l'anno di nascita per calcolare la fascia</div>` : ''}
     `;
     list.appendChild(card);
   });
@@ -3423,6 +3487,8 @@ function openAdd(guestMode){
   $('alwaysSelectedBtn').style.display = isGuestMode ? 'none' : 'flex';
   $('alwaysSelectedHint').style.display = 'none';
   $('isChildCheckbox').checked = false;
+  $('birthYearInput').value = '';
+  updateBirthYearUI();
   currentPartnerId = '';
   currentConflictIds = [];
   renderLinkedChildrenChecklist();
@@ -3470,6 +3536,8 @@ function openEdit(id){
   $('alwaysSelectedBtn').classList.toggle('always-active', currentAlwaysSelected);
   $('alwaysSelectedHint').style.display = 'none';
   $('isChildCheckbox').checked = currentIsChild;
+  $('birthYearInput').value = personBirthYear(f) != null ? String(personBirthYear(f)) : '';
+  updateBirthYearUI();
   renderLinkedChildrenChecklist();
   populatePartnerSelect();
   renderConflictTagsList();
@@ -3573,7 +3641,29 @@ function applyConflictLinks(person, newConflictIds){
 $('isChildCheckbox').addEventListener('change', (e)=>{
   currentIsChild = e.target.checked;
   renderLinkedChildrenChecklist();
+  updateBirthYearUI();
 });
+// Fase 5: anno di nascita (facoltativo) e fascia che ne risulta oggi
+function readBirthYearInput(){
+  const v = String($('birthYearInput').value || '').trim();
+  const y = parseInt(v, 10);
+  return (/^\d{4}$/.test(v) && y >= 1900 && y <= 2100) ? y : null;
+}
+function updateBirthYearUI(){
+  const on = !!$('isChildCheckbox').checked;
+  $('birthYearRow').style.display = on ? 'block' : 'none';
+  if(!on) return;
+  const raw = String($('birthYearInput').value || '').trim();
+  const y = readBirthYearInput();
+  const hint = $('birthYearBandHint');
+  if(raw && y == null){ hint.textContent = 'Scrivi l\'anno con 4 cifre, es. 2019'; return; }
+  const b = getPersonAgeBand({ isChild: true, birthYear: y }, null);
+  const what = [bandPortionText(b) || 'porzione intera', bandBillReason(b) || 'quota intera'].join(' · ');
+  hint.textContent = y == null
+    ? `Aggiungi l'anno di nascita per calcolare la fascia. Intanto conta come 6–${getAgeBands().midMax} anni: ${what}.`
+    : `Oggi ha ${b.age} ann${b.age === 1 ? 'o' : 'i'}: ${what}. L'età si calcola alla data di ogni cena.`;
+}
+$('birthYearInput').addEventListener('input', updateBirthYearUI);
 
 $('customGroupAddBtn').addEventListener('click', ()=>{
   const v = $('customGroupInput').value.trim();
@@ -3665,6 +3755,8 @@ $('saveBtn').addEventListener('click', async ()=>{
     f.isFavorite = currentIsFavorite;
     f.alwaysSelected = currentAlwaysSelected;
     f.isChild = currentIsChild;
+    const by = currentIsChild ? readBirthYearInput() : null;
+    if(by != null) f.birthYear = by; else delete f.birthYear;
     f.linkedChildrenIds = [...currentLinkedChildrenIds];
     applyPartnerLink(f, currentPartnerId);
     applyConflictLinks(f, currentConflictIds);
@@ -3674,6 +3766,7 @@ $('saveBtn').addEventListener('click', async ()=>{
     f.dislikes = [...draftDislikes];
     await saveFriends();
     render();
+    await refreshEventsForPersonChange(f.id); // Fase 5 (E): fascia cambiata → porzioni e spesa delle cene aperte
   }else{
     const newPerson = {
       id: uid(),
@@ -3683,6 +3776,7 @@ $('saveBtn').addEventListener('click', async ()=>{
       isFavorite: currentIsFavorite,
       alwaysSelected: currentAlwaysSelected,
       isChild: currentIsChild,
+      ...(currentIsChild && readBirthYearInput() != null ? { birthYear: readBirthYearInput() } : {}),
       linkedChildrenIds: [...currentLinkedChildrenIds],
       allergies: [...currentAllergies],
       intolerances: [...currentIntolerances],
@@ -4960,7 +5054,9 @@ function renderEventMultiplierList(ev){
       basisText = 'Basata su: persone';
       labelText = `Pensata per ${escapeHtml(d.baseServings)} persone. Per quante la rifai?`;
       placeholder = `Es. ${escapeHtml(d.baseServings)}`;
-      if(ev.adultsCount) prefillValue = String(ev.adultsCount);
+      // Fase 5: porzioni pesate per fascia d'età (prima: solo gli adulti)
+      const np = eventPortionCount(ev);
+      if(np) prefillValue = formatPortions(np);
     }else{
       basisText = 'Nessuna base impostata su questa ricetta — moltiplicatore libero';
       labelText = 'Fattore di moltiplicazione (es. 2 per raddoppiare)';
@@ -5075,7 +5171,9 @@ function getDishServedApartInfo(ev, dish){
     const skip = diners.filter(p => ce.perPerson[p.id].variants.some(v => v.compId === it.c.recipeId));
     if(!skip.length) return;
     const eaters = diners.length - skip.length;
-    out.push({ compId: it.c.recipeId, name: it.recipe.name, eaters, of: diners.length, skipNames: skip.map(p => p.name), ratio: eaters / diners.length });
+    // Fase 5: la proporzione conta le porzioni per fascia d'età (senza bambini è chi lo mangia / chi mangia il piatto)
+    const wD = portionCountOf(diners, ev), wS = portionCountOf(skip, ev);
+    out.push({ compId: it.c.recipeId, name: it.recipe.name, eaters, of: diners.length, skipNames: skip.map(p => p.name), ratio: wD > 0 ? (wD - wS) / wD : eaters / diners.length });
   }));
   return out;
 }
@@ -5171,7 +5269,11 @@ function computeCartBasedTotal(ev){
 function computeSplitTotal(ev){
   const bs = ev.billSplit || {};
   if(bs.mode === 'perPerson'){
-    const adultsForSplit = getBillParticipants(ev).length || ev.adultsCount || 0;
+    // Fase 5: "a testa" vale per una quota intera; un bambino a metà quota conta mezza testa
+    const ps = getBillParticipants(ev);
+    const w = getBillWeights(ev, ps);
+    const units = ps.reduce((a, p) => a + w[p.id], 0);
+    const adultsForSplit = (ps.every(p => w[p.id] === 1) ? ps.length : Math.round(units * 100) / 100) || ev.adultsCount || 0;
     return (bs.perPersonAmount || 0) * adultsForSplit;
   }
   if(bs.mode === 'total') return bs.totalAmount || 0;
@@ -5213,7 +5315,7 @@ function getBestAvailableEventCost(ev){
 // Numero di chi ha pagato su quanti, e (facoltativamente) i nomi di chi manca ancora, max 4 + "altri"
 function renderPaymentStatusBlock(ev, sf){
   if(!ev.billSplit || !ev.billSplit.mode) return '';
-  const people = (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean).filter(p => !p.isChild);
+  const people = getBillParticipants(ev);
   if(people.length === 0) return '';
   const paidIds = ev.billSplit.paidIds || [];
   const paidCount = people.filter(p => paidIds.includes(p.id)).length;
@@ -5252,7 +5354,24 @@ document.querySelectorAll('#billSplitModeSelect [data-split-mode]').forEach(btn=
 // entra nel totale e viene scalata a chi l'ha anticipata. Le quote si dividono al centesimo col metodo dei resti più grandi.
 function formatEuro(cents){ return (cents / 100).toFixed(2).replace('.', ',') + ' €'; }
 function getBillParticipants(ev){
-  return (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean).filter(p => !p.isChild);
+  // Fase 5: partecipano al conto tutti quelli con una quota (gli adulti per intero, i bambini secondo la fascia)
+  return (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean).filter(p => personBillWeight(p, ev) > 0);
+}
+// Fase 5: i bambini che non pagano (quota 0% della loro fascia), per mostrarne il motivo
+function getBillNonPaying(ev){
+  return (ev.guestIds || []).map(id => findPersonById(id)).filter(Boolean).filter(p => personBillWeight(p, ev) <= 0);
+}
+// Peso di ciascuno nel conto (1 = quota intera); tutti 1 se non ci sono bambini
+function getBillWeights(ev, participants){
+  const w = {};
+  participants.forEach(p => { w[p.id] = personBillWeight(p, ev); });
+  return w;
+}
+// "Giulia (10 anni): metà quota" (vuoto per chi paga per intero)
+function billBandNote(p, ev){
+  const b = getPersonAgeBand(p, ev);
+  const why = bandBillReason(b);
+  return why ? `${personAgeLabel(p, ev)}: ${why}` : '';
 }
 function getBillPayerId(ev, participants){
   const bs = ev.billSplit || {};
@@ -5366,9 +5485,13 @@ function largestRemainderShares(exact, totalCents, ids){
   ids.forEach((id, i) => { out[id] = floors[i]; });
   return out;
 }
-function computeBillExclusions(ev, participants, grandCents, advancesByDish){
+function computeBillExclusions(ev, participants, grandCents, advancesByDish, weights){
   const bs = ev.billSplit || {};
   const ids = participants.map(p => p.id);
+  // Fase 5: pesi per fascia d'età (1 = quota intera)
+  const W = weights || {};
+  const wOf = (id) => (W[id] != null ? W[id] : 1);
+  const sumW = (list) => list.reduce((a, id) => a + wOf(id), 0);
   const join = new Set(Array.isArray(bs.joinAnyway) ? bs.joinAnyway.filter(x => typeof x === 'string') : []);
   const manual = (bs.partCosts && typeof bs.partCosts === 'object') ? bs.partCosts : {};
   const isCart = bs.mode === 'cart';
@@ -5394,8 +5517,9 @@ function computeBillExclusions(ev, participants, grandCents, advancesByDish){
   }
   const commonCents = grandCents - partsCents;
   const exact = {};
-  ids.forEach(id => { exact[id] = ids.length ? commonCents / ids.length : 0; });
-  parts.forEach(p => p.eaters.forEach(id => { exact[id] += p.costCents / p.eaters.length; }));
+  const allW = sumW(ids);
+  ids.forEach(id => { exact[id] = ids.length && allW > 0 ? commonCents * wOf(id) / allW : 0; });
+  parts.forEach(p => { const ew = sumW(p.eaters); p.eaters.forEach(id => { exact[id] += ew > 0 ? p.costCents * wOf(id) / ew : 0; }); });
   const shares = largestRemainderShares(exact, grandCents, ids);
   const skippedBy = {}, couldSkip = {}, savedBy = {};
   ids.forEach(id => { skippedBy[id] = []; savedBy[id] = 0; });
@@ -5403,7 +5527,7 @@ function computeBillExclusions(ev, participants, grandCents, advancesByDish){
     if(p.costCents <= 0) return;
     p.blocked.forEach(id => { if(ids.includes(id)) couldSkip[id] = true; });
     // Fase 3c (N7): quanto risparmia = la quota che pagherebbe se mangiasse anche lui quel piatto
-    p.skipped.forEach(id => { skippedBy[id].push(p.label); savedBy[id] += p.costCents / (p.eaters.length + 1); });
+    p.skipped.forEach(id => { skippedBy[id].push(p.label); savedBy[id] += p.costCents * wOf(id) / (sumW(p.eaters) + wOf(id)); });
   });
   ids.forEach(id => { savedBy[id] = Math.round(savedBy[id]); });
   return { parts, commonCents, shares, skippedBy, couldSkip, savedBy, join, scaled };
@@ -5439,15 +5563,26 @@ function computeBillSplit(ev){
   const baseCents = Math.round((computeSplitTotal(ev) || 0) * 100);
   const advancesCents = Object.values(advancesBy).reduce((a, b) => a + b, 0);
   const grandCents = baseCents + advancesCents;
-  const sharesArr = splitCentsLargestRemainder(grandCents, participants.length);
-  let shares = {}; ids.forEach((id, i) => { shares[id] = sharesArr[i]; });
+  // Fase 5: quote pesate per fascia d'età; senza bambini (tutti i pesi a 1) il calcolo è quello di prima
+  const weights = getBillWeights(ev, participants);
+  const weighted = ids.some(id => weights[id] !== 1);
+  let shares = {};
+  if(weighted){
+    const W = ids.reduce((a, id) => a + weights[id], 0);
+    const exact = {};
+    ids.forEach(id => { exact[id] = W > 0 ? grandCents * weights[id] / W : 0; });
+    shares = largestRemainderShares(exact, grandCents, ids);
+  }else{
+    const sharesArr = splitCentsLargestRemainder(grandCents, participants.length);
+    ids.forEach((id, i) => { shares[id] = sharesArr[i]; });
+  }
   // Fase 3b: chi non può mangiare un piatto non ne paga la quota (interruttore acceso di default)
   const excludeOn = bs.excludeBlocked !== false;
   let exclusions = null;
   if(excludeOn && participants.length){
     const advancesByDish = {};
     advanceList.forEach(a => { advancesByDish[a.dishId] = (advancesByDish[a.dishId] || 0) + a.cents; });
-    exclusions = computeBillExclusions(ev, participants, grandCents, advancesByDish);
+    exclusions = computeBillExclusions(ev, participants, grandCents, advancesByDish, weights);
     if(exclusions.parts.some(p => p.costCents > 0 && p.skipped.length)) shares = exclusions.shares;
   }
   const payerId = getBillPayerId(ev, participants);
@@ -5471,7 +5606,7 @@ function computeBillSplit(ev){
       if(c.cents === 0) ci++;
     }
   });
-  return { participants, baseCents, advancesCents, grandCents, grandTotal: grandCents / 100, shares, advancesBy, extrasBy, balances, payerId, transfers, EXTERNAL, excludeOn, exclusions };
+  return { participants, baseCents, advancesCents, grandCents, grandTotal: grandCents / 100, shares, advancesBy, extrasBy, balances, payerId, transfers, EXTERNAL, excludeOn, exclusions, weights, weighted, nonPaying: getBillNonPaying(ev) };
 }
 
 function renderBillSplitSummary(){
@@ -5490,9 +5625,15 @@ function renderBillSplitSummary(){
   const maxShare = shareValues.length ? Math.max(...shareValues) : 0;
   const shareText = minShare === maxShare ? formatEuro(maxShare) : `${formatEuro(maxShare)} / ${formatEuro(minShare)}`;
 
+  // Fase 5: con i bambini il conteggio dice chi paga una quota ridotta e chi non paga
+  const reducedN = people.filter(p => split.weights && split.weights[p.id] !== 1).length;
+  const freeN = (split.nonPaying || []).length;
+  const whoText = (reducedN || freeN)
+    ? `${people.length} person${people.length === 1 ? 'a' : 'e'}${reducedN ? `, ${reducedN} a quota ridotta` : ''}${freeN ? `; ${freeN} bambin${freeN === 1 ? 'o non paga' : 'i non pagano'}` : ''}`
+    : `${people.length} adult${people.length === 1 ? 'o' : 'i'}`;
   $('billSplitSummary').textContent = people.length > 0
-    ? `Totale: ${formatEuro(split.baseCents)}${split.advancesCents ? ` + ${formatEuro(split.advancesCents)} anticipati per i piatti = ${formatEuro(split.grandCents)}` : ''} — ${shareText} a testa (${people.length} adult${people.length === 1 ? 'o' : 'i'}) — ${paidCount} su ${people.length} hanno saldato`
-    : 'Nessun adulto tra gli invitati su cui dividere (i bambini sono esclusi dal conteggio).';
+    ? `Totale: ${formatEuro(split.baseCents)}${split.advancesCents ? ` + ${formatEuro(split.advancesCents)} anticipati per i piatti = ${formatEuro(split.grandCents)}` : ''} — ${shareText} a testa (${whoText}) — ${paidCount} su ${people.length} hanno saldato`
+    : 'Nessuno tra gli invitati ha una quota del conto (i bambini piccoli non pagano: vedi Impostazioni → Bambini).';
 
   // chi ha pagato la spesa principale (il totale scelto sopra)
   const payerSel = $('billSplitPayerSelect');
@@ -5507,8 +5648,11 @@ function renderBillSplitSummary(){
     const contribution = bs.contributions[p.id] || 0;
     const dishSel = bs.contributionDish[p.id] || '';
     let note = '';
-    if(split.advancesBy[p.id]) note = `<span class="field-hint" style="color:var(--teal); margin:2px 0 0; padding-left:30px; display:block;">Anticipo di ${formatEuro(split.advancesBy[p.id])} scalato dalla sua quota (${formatEuro(split.shares[p.id])})</span>`;
-    else if(split.extrasBy[p.id]) note = `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Extra portato (${formatEuro(split.extrasBy[p.id])}): non entra nel conto</span>`;
+    // Fase 5: il motivo di una quota ridotta ("Giulia (10 anni): metà quota")
+    const bandNote = billBandNote(p, ev);
+    if(bandNote) note += `<span class="field-hint bill-band-note" style="margin:2px 0 0; padding-left:30px; display:block;">${escapeHtml(bandNote)} · ${formatEuro(split.shares[p.id])}</span>`;
+    if(split.advancesBy[p.id]) note += `<span class="field-hint" style="color:var(--teal); margin:2px 0 0; padding-left:30px; display:block;">Anticipo di ${formatEuro(split.advancesBy[p.id])} scalato dalla sua quota (${formatEuro(split.shares[p.id])})</span>`;
+    else if(split.extrasBy[p.id]) note += `<span class="field-hint" style="margin:2px 0 0; padding-left:30px; display:block;">Extra portato (${formatEuro(split.extrasBy[p.id])}): non entra nel conto</span>`;
     // Fase 3b: cosa non paga e "Partecipa comunque"
     const ex = split.exclusions;
     if(split.excludeOn && ex){
@@ -5536,7 +5680,9 @@ function renderBillSplitSummary(){
         ${note}
       </div>
     `;
-  }).join('') || '<div class="field-hint">Nessun adulto tra gli invitati di questo evento.</div>';
+  }).join('') + (split.nonPaying || []).map(p => `<div class="bill-free-row" style="padding:9px 2px; border-bottom:1px solid var(--line); min-height:44px; display:flex; align-items:center; gap:8px;">
+      <span style="flex:1; padding-left:30px;">${escapeHtml(billBandNote(p, ev) || p.name + ': non paga')}</span><span style="font-size:13px; font-weight:600;">0,00 €</span></div>`).join('')
+    || '<div class="field-hint">Nessun adulto tra gli invitati di questo evento.</div>';
   participantsList.querySelectorAll('.bill-split-contribution-dish').forEach(sel=>{
     const pid = sel.getAttribute('data-contribution-dish-for');
     const v = bs.contributionDish[pid] || '';
@@ -5852,7 +5998,10 @@ $('saveEditEventParticipantsBtn').addEventListener('click', async ()=>{
   renderDinnerSummariesList();
   editingParticipantsEventId = null;
   $('editEventParticipantsSheetOverlay').classList.remove('open');
-  showToast('Partecipanti aggiornati');
+  // Fase 5 (E): le porzioni seguono da sole chi viene; quelle scritte a mano restano, e lo dico
+  const npNow = eventPortionCount(ev);
+  const manualOff = ev.autoQty ? (ev.dishes || []).filter(d => d.qtyManual && d.quantitiesSet && d.refType !== 'ingrediente' && d.baseServings && Number(d.targetValue) !== npNow) : [];
+  showToast(manualOff.length ? `Partecipanti aggiornati. Porzioni scritte a mano, non cambiate: ${manualOff.map(d => d.name).join(', ')}` : 'Partecipanti aggiornati');
 });
 
 function formatSummaryDate(dateStr){
@@ -5915,6 +6064,74 @@ function ensureEventBringList(ev){
   return ev.bring;
 }
 function eventHeadcount(ev){ return (ev.adultsCount || 0) + (ev.childrenCount || 0); }
+// ---- Fase 5: bambini per fasce d'età. L'età si calcola alla data della cena (senza data: oggi), dall'anno di nascita.
+// Ogni fascia ha una quota del conto e una quota di porzione (in %), modificabili in Impostazioni.
+// Un amico segnato come bambino ma senza anno va nella fascia di mezzo. Chi non è segnato come bambino conta per intero.
+const AGE_BANDS_DEFAULT = { youngUnder: 6, midMax: 16, young: { bill: 0, portion: 50 }, mid: { bill: 50, portion: 75 } };
+function getAgeBands(){
+  const raw = (appSettings && appSettings.ageBands && typeof appSettings.ageBands === 'object') ? appSettings.ageBands : {};
+  const D = AGE_BANDS_DEFAULT;
+  const int = (v, def, min, max) => { const n = parseInt(v, 10); return isNaN(n) ? def : Math.min(max, Math.max(min, n)); };
+  const pct = (o, k, def) => int(o && typeof o === 'object' ? o[k] : undefined, def, 0, 100);
+  const youngUnder = int(raw.youngUnder, D.youngUnder, 1, 17);
+  const midMax = Math.max(youngUnder, int(raw.midMax, D.midMax, 1, 25));
+  return { youngUnder, midMax,
+    young: { bill: pct(raw.young, 'bill', D.young.bill), portion: pct(raw.young, 'portion', D.young.portion) },
+    mid: { bill: pct(raw.mid, 'bill', D.mid.bill), portion: pct(raw.mid, 'portion', D.mid.portion) } };
+}
+function personBirthYear(p){
+  const y = parseInt(p && p.birthYear, 10);
+  return (!isNaN(y) && y >= 1900 && y <= 2100) ? y : null;
+}
+function eventRefYear(ev){
+  const m = ev && typeof ev.date === 'string' ? ev.date.match(/^(\d{4})-/) : null;
+  return m ? parseInt(m[1], 10) : new Date().getFullYear();
+}
+// { key: 'adult' | 'young' | 'mid', age, noYear, bill, portion } (bill e portion in %)
+function getPersonAgeBand(p, ev){
+  if(!p || !p.isChild) return { key: 'adult', age: null, noYear: false, bill: 100, portion: 100 };
+  const B = getAgeBands();
+  const y = personBirthYear(p);
+  const age = y != null ? Math.max(0, eventRefYear(ev) - y) : null;
+  let key = 'mid';
+  if(age != null) key = age < B.youngUnder ? 'young' : (age <= B.midMax ? 'mid' : 'adult');
+  const b = key === 'adult' ? { bill: 100, portion: 100 } : B[key];
+  return { key, age, noYear: y == null, bill: b.bill, portion: b.portion };
+}
+function personBillWeight(p, ev){ return getPersonAgeBand(p, ev).bill / 100; }
+function personPortionWeight(p, ev){ return getPersonAgeBand(p, ev).portion / 100; }
+// Porzioni pesate per fascia di un elenco di persone (al centesimo, per non avere 6,499999)
+function portionCountOf(people, ev){ return Math.round(people.reduce((a, p) => a + personPortionWeight(p, ev), 0) * 100) / 100; }
+function eventPortionCount(ev){
+  const people = getEventPeople(ev);
+  return people.length ? portionCountOf(people, ev) : eventHeadcount(ev);
+}
+function formatPortions(n){ return String(Math.round(n * 100) / 100).replace('.', ','); }
+// "Leo (4 anni)" / "Giulia (bambina, anno da indicare)"
+function personAgeLabel(p, ev){
+  const b = getPersonAgeBand(p, ev);
+  if(!p || !p.isChild) return p ? p.name : '';
+  if(b.age != null) return `${p.name} (${b.age} ann${b.age === 1 ? 'o' : 'i'})`;
+  return `${p.name} (età da indicare)`;
+}
+// Riga breve per "Chi viene": "4 anni · mezza porzione · non paga", oppure il suggerimento dell'anno mancante
+function childBandInline(p, ev){
+  if(!p || !p.isChild) return '';
+  const b = getPersonAgeBand(p, ev);
+  const bits = [b.age != null ? `${b.age} ann${b.age === 1 ? 'o' : 'i'}` : '', bandPortionText(b), bandBillReason(b)].filter(Boolean);
+  return ` <span class="field-hint band-inline" style="margin:0;">${escapeHtml(bits.join(' · ') || 'come un adulto')}</span>${b.noYear ? ' <span class="field-hint band-hint" style="margin:0;">Aggiungi l\'anno di nascita per calcolare la fascia</span>' : ''}`;
+}
+function bandBillReason(b){
+  if(b.bill >= 100) return '';
+  if(b.bill <= 0) return 'non paga';
+  if(b.bill === 50) return 'metà quota';
+  return `quota al ${b.bill}%`;
+}
+function bandPortionText(b){
+  if(b.portion >= 100) return '';
+  if(b.portion === 50) return 'mezza porzione';
+  return `porzione al ${b.portion}%`;
+}
 function isCenaPast(ev){
   if((ev.status || 'draft') === 'archived') return true;
   if(!ev.date) return false;
@@ -6147,7 +6364,7 @@ async function createNewCenaFromUI(){
 // finché non lo cambi a mano; i piatti senza base entrano nel carrello così come sono (×1).
 async function autoApplyEventQuantities(ev){
   if(!ev || !ev.autoQty || (ev.status || 'draft') !== 'draft') return 0;
-  const n = eventHeadcount(ev);
+  const n = eventPortionCount(ev); // Fase 5: porzioni pesate per fascia d'età
   let changed = 0;
   for(const d of (ev.dishes || [])){
     const isIngredientRef = d.refType === 'ingrediente' && d.baseServings;
@@ -6167,6 +6384,20 @@ async function autoApplyEventQuantities(ev){
     changed++;
   }
   if(changed) renderCartList();
+  return changed;
+}
+
+// Fase 5 (E): cambia la fascia di qualcuno (anno di nascita, "è un bambino", impostazioni delle fasce):
+// le cene aperte con le porzioni automatiche si ricalcolano; i piatti scritti a mano restano, con un avviso
+async function refreshEventsForPersonChange(personId){
+  let changed = 0;
+  for(const ev of (dinnerSummaries || [])){
+    if(!ev.autoQty || (ev.status || 'draft') !== 'draft') continue;
+    if(personId && !(ev.guestIds || []).includes(personId)) continue;
+    changed += await autoApplyEventQuantities(ev);
+  }
+  if(changed){ await saveDinnerSummaries(); renderCartList(); }
+  renderDinnerSummariesList();
   return changed;
 }
 
@@ -6231,7 +6462,7 @@ function renderCenaPage(ev){
   const tempIds = new Set((ev.tempGuests || []).map(g => g.id));
   const body2 = `
     ${needs.length ? `<div class="cena-needs">${needs.map(x => `<span class="tag ${x.cls}">${x.n > 1 ? x.n + ' × ' : ''}${escapeHtml(x.label)}</span>`).join('')}</div>` : ''}
-    ${people.map(p => `<div class="cena-person"><span class="pn">${escapeHtml(p.name)}${p.isChild ? ' 🧒' : ''}${tempIds.has(p.id) || p.isGuest ? ' <span class="field-hint" style="margin:0;">(ospite)</span>' : ''}</span>${personNeedTags(p)}</div>`).join('') || '<div class="field-hint">Nessun ospite ancora: aggiungili per vedere subito cosa va bene a tutti.</div>'}
+    ${people.map(p => `<div class="cena-person"><span class="pn">${escapeHtml(p.name)}${p.isChild ? ' 🧒' + childBandInline(p, ev) : ''}${tempIds.has(p.id) || p.isGuest ? ' <span class="field-hint" style="margin:0;">(ospite)</span>' : ''}</span>${personNeedTags(p)}</div>`).join('') || '<div class="field-hint">Nessun ospite ancora: aggiungili per vedere subito cosa va bene a tutti.</div>'}
     ${getEventConflictWarningHtml(ev)}
     ${editable ? `<button type="button" class="btn ghost" data-edit-participants="${ev.id}" style="width:100%; margin-top:10px;">${people.length ? 'Modifica chi viene' : 'Scegli chi viene'}</button>` : ''}`;
   html += cenaSection(ev, 'chi', 2, 'Chi viene', chiSum, people.length ? '' : 'warn', people.length ? 'done' : '', body2);
@@ -6350,6 +6581,11 @@ function renderCenaPage(ev){
   const cartCount = cart ? (cart.items || []).length : 0;
   const cartLeft = cart ? (cart.items || []).filter(i => !i.checked).length : 0;
   const notSet = o.dishes.filter(d => !d.quantitiesSet);
+  // Fase 5: le porzioni contano i bambini secondo la fascia d'età (es. 6 adulti + 1 bimbo di 4 anni = 6,5 porzioni)
+  const np = eventPortionCount(ev);
+  const npText = formatPortions(np);
+  const kidsP = people.filter(p => getPersonAgeBand(p, ev).portion !== 100);
+  const portionsLine = kidsP.length ? `<div class="field-hint cena-portions-kids">${kidsP.map(p => `${escapeHtml(personAgeLabel(p, ev))}: ${escapeHtml(bandPortionText(getPersonAgeBand(p, ev)) || 'porzione intera')}`).join(' · ')} → <b>${npText} porzioni</b></div>` : '';
   const qtyRow = (d)=>{
     const isIngredientRef = d.refType === 'ingrediente' && d.baseServings;
     const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
@@ -6358,16 +6594,19 @@ function renderCenaPage(ev){
     else if(hasBase){ pre = 'per'; post = ''; val = d.targetValue != null ? d.targetValue : ''; }
     else { pre = '×'; post = ''; val = d.targetValue != null ? d.targetValue : ''; }
     const sub = isIngredientRef ? `ricetta pensata per ${escapeHtml(d.baseServings)}${escapeHtml(d.refIngredientUnit || '')} di ${escapeHtml(d.refIngredientName || '')}` : (hasBase ? `ricetta pensata per ${escapeHtml(d.baseServings)}` : 'nessuna base: moltiplicatore libero');
-    return `<div class="cena-row"><span class="grow">${escapeHtml(getDishSummaryLabel(d, ev.dishes))}<div class="sub">${sub}${d.quantitiesSet ? '' : ' · <span style="color:var(--mustard);">non ancora nella spesa</span>'}</div></span>
-      <span class="field-hint" style="margin:0;">${pre}</span>${status !== 'archived' ? `<input type="text" inputmode="decimal" class="qty search-input" data-cena-qty="${escapeHtml(d.id)}" value="${escapeHtml(String(val).replace('.', ','))}" placeholder="${hasBase && !isIngredientRef ? (n || '') : ''}" aria-label="Quantità per ${escapeHtml(d.name)}">` : `<span class="amt">${escapeHtml(String(val))}</span>`}${post ? `<span class="field-hint" style="margin:0;">${post}</span>` : ''}</div>`;
+    // Fase 5 (E): un piatto con le porzioni scritte a mano non segue gli ospiti: lo dico se non corrispondono più
+    const manualOff = ev.autoQty && d.qtyManual && d.quantitiesSet && hasBase && !isIngredientRef && np && Number(d.targetValue) !== np;
+    return `<div class="cena-row"><span class="grow">${escapeHtml(getDishSummaryLabel(d, ev.dishes))}<div class="sub">${sub}${d.quantitiesSet ? '' : ' · <span style="color:var(--mustard);">non ancora nella spesa</span>'}${manualOff ? ` · <span class="qty-manual-warn">scritta a mano: gli ospiti ora valgono ${npText} porzioni</span>` : ''}</div></span>
+      <span class="field-hint" style="margin:0;">${pre}</span>${status !== 'archived' ? `<input type="text" inputmode="decimal" class="qty search-input" data-cena-qty="${escapeHtml(d.id)}" value="${escapeHtml(String(val).replace('.', ','))}" placeholder="${hasBase && !isIngredientRef ? (np ? npText : '') : ''}" aria-label="Quantità per ${escapeHtml(d.name)}">` : `<span class="amt">${escapeHtml(String(val))}</span>`}${post ? `<span class="field-hint" style="margin:0;">${post}</span>` : ''}</div>`;
   };
   const qtyBody = `
-    <p class="field-hint" style="margin-top:0;">${ev.autoQty ? `Le porzioni partono da <b>${n} person${n === 1 ? 'a' : 'e'}</b> e si aggiornano da sole quando cambi chi viene o il menù. Se ne cambi una a mano, quella resta come l'hai scritta.` : 'Scrivi per quante persone fai ogni piatto: la spesa si aggiorna subito, senza "Applica".'}</p>
+    <p class="field-hint" style="margin-top:0;">${ev.autoQty ? `Le porzioni partono da <b>${np === n ? `${n} person${n === 1 ? 'a' : 'e'}` : `${npText} porzioni`}</b> e si aggiornano da sole quando cambi chi viene, le loro età o il menù. Se ne cambi una a mano, quella resta come l'hai scritta.` : 'Scrivi per quante persone fai ogni piatto: la spesa si aggiorna subito, senza "Applica".'}</p>
+    ${portionsLine}
     ${o.dishes.map(qtyRow).join('') || '<div class="field-hint">Aggiungi prima qualche piatto al menù.</div>'}
-    ${notSet.length && status !== 'archived' && n ? `<button type="button" class="btn ghost" data-cena-qty-all="${ev.id}" style="width:100%; margin-top:10px;">Porzioni per ${n} su tutti i piatti</button>` : ''}
+    ${notSet.length && status !== 'archived' && np ? `<button type="button" class="btn ghost" data-cena-qty-all="${ev.id}" style="width:100%; margin-top:10px;">Porzioni per ${npText} su tutti i piatti</button>` : ''}
     ${cart ? `<button type="button" class="btn primary" data-goto-cart="${ev.cartId}" style="width:100%; margin-top:12px;">Apri la spesa (${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${cartCount && cartLeft !== cartCount ? `, ${cartLeft} da prendere` : ''})</button>` : ''}
     ${status !== 'archived' && o.dishes.length ? `<button type="button" class="btn ghost" data-open-multiplier="${ev.id}" style="width:100%; margin-top:8px;">Extra, condimenti e carrello principale…</button>` : ''}`;
-  const qtySum = o.dishes.length ? (notSet.length ? `${notSet.length} piatt${notSet.length === 1 ? 'o' : 'i'} senza quantità` : `${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${n ? `, porzioni per ${n}` : ''}`) : 'Prima il menù';
+  const qtySum = o.dishes.length ? (notSet.length ? `${notSet.length} piatt${notSet.length === 1 ? 'o' : 'i'} senza quantità` : `${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${np ? `, porzioni per ${npText}` : ''}`) : 'Prima il menù';
   html += cenaSection(ev, 'spesa', 4, 'Quantità e spesa', qtySum, notSet.length && o.dishes.length ? 'warn' : '', o.dishes.length && !notSet.length ? 'done' : '', qtyBody);
 
   // 5) Chi porta cosa
@@ -6420,7 +6659,7 @@ function renderCenaPage(ev){
   let contoSum = 'Da impostare', contoBody;
   const billPeople = getBillParticipants(ev);
   if(!billPeople.length){
-    contoBody = `<div class="field-hint" style="margin-top:0;">Scegli prima chi viene: il conto si divide tra gli adulti.</div>`;
+    contoBody = `<div class="field-hint" style="margin-top:0;">${people.length ? 'Nessuno tra chi viene ha una quota del conto (i bambini piccoli non pagano).' : 'Scegli prima chi viene: il conto si divide tra gli adulti.'}</div>`;
   }else if(!(ev.billSplit && ev.billSplit.mode)){
     const cartTotal = computeCartBasedTotal(ev);
     contoBody = `<div class="field-hint" style="margin-top:0;">${cartTotal > 0 ? `Dalla spesa risultano ${formatEuro(Math.round(cartTotal * 100))}.` : 'Puoi dividere a testa, un totale o i prezzi della spesa.'} Chi non può mangiare un piatto non ne paga la quota (si può cambiare).</div>
@@ -6435,7 +6674,8 @@ function renderCenaPage(ev){
     contoSum = `${formatEuro(split.grandCents)} · ${minS === maxS ? formatEuro(maxS) : formatEuro(minS) + '–' + formatEuro(maxS)} a testa · ${toSettle ? toSettle + ' da saldare' : 'tutti in pari'}`;
     const extras = Object.keys(split.extrasBy || {}).map(id => nameOf(id));
     contoBody = `
-      <div class="cena-row"><span class="grow"><b>Totale</b><div class="sub">diviso tra ${billPeople.length} adult${billPeople.length === 1 ? 'o' : 'i'}${split.advancesCents ? `, con ${formatEuro(split.advancesCents)} anticipati per i piatti` : ''}</div></span><span class="amt">${formatEuro(split.grandCents)}</span></div>
+      <div class="cena-row"><span class="grow"><b>Totale</b><div class="sub">diviso tra ${split.weighted || split.nonPaying.length ? `${billPeople.length} person${billPeople.length === 1 ? 'a' : 'e'}, bambini secondo la fascia d'età` : `${billPeople.length} adult${billPeople.length === 1 ? 'o' : 'i'}`}${split.advancesCents ? `, con ${formatEuro(split.advancesCents)} anticipati per i piatti` : ''}</div></span><span class="amt">${formatEuro(split.grandCents)}</span></div>
+      ${split.weighted || split.nonPaying.length ? `<div class="cena-band-quotes">${[...billPeople.filter(p => split.weights[p.id] !== 1), ...split.nonPaying].map(p => `<div class="cena-row bill-band-row"><span class="grow">${escapeHtml(billBandNote(p, ev))}</span><span class="amt">${formatEuro(split.shares[p.id] || 0)}</span></div>`).join('')}</div>` : ''}
       ${split.exclusions && split.excludeOn && split.exclusions.parts.some(p => p.skipped.length && p.costCents > 0) ? `<div class="field-hint">Chi non può mangiare un piatto non ne paga la quota: le quote non sono tutte uguali.</div>` : ''}
       ${extras.length ? `<div class="field-hint">Fuori dal conto: gli extra di ${escapeHtml(extras.join(', '))}.</div>` : ''}
       <label class="field-label">Chi dà quanto a chi</label>
@@ -6516,7 +6756,7 @@ function bindCenaPageHandlers(ev, list){
       if(isNaN(v) || v <= 0){ showToast('Scrivi un numero valido'); return; }
       const co = d.cartOptions || { alsoMain: appSettings.alsoMainCartDefault === true, includeBasics: false };
       const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.'))) && d.refType !== 'ingrediente';
-      d.qtyManual = hasBase ? v !== eventHeadcount(ev) : true;
+      d.qtyManual = hasBase ? v !== eventPortionCount(ev) : true;
       const factor = await applyDishQuantities(ev, d, v, { alsoMain: !!co.alsoMain, includeBasics: !!co.includeBasics });
       renderCartList();
       renderDinnerSummariesList();
@@ -6525,7 +6765,7 @@ function bindCenaPageHandlers(ev, list){
   });
   list.querySelectorAll('[data-cena-qty-all]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
-      const n = eventHeadcount(ev);
+      const n = eventPortionCount(ev);
       for(const d of (ev.dishes || []).filter(x => !x.quantitiesSet)){
         const isIngredientRef = d.refType === 'ingrediente' && d.baseServings;
         const hasBase = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
@@ -6860,6 +7100,8 @@ function bindEventActionHandlers(list){
       }
       // Fase 4: con data e ora scelte si apre anche "Chi viene", se è ancora da fare
       if(openCenaId === s.id && s.date && s.time && (s.guestIds || []).length <= 1) cenaOpenSections.add('chi');
+      // Fase 5 (E): con la data cambia l'età dei bambini, quindi le porzioni
+      if(inp.classList.contains('summary-date-input') && await autoApplyEventQuantities(s)) renderCartList();
       await saveDinnerSummaries();
       renderDinnerSummariesList();
     });
@@ -7525,7 +7767,7 @@ function renderVerificaFriendChecklist(){
       </label>
       <span class="verifica-live-badge" data-badge-for="${f.id}"></span>
       ${f.isGuest ? `<span class="tag diet">ospite</span> <button class="icon-btn" data-remove-guest="${f.id}" aria-label="Rimuovi ospite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ''}
-      ${f.isChild && !f.isGuest ? `<span class="tag diet">bambino/a</span>` : ''}
+      ${f.isChild && !f.isGuest ? `<span class="tag diet">bambino/a${personBirthYear(f) != null ? ' · ' + getPersonAgeBand(f, null).age + ' anni' : ''}</span>` : ''}
     `;
     container.appendChild(row);
   });
@@ -8969,7 +9211,8 @@ function applyRecipeViewEventVariant(r){
   let value = dish.targetValue;
   if(value == null || value === ''){
     const isIngRef = r.refType === 'ingrediente' && r.refIngredientAmount;
-    value = (!isIngRef && r.baseServings && ev.adultsCount) ? ev.adultsCount : null;
+    const np = eventPortionCount(ev);
+    value = (!isIngRef && r.baseServings && np) ? np : null;
   }
   if(value != null && value !== '') $('recipeViewMultiplierInput').value = String(value).replace('.', ',');
   banner.style.display = 'block';
@@ -10275,9 +10518,10 @@ function updateMultiplierFromSelectedCount(){
   const isIngredientRef = ctx && ctx.type === 'ingrediente';
   if(!baseRaw || isIngredientRef) return;
   const checkedIds = [...document.querySelectorAll('#verificaFriendChecklist .verifica-friend-cb:checked')].map(cb=>cb.value);
-  const adultsCount = checkedIds.filter(id => { const p = findPersonById(id); return !p || !p.isChild; }).length;
-  if(adultsCount > 0){
-    $('multiplierInputVerifica').value = adultsCount;
+  // Fase 5: porzioni pesate per fascia d'età (alla data di oggi)
+  const portions = Math.round(checkedIds.reduce((a, id) => { const p = findPersonById(id); return a + (p ? personPortionWeight(p, null) : 1); }, 0) * 100) / 100;
+  if(portions > 0){
+    $('multiplierInputVerifica').value = formatPortions(portions);
   }
 }
 function updateVerificaSelectedCount(){
@@ -10287,8 +10531,9 @@ function updateVerificaSelectedCount(){
   const adultsCount = checkedIds.length - childrenCount;
   const info = $('verificaSelectedCountInfo');
   if(total === 0){ info.textContent = ''; return; }
+  const portions = Math.round(checkedIds.reduce((a, id) => { const p = findPersonById(id); return a + (p ? personPortionWeight(p, null) : 1); }, 0) * 100) / 100;
   info.textContent = childrenCount > 0
-    ? `${adultsCount} adult${adultsCount===1?'o':'i'} + ${childrenCount} bambin${childrenCount===1?'o':'i'} selezionati su ${total}`
+    ? `${adultsCount} adult${adultsCount===1?'o':'i'} + ${childrenCount} bambin${childrenCount===1?'o':'i'} selezionati su ${total} · ${formatPortions(portions)} porzioni`
     : `${adultsCount} selezionat${adultsCount===1?'o':'i'} su ${total}`;
 }
 
@@ -11659,6 +11904,7 @@ function buildProfileSharePackage(friend){
       name: friend.name,
       diet: friend.diet || 'Onnivoro',
       isChild: !!friend.isChild,
+      ...(personBirthYear(friend) != null ? { birthYear: personBirthYear(friend) } : {}), // Fase 5
       allergies: friend.allergies || [],
       intolerances: friend.intolerances || [],
       likes: friend.likes || [],
@@ -11979,6 +12225,7 @@ function normalizeSharePackage(pkg){
     const name = nAsStr(d.name, '').trim();
     if(!name) return null;
     return { type, v: 1, data: { name, diet: nAsStr(d.diet, 'Onnivoro') || 'Onnivoro', isChild: !!d.isChild,
+      ...(personBirthYear(d) != null ? { birthYear: personBirthYear(d) } : {}),
       allergies: nAsStrArr(d.allergies), intolerances: nAsStrArr(d.intolerances), likes: nAsStrArr(d.likes), dislikes: nAsStrArr(d.dislikes) } };
   }
   if(type === 'recipe'){
@@ -12095,6 +12342,7 @@ async function importOneSharePackage(pkg){
     if(existing){
       existing.diet = d.diet || existing.diet;
       if(typeof d.isChild === 'boolean') existing.isChild = d.isChild;
+      if(personBirthYear(d) != null) existing.birthYear = personBirthYear(d);
       existing.allergies = Array.isArray(d.allergies) ? [...d.allergies] : existing.allergies;
       existing.intolerances = Array.isArray(d.intolerances) ? [...d.intolerances] : existing.intolerances;
       existing.likes = Array.isArray(d.likes) ? [...d.likes] : existing.likes;
@@ -12108,6 +12356,7 @@ async function importOneSharePackage(pkg){
         isFavorite: false,
         alwaysSelected: false,
         isChild: !!d.isChild,
+        ...(personBirthYear(d) != null ? { birthYear: personBirthYear(d) } : {}),
         linkedChildrenIds: [],
         allergies: Array.isArray(d.allergies) ? [...d.allergies] : [],
         intolerances: Array.isArray(d.intolerances) ? [...d.intolerances] : [],
@@ -12243,6 +12492,7 @@ function mergeImportedFriends(importedFriends){
       if(typeof imp.isFavorite === 'boolean') existing.isFavorite = imp.isFavorite;
       if(typeof imp.alwaysSelected === 'boolean') existing.alwaysSelected = imp.alwaysSelected;
       if(typeof imp.isChild === 'boolean') existing.isChild = imp.isChild;
+      if(personBirthYear(imp) != null) existing.birthYear = personBirthYear(imp);
       if(Array.isArray(imp.allergies)) existing.allergies = [...imp.allergies];
       if(Array.isArray(imp.intolerances)) existing.intolerances = [...imp.intolerances];
       if(Array.isArray(imp.likes)) existing.likes = [...imp.likes];
@@ -12256,6 +12506,7 @@ function mergeImportedFriends(importedFriends){
         isFavorite: !!imp.isFavorite,
         alwaysSelected: !!imp.alwaysSelected,
         isChild: !!imp.isChild,
+        ...(personBirthYear(imp) != null ? { birthYear: personBirthYear(imp) } : {}),
         linkedChildrenIds: [],
         allergies: Array.isArray(imp.allergies) ? [...imp.allergies] : [],
         intolerances: Array.isArray(imp.intolerances) ? [...imp.intolerances] : [],
@@ -12405,7 +12656,8 @@ function normalizeFriend(f, strict){
   return { ...f, id: nId(f.id), name, diet: nAsStr(f.diet, 'Onnivoro') || 'Onnivoro',
     allergies: nAsStrArr(f.allergies), intolerances: nAsStrArr(f.intolerances), likes: nAsStrArr(f.likes), dislikes: nAsStrArr(f.dislikes),
     groups: nAsStrArr(f.groups), linkedChildrenIds: nAsStrArr(f.linkedChildrenIds), conflictsWithIds: nAsStrArr(f.conflictsWithIds),
-    partnerId: nAsStr(f.partnerId, ''), isChild: !!f.isChild, isFavorite: !!f.isFavorite, alwaysSelected: !!f.alwaysSelected };
+    partnerId: nAsStr(f.partnerId, ''), isChild: !!f.isChild, isFavorite: !!f.isFavorite, alwaysSelected: !!f.alwaysSelected,
+    birthYear: personBirthYear(f) != null ? personBirthYear(f) : undefined };
 }
 function normalizeIngredient(d, strict){
   if(!nIsObj(d)){ normalizeReport.dropped++; return null; }
@@ -12725,7 +12977,7 @@ $('importFileInput').addEventListener('change', (e)=>{
 // ---- Impostazioni ----
 const SETTINGS_STORAGE_KEY = 'app-settings';
 const DEFAULT_INVITE_TEMPLATE = 'Vieni a cena da me {data} alle {ora}! Si cucina: {ricetta}. Fammi sapere se ci sei 🍽️';
-let appSettings = { showStepsByDefault: false, defaultSection: 'riepiloghi', theme: 'reserve', pinnedTags: [], ocrEnabled: false, inviteTemplate: DEFAULT_INVITE_TEMPLATE, summaryFields: { date: true, names: true, allergens: true, cost: true, paymentNames: true, conflicts: true }, dinnerNameMode: 'auto', mealTypeFromTime: true, dateFormatStyle: 'weekday', alsoMainCartDefault: false, defaultCheSiFaMode: 'verifica', unitConversion: { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 }, enableBringList: false, bringList: '', enablePriceInInvite: false, stepsCookingEnabled: true, stepsAvviaMode: 'fullscreen' };
+let appSettings = { showStepsByDefault: false, defaultSection: 'riepiloghi', theme: 'reserve', pinnedTags: [], ocrEnabled: false, inviteTemplate: DEFAULT_INVITE_TEMPLATE, summaryFields: { date: true, names: true, allergens: true, cost: true, paymentNames: true, conflicts: true }, dinnerNameMode: 'auto', mealTypeFromTime: true, dateFormatStyle: 'weekday', alsoMainCartDefault: false, defaultCheSiFaMode: 'verifica', unitConversion: { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 }, enableBringList: false, bringList: '', enablePriceInInvite: false, stepsCookingEnabled: true, stepsAvviaMode: 'fullscreen', ageBands: { youngUnder: 6, midMax: 16, young: { bill: 0, portion: 50 }, mid: { bill: 50, portion: 75 } } };
 
 const APP_SETTINGS_DEFAULTS = JSON.parse(JSON.stringify(appSettings)); // Fase 2: per validare le impostazioni importate
 
@@ -12786,6 +13038,7 @@ async function loadSettings(){
   $('summaryShowConflictsCheckbox').checked = (appSettings.summaryFields && appSettings.summaryFields.conflicts) !== false;
   applyDinnerNameModeUI();
   applyStepsCollapseState();
+  renderAgeBandsSettings();
   applyTheme(appSettings.theme || 'reserve');
   applyOcrEnabledState();
 }
@@ -12824,6 +13077,43 @@ $('recipeStepsToggle').addEventListener('click', ()=>{
   const isOpen = stepsEl.style.display !== 'none';
   stepsEl.style.display = isOpen ? 'none' : 'block';
   $('recipeStepsArrow').textContent = isOpen ? '▶' : '▼';
+});
+
+// ---- Fase 5: impostazioni delle fasce d'età ----
+function renderAgeBandsSettings(){
+  const B = getAgeBands();
+  // non riscrivo il campo in cui si sta scrivendo (il salvataggio del campo precedente arriva dopo il cambio di campo)
+  const put = (id, v) => { if(document.activeElement !== $(id)) $(id).value = v; };
+  put('ageYoungUnderInput', B.youngUnder);
+  put('ageMidMaxInput', B.midMax);
+  put('ageYoungBillInput', B.young.bill);
+  put('ageYoungPortionInput', B.young.portion);
+  put('ageMidBillInput', B.mid.bill);
+  put('ageMidPortionInput', B.mid.portion);
+  $('ageMidFromLabel').textContent = B.youngUnder;
+  $('ageAdultFromLabel').textContent = B.midMax + 1;
+  const ex = 6 + B.young.portion / 100 + B.mid.portion / 100;
+  $('ageBandsExample').textContent = `Esempio: 6 adulti, un bimbo di 4 anni e una ragazza di 10 = ${formatPortions(Math.round(ex * 100) / 100)} porzioni.`;
+}
+async function saveAgeBandsFromInputs(){
+  const num = (id) => parseInt(String($(id).value || '').trim(), 10);
+  appSettings.ageBands = { youngUnder: num('ageYoungUnderInput'), midMax: num('ageMidMaxInput'),
+    young: { bill: num('ageYoungBillInput'), portion: num('ageYoungPortionInput') },
+    mid: { bill: num('ageMidBillInput'), portion: num('ageMidPortionInput') } };
+  appSettings.ageBands = getAgeBands(); // valori fuori misura riportati nei limiti
+  await saveSettings();
+  renderAgeBandsSettings();
+  await refreshEventsForPersonChange(null);
+}
+['ageYoungUnderInput','ageMidMaxInput','ageYoungBillInput','ageYoungPortionInput','ageMidBillInput','ageMidPortionInput'].forEach(id=>{
+  $(id).addEventListener('change', async ()=>{ await saveAgeBandsFromInputs(); showToast('Fasce aggiornate: porzioni e conti ricalcolati'); });
+});
+$('ageBandsResetBtn').addEventListener('click', async ()=>{
+  appSettings.ageBands = JSON.parse(JSON.stringify(AGE_BANDS_DEFAULT));
+  await saveSettings();
+  renderAgeBandsSettings();
+  await refreshEventsForPersonChange(null);
+  showToast('Valori proposti rimessi');
 });
 
 async function saveSettings(){
