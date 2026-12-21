@@ -5,15 +5,15 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `49bf8ddab3d2536ccddb99a8b7a1c57d8980071724c9a7cb6acd9e7fa4721201`
-- Ramo: `fase5`, creato da `main` (commit `e8ae728`, impronta `c56fd23d…2655`): contiene la **Fase 5** (con la correzione 5-bis) sopra la Fase 4 (che a sua volta contiene le Fasi 1, 1-bis, 2, 3a, 3b e 3c), 21/12/2026. Non ancora unito in `main`.
+- SHA-256: `709a08a10e8970ac429f6f94541bbcdf03a0d810dd84fe74d7088fe49c47c7c3`
+- Ramo: `fase6`, creato da `fase5` (commit `ca73144`, impronta `49bf8dda…1201`): contiene la **Fase 6** sopra la Fase 5 (con la 5-bis), che a sua volta contiene la Fase 4 e le Fasi 1, 1-bis, 2, 3a, 3b e 3c, 21/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
 
 Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confrontarla con questa riga; aggiornarla dopo ogni modifica.
 
 ## Struttura (Fase 4)
-- Barra in basso: **Cene** (apertura) · **Ricette** · **Verifica** · **Amici** · **Spesa**. Il dizionario ingredienti è in Impostazioni.
+- Barra in basso: **Cene** (apertura) · **Ricette** · **Verifica** · **Amici** · **Spesa**. Dalla Fase 6 il dizionario ingredienti è la linguetta **Ricette › Ingredienti** (da Impostazioni c'è ancora "Apri il dizionario").
 - Ogni cena ha una pagina con 7 sezioni in ordine di tempo: Quando, Chi viene, Menù per portate, Quantità e spesa, Chi porta cosa, Invito, Conto.
 - Nuovi campi salvati (compatibili con i backup v3): `dish.course`, `dish.ready`, `dish.qtyManual`, `event.bring`, `event.tempGuests`, `event.weather`, `event.autoTitle`, `event.autoQty`.
 
@@ -31,6 +31,22 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 - Rosso a ≥ 4,5:1 in tutti i temi; ricetta nuova dal foglio "Aggiungi" subito nella cena; eliminazione guidata di un componente usato; invito con il riepilogo del ramen; plurali accordati anche nei passi.
 - Backup, codici di condivisione e importazione portano l'anno di nascita; il backup porta anche le fasce. Codici e backup vecchi si importano come prima.
 - **Backup robusto (5-bis):** "Scegli file da importare" accetta qualsiasi file e ne verifica il contenuto (JSON valido con dati di Da Me), con un errore chiaro; "Incolla il testo del backup" fa la stessa verifica e la stessa anteprima con conferma; dopo "Scarica backup completo" ci sono "Copia il backup negli appunti" e "Mostra il testo", per quando il download è bloccato (per esempio nella versione di prova dentro l'app Claude).
+
+## Fase 6
+- **Correzioni:** le icone Ricette (il libro si apre, compare il segnalibro) e Verifica (la spunta si ridisegna) si animano allo stato attivo come le altre; in "Chi viene" spuntando una persona si spuntano anche i suoi bambini al seguito (`linkedChildrenIds`) e chi è "Sempre con" lei (`partnerId`), che restano deselezionabili.
+- **Portate:**
+  - "+ Aggiungi primo" mostra solo i primi (pillole Antipasto · Primo · Secondo · Contorno · Dolce · Tutte, già sulla portata del pulsante); le ricette bloccate restano visibili in rosso; in fondo "Senza portata (n)", chiusa, e "Mostra tutte le portate (n)"; la ricerca guarda in tutte le portate.
+  - Una ricetta senza portata aggiunta da "+ Aggiungi primo" riceve il tag "Primo", con avviso e "Annulla".
+  - Ricette: pillole Tutte · Antipasti · Primi · Secondi · Contorni · Dolci · Senza portata, con i numeri; l'ultima scelta resta (`settings.recipeTabCourse`). `coursesFromRecipe` legge tutti i tag di portata (anche "primi", "dessert"…).
+  - Modalità **"Assegna portate"** (menu ⋯ di Ricette, o l'invito "N ricette senza portata"): una riga per ricetta, un tocco su una portata la assegna o la toglie, salvataggio immediato.
+- **Amici › Riepilogo:** linguette `Elenco | Riepilogo`; esigenze per problema ("Glutine — Sara, Marco"): Allergie e Intolleranze in rosso, Diete in giallo, Non ama in grigio; anche le voci scritte a mano; barra dei gruppi; un tocco su una riga filtra l'elenco ("Solo: Glutine (intolleranza) · Mostra tutti ✕"). Testo prudente: "Nessuna esigenza segnata", mai "nessuna allergia".
+- **Ricette › Ingredienti:** stessa vista del dizionario, a righe chiuse (nome e allergeni); un tocco apre la scheda in sola lettura con "Modifica"; "+ Aggiungi ingrediente o salsa" nel menu ⋯; ricerca vuota → "Aggiungilo al dizionario".
+- **Dizionario v7 (salse):**
+  - filtro "Salse" (`ingredient.kind = 'salsa'`); campi `composition` (elenco) e `caution` (testo) **solo informativi**: non entrano nel riconoscimento e non cambiano i semafori. La scheda mostra Allergeni · Di solito contiene (i componenti noti aprono la loro scheda) · Attenzione/varianti · "Controlla l'etichetta"; se la composizione fa pensare ad allergeni non segnati lo dice, senza cambiare nulla;
+  - 27 salse nuove (ragù, sugo al pomodoro, hummus, tzatziki, guacamole, aioli, salsa rosa, tartara, tonnata, salsa verde, bagna cauda, ponzu, sriracha, curry, pasta di curry thai, satay, gochujang, wasabi, mostarda di frutta, olandese, caesar, salsa yogurt, agrodolce, chimichurri, harissa, tabasco, gravy) e composizione per le 14 già presenti;
+  - curry voce a sé (Senape, Sedano; tolto dai sinonimi di "Erbe aromatiche"); Ketchup +Sedano e Maionese +Senape, solo se l'utente non li aveva cambiati;
+  - migrazione per versione (`ingredient-seed-version` = 7): i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
+  - **voci iniziali eliminate o rinominate dall'utente non ricompaiono** (`ingredient-seed-deleted`, anche nel backup come `dictionarySeedDeleted`); importando un backup di un dizionario precedente, il dizionario si aggiorna come al caricamento.
 
 ## File
 - `index.html`: l'app.
