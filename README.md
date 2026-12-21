@@ -5,7 +5,7 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `709a08a10e8970ac429f6f94541bbcdf03a0d810dd84fe74d7088fe49c47c7c3`
+- SHA-256: `e7054ba82828a6b4db728d2d5710ddca0df9d5fcdb0fa3d2eeaf8e861912838b`
 - Ramo: `fase6`, creato da `fase5` (commit `ca73144`, impronta `49bf8dda…1201`): contiene la **Fase 6** sopra la Fase 5 (con la 5-bis), che a sua volta contiene la Fase 4 e le Fasi 1, 1-bis, 2, 3a, 3b e 3c, 21/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
@@ -45,7 +45,8 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
   - filtro "Salse" (`ingredient.kind = 'salsa'`); campi `composition` (elenco) e `caution` (testo) **solo informativi**: non entrano nel riconoscimento e non cambiano i semafori. La scheda mostra Allergeni · Di solito contiene (i componenti noti aprono la loro scheda) · Attenzione/varianti · "Controlla l'etichetta"; se la composizione fa pensare ad allergeni non segnati lo dice, senza cambiare nulla;
   - 27 salse nuove (ragù, sugo al pomodoro, hummus, tzatziki, guacamole, aioli, salsa rosa, tartara, tonnata, salsa verde, bagna cauda, ponzu, sriracha, curry, pasta di curry thai, satay, gochujang, wasabi, mostarda di frutta, olandese, caesar, salsa yogurt, agrodolce, chimichurri, harissa, tabasco, gravy) e composizione per le 14 già presenti;
   - curry voce a sé (Senape, Sedano; tolto dai sinonimi di "Erbe aromatiche"); Ketchup +Sedano e Maionese +Senape, solo se l'utente non li aveva cambiati;
-  - migrazione per versione (`ingredient-seed-version` = 7): i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
+  - **6-bis, dizionario v8 (revisione delle coperture):** tolti i sinonimi "Capperi sott'aceto" (ora la riga riconosce Capperi + Aceto, cioè i solfiti) e "Tagliolini cinesi" (ora Tagliolini: uova e glutine); Mirin +Solfiti, Ponzu +Solfiti (contiene mirin), Cioccolato fondente +Lattosio, solo se l'utente non li aveva cambiati. Le altre coperture sono volute (alternative senza glutine o senza latte, lettere in comune come «melograno»/«grano») e sono elencate con il motivo nel test;
+  - migrazione per versione (`ingredient-seed-version` = 8): i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
   - **voci iniziali eliminate o rinominate dall'utente non ricompaiono** (`ingredient-seed-deleted`, anche nel backup come `dictionarySeedDeleted`); importando un backup di un dizionario precedente, il dizionario si aggiorna come al caricamento.
 
 ## File

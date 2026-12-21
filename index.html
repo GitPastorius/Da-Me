@@ -3029,7 +3029,7 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Pesto', diet:'derivato', allergies:['Latte','Frutta a guscio'], intolerances:['Lattosio'], alternatives:['Pesto senza formaggio e senza frutta secca'], synonyms:['Pesto alla genovese','Pesto genovese','Pesto di basilico']},
   {name:'Pinoli', diet:'vegetale', allergies:['Frutta a guscio'], intolerances:[], alternatives:['Semi di girasole'], synonyms:['Pinolo']},
   {name:'Cioccolato', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Cioccolato fondente senza latte'], synonyms:['Cioccolato al latte','Cioccolato bianco','Cioccolata','Gocce di cioccolato']},
-  {name:'Cioccolato fondente', diet:'vegetale', allergies:['Latte'], intolerances:[], alternatives:['Fondente certificato senza latte'], synonyms:['Fondente']},
+  {name:'Cioccolato fondente', diet:'vegetale', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Fondente certificato senza latte'], synonyms:['Fondente']},
   {name:'Cacao', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Cacao amaro','Cacao in polvere']},
   // Fase 2 (scelte prudenti approvate): gnocchi = glutine + uova (molti gnocchi industriali contengono uova);
   // fondente = latte (il dizionario non gestisce "può contenere"); pinoli = frutta a guscio.
@@ -3057,11 +3057,11 @@ const SEED_INGREDIENTS_V2 = [
   // noodles/udon/ramen di grano = glutine; soba quasi sempre grano + grano saraceno = glutine;
   // miso spesso fermentato con orzo o grano = soia + glutine; mirin industriale spesso con sciroppi/alcol da cereali = glutine
   // (esiste certificato senza glutine); dashi = brodo di pesce (bonito), quello istantaneo contiene spesso anche lattosio e frumento.
-  {name:'Noodles', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Noodles di riso','Soba 100% grano saraceno certificata'], synonyms:['Noodles di grano','Noodles di frumento','Ramen noodles','Noodles per ramen','Noodle','Ramen','Udon','Somen','Spaghetti cinesi','Tagliolini cinesi']},
+  {name:'Noodles', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Noodles di riso','Soba 100% grano saraceno certificata'], synonyms:['Noodles di grano','Noodles di frumento','Ramen noodles','Noodles per ramen','Noodle','Ramen','Udon','Somen','Spaghetti cinesi']},
   {name:'Noodles all\'uovo', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Noodles di riso'], synonyms:['Egg noodles','Noodles con uovo']},
   {name:'Soba', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Soba 100% grano saraceno certificata','Noodles di riso'], synonyms:['Noodles di grano saraceno','Spaghetti di grano saraceno']},
   {name:'Miso', diet:'vegetale', allergies:['Soia'], intolerances:['Glutine'], alternatives:['Miso di riso certificato senza glutine'], synonyms:['Pasta di miso','Miso bianco','Miso rosso','Shiro miso']},
-  {name:'Mirin', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Mirin certificato senza glutine','Aceto di riso con un po\' di zucchero'], synonyms:['Aji mirin','Vino di riso dolce']},
+  {name:'Mirin', diet:'vegetale', allergies:['Solfiti'], intolerances:['Glutine'], alternatives:['Mirin certificato senza glutine','Aceto di riso con un po\' di zucchero'], synonyms:['Aji mirin','Vino di riso dolce']},
   {name:'Dashi', diet:'pesce', allergies:['Pesce'], intolerances:[], alternatives:['Dashi vegetale (kombu e funghi shiitake)'], synonyms:['Brodo dashi','Katsuobushi','Bonito','Fiocchi di bonito']},
   {name:'Dashi istantaneo', diet:'pesce', allergies:['Pesce'], intolerances:['Lattosio','Glutine'], alternatives:['Dashi vegetale (kombu e funghi shiitake)'], synonyms:['Hondashi','Dashi in polvere','Dashi granulare']},
   {name:'Dashi vegetale', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Dashi di kombu','Kombu dashi']}
@@ -3074,7 +3074,7 @@ const SEED_INGREDIENTS_V3 = [
   {name:'Olio', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], isBasic:true, synonyms:['Olio evo','Olio extravergine','Olio extra vergine','Olio extravergine di oliva','Olio extra vergine di oliva']},
   {name:'Olio di girasole', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Olio di semi di girasole','Olio di mais','Olio di semi di mais','Olio d\'oliva','Olio di oliva','Olio di riso','Olio di vinaccioli']},
   {name:'Olive', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Oliva','Olive nere','Olive verdi','Olive taggiasche','Olive denocciolate','Olive di Gaeta']},
-  {name:'Capperi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Cappero','Capperi sotto sale','Capperi sott\'aceto','Cucunci']},
+  {name:'Capperi', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Cappero','Capperi sotto sale','Cucunci']},
   {name:'Brodo vegetale', diet:'vegetale', allergies:['Sedano'], intolerances:[], alternatives:['Brodo fatto in casa senza sedano'], synonyms:['Brodo di verdure','Brodo vegetale fatto in casa']},
   {name:'Brodo di carne', diet:'carne', allergies:['Sedano'], intolerances:[], alternatives:['Brodo vegetale senza sedano'], synonyms:['Brodo di pollo','Brodo di manzo','Brodo di gallina','Brodo di vitello','Brodo di cappone','Brodo di maiale','Fondo bruno','Fondo di carne']},
   {name:'Alghe', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Alga','Alga kombu','Kombu','Alga nori','Alghe nori','Nori','Fogli di nori','Alga wakame','Wakame','Alga dulse','Alga hijiki','Hijiki','Spirulina','Agar agar','Agar']},
@@ -3129,7 +3129,7 @@ const SEED_INGREDIENTS_V7 = [
   {name:'Salsa tonnata', diet:'pesce', allergies:['Pesce','Uova','Senape'], intolerances:[], alternatives:[], synonyms:['Tonnata'], composition:['Tonno','Maionese','Acciughe','Capperi'], caution:'La ricetta antica usa tuorli sodi al posto della maionese: le uova restano.'},
   {name:'Salsa verde', diet:'pesce', allergies:['Pesce','Uova','Solfiti'], intolerances:['Glutine'], alternatives:['Salsa verde senza acciughe e senza pane'], synonyms:['Bagnet verd','Salsa verde piemontese'], composition:['Prezzemolo','Capperi','Acciughe','Aceto','Mollica di pane','Uovo sodo','Olio'], caution:'La «salsa verde» messicana è un\'altra cosa (tomatillo e peperoncino).'},
   {name:'Bagna cauda', diet:'pesce', allergies:['Pesce','Latte'], intolerances:['Lattosio'], alternatives:[], synonyms:['Bagna caoda','Bagnacauda'], composition:['Acciughe','Aglio','Olio','Burro o latte'], caution:'Alcune versioni non usano burro né latte.'},
-  {name:'Ponzu', diet:'pesce', allergies:['Soia','Pesce'], intolerances:['Glutine'], alternatives:[], synonyms:['Salsa ponzu'], composition:['Salsa di soia','Succo di agrumi','Mirin','Dashi (bonito)'], caution:''},
+  {name:'Ponzu', diet:'pesce', allergies:['Soia','Pesce','Solfiti'], intolerances:['Glutine'], alternatives:[], synonyms:['Salsa ponzu'], composition:['Salsa di soia','Succo di agrumi','Mirin','Dashi (bonito)'], caution:''},
   {name:'Sriracha', diet:'vegetale', allergies:['Solfiti'], intolerances:[], alternatives:[], synonyms:['Salsa sriracha'], composition:['Peperoncino','Aglio','Zucchero','Aceto','Sale','Conservanti'], caution:''},
   {name:'Curry', diet:'vegetale', allergies:['Senape','Sedano'], intolerances:[], alternatives:['Curcuma, cumino e coriandolo separati'], synonyms:['Curry in polvere','Polvere di curry','Curry madras'], composition:['Curcuma','Coriandolo','Cumino','Fieno greco','Semi di senape','Sedano','Peperoncino'], caution:'Le miscele cambiano molto: senape e sedano compaiono spesso tra gli allergeni dichiarati; alcune contengono anche farina.'},
   {name:'Pasta di curry thai', diet:'pesce', allergies:['Crostacei','Pesce','Senape','Sedano'], intolerances:['Glutine'], alternatives:['Pasta di curry vegana'], synonyms:['Pasta di curry','Curry rosso','Curry verde','Red curry paste','Green curry paste'], composition:['Peperoncino','Citronella','Galanga','Aglio','Pasta di gamberi','Salsa di pesce'], caution:'Molte contengono pasta di gamberi o salsa di pesce; esistono versioni vegane. Il glutine è raro ma possibile.'},
@@ -3162,7 +3162,7 @@ const PHASE1_SYNONYMS = new Set([
   ...SEED_INGREDIENTS_V3.flatMap(s => s.synonyms || []),
   ...SEED_INGREDIENTS_V7.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 7; // 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
+const SEED_DICTIONARY_VERSION = 8; // 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
 // Fase 2: allergeni corretti nelle voci iniziali. Si aggiornano nei dizionari salvati SOLO se l'utente non li ha cambiati
 // (cioè se sono ancora uguali al valore iniziale precedente).
 // v = versione del seed che introduce la correzione: si applica a chi ha un dizionario salvato con una versione precedente.
@@ -3172,14 +3172,24 @@ const SEED_ALLERGEN_UPDATES = [
   { v: 4, name: 'Cioccolato fondente', from: [], to: ['Latte'] },
   { v: 6, name: 'Olio di semi', from: [], to: ['Arachidi'] },
   { v: 7, name: 'Ketchup', from: [], to: ['Sedano'] },
-  { v: 7, name: 'Maionese', from: ['Uova'], to: ['Uova','Senape'] }
+  { v: 7, name: 'Maionese', from: ['Uova'], to: ['Uova','Senape'] },
+  { v: 8, name: 'Mirin', from: [], to: ['Solfiti'] }, // «vino di riso dolce» copriva «vino»: prudente come il vino
+  { v: 8, name: 'Ponzu', from: ['Soia','Pesce'], to: ['Soia','Pesce','Solfiti'] } // contiene mirin
+];
+// Fase 6-bis: stesse regole per le intolleranze (solo se l'utente non le ha cambiate)
+const SEED_INTOLERANCE_UPDATES = [
+  { v: 8, name: 'Cioccolato fondente', from: [], to: ['Lattosio'] } // ha già il latte tra gli allergeni: il lattosio segue
 ];
 // Sinonimi tolti da una voce (di solito perché passano a un'altra voce, che li riprende subito dopo)
 const SEED_SYNONYMS_REMOVED = [
   { v: 4, name: 'Cioccolato fondente', syns: ['Cacao','Cacao amaro'] },
   { v: 6, name: 'Olio di semi', syns: ['Olio di girasole','Olio di mais','Olio d\'oliva','Olio di oliva'] },
   { v: 6, name: 'Olio', syns: ['Olio per friggere','Olio per frittura'] },
-  { v: 7, name: 'Erbe aromatiche', syns: ['Curry'] }
+  { v: 7, name: 'Erbe aromatiche', syns: ['Curry'] },
+  // Fase 6-bis: sinonimi che «coprivano» una voce con allergeni. Tolti, la riga riconosce entrambe le voci:
+  // "capperi sott'aceto" → Capperi + Aceto (solfiti); "tagliolini cinesi" → Tagliolini (uova, glutine)
+  { v: 8, name: 'Capperi', syns: ['Capperi sott\'aceto'] },
+  { v: 8, name: 'Noodles', syns: ['Tagliolini cinesi'] }
 ];
 const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
 // Fase 6: voci del dizionario iniziale tolte (o rinominate) dall'utente: non vanno rimesse al caricamento successivo
@@ -7830,6 +7840,10 @@ async function loadIngredients(){
     SEED_ALLERGEN_UPDATES.filter(u => seedVersion < u.v).forEach(u=>{
       const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
       if(ing && sameList(ing.allergies || [], u.from)){ ing.allergies = [...u.to]; migrated = true; }
+    });
+    SEED_INTOLERANCE_UPDATES.filter(u => seedVersion < u.v).forEach(u=>{
+      const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
+      if(ing && sameList(ing.intolerances || [], u.from)){ ing.intolerances = [...u.to]; migrated = true; }
     });
     // Fase 6 (v7): composizione, avvertenze e filtro «Salse» per le salse già presenti, solo se il campo manca
     // (gli allergeni non si toccano qui; un campo già scritto o cancellato dall'utente resta com'è)
