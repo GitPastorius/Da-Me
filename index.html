@@ -1008,6 +1008,25 @@
   .cena-note{ font-size:12.5px; color: var(--ink-soft); background: var(--bg); border:1px dashed var(--line); border-radius:12px; padding:10px 12px; margin-top:12px; line-height:1.45; }
   .cena-sug{ display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; background: var(--paper); border:1.5px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px; cursor:pointer; font-family:'Public Sans',sans-serif; color: var(--ink); }
   .cena-sug.sel{ border-color: var(--teal); background: var(--teal-soft); }
+  /* Fase 6: portate nel foglio "Aggiungi" e in Ricette */
+  .course-pills{ display:flex; gap:6px; overflow-x:auto; padding: 2px 0 10px; margin: 0 0 4px; scrollbar-width:none; }
+  .course-pills::-webkit-scrollbar{ display:none; }
+  .course-pills .filter-pill{ flex: 0 0 auto; white-space:nowrap; }
+  .course-pills .filter-pill .n{ font-weight:500; opacity:.75; margin-left:3px; }
+  .cena-add-group{ margin: 6px 0 10px; border-top: 1px dashed var(--line); padding-top: 6px; }
+  .cena-add-group > summary{ list-style:none; cursor:pointer; padding: 10px 2px; font-weight:700; font-size:14px; color: var(--ink); display:flex; align-items:center; gap:8px; min-height:44px; box-sizing:border-box; }
+  .cena-add-group > summary::-webkit-details-marker{ display:none; }
+  .cena-add-group > summary::before{ content:'▸'; color: var(--ink-soft); transition: transform .2s ease; display:inline-block; }
+  .cena-add-group[open] > summary::before{ transform: rotate(90deg); }
+  .cena-add-empty{ text-align:center; padding: 14px 6px; font-size:13px; color: var(--ink-soft); }
+  .assign-hint-btn{ display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; background: var(--paper); border:1px dashed var(--line); border-radius:12px; padding:11px 14px; margin: 0 0 12px; font-family:'Public Sans',sans-serif; font-size:13px; color: var(--ink-soft); cursor:pointer; min-height:44px; text-align:left; }
+  .assign-hint-btn b{ color: var(--teal); white-space:nowrap; }
+  .assign-row{ padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+  .assign-row .assign-name{ font-weight:700; font-size:15px; color: var(--ink); }
+  .assign-row .assign-name .field-hint{ font-weight:500; }
+  .assign-chips{ display:flex; gap:5px; margin-top:8px; }
+  .assign-chips .filter-pill{ flex: 1 1 0; min-width:0; padding: 8px 2px; font-size:11.5px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .assign-group-title{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color: var(--ink-soft); margin: 16px 0 2px; }
   .cena-sug .box{ width:24px; height:24px; flex:0 0 24px; border-radius:7px; border:2px solid var(--line); background: var(--paper); display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; margin-top:1px; }
   .cena-sug.sel .box{ background: var(--teal); border-color: var(--teal); }
   .cena-sug .sug-main{ flex:1; min-width:0; }
@@ -1342,6 +1361,7 @@
   </div>
   <div class="more-menu with-icons" id="moreMenuRicette">
     <button type="button" id="openImportShareBtnRicette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m6.5 13.5 5.5-5.5 5.5 5.5"/><path d="M4 21h16"/></svg>Ho ricevuto un codice</button>
+    <button type="button" id="openAssignCoursesBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h7"/><path d="m15.5 17.5 2 2 4-4.5"/></svg>Assegna portate</button>
     <button type="button" id="openMultiShareBtnRicette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.3"/><circle cx="6" cy="12" r="2.3"/><circle cx="18" cy="19" r="2.3"/><path d="M8.1 10.9 15.9 6.4M8.1 13.1l7.8 4.5"/></svg>Condividi più ricette insieme</button>
   </div>
 
@@ -1349,6 +1369,8 @@
     <option value="">Tutti gli ingredienti</option>
   </select>
 
+  <div class="course-pills" id="recipeTabCourseBar" role="group" aria-label="Portata"></div>
+  <button type="button" class="assign-hint-btn" id="recipeTabAssignHint" style="display:none;"></button>
   <div class="filter-bar" id="recipeTabTagFilterBar" style="margin-bottom:14px;"></div>
 
   <div id="recipeTabList"></div>
@@ -2366,17 +2388,33 @@
     <div class="sheet-handle"></div>
     <h2 id="cenaAddTitle">Aggiungi piatti</h2>
     <p class="field-hint" id="cenaAddHint" style="margin:0 0 12px;">Ordinate per compatibilità con gli ospiti. Puoi sceglierne più di una.</p>
+    <div class="course-pills" id="cenaAddCoursePills" role="group" aria-label="Portata"></div>
     <input type="text" id="cenaAddSearch" class="search-input" placeholder="🔎 Cerca ricetta...">
     <label class="friend-check-row" style="border-bottom:none; padding-top:0;">
       <input type="checkbox" id="cenaAddShowComponents">
       <span style="font-size:13px;">Mostra anche le ricette usate come componenti</span>
     </label>
     <div id="cenaAddList"></div>
+    <div id="cenaAddMore"></div>
     <button type="button" class="btn ghost" id="cenaAddNewRecipeBtn" style="width:100%; margin-top:4px;">+ Crea una nuova ricetta</button>
     <div class="cena-sheet-foot">
       <div class="sheet-buttons">
         <button type="button" class="btn ghost" id="cenaAddCancelBtn" style="flex:1;">Annulla</button>
         <button type="button" class="btn primary" id="cenaAddConfirmBtn" style="flex:1;" disabled>Aggiungi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="assignCoursesSheetOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>Assegna portate</h2>
+    <p class="field-hint" id="assignCoursesHint" style="margin:0 0 8px;">Un tocco su una portata la assegna alla ricetta; un altro tocco la toglie. Si salva subito.</p>
+    <div id="assignCoursesList"></div>
+    <div class="cena-sheet-foot">
+      <div class="sheet-buttons">
+        <button type="button" class="btn primary" id="assignCoursesDoneBtn" style="flex:1;">Fine</button>
       </div>
     </div>
   </div>
@@ -6115,6 +6153,24 @@ function courseFromRecipe(r){
   }
   return 'altro';
 }
+// Fase 6: tutte le portate dei tag (una bruschetta può essere antipasto e contorno), nell'ordine delle portate.
+// courseFromRecipe resta la prima trovata, per la portata proposta a un piatto.
+function coursesFromRecipe(r){
+  const found = new Set();
+  ((r && r.tags) || []).forEach(t => { const k = COURSE_TAG_MAP[String(t).trim().toLowerCase()]; if(k) found.add(k); });
+  return COURSE_KEYS.filter(k => found.has(k));
+}
+const COURSE_PLURAL = { antipasto:'Antipasti', primo:'Primi', secondo:'Secondi', contorno:'Contorni', dolce:'Dolci', altro:'Altro' };
+const COURSE_PILL_KEYS = ['antipasto','primo','secondo','contorno','dolce'];
+// Assegna o toglie una portata a una ricetta, scrivendo o togliendo il tag ("Primo"). Restituisce true se è cambiato qualcosa.
+function setRecipeCourseTag(r, course, on){
+  if(!r || !COURSE_PILL_KEYS.includes(course)) return false;
+  const tags = Array.isArray(r.tags) ? r.tags : [];
+  const has = tags.some(t => COURSE_TAG_MAP[String(t).trim().toLowerCase()] === course);
+  if(on && !has){ r.tags = [...tags, COURSE_LABEL[course]]; return true; }
+  if(!on && has){ r.tags = tags.filter(t => COURSE_TAG_MAP[String(t).trim().toLowerCase()] !== course); return true; }
+  return false;
+}
 function getDishCourse(d){
   if(d && COURSE_KEYS.includes(d.course)) return d.course;
   const r = d && d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
@@ -6913,38 +6969,60 @@ function bindCenaPageHandlers(ev, list){
 }
 
 // ---- Foglio "Aggiungi piatti": ricette ordinate per compatibilità con gli ospiti, scelta multipla ----
-let cenaAddState = { eventId: null, course: null, selected: new Set() };
+// Fase 6: il foglio filtra davvero sulla portata (pillole già impostate); in fondo "Senza portata (n)" chiusa e "Mostra tutte".
+// filter: una portata oppure 'all'. suggest: aperto da "Suggerisci" (nasconde le ricette bloccate, come prima).
+let cenaAddState = { eventId: null, course: null, filter: 'all', suggest: false, noCourseOpen: false, selected: new Set() };
 function openCenaAddSheet(eventId, course){
-  cenaAddState = { eventId, course: course || null, selected: new Set() };
+  const c = COURSE_PILL_KEYS.includes(course) ? course : null;
+  cenaAddState = { eventId, course: course || null, filter: c || 'all', suggest: !course, noCourseOpen: false, selected: new Set() };
   $('cenaAddSearch').value = '';
-  $('cenaAddTitle').textContent = course ? `Aggiungi ${COURSE_LABEL[course].toLowerCase()}` : 'Piatti adatti a tutti';
+  updateCenaAddTitle();
   renderCenaAddList();
   $('cenaAddSheetOverlay').classList.add('open');
+}
+function updateCenaAddTitle(){
+  const course = cenaAddState.course;
+  $('cenaAddTitle').textContent = course ? `Aggiungi ${COURSE_LABEL[course].toLowerCase()}` : 'Piatti adatti a tutti';
+}
+function renderCenaAddPills(){
+  const bar = $('cenaAddCoursePills');
+  const f = cenaAddState.filter;
+  bar.innerHTML = COURSE_PILL_KEYS.map(k => `<button type="button" class="filter-pill${f === k ? ' active' : ''}" data-cena-add-filter="${k}" aria-pressed="${f === k}">${COURSE_LABEL[k]}</button>`).join('')
+    + `<button type="button" class="filter-pill${f === 'all' ? ' active' : ''}" data-cena-add-filter="all" aria-pressed="${f === 'all'}">Tutte</button>`;
+  bar.querySelectorAll('[data-cena-add-filter]').forEach(btn => btn.addEventListener('click', ()=>{
+    const k = btn.getAttribute('data-cena-add-filter');
+    cenaAddState.filter = k;
+    if(k !== 'all') cenaAddState.course = k; // la portata scelta è anche quella in cui entrano i piatti
+    updateCenaAddTitle();
+    renderCenaAddList();
+  }));
 }
 function recipeIsUsedAsComponent(id){ return savedRecipes.some(r => (r.components || []).some(c => c.recipeId === id)); }
 function renderCenaAddList(){
   const ev = dinnerSummaries.find(x => x.id === cenaAddState.eventId);
   if(!ev) return;
+  renderCenaAddPills();
   const people = getEventPeople(ev);
   const term = $('cenaAddSearch').value.trim().toLowerCase();
   const showComp = $('cenaAddShowComponents').checked;
   const course = cenaAddState.course;
+  const filter = cenaAddState.filter;
   const inMenu = new Set((ev.dishes || []).map(d => d.recipeId).filter(Boolean));
   $('cenaAddHint').textContent = people.length
     ? `Ordinate per compatibilità con ${people.length === 1 ? 'chi viene' : `gli ${people.length} ospiti`}. Puoi sceglierne più di una.`
     : 'Scegli chi viene per vederle ordinate per compatibilità. Puoi sceglierne più di una.';
   let items = savedRecipes.filter(r => (showComp || !recipeIsUsedAsComponent(r.id) || cenaAddState.selected.has(r.id)) && (!term || r.name.toLowerCase().includes(term)));
   const rank = { ok: 0, warn: 1, block: 2 };
-  items = items.map(r => ({ r, e: people.length ? evaluateRecipeForPeople(r, people) : null, c: courseFromRecipe(r) }));
-  if(!course && people.length) items = items.filter(x => x.e.status !== 'block' || cenaAddState.selected.has(x.r.id) || term);
+  items = items.map(r => ({ r, e: people.length ? evaluateRecipeForPeople(r, people) : null, c: courseFromRecipe(r), cs: coursesFromRecipe(r) }));
+  if(cenaAddState.suggest && people.length) items = items.filter(x => x.e.status !== 'block' || cenaAddState.selected.has(x.r.id) || term);
   items.sort((a, b)=>{
-    if(course){ const am = a.c === course ? 0 : 1, bm = b.c === course ? 0 : 1; if(am !== bm) return am - bm; }
+    if(course){ const am = a.cs.includes(course) ? 0 : 1, bm = b.cs.includes(course) ? 0 : 1; if(am !== bm) return am - bm; }
     if(a.e && b.e && rank[a.e.status] !== rank[b.e.status]) return rank[a.e.status] - rank[b.e.status];
     if(a.e && b.e){ const ai = a.e.blockers.length + a.e.warns.length, bi = b.e.blockers.length + b.e.warns.length; if(ai !== bi) return ai - bi; }
     return a.r.name.localeCompare(b.r.name, 'it');
   });
   const n = people.length;
-  $('cenaAddList').innerHTML = items.map(({ r, e, c })=>{
+  const rowHtml = ({ r, e, c })=>{
     let why = '', cls = 'ok';
     if(e){
       cls = e.status;
@@ -6965,8 +7043,33 @@ function renderCenaAddList(){
       ${why ? `<div class="sug-why ${cls}">${escapeHtml(why)}</div>` : ''}</span>
       ${e ? `<span class="cena-light ${cls}">${LIGHT_GLYPH[cls]}</span>` : ''}
     </button>`;
-  }).join('') || `<div class="field-hint" style="text-align:center; padding:16px 0;">${savedRecipes.length ? 'Nessuna ricetta trovata.' : 'Non hai ancora ricette salvate: creane una qui sotto.'}</div>`;
-  $('cenaAddList').querySelectorAll('[data-cena-pick]').forEach(btn=>{
+  };
+  let html = '', moreHtml = '';
+  if(filter !== 'all' && !term){
+    const main = items.filter(x => x.cs.includes(filter));
+    const none = items.filter(x => !x.cs.length);
+    const others = items.length - main.length - none.length;
+    const lab = COURSE_LABEL[filter].toLowerCase();
+    html = main.map(rowHtml).join('') || `<div class="cena-add-empty" id="cenaAddEmptyCourse">${savedRecipes.length
+      ? `Nessun ${lab} tra le tue ricette.${none.length ? ' Guarda tra quelle senza portata qui sotto' : ''}${none.length ? ' o crea' : ' Crea'} un ${lab} con il pulsante in fondo.`
+      : 'Non hai ancora ricette salvate: creane una qui sotto.'}</div>`;
+    if(none.length){
+      moreHtml += `<details class="cena-add-group" id="cenaAddNoCourse"${cenaAddState.noCourseOpen ? ' open' : ''}><summary>Senza portata (${none.length})</summary>
+        <p class="field-hint" style="margin:0 0 8px;">Aggiungendone una da qui, riceve il tag «${COURSE_LABEL[filter]}» (potrai annullare).</p>
+        ${none.map(rowHtml).join('')}</details>`;
+    }
+    if(others > 0) moreHtml += `<button type="button" class="btn ghost" id="cenaAddShowAllBtn" style="width:100%; margin:0 0 8px;">Mostra tutte le portate (${items.length})</button>`;
+  } else {
+    if(term && filter !== 'all') html = `<p class="field-hint" style="margin:0 0 8px;">Ricerca in tutte le portate.</p>`;
+    html += items.map(rowHtml).join('') || `<div class="field-hint" style="text-align:center; padding:16px 0;">${savedRecipes.length ? 'Nessuna ricetta trovata.' : 'Non hai ancora ricette salvate: creane una qui sotto.'}</div>`;
+  }
+  $('cenaAddList').innerHTML = html;
+  $('cenaAddMore').innerHTML = moreHtml;
+  const det = $('cenaAddNoCourse');
+  if(det) det.addEventListener('toggle', ()=>{ cenaAddState.noCourseOpen = det.open; });
+  const allBtn = $('cenaAddShowAllBtn');
+  if(allBtn) allBtn.addEventListener('click', ()=>{ cenaAddState.filter = 'all'; renderCenaAddList(); });
+  document.querySelectorAll('#cenaAddList [data-cena-pick], #cenaAddMore [data-cena-pick]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = btn.getAttribute('data-cena-pick');
       if(cenaAddState.selected.has(id)) cenaAddState.selected.delete(id); else cenaAddState.selected.add(id);
@@ -7009,16 +7112,29 @@ $('cenaAddConfirmBtn').addEventListener('click', async ()=>{
   const ev = dinnerSummaries.find(x => x.id === cenaAddState.eventId);
   if(!ev || !cenaAddState.selected.size) return;
   const ids = savedRecipes.filter(r => cenaAddState.selected.has(r.id)).map(r => r.id);
+  const course = cenaAddState.course;
+  const tagged = [];
   for(const rid of ids){
     const r = savedRecipes.find(x => x.id === rid);
-    await addRecipeDirectlyToEvent(ev.id, rid, { course: cenaAddState.course || courseFromRecipe(r), quiet: true });
+    await addRecipeDirectlyToEvent(ev.id, rid, { course: course || courseFromRecipe(r), quiet: true });
+    // Fase 6: una ricetta senza portata aggiunta da "Aggiungi primo" diventa un Primo (con "Annulla")
+    if(COURSE_PILL_KEYS.includes(course) && r && !coursesFromRecipe(r).length && setRecipeCourseTag(r, course, true)) tagged.push(r);
   }
+  if(tagged.length) await saveRecipesToStorage();
   await autoApplyEventQuantities(ev);
   await saveDinnerSummaries();
   $('cenaAddSheetOverlay').classList.remove('open');
   cenaOpenSections.add('menu');
   renderDinnerSummariesList();
-  showToast(ids.length === 1 ? 'Piatto aggiunto al menù' : `${ids.length} piatti aggiunti al menù`);
+  if(tagged.length){
+    const names = tagged.map(r => r.name);
+    const who = names.length === 1 ? `«${names[0]}» ora è` : `${names.length} ricette ora sono`;
+    showUndoToast(`${ids.length === 1 ? 'Piatto aggiunto' : ids.length + ' piatti aggiunti'}. ${who} tra i ${COURSE_PLURAL[course]}`, async ()=>{
+      tagged.forEach(r => setRecipeCourseTag(r, course, false));
+      await saveRecipesToStorage();
+      if(typeof renderRecipeTabList === 'function' && $('tabRicette').style.display !== 'none') renderRecipeTabList();
+    }, 6000);
+  } else showToast(ids.length === 1 ? 'Piatto aggiunto al menù' : `${ids.length} piatti aggiunti al menù`);
 });
 
 // Scelta della cena a cui aggiungere una ricetta (da Verifica o dalla scheda ricetta)
@@ -9109,8 +9225,84 @@ function recipeTabMatchesFilters(r){
   if(recipeTabTagFilterValue){
     if(!(r.tags || []).includes(recipeTabTagFilterValue)) return false;
   }
+  if(!recipeTabCourseMatches(r)) return false;
   return true;
 }
+// Fase 6: pillole per portata in Ricette. '' = Tutte, 'none' = Senza portata; l'ultima scelta resta (appSettings.recipeTabCourse).
+function getRecipeTabCourse(){
+  const v = appSettings.recipeTabCourse || '';
+  return (v === 'none' || COURSE_PILL_KEYS.includes(v)) ? v : '';
+}
+function recipeTabCourseMatches(r){
+  const v = getRecipeTabCourse();
+  if(!v) return true;
+  const cs = coursesFromRecipe(r);
+  return v === 'none' ? cs.length === 0 : cs.includes(v);
+}
+function renderRecipeTabCourseBar(){
+  const bar = $('recipeTabCourseBar');
+  const v = getRecipeTabCourse();
+  const cnt = k => savedRecipes.filter(r => { const cs = coursesFromRecipe(r); return k === 'none' ? !cs.length : cs.includes(k); }).length;
+  const pill = (k, label, n) => `<button type="button" class="filter-pill${v === k ? ' active' : ''}" data-rtcourse="${k}" aria-pressed="${v === k}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
+  const none = cnt('none');
+  bar.innerHTML = pill('', 'Tutte', savedRecipes.length) + COURSE_PILL_KEYS.map(k => pill(k, COURSE_PLURAL[k], cnt(k))).join('') + pill('none', 'Senza portata', none);
+  bar.querySelectorAll('[data-rtcourse]').forEach(btn => btn.addEventListener('click', async ()=>{
+    appSettings.recipeTabCourse = btn.getAttribute('data-rtcourse');
+    renderRecipeTabList();
+    await saveSettings();
+  }));
+  const hint = $('recipeTabAssignHint');
+  if(savedRecipes.length && none){
+    hint.style.display = 'flex';
+    hint.innerHTML = `<span>${none === savedRecipes.length ? 'Nessuna ricetta ha ancora una portata' : `${none} ${none === 1 ? 'ricetta' : 'ricette'} senza portata`}</span><b>Assegna portate ›</b>`;
+  } else hint.style.display = 'none';
+}
+// ---- Modalità "Assegna portate": una riga per ricetta, un tocco su una portata la assegna o la toglie (salvataggio immediato)
+let assignCoursesOrder = [];
+function openAssignCourses(){
+  const comp = r => recipeIsUsedAsComponent(r.id);
+  const byName = (a, b) => a.name.localeCompare(b.name, 'it');
+  const noCourse = savedRecipes.filter(r => !comp(r) && !coursesFromRecipe(r).length).sort(byName);
+  const withCourse = savedRecipes.filter(r => !comp(r) && coursesFromRecipe(r).length).sort(byName);
+  const comps = savedRecipes.filter(comp).sort(byName);
+  assignCoursesOrder = [['Senza portata', noCourse], ['Con portata', withCourse], ['Usate come componenti (di solito senza portata)', comps]];
+  renderAssignCourses();
+  $('assignCoursesSheetOverlay').classList.add('open');
+}
+function renderAssignCourses(){
+  const rowHtml = r => {
+    const cs = coursesFromRecipe(r);
+    return `<div class="assign-row" data-assign-row="${escapeHtml(r.id)}"><div class="assign-name">${r.emoji ? escapeHtml(r.emoji) + ' ' : ''}${escapeHtml(r.name)}</div>
+      <div class="assign-chips">${COURSE_PILL_KEYS.map(k => `<button type="button" class="filter-pill${cs.includes(k) ? ' active' : ''}" data-assign-course="${k}" data-assign-recipe="${escapeHtml(r.id)}" aria-pressed="${cs.includes(k)}">${COURSE_LABEL[k]}</button>`).join('')}</div></div>`;
+  };
+  const list = $('assignCoursesList');
+  list.innerHTML = assignCoursesOrder.filter(([, rs]) => rs.length).map(([title, rs]) => `<div class="assign-group-title">${escapeHtml(title)} · ${rs.length}</div>` + rs.map(rowHtml).join('')).join('')
+    || '<div class="field-hint" style="text-align:center; padding:16px 0;">Non hai ancora ricette.</div>';
+  updateAssignCoursesHint();
+  list.querySelectorAll('[data-assign-course]').forEach(btn => btn.addEventListener('click', async ()=>{
+    const r = savedRecipes.find(x => x.id === btn.getAttribute('data-assign-recipe'));
+    const k = btn.getAttribute('data-assign-course');
+    if(!r) return;
+    const on = !coursesFromRecipe(r).includes(k);
+    setRecipeCourseTag(r, k, on);
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    updateAssignCoursesHint();
+    await saveRecipesToStorage();
+  }));
+}
+function updateAssignCoursesHint(){
+  const none = savedRecipes.filter(r => !recipeIsUsedAsComponent(r.id) && !coursesFromRecipe(r).length).length;
+  $('assignCoursesHint').textContent = `Un tocco su una portata la assegna alla ricetta; un altro tocco la toglie. Si salva subito. ${none ? `Ancora senza portata: ${none}.` : 'Tutte le ricette hanno una portata.'}`;
+}
+function closeAssignCourses(){
+  $('assignCoursesSheetOverlay').classList.remove('open');
+  if($('tabRicette').style.display !== 'none') renderRecipeTabList();
+}
+$('openAssignCoursesBtn').addEventListener('click', openAssignCourses);
+$('recipeTabAssignHint').addEventListener('click', openAssignCourses);
+$('assignCoursesDoneBtn').addEventListener('click', closeAssignCourses);
+$('assignCoursesSheetOverlay').addEventListener('click', (e)=>{ if(e.target.id === 'assignCoursesSheetOverlay') closeAssignCourses(); });
 
 function populateRecipeTabIngredientFilter(){
   const select = $('recipeTabIngredientFilter');
@@ -9123,7 +9315,8 @@ function populateRecipeTabIngredientFilter(){
 
 function renderRecipeTabTagFilterBar(){
   const bar = $('recipeTabTagFilterBar');
-  const allTags = getAllUsedRecipeTags();
+  const allTags = getAllUsedRecipeTags().filter(t => !COURSE_TAG_MAP[String(t).trim().toLowerCase()] || t === recipeTabTagFilterValue);
+  bar.style.display = allTags.length ? '' : 'none';
   bar.innerHTML = `<button class="filter-pill ${recipeTabTagFilterValue===''?'active':''}" data-rtfilter="">Tutti i tag</button>` +
     allTags.map(t => `<button class="filter-pill ${recipeTabTagFilterValue===t?'active':''}" data-rtfilter="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');
   bar.querySelectorAll('[data-rtfilter]').forEach(btn=>{
@@ -9137,6 +9330,7 @@ function renderRecipeTabTagFilterBar(){
 
 function renderRecipeTabList(){
   populateRecipeTabIngredientFilter();
+  renderRecipeTabCourseBar();
   renderRecipeTabTagFilterBar();
   const list = $('recipeTabList');
   const empty = $('recipeTabEmpty');
@@ -9150,8 +9344,11 @@ function renderRecipeTabList(){
   const visible = savedRecipes.filter(recipeTabMatchesFilters);
   if(visible.length === 0){
     empty.style.display = 'block';
+    const cv = getRecipeTabCourse();
     empty.querySelector('h3').textContent = 'Nessun risultato';
-    empty.querySelector('p').textContent = 'Prova un altro nome, ingrediente o tag.';
+    empty.querySelector('p').textContent = cv && !recipeTabSearchTerm && !recipeTabIngredientFilterValue && !recipeTabTagFilterValue
+      ? (cv === 'none' ? 'Tutte le ricette hanno una portata.' : `Nessuna ricetta tra i ${COURSE_PLURAL[cv]}. Tocca «Assegna portate» per sistemarle, oppure scegli «Tutte».`)
+      : 'Prova un altro nome, ingrediente o tag.';
     return;
   }
   empty.style.display = 'none';
@@ -13348,7 +13545,7 @@ $('importPasteConfirmBtn').addEventListener('click', ()=>{
 // ---- Impostazioni ----
 const SETTINGS_STORAGE_KEY = 'app-settings';
 const DEFAULT_INVITE_TEMPLATE = 'Vieni a cena da me {data} alle {ora}! Si cucina: {ricetta}. Fammi sapere se ci sei 🍽️';
-let appSettings = { showStepsByDefault: false, defaultSection: 'riepiloghi', theme: 'reserve', pinnedTags: [], ocrEnabled: false, inviteTemplate: DEFAULT_INVITE_TEMPLATE, summaryFields: { date: true, names: true, allergens: true, cost: true, paymentNames: true, conflicts: true }, dinnerNameMode: 'auto', mealTypeFromTime: true, dateFormatStyle: 'weekday', alsoMainCartDefault: false, defaultCheSiFaMode: 'verifica', unitConversion: { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 }, enableBringList: false, bringList: '', enablePriceInInvite: false, stepsCookingEnabled: true, stepsAvviaMode: 'fullscreen', ageBands: { youngUnder: 6, midMax: 16, young: { bill: 0, portion: 50 }, mid: { bill: 50, portion: 75 } } };
+let appSettings = { showStepsByDefault: false, defaultSection: 'riepiloghi', theme: 'reserve', pinnedTags: [], ocrEnabled: false, inviteTemplate: DEFAULT_INVITE_TEMPLATE, summaryFields: { date: true, names: true, allergens: true, cost: true, paymentNames: true, conflicts: true }, dinnerNameMode: 'auto', mealTypeFromTime: true, dateFormatStyle: 'weekday', alsoMainCartDefault: false, defaultCheSiFaMode: 'verifica', unitConversion: { enabled: true, cucchiaio: 15, cucchiaino: 5, tazza: 220, bicchiere: 200 }, enableBringList: false, bringList: '', enablePriceInInvite: false, stepsCookingEnabled: true, stepsAvviaMode: 'fullscreen', recipeTabCourse: '', ageBands: { youngUnder: 6, midMax: 16, young: { bill: 0, portion: 50 }, mid: { bill: 50, portion: 75 } } };
 
 const APP_SETTINGS_DEFAULTS = JSON.parse(JSON.stringify(appSettings)); // Fase 2: per validare le impostazioni importate
 
