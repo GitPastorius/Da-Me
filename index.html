@@ -28,8 +28,8 @@
     --line: #DCE3D6;
     --teal: #2F6B5E;
     --teal-soft: #E4EEEC;
-    --brick: #C4432A;
-    --brick-soft: #F8E4DE;
+    --brick: #C3432A; /* Fase 5: rosso ≥4,5:1 su sfondo, carta e fondo rosa (era #C4432A su #F8E4DE, 4,1:1) */
+    --brick-soft: #FBF0ED;
     --mustard: #886308; /* Fase 3a: era #B8860B (2,7:1 sul suo sfondo), ora ≥4,6:1 con la stessa tinta */
     --mustard-soft: #F5EBD3;
     --moss: #5B7B3F;
@@ -49,8 +49,8 @@
     --line: #DCE0E6;
     --teal: #1F6F78;
     --teal-soft: #E1EEEE;
-    --brick: #E4572E;
-    --brick-soft: #FCE4DB;
+    --brick: #C9411A; /* Fase 5: era #E4572E (3,0–3,7:1), stessa tinta più scura; fondo rosa un po' più chiaro */
+    --brick-soft: #FEF3EF;
     --mustard: #8C601F; /* Fase 3a: era #C98A2C */
     --mustard-soft: #F6EAD5;
     --moss: #5B6472;
@@ -816,6 +816,8 @@
   .toast.show{ opacity:1; transform: translateX(-50%) translateY(4px); }
   /* Fase 3a: nel tema scuro il giallo è chiaro, quindi il testo sopra va scuro */
   html[data-theme="dark"] .filter-pill.warn.active, html[data-theme="dark"] .chip-select button.sel-intolerance.on{ color: #14181A; }
+  /* Fase 5: testo sul rosso pieno nel tema scuro (il bianco su #E8836B era 2,7:1) */
+  html[data-theme="dark"] .filter-pill.block.active, html[data-theme="dark"] .chip-select button.sel-allergy.on, html[data-theme="dark"] .nav-badge{ color: #14181A; }
   /* Fase 3a: area toccabile di almeno 44x44 px senza cambiare l'aspetto (area invisibile centrata sul controllo) */
   .icon-btn, .del-btn, .pin-tag-btn, button.icon-inline, .filter-pill, .chip-select button, .sub-tab-btn, .step-view-chip,
   .cook-chip-btn, .free-tags .x, .tag .x, .cart-edit-btn, .favorite-star-btn, .extra-remove-btn{ position: relative; }
@@ -1572,7 +1574,7 @@
       <p class="field-hint" style="margin:0 0 10px;">Prova i temi dal vivo: cambia subito in tutta l'app.</p>
       <div class="theme-swatch-row" id="themeSwatchRow">
         <button type="button" class="theme-swatch-btn" data-theme-choice="a">
-          <span class="theme-swatch-dots"><span style="background:#1F6F78;"></span><span style="background:#E4572E;"></span><span style="background:#C98A2C;"></span></span>
+          <span class="theme-swatch-dots"><span style="background:#1F6F78;"></span><span style="background:#C9411A;"></span><span style="background:#C98A2C;"></span></span>
           <span>Blu &amp; Corallo</span>
         </button>
         <button type="button" class="theme-swatch-btn" data-theme-choice="b">
@@ -1580,7 +1582,7 @@
           <span>Terra &amp; Inchiostro</span>
         </button>
         <button type="button" class="theme-swatch-btn" data-theme-choice="reserve">
-          <span class="theme-swatch-dots"><span style="background:#2F6B5E;"></span><span style="background:#C4432A;"></span><span style="background:#B8860B;"></span></span>
+          <span class="theme-swatch-dots"><span style="background:#2F6B5E;"></span><span style="background:#C3432A;"></span><span style="background:#B8860B;"></span></span>
           <span>Classico</span>
         </button>
         <button type="button" class="theme-swatch-btn" data-theme-choice="dark">
@@ -2515,6 +2517,7 @@
     <div class="sheet-handle"></div>
     <h2 id="confirmTitle">Confermi?</h2>
     <div id="confirmMessage" class="field-hint" style="font-size:14px; margin:4px 0 0;"></div>
+    <div id="confirmDetail" class="confirm-detail" style="display:none;"></div>
     <div class="sheet-buttons" style="margin-top:20px;">
       <button class="btn ghost" id="confirmCancelBtn">Annulla</button>
       <button class="btn danger" id="confirmOkBtn" style="flex:1;">Elimina</button>
@@ -3194,10 +3197,15 @@ function showToast(msg){
 }
 
 let confirmResolver = null;
-function askConfirm(message, okLabel){
+function askConfirm(message, okLabel, detail){
   return new Promise((resolve)=>{
     confirmResolver = resolve;
     $('confirmMessage').textContent = message;
+    // Fase 5: elenco facoltativo sotto il messaggio, es. [{ title: 'Ricette', items: ['Ramen'] }]
+    const det = Array.isArray(detail) ? detail.filter(d => d && d.items && d.items.length) : [];
+    $('confirmDetail').innerHTML = det.map(d => `<div class="cd-title">${escapeHtml(d.title)}</div><ul>${d.items.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`).join('');
+    $('confirmDetail').style.display = det.length ? 'block' : 'none';
+    $('confirmTitle').textContent = 'Confermi?';
     $('confirmOkBtn').textContent = okLabel || 'Elimina';
     $('confirmOverlay').classList.add('open');
   });
@@ -4590,11 +4598,17 @@ function fillInviteTemplate(template, values){
 function generateInviteMessageForEvent(ev){
   // Fase 4: il menù dell'invito segue l'ordine delle portate (antipasto, primo, secondo, contorno, dolce, altro)
   const orderedDishes = (ev.dishes || []).map((d, i) => ({ d, i })).sort((a, b) => (COURSE_KEYS.indexOf(getDishCourse(a.d)) - COURSE_KEYS.indexOf(getDishCourse(b.d))) || (a.i - b.i)).map(x => x.d);
-  const dishNames = orderedDishes.map(d => d.name);
-  const dishNamesWithComponents = orderedDishes.map(d=>{
-    const compNames = (d.componentRecipeIds || []).map(id => savedRecipes.find(r => r.id === id)).filter(Boolean).map(r => r.name);
-    return compNames.length ? `${d.name} (${compNames.join(', ')})` : d.name;
-  });
+  // Fase 5 (G): un piatto a componenti (es. il ramen) mostra il riepilogo compatto delle scelte:
+  // «Ramen (Vegetale · Shio · Noodles di frumento · Chashu, Uovo marinato)»
+  const dishInviteName = (d)=>{
+    const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+    // solo le ricette "a scelta" (con gruppi dichiarati): le lasagne con le loro parti fisse restano "Lasagne"
+    if(!r || !Array.isArray(r.components) || !r.components.length || !normalizeComponentGroups(r.componentGroups).length) return d.name;
+    const main = composeRecapData(r, d.componentRecipeIds || [], null).main;
+    return main ? `${d.name} (${main})` : d.name;
+  };
+  const dishNames = orderedDishes.map(dishInviteName);
+  const dishNamesWithComponents = orderedDishes.map(dishInviteName);
   const dateText = ev.date ? formatSummaryDate(ev.date) : '';
   const ingredientsText = (ev.dishes || []).map(d => d.ingredientsText || '').join('\n');
   const eventBring = Array.isArray(ev.bring) ? ev.bring.filter(b => b.what) : [];
@@ -6908,9 +6922,22 @@ $('cenaAddSearch').addEventListener('input', renderCenaAddList);
 $('cenaAddShowComponents').addEventListener('change', renderCenaAddList);
 $('cenaAddCancelBtn').addEventListener('click', ()=> $('cenaAddSheetOverlay').classList.remove('open'));
 $('cenaAddSheetOverlay').addEventListener('click', (e)=>{ if(e.target.id === 'cenaAddSheetOverlay') $('cenaAddSheetOverlay').classList.remove('open'); });
+// Fase 5 (D): la ricetta creata da qui entra subito nella cena, nella portata del foglio
+let cenaNewRecipeTarget = null;
 $('cenaAddNewRecipeBtn').addEventListener('click', ()=>{
   $('cenaAddSheetOverlay').classList.remove('open');
+  const ev = dinnerSummaries.find(x => x.id === cenaAddState.eventId);
   openAddRecipeTab();
+  if(!ev) return;
+  cenaNewRecipeTarget = { eventId: ev.id, course: cenaAddState.course || null };
+  const course = cenaAddState.course;
+  $('recipeEditSheetTitle').textContent = `Nuova ricetta per «${ev.title || 'la cena'}»`;
+  if(course && course !== 'altro'){
+    const label = COURSE_LABEL[course];
+    if(!currentRecipeTagsEdit.some(t => normalizeMatchText(t) === normalizeMatchText(label))) currentRecipeTagsEdit.push(label);
+    buildChips($('recipeEditTagChips'), getOrderedRecipeTags(), currentRecipeTagsEdit, 'sel-recipetag');
+    renderCustomTags($('recipeEditCustomTagTags'), currentRecipeTagsEdit, RECIPE_TAGS, 'recipetag');
+  }
 });
 $('cenaAddConfirmBtn').addEventListener('click', async ()=>{
   const ev = dinnerSummaries.find(x => x.id === cenaAddState.eventId);
@@ -9389,7 +9416,9 @@ function scaleStepText(stepText, origIngText, factor){
       || (unit && known.find(k => Math.abs(k.amount - n) < 1e-9 && normalizeMatchText(UNIT_TO_SINGULAR[unit] || unit) === normalizeMatchText(UNIT_TO_SINGULAR[k.unit] || k.unit)));
     if(!hit) return whole;
     const scaled = roundQuantity(n * factor, quantityKind(unit));
-    return formatQtyNumber(scaled) + whole.slice(num.length);
+    // Fase 5 (H): plurale accordato anche nei passi ("Tritare 2 cipolle", "1 cucchiaio di olio"), con la stessa regola
+    // delle righe degli ingredienti: il nome cambia solo se il dizionario lo riconosce come prima
+    return formatQtyNumber(scaled) + agreeQtyRemainder(whole.slice(num.length), isUnit ? word : '', n, scaled);
   });
 }
 
@@ -10191,6 +10220,7 @@ document.querySelectorAll('#recipeEditRefTypeChips button').forEach(b=>{
 
 function openAddRecipeTab(){
   editingRecipeTabId = null;
+  cenaNewRecipeTarget = null;
   $('recipeEditSheetTitle').textContent = 'Nuova ricetta';
   $('recipeEditNameInput').value = '';
   recipeEmojiPicker.reset('');
@@ -10257,7 +10287,7 @@ function openEditRecipeTab(id){
 }
 
 $('openAddRecipeBtn').addEventListener('click', openAddRecipeTab);
-$('recipeEditCancelBtn').addEventListener('click', closeRecipeEditSheet);
+$('recipeEditCancelBtn').addEventListener('click', ()=>{ cenaNewRecipeTarget = null; closeRecipeEditSheet(); });
 $('recipeEditSheetOverlay').addEventListener('click', (e)=>{ if(e.target.id==='recipeEditSheetOverlay') closeRecipeEditSheet(); });
 
 $('recipeEditCustomTagAddBtn').addEventListener('click', ()=>{
@@ -10305,6 +10335,7 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
   const prepTime = $('recipeEditPrepTimeInput').value.trim();
   const cookTime = $('recipeEditCookTimeInput').value.trim();
   const restTime = $('recipeEditRestTimeInput').value.trim();
+  let newRecipeId = null;
   if(editingRecipeTabId){
     const r = savedRecipes.find(x=>x.id===editingRecipeTabId);
     r.name = name;
@@ -10328,8 +10359,9 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
       r.componentGroups = normalizeComponentGroups(currentRecipeGroupsEdit);
     }
   }else{
+    newRecipeId = uid();
     savedRecipes.push({
-      id: uid(),
+      id: newRecipeId,
       name,
       emoji: currentRecipeEmojiEdit,
       origin,
@@ -10353,12 +10385,31 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
   await saveRecipesToStorage();
   renderRecipeTabList();
   closeRecipeEditSheet();
+  // Fase 5 (D): creata dal foglio "Aggiungi" della cena → entra subito nel menù, nella portata giusta
+  const target = cenaNewRecipeTarget;
+  cenaNewRecipeTarget = null;
+  const targetEv = target && newRecipeId ? dinnerSummaries.find(x => x.id === target.eventId) : null;
+  if(targetEv){
+    const nr = savedRecipes.find(x => x.id === newRecipeId);
+    const course = target.course || courseFromRecipe(nr);
+    await addRecipeDirectlyToEvent(targetEv.id, newRecipeId, { course, quiet: true });
+    await autoApplyEventQuantities(targetEv);
+    await saveDinnerSummaries();
+    cenaOpenSections.add('menu');
+    if(currentSection !== 'riepiloghi') showSection('riepiloghi');
+    if(openCenaId !== targetEv.id) openCenaPage(targetEv.id); else renderDinnerSummariesList();
+    showToast(`Ricetta salvata e aggiunta a «${targetEv.title || 'la cena'}» (${COURSE_LABEL[course] || 'Altro'})`);
+    return;
+  }
   showToast('Ricetta salvata');
 });
 
 $('recipeEditDeleteBtn').addEventListener('click', async ()=>{
   const r = savedRecipes.find(x=>x.id===editingRecipeTabId);
   const usedByRecipes = savedRecipes.filter(x => (x.components || []).some(c => c.recipeId === editingRecipeTabId));
+  // Fase 5 (F, R7): ricetta usata come componente: la conferma elenca ricette e cene coinvolte e propone di togliere
+  // il componente da quelle ricette (le cene aperte che lo usano vengono ricomposte senza), oppure di annullare
+  if(usedByRecipes.length && r) return deleteRecipeUsedAsComponent(r, usedByRecipes);
   // Fase 4: unico punto di eliminazione (il selettore non ha più "Elimina"): avvisa anche delle cene che la usano
   const usedInEvents = dinnerSummaries.filter(ev => (ev.dishes || []).some(d => d.recipeId === editingRecipeTabId || (d.componentRecipeIds || []).includes(editingRecipeTabId))).map(ev => ev.title || 'Cena').filter((t, i, arr) => arr.indexOf(t) === i);
   const warning = (usedByRecipes.length
@@ -10375,6 +10426,39 @@ $('recipeEditDeleteBtn').addEventListener('click', async ()=>{
   closeRecipeEditSheet();
   showToast('Ricetta eliminata');
 });
+
+async function deleteRecipeUsedAsComponent(r, usedByRecipes){
+  const rid = r.id;
+  const parentIds = new Set(usedByRecipes.map(x => x.id));
+  // piatti coinvolti: hanno la ricetta tra i componenti scelti, oppure la loro ricetta (o un componente scelto) la contiene
+  const involves = (d) => (d.componentRecipeIds || []).includes(rid) || parentIds.has(d.recipeId) || (d.componentRecipeIds || []).some(id => parentIds.has(id));
+  const evList = dinnerSummaries.map(ev => ({ ev, dishes: (ev.dishes || []).filter(d => d.recipeId !== rid && involves(d)) })).filter(x => x.dishes.length);
+  const asDish = dinnerSummaries.filter(ev => (ev.dishes || []).some(d => d.recipeId === rid));
+  const nR = usedByRecipes.length, nE = evList.length;
+  const msg = `«${r.name}» è un componente di ${nR} ricett${nR === 1 ? 'a' : 'e'}${nE ? ` e compare in ${nE} cen${nE === 1 ? 'a' : 'e'}` : ''}. Se la elimini, la tolgo come componente da quelle ricette${nE ? '; nelle cene aperte il piatto resta, senza questo componente (quelle passate non cambiano)' : ''}. L'operazione non è reversibile.`;
+  const detail = [
+    { title: 'Ricette che la usano', items: usedByRecipes.map(x => x.name) },
+    { title: 'Cene coinvolte', items: evList.map(x => `${x.ev.title || 'Cena'}: ${[...new Set(x.dishes.map(d => d.name))].join(', ')}${(x.ev.status || 'draft') !== 'draft' ? ' (non cambia)' : ''}`) },
+    { title: 'Nel menù come piatto (resta, da verificare)', items: asDish.map(ev => ev.title || 'Cena') }
+  ];
+  const pending = askConfirm(msg, 'Togli il componente ed elimina', detail);
+  $('confirmTitle').textContent = `Eliminare «${r.name}»?`;
+  const ok = await pending;
+  if(!ok) return false;
+  usedByRecipes.forEach(x => { x.components = (x.components || []).filter(c => c.recipeId !== rid); });
+  savedRecipes = savedRecipes.filter(x => x.id !== rid);
+  await saveRecipesToStorage();
+  for(const { ev, dishes } of evList){
+    if((ev.status || 'draft') !== 'draft') continue;
+    for(const d of dishes) await setEventDishComponents(ev, d, (d.componentRecipeIds || []).filter(id => id !== rid), true);
+  }
+  await saveDinnerSummaries();
+  renderRecipeTabList();
+  renderDinnerSummariesList();
+  closeRecipeEditSheet();
+  showToast(`Ricetta eliminata e tolta da ${nR} ricett${nR === 1 ? 'a' : 'e'}`);
+  return true;
+}
 
 // ---- Moltiplicatore porzioni (con porzioni base opzionali) ----
 // Fase 3a: quantità all'inizio della riga, con intervalli ("2-3"), frazioni ("1/2", "1 1/2", "½") e virgola italiana.
