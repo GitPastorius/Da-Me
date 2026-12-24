@@ -1073,6 +1073,7 @@
   .cena-portions-kids{ margin:0 0 6px; }
   .qty-manual-warn{ color:var(--mustard); }
   .bill-band-row .grow{ font-size:14px; }
+  .paid-diff{ background: var(--mustard-soft); border-radius:12px; padding:10px 12px; margin: 6px 0; font-size:13.5px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
   /* Fase 6: Ricette › Ingredienti, righe chiuse e scheda in sola lettura */
   .ing-row{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background: var(--paper); border:none; border-bottom:1px solid var(--line); padding: 12px 12px; min-height:52px; font-family:'Public Sans',sans-serif; color: var(--ink); cursor:pointer; }
   #ingredientList .ing-row:first-child{ border-radius: 14px 14px 0 0; }
@@ -3154,15 +3155,32 @@ SEED_INGREDIENTS.forEach(s=>{
   if(s.name === 'Ketchup') s.allergies = ['Sedano'];
   if(s.name === 'Maionese') s.allergies = ['Uova','Senape'];
 });
-SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V7);
+// ---- Fase 6-quater (dizionario v10): parole generiche che nascondevano un allergene (stress test N1). Valori prudenti.
+const SEED_INGREDIENTS_V10 = [
+  {name:'Frutta a guscio', diet:'vegetale', allergies:['Frutta a guscio','Arachidi'], intolerances:[], alternatives:['Semi di zucca o di girasole'], synonyms:['Frutta a guscio mista','Noci miste','Mix di noci'], caution:'I mix spesso contengono anche arachidi: per prudenza ci sono.'},
+  {name:'Frutta secca', diet:'vegetale', allergies:['Frutta a guscio','Arachidi','Solfiti'], intolerances:[], alternatives:[], synonyms:['Frutta secca mista','Mix di frutta secca','Granella di frutta secca','Frutta secca tritata'], caution:'«Frutta secca» vuol dire sia frutta a guscio (noci, mandorle…) sia frutta disidratata (uvetta, albicocche, spesso con solfiti): per prudenza vale come tutte e due.'},
+  {name:'Frutta disidratata', diet:'vegetale', allergies:['Solfiti'], intolerances:[], alternatives:['Frutta disidratata senza solfiti (lo dice l\'etichetta)'], synonyms:['Frutta essiccata','Uvetta','Uvette','Uva passa','Uva sultanina','Albicocche secche','Prugne secche','Fichi secchi','Mirtilli rossi secchi','Mango essiccato','Mele essiccate'], caution:'Molta frutta disidratata è trattata con anidride solforosa (E220–E228).'},
+  {name:'Pan di Spagna', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Pan di Spagna senza glutine'], synonyms:['Pandispagna'], caution:''},
+  {name:'Crema pasticcera', diet:'derivato', allergies:['Uova','Latte'], intolerances:['Lattosio','Glutine'], alternatives:['Crema con bevanda vegetale e amido di mais'], synonyms:['Crema chantilly','Crema diplomatica','Crema inglese'], caution:'Si addensa con farina o amido: con il solo amido di mais è senza glutine.'},
+  {name:'Salumi', diet:'carne', allergies:['Latte','Frutta a guscio'], intolerances:['Lattosio'], alternatives:[], synonyms:['Insaccati','Affettati','Affettati misti','Salumi misti','Tagliere di salumi','Salame'], caution:'Molti affettati contengono latte o lattosio; la mortadella spesso i pistacchi. Controlla l\'etichetta.'},
+  {name:'Mortadella', diet:'carne', allergies:['Frutta a guscio'], intolerances:[], alternatives:[], synonyms:['Mortadella con pistacchi','Mortadella di Bologna'], caution:'Spesso con pistacchi; esiste senza.'},
+  {name:'Wurstel', diet:'carne', allergies:['Latte','Senape','Soia'], intolerances:['Lattosio','Glutine'], alternatives:[], synonyms:['Würstel','Wurstel di pollo','Hot dog','Frankfurter'], caution:'Le ricette industriali cambiano molto: controlla l\'etichetta.'},
+  {name:'Insalata russa', diet:'derivato', allergies:['Uova','Senape','Solfiti'], intolerances:[], alternatives:[], synonyms:[], caution:'È condita con maionese.'},
+  {name:'Bastoncini di pesce', diet:'pesce', allergies:['Pesce'], intolerances:['Glutine'], alternatives:[], synonyms:['Bastoncini di merluzzo','Fish sticks','Fish fingers'], caution:'Impanati.'},
+  {name:'Surimi', diet:'pesce', allergies:['Pesce','Uova','Crostacei'], intolerances:['Glutine'], alternatives:[], synonyms:['Bastoncini di surimi','Polpa di granchio'], caution:'Di solito con albume e amido di frumento; alcuni con estratto di granchio.'},
+  {name:'Olive all\'ascolana', diet:'carne', allergies:['Uova','Latte'], intolerances:['Glutine','Lattosio'], alternatives:[], synonyms:['Olive ascolane'], caution:'Ripiene di carne e formaggio, impanate.'},
+  {name:'Olive ripiene', diet:'pesce', allergies:['Pesce','Frutta a guscio','Latte'], intolerances:['Lattosio'], alternatives:[], synonyms:[], caution:'Il ripieno cambia: acciughe, mandorle, formaggio, peperoni. Controlla l\'etichetta.'}
+];
+SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V7, ...SEED_INGREDIENTS_V10);
 // Sinonimi introdotti dal dizionario ampliato: nel carrello mantengono il proprio nome (vedi addIngredientsToCart)
 const PHASE1_SYNONYMS = new Set([
   ...Object.values(SEED_EXTRA_SYNONYMS).flat(),
   ...SEED_INGREDIENTS_V2.flatMap(s => s.synonyms || []),
   ...SEED_INGREDIENTS_V3.flatMap(s => s.synonyms || []),
-  ...SEED_INGREDIENTS_V7.flatMap(s => s.synonyms || [])
+  ...SEED_INGREDIENTS_V7.flatMap(s => s.synonyms || []),
+  ...SEED_INGREDIENTS_V10.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 9; // 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
+const SEED_DICTIONARY_VERSION = 10; // 10 = Fase 6-quater (frutta a guscio/secca/disidratata, pan di Spagna, crema pasticcera, salumi, mortadella, wurstel, insalata russa, bastoncini, surimi, olive ripiene; biscotti e dado prudenti); 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
 // Fase 2: allergeni corretti nelle voci iniziali. Si aggiornano nei dizionari salvati SOLO se l'utente non li ha cambiati
 // (cioè se sono ancora uguali al valore iniziale precedente).
 // v = versione del seed che introduce la correzione: si applica a chi ha un dizionario salvato con una versione precedente.
@@ -3190,7 +3208,8 @@ const SEED_ALLERGEN_UPDATES = [
   { v: 9, name: 'Wasabi', from: ['Senape'], to: ['Senape','Solfiti'] },
   { v: 9, name: 'Curry', from: ['Senape','Sedano'], to: ['Senape','Sedano','Solfiti'] },
   { v: 9, name: 'Pasta di curry thai', from: ['Crostacei','Pesce','Senape','Sedano'], to: ['Crostacei','Pesce','Senape','Sedano','Solfiti'] }, // il nome copre «curry»
-  { v: 9, name: 'Aioli', from: ['Uova','Senape'], to: ['Uova','Senape','Solfiti'] }
+  { v: 9, name: 'Aioli', from: ['Uova','Senape'], to: ['Uova','Senape','Solfiti'] },
+  { v: 10, name: 'Biscotti', from: [], to: ['Uova','Latte'] } // la maggior parte dei biscotti ha uova e burro o latte
 ];
 // Fase 6-ter: regime corretto (solo se l'utente non l'ha cambiato): la barbecue con Worcestershire contiene acciughe
 const SEED_DIET_UPDATES = [
@@ -3205,7 +3224,9 @@ SEED_INGREDIENTS.forEach(s=>{
 });
 // Fase 6-bis: stesse regole per le intolleranze (solo se l'utente non le ha cambiate)
 const SEED_INTOLERANCE_UPDATES = [
-  { v: 8, name: 'Cioccolato fondente', from: [], to: ['Lattosio'] } // ha già il latte tra gli allergeni: il lattosio segue
+  { v: 8, name: 'Cioccolato fondente', from: [], to: ['Lattosio'] }, // ha già il latte tra gli allergeni: il lattosio segue
+  { v: 10, name: 'Biscotti', from: ['Glutine'], to: ['Glutine','Lattosio'] },
+  { v: 10, name: 'Dado da brodo', from: [], to: ['Glutine','Lattosio'] } // molti dadi e brodi granulari contengono frumento o latte
 ];
 // Sinonimi tolti da una voce (di solito perché passano a un'altra voce, che li riprende subito dopo)
 const SEED_SYNONYMS_REMOVED = [
@@ -3216,9 +3237,23 @@ const SEED_SYNONYMS_REMOVED = [
   // Fase 6-bis: sinonimi che «coprivano» una voce con allergeni. Tolti, la riga riconosce entrambe le voci:
   // "capperi sott'aceto" → Capperi + Aceto (solfiti); "tagliolini cinesi" → Tagliolini (uova, glutine)
   { v: 8, name: 'Capperi', syns: ['Capperi sott\'aceto'] },
-  { v: 8, name: 'Noodles', syns: ['Tagliolini cinesi'] }
+  { v: 8, name: 'Noodles', syns: ['Tagliolini cinesi'] },
+  // Fase 6-quater (v10): passano alle voci nuove, con i loro allergeni
+  { v: 10, name: 'Frutta', syns: ['Uvetta','Uva sultanina','Fichi secchi'] },
+  { v: 10, name: 'Maiale', syns: ['Salame','Mortadella','Wurstel','Würstel'] },
+  { v: 10, name: 'Biscotti', syns: ['Pan di Spagna'] },
+  { v: 10, name: 'Pesce', syns: ['Surimi'] }
 ];
 const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
+// Installazione nuova: le definizioni iniziali seguono già le ultime correzioni di sinonimi e intolleranze
+SEED_INGREDIENTS.forEach(sd=>{
+  SEED_SYNONYMS_REMOVED.filter(u => u.v >= 8 && normalizeMatchText(u.name) === normalizeMatchText(sd.name)).forEach(u=>{
+    sd.synonyms = (sd.synonyms || []).filter(x => !u.syns.some(r => normalizeMatchText(r) === normalizeMatchText(x)));
+  });
+  SEED_INTOLERANCE_UPDATES.filter(u => normalizeMatchText(u.name) === normalizeMatchText(sd.name)).forEach(u=>{
+    if((sd.intolerances || []).length === u.from.length && u.from.every(x => (sd.intolerances || []).includes(x))) sd.intolerances = [...u.to];
+  });
+});
 // Fase 6: voci del dizionario iniziale tolte (o rinominate) dall'utente: non vanno rimesse al caricamento successivo
 const SEED_DELETED_STORAGE_KEY = 'ingredient-seed-deleted';
 let seedDeletedNames = [];
@@ -6032,6 +6067,18 @@ function computeBillSplit(ev){
   const payerId = getBillPayerId(ev, participants);
   const balances = {}; // > 0: deve dare; < 0: deve ricevere
   ids.forEach(id => { balances[id] = shares[id] - (advancesBy[id] || 0) - (id === payerId ? baseCents : 0); });
+  // Fase 6-quater (N3): un bambino al seguito di un adulto presente non dà soldi a nessuno: la sua parte passa all'adulto
+  // che lo porta (il primo presente, nell'ordine degli invitati, che lo ha tra i "bambini al seguito")
+  const carriedBy = {}, carries = {};
+  participants.forEach(p=>{
+    if(!p.isChild) return;
+    const adult = participants.find(a => a.id !== p.id && !a.isChild && Array.isArray(a.linkedChildrenIds) && a.linkedChildrenIds.includes(p.id));
+    if(!adult) return;
+    carriedBy[p.id] = adult.id;
+    (carries[adult.id] = carries[adult.id] || []).push(p.id);
+    balances[adult.id] += balances[p.id];
+    balances[p.id] = 0;
+  });
   // chi dà quanto a chi: abbino i debiti ai crediti, dal più grande
   const EXTERNAL = '__organizzatore__';
   const creditors = ids.filter(id => balances[id] < 0).map(id => ({ id, cents: -balances[id] }));
@@ -6050,7 +6097,39 @@ function computeBillSplit(ev){
       if(c.cents === 0) ci++;
     }
   });
-  return { participants, baseCents, advancesCents, grandCents, grandTotal: grandCents / 100, shares, advancesBy, extrasBy, balances, payerId, transfers, EXTERNAL, excludeOn, exclusions, weights, weighted, nonPaying: getBillNonPaying(ev) };
+  return { participants, baseCents, advancesCents, grandCents, grandTotal: grandCents / 100, shares, advancesBy, extrasBy, balances, payerId, transfers, EXTERNAL, excludeOn, exclusions, weights, weighted, nonPaying: getBillNonPaying(ev), carriedBy, carries };
+}
+// Nome nel conto: "Giulia (con Emma)" per chi paga anche per i bambini al seguito
+function billPersonLabel(split, id){
+  if(id === split.EXTERNAL) return 'chi ha fatto la spesa';
+  const name = (findPersonById(id) || {}).name || '?';
+  const kids = (split.carries && split.carries[id]) || [];
+  return kids.length ? `${name} (con ${kids.map(k => (findPersonById(k) || {}).name || '?').join(', ')})` : name;
+}
+// Fase 6-quater (N2): chi ha saldato ha un importo registrato; se la quota poi cambia lo dico, senza cambiarlo in silenzio
+function billPaidDiff(ev, split, pid){
+  const bs = ev.billSplit || {};
+  if(!(bs.paidIds || []).includes(pid)) return null;
+  const rec = bs.paidCents && bs.paidCents[pid] != null ? Math.round(parseFloat(bs.paidCents[pid])) : null;
+  if(rec == null || isNaN(rec)) return null;
+  const now = Math.max(0, split.balances[pid] || 0);
+  if(now === rec) return null;
+  return { paid: rec, now, diff: now - rec };
+}
+function billPaidDiffText(d){
+  return `saldato ${formatEuro(d.paid)} · nuova quota ${formatEuro(d.now)} (differenza ${d.diff > 0 ? formatEuro(d.diff) : '−' + formatEuro(-d.diff) + ': da restituire'})`;
+}
+function setBillPaid(ev, pid, on){
+  const bs = ev.billSplit;
+  if(!Array.isArray(bs.paidIds)) bs.paidIds = [];
+  if(!bs.paidCents || typeof bs.paidCents !== 'object') bs.paidCents = {};
+  if(on){
+    if(!bs.paidIds.includes(pid)) bs.paidIds.push(pid);
+    bs.paidCents[pid] = Math.max(0, computeBillSplit(ev).balances[pid] || 0);
+  }else{
+    bs.paidIds = bs.paidIds.filter(id => id !== pid);
+    delete bs.paidCents[pid];
+  }
 }
 
 function renderBillSplitSummary(){
@@ -6062,7 +6141,7 @@ function renderBillSplitSummary(){
   if(!bs.contributionDish) bs.contributionDish = {};
   const split = computeBillSplit(ev);
   const people = split.participants;
-  const nameOf = (id) => id === split.EXTERNAL ? 'chi ha fatto la spesa' : ((findPersonById(id) || {}).name || '?');
+  const nameOf = (id) => billPersonLabel(split, id);
   const paidCount = people.filter(p => (bs.paidIds || []).includes(p.id)).length;
   const shareValues = Object.values(split.shares);
   const minShare = shareValues.length ? Math.min(...shareValues) : 0;
@@ -6088,7 +6167,9 @@ function renderBillSplitSummary(){
   const participantsList = $('billSplitParticipantsList');
   participantsList.innerHTML = people.map(p=>{
     const bal = split.balances[p.id] || 0;
-    const amountLabel = bal > 0 ? `deve ${formatEuro(bal)}` : (bal < 0 ? `riceve ${formatEuro(-bal)}` : 'in pari');
+    const pdiff = billPaidDiff(ev, split, p.id);
+    const carrier = split.carriedBy && split.carriedBy[p.id];
+    const amountLabel = pdiff ? billPaidDiffText(pdiff) : (carrier ? `la paga ${(findPersonById(carrier) || {}).name || '?'}` : (bal > 0 ? `deve ${formatEuro(bal)}` : (bal < 0 ? `riceve ${formatEuro(-bal)}` : 'in pari')));
     const contribution = bs.contributions[p.id] || 0;
     const dishSel = bs.contributionDish[p.id] || '';
     let note = '';
@@ -6110,7 +6191,7 @@ function renderBillSplitSummary(){
       <div style="padding:9px 2px; border-bottom:1px solid var(--line);">
         <label class="friend-check-row" style="padding:0; border-bottom:none; min-height:44px;">
           <input type="checkbox" class="bill-split-paid-cb" value="${p.id}" ${(bs.paidIds || []).includes(p.id) ? 'checked' : ''} aria-label="${escapeHtml(p.name)} ha saldato">
-          <span style="flex:1;">${escapeHtml(p.name)}${p.id === split.payerId ? ' <span class="field-hint" style="margin:0;">(ha pagato la spesa)</span>' : ''}</span>
+          <span style="flex:1;">${escapeHtml(billPersonLabel(split, p.id))}${p.id === split.payerId ? ' <span class="field-hint" style="margin:0;">(ha pagato la spesa)</span>' : ''}</span>
           <span class="bill-split-balance" data-balance-for="${p.id}" style="color:var(--ink); font-size:13px; font-weight:600;">${amountLabel}</span>
         </label>
         ${Array.isArray(ev.bring) ? '' : `<div style="display:flex; align-items:center; gap:6px; margin-top:6px; padding-left:30px; flex-wrap:wrap;">
@@ -6153,12 +6234,7 @@ function renderBillSplitSummary(){
   });
   participantsList.querySelectorAll('.bill-split-paid-cb').forEach(cb=>{
     cb.addEventListener('change', async ()=>{
-      if(!Array.isArray(ev.billSplit.paidIds)) ev.billSplit.paidIds = [];
-      if(cb.checked){
-        if(!ev.billSplit.paidIds.includes(cb.value)) ev.billSplit.paidIds.push(cb.value);
-      }else{
-        ev.billSplit.paidIds = ev.billSplit.paidIds.filter(id => id !== cb.value);
-      }
+      setBillPaid(ev, cb.value, cb.checked);
       await saveDinnerSummaries();
       renderBillSplitSummary();
     });
@@ -6872,6 +6948,23 @@ async function autoApplyEventQuantities(ev){
   return changed;
 }
 
+// Fase 6-quater (N5): porta alle porzioni di oggi i piatti "a persone" non scritti a mano (anche nelle cene vecchie)
+async function refreshEventPortionsNow(ev){
+  const n = eventPortionCount(ev);
+  if(!ev || !n) return 0;
+  let changed = 0;
+  for(const d of (ev.dishes || [])){
+    const isRef = d.refType === 'ingrediente' && d.baseServings;
+    const hb = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
+    if(!hb || isRef || !d.quantitiesSet || (ev.autoQty && d.qtyManual) || Number(d.targetValue) === n) continue;
+    const co = d.cartOptions || { alsoMain: appSettings.alsoMainCartDefault === true, includeBasics: false };
+    await applyDishQuantities(ev, d, n, { alsoMain: !!co.alsoMain, includeBasics: !!co.includeBasics });
+    changed++;
+  }
+  if(changed) renderCartList();
+  return changed;
+}
+
 // Fase 5 (E): cambia la fascia di qualcuno (anno di nascita, "è un bambino", impostazioni delle fasce):
 // le cene aperte con le porzioni automatiche si ricalcolano; i piatti scritti a mano restano, con un avviso
 async function refreshEventsForPersonChange(personId){
@@ -7084,15 +7177,24 @@ function renderCenaPage(ev){
     return `<div class="cena-row"><span class="grow">${escapeHtml(getDishSummaryLabel(d, ev.dishes))}<div class="sub">${sub}${d.quantitiesSet ? '' : ' · <span style="color:var(--mustard);">non ancora nella spesa</span>'}${manualOff ? ` · <span class="qty-manual-warn">scritta a mano: gli ospiti ora valgono ${npText} porzioni</span>` : ''}</div></span>
       <span class="field-hint" style="margin:0;">${pre}</span>${status !== 'archived' ? `<input type="text" inputmode="decimal" class="qty search-input" data-cena-qty="${escapeHtml(d.id)}" value="${escapeHtml(String(val).replace('.', ','))}" placeholder="${hasBase && !isIngredientRef ? (np ? npText : '') : ''}" aria-label="Quantità per ${escapeHtml(d.name)}">` : `<span class="amt">${escapeHtml(String(val))}</span>`}${post ? `<span class="field-hint" style="margin:0;">${post}</span>` : ''}</div>`;
   };
+  // Fase 6-quater (N5): piatti con porzioni applicate (non scritte a mano) diverse da quelle degli ospiti di oggi
+  const qtyStale = status === 'draft' && np ? o.dishes.filter(d => {
+    const isRef = d.refType === 'ingrediente' && d.baseServings;
+    const hb = d.baseServings && !isNaN(parseFloat(String(d.baseServings).replace(',', '.')));
+    return hb && !isRef && d.quantitiesSet && !(ev.autoQty && d.qtyManual) && Number(d.targetValue) !== np;
+  }) : [];
+  const staleVals = [...new Set(qtyStale.map(d => formatPortions(Number(d.targetValue))))];
   const qtyBody = `
+    ${qtyStale.length ? `<div class="cena-banner" id="cenaQtyStale">Gli ospiti valgono <b>${npText} porzioni</b> (bambini secondo la fascia d'età), ma ${qtyStale.length === 1 ? 'un piatto è' : qtyStale.length + ' piatti sono'} ancora per ${escapeHtml(staleVals.join(' / '))}: la spesa segue i piatti.
+      <button type="button" class="btn primary" data-cena-qty-refresh="${ev.id}" style="width:100%; margin-top:8px;">Aggiorna porzioni a ${npText}</button></div>` : ''}
     <p class="field-hint" style="margin-top:0;">${ev.autoQty ? `Le porzioni partono da <b>${np === n ? `${n} person${n === 1 ? 'a' : 'e'}` : `${npText} porzioni`}</b> e si aggiornano da sole quando cambi chi viene, le loro età o il menù. Se ne cambi una a mano, quella resta come l'hai scritta.` : 'Scrivi per quante persone fai ogni piatto: la spesa si aggiorna subito, senza "Applica".'}</p>
     ${portionsLine}
     ${o.dishes.map(qtyRow).join('') || '<div class="field-hint">Aggiungi prima qualche piatto al menù.</div>'}
     ${notSet.length && status !== 'archived' && np ? `<button type="button" class="btn ghost" data-cena-qty-all="${ev.id}" style="width:100%; margin-top:10px;">Porzioni per ${npText} su tutti i piatti</button>` : ''}
     ${cart ? `<button type="button" class="btn primary" data-goto-cart="${ev.cartId}" style="width:100%; margin-top:12px;">Apri la spesa (${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${cartCount && cartLeft !== cartCount ? `, ${cartLeft} da prendere` : ''})</button>` : ''}
     ${status !== 'archived' && o.dishes.length ? `<button type="button" class="btn ghost" data-open-multiplier="${ev.id}" style="width:100%; margin-top:8px;">Extra, condimenti e carrello principale…</button>` : ''}`;
-  const qtySum = o.dishes.length ? (notSet.length ? `${notSet.length} piatt${notSet.length === 1 ? 'o' : 'i'} senza quantità` : `${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${np ? `, porzioni per ${npText}` : ''}`) : 'Prima il menù';
-  html += cenaSection(ev, 'spesa', 4, 'Quantità e spesa', qtySum, notSet.length && o.dishes.length ? 'warn' : '', o.dishes.length && !notSet.length ? 'done' : '', qtyBody);
+  const qtySum = o.dishes.length ? (notSet.length ? `${notSet.length} piatt${notSet.length === 1 ? 'o' : 'i'} senza quantità` : (qtyStale.length ? `porzioni da aggiornare: ${staleVals.join(' / ')} invece di ${npText}` : `${cartCount} voc${cartCount === 1 ? 'e' : 'i'}${np ? `, porzioni per ${npText}` : ''}`)) : 'Prima il menù';
+  html += cenaSection(ev, 'spesa', 4, 'Quantità e spesa', qtySum, (notSet.length || qtyStale.length) && o.dishes.length ? 'warn' : '', o.dishes.length && !notSet.length ? 'done' : '', qtyBody);
 
   // 5) Chi porta cosa
   const bring = Array.isArray(ev.bring) ? ev.bring : [];
@@ -7152,19 +7254,21 @@ function renderCenaPage(ev){
   }else{
     const split = computeBillSplit(ev);
     const paid = (ev.billSplit.paidIds || []);
-    const nameOf = (id) => id === split.EXTERNAL ? 'chi ha fatto la spesa' : ((findPersonById(id) || {}).name || '?');
+    const nameOf = (id) => billPersonLabel(split, id);
+    const paidDiffs = paid.map(pid => ({ pid, d: billPaidDiff(ev, split, pid) })).filter(x => x.d);
     const shares = Object.values(split.shares);
     const maxS = shares.length ? Math.max(...shares) : 0, minS = shares.length ? Math.min(...shares) : 0;
-    const toSettle = billPeople.filter(p => !paid.includes(p.id) && (split.balances[p.id] || 0) > 0).length;
+    const toSettle = billPeople.filter(p => (!paid.includes(p.id) && (split.balances[p.id] || 0) > 0) || paidDiffs.some(x => x.pid === p.id && x.d.diff > 0)).length;
     contoSum = `${formatEuro(split.grandCents)} · ${minS === maxS ? formatEuro(maxS) : formatEuro(minS) + '–' + formatEuro(maxS)} a testa · ${toSettle ? toSettle + ' da saldare' : 'tutti in pari'}`;
     const extras = Object.keys(split.extrasBy || {}).map(id => nameOf(id));
     contoBody = `
       <div class="cena-row"><span class="grow"><b>Totale</b><div class="sub">diviso tra ${split.weighted || split.nonPaying.length ? `${billPeople.length} person${billPeople.length === 1 ? 'a' : 'e'}, bambini secondo la fascia d'età` : `${billPeople.length} adult${billPeople.length === 1 ? 'o' : 'i'}`}${split.advancesCents ? `, con ${formatEuro(split.advancesCents)} anticipati per i piatti` : ''}</div></span><span class="amt">${formatEuro(split.grandCents)}</span></div>
-      ${split.weighted || split.nonPaying.length ? `<div class="cena-band-quotes">${[...billPeople.filter(p => split.weights[p.id] !== 1), ...split.nonPaying].map(p => `<div class="cena-row bill-band-row"><span class="grow">${escapeHtml(billBandNote(p, ev))}</span><span class="amt">${formatEuro(split.shares[p.id] || 0)}</span></div>`).join('')}</div>` : ''}
+      ${split.weighted || split.nonPaying.length ? `<div class="cena-band-quotes">${[...billPeople.filter(p => split.weights[p.id] !== 1), ...split.nonPaying].map(p => `<div class="cena-row bill-band-row"><span class="grow">${escapeHtml(billBandNote(p, ev))}${split.carriedBy && split.carriedBy[p.id] ? `<div class="sub">la paga ${escapeHtml((findPersonById(split.carriedBy[p.id]) || {}).name || '?')}</div>` : ''}</span><span class="amt">${formatEuro(split.shares[p.id] || 0)}</span></div>`).join('')}</div>` : ''}
       ${split.exclusions && split.excludeOn && split.exclusions.parts.some(p => p.skipped.length && p.costCents > 0) ? `<div class="field-hint">Chi non può mangiare un piatto non ne paga la quota: le quote non sono tutte uguali.</div>` : ''}
       ${extras.length ? `<div class="field-hint">Fuori dal conto: gli extra di ${escapeHtml(extras.join(', '))}.</div>` : ''}
       <label class="field-label">Chi dà quanto a chi</label>
       ${split.transfers.map(t => `<button type="button" class="cena-transfer${paid.includes(t.from) ? ' paid' : ''}" data-cena-paid="${escapeHtml(t.from)}" aria-pressed="${paid.includes(t.from) ? 'true' : 'false'}"><b>${escapeHtml(nameOf(t.from))}</b> → ${escapeHtml(nameOf(t.to))}<span class="amt">${formatEuro(t.cents)}</span></button>`).join('') || '<div class="field-hint">Nessun passaggio di soldi: siete già in pari.</div>'}
+      ${paidDiffs.map(x => `<div class="paid-diff" data-paid-diff="${escapeHtml(x.pid)}"><span><b>${escapeHtml(nameOf(x.pid))}</b>: ${escapeHtml(billPaidDiffText(x.d))}</span><button type="button" class="cena-mini-btn" data-cena-paid-update="${escapeHtml(x.pid)}">Segna la nuova quota come saldata</button></div>`).join('')}
       ${split.transfers.length ? '<div class="field-hint">Tocca una riga quando quella persona ha pagato.</div>' : ''}
       <button type="button" class="btn ghost" data-open-billsplit="${ev.id}" style="width:100%; margin-top:8px;">Apri il conto completo</button>`;
   }
@@ -7305,9 +7409,26 @@ function bindCenaPageHandlers(ev, list){
       const pid = btn.getAttribute('data-cena-paid');
       if(!ev.billSplit) return;
       const paid = Array.isArray(ev.billSplit.paidIds) ? ev.billSplit.paidIds : [];
-      ev.billSplit.paidIds = paid.includes(pid) ? paid.filter(x => x !== pid) : [...paid, pid];
+      setBillPaid(ev, pid, !paid.includes(pid));
       await saveDinnerSummaries();
       renderDinnerSummariesList();
+    });
+  });
+  list.querySelectorAll('[data-cena-qty-refresh]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const n = await refreshEventPortionsNow(ev);
+      await saveDinnerSummaries();
+      renderDinnerSummariesList();
+      showToast(n ? `Porzioni aggiornate su ${n} piatt${n === 1 ? 'o' : 'i'}: anche la spesa` : 'Porzioni già aggiornate');
+    });
+  });
+  list.querySelectorAll('[data-cena-paid-update]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      if(!ev.billSplit) return;
+      setBillPaid(ev, btn.getAttribute('data-cena-paid-update'), true);
+      await saveDinnerSummaries();
+      renderDinnerSummariesList();
+      showToast('Nuova quota segnata come saldata');
     });
   });
 }
@@ -9744,9 +9865,12 @@ function renderRecipeTabCourseBar(){
     await saveSettings();
   }));
   const hint = $('recipeTabAssignHint');
-  if(savedRecipes.length && none){
+  // Fase 6-quater: i componenti (ragù, besciamella…) non hanno bisogno di una portata e non contano nell'invito
+  const dishesOnly = savedRecipes.filter(r => !recipeIsUsedAsComponent(r.id));
+  const noneDishes = dishesOnly.filter(r => !coursesFromRecipe(r).length).length;
+  if(dishesOnly.length && noneDishes){
     hint.style.display = 'flex';
-    hint.innerHTML = `<span>${none === savedRecipes.length ? 'Nessuna ricetta ha ancora una portata' : `${none} ${none === 1 ? 'ricetta' : 'ricette'} senza portata`}</span><b>Assegna portate ›</b>`;
+    hint.innerHTML = `<span>${noneDishes === dishesOnly.length ? 'Nessuna ricetta ha ancora una portata' : `${noneDishes} ${noneDishes === 1 ? 'ricetta' : 'ricette'} senza portata`}</span><b>Assegna portate ›</b>`;
   } else hint.style.display = 'none';
 }
 // ---- Modalità "Assegna portate": una riga per ricetta, un tocco su una portata la assegna o la toglie (salvataggio immediato)
@@ -9768,7 +9892,7 @@ function renderAssignCourses(){
       <div class="assign-chips">${COURSE_PILL_KEYS.map(k => `<button type="button" class="filter-pill${cs.includes(k) ? ' active' : ''}" data-assign-course="${k}" data-assign-recipe="${escapeHtml(r.id)}" aria-pressed="${cs.includes(k)}">${COURSE_LABEL[k]}</button>`).join('')}</div></div>`;
   };
   const list = $('assignCoursesList');
-  list.innerHTML = assignCoursesOrder.filter(([, rs]) => rs.length).map(([title, rs]) => `<div class="assign-group-title">${escapeHtml(title)} · ${rs.length}</div>` + rs.map(rowHtml).join('')).join('')
+  list.innerHTML = assignCoursesOrder.filter(([, rs]) => rs.length).map(([title, rs], gi) => `<div class="assign-group-title" data-assign-group="${gi}">${escapeHtml(title)} · ${rs.length}</div>` + rs.map(rowHtml).join('')).join('')
     || '<div class="field-hint" style="text-align:center; padding:16px 0;">Non hai ancora ricette.</div>';
   updateAssignCoursesHint();
   list.querySelectorAll('[data-assign-course]').forEach(btn => btn.addEventListener('click', async ()=>{
@@ -9785,6 +9909,10 @@ function renderAssignCourses(){
 }
 function updateAssignCoursesHint(){
   const none = savedRecipes.filter(r => !recipeIsUsedAsComponent(r.id) && !coursesFromRecipe(r).length).length;
+  // Fase 6-quater: il gruppo "Senza portata" dice quante ne restano (l'ordine delle righe resta fisso)
+  const g0 = assignCoursesOrder[0];
+  const t0 = document.querySelector('#assignCoursesList [data-assign-group="0"]');
+  if(g0 && t0 && g0[1].length){ const left = g0[1].filter(r => !coursesFromRecipe(r).length).length; t0.textContent = left ? `Senza portata · ${left} su ${g0[1].length}` : `Senza portata · fatto (${g0[1].length})`; }
   $('assignCoursesHint').textContent = `Un tocco su una portata la assegna alla ricetta; un altro tocco la toglie. Si salva subito. ${none ? `Ancora senza portata: ${none}.` : 'Tutte le ricette hanno una portata.'}`;
 }
 function closeAssignCourses(){
@@ -12018,6 +12146,7 @@ function cartItemDept(it){
   const n = normalizeMatchText(ing ? ing.name : '');
   if(ing){
     for(const k of Object.keys(SHOP_DEPT_BY_ING)) if(SHOP_DEPT_BY_ING[k].some(x => normalizeMatchText(x) === n)) return k;
+    if(ing.kind === 'salsa') return 'dispensa'; // Fase 6-quater: le salse pronte stanno in dispensa, anche se "pesce"
     if(ing.diet === 'carne' || ing.diet === 'pesce') return 'carne';
     return 'dispensa';
   }
@@ -12060,7 +12189,17 @@ function buildShopRows(){
   }));
   copies.forEach(c=>{ const g = groups.get(c.item.key); if(g) g.copies.push(c); });
   const rows = [...groups.values()];
-  rows.forEach(g => { g.checked = g.refs.every(r => r.item.checked); });
+  rows.forEach(g => {
+    g.checked = g.refs.every(r => r.item.checked);
+    // Fase 6-quater: presa in parte (una fonte spuntata, un'altra no) → mostro solo quanto manca
+    const taken = g.refs.filter(r => r.item.checked);
+    g.partial = !g.checked && taken.length > 0;
+    if(g.partial){
+      const tk = taken.reduce((a, r) => a + (r.item.amount != null ? (parseFloat(r.item.amount) || 0) : 0), 0);
+      g.takenAmount = tk;
+      g.leftAmount = g.amount != null ? Math.max(0, g.amount - tk) : null;
+    }
+  });
   return { rows, carts: getShopCarts(), excluded };
 }
 function renderShopMode(){
@@ -12069,8 +12208,9 @@ function renderShopMode(){
   const todo = rows.filter(r => !r.checked), done = rows.filter(r => r.checked);
   const rowHtml = (g) => {
     const i = rows.indexOf(g);
-    const amt = formatCartAmount(g.amount, g.unit);
-    const from = g.labels.length > 1 || shopCarts.length > 1 ? g.labels.join(' · ') : '';
+    const amt = g.partial && g.leftAmount != null ? formatCartAmount(g.leftAmount, g.unit) : formatCartAmount(g.amount, g.unit);
+    const partialNote = g.partial ? `in parte preso${g.takenAmount ? `: già ${formatCartAmount(g.takenAmount, g.unit)}` : ''}${g.leftAmount != null ? `, ne mancano ${formatCartAmount(g.leftAmount, g.unit)}` : ''}` : '';
+    const from = [g.labels.length > 1 || shopCarts.length > 1 ? g.labels.join(' · ') : '', partialNote].filter(Boolean).join(' — ');
     return `<button type="button" class="shop-row${g.checked ? ' done' : ''}" data-shop-row="${i}" aria-pressed="${g.checked ? 'true' : 'false'}" aria-label="${escapeHtml(g.name)}${amt ? ' ' + escapeHtml(amt) : ''}: ${g.checked ? 'preso, tocca per toglierlo' : 'tocca quando lo prendi'}">
       <span class="tick" aria-hidden="true">${g.checked ? '✓' : ''}</span>
       <span class="nm">${g.emoji ? escapeHtml(g.emoji) + ' ' : ''}${escapeHtml(g.name)}${from ? `<small>${escapeHtml(from)}</small>` : ''}</span>
@@ -13776,6 +13916,7 @@ function normalizeEvent(ev, strict){
     out.billSplit = { ...bs, mode: ['perPerson','total','cart'].includes(bs.mode) ? bs.mode : 'perPerson', perPersonAmount: nAsNum(bs.perPersonAmount) || 0,
       totalAmount: nAsNum(bs.totalAmount) || 0, paidIds: nAsStrArr(bs.paidIds), contributions: nNumMap(bs.contributions) };
     if(bs.joinAnyway !== undefined) out.billSplit.joinAnyway = nAsStrArr(bs.joinAnyway);
+    if(bs.paidCents !== undefined) out.billSplit.paidCents = nNumMap(bs.paidCents);
     if(bs.partCosts !== undefined) out.billSplit.partCosts = nNumMap(bs.partCosts);
     if(bs.excludeBlocked !== undefined) out.billSplit.excludeBlocked = bs.excludeBlocked !== false;
   }

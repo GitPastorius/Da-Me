@@ -5,7 +5,7 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `80e12d90bea867c3851d68140e5994592ed5ab5255b3a414cc5f93362725f76a`
+- SHA-256: `2f12e5b9b37fe15b33d736bf62d262d3beaad24177a8425d67a215e0c3ab3e03`
 - Ramo: `fase6`, creato da `fase5` (commit `ca73144`, impronta `49bf8dda…1201`): contiene la **Fase 6** sopra la Fase 5 (con la 5-bis), che a sua volta contiene la Fase 4 e le Fasi 1, 1-bis, 2, 3a, 3b e 3c, 21/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
@@ -48,8 +48,13 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
   - curry voce a sé (Senape, Sedano; tolto dai sinonimi di "Erbe aromatiche"); Ketchup +Sedano e Maionese +Senape, solo se l'utente non li aveva cambiati;
   - **6-bis, dizionario v8 (revisione delle coperture):** tolti i sinonimi "Capperi sott'aceto" (ora la riga riconosce Capperi + Aceto, cioè i solfiti) e "Tagliolini cinesi" (ora Tagliolini: uova e glutine); Mirin +Solfiti, Ponzu +Solfiti (contiene mirin), Cioccolato fondente +Lattosio, solo se l'utente non li aveva cambiati. Le altre coperture sono volute (alternative senza glutine o senza latte, lettere in comune come «melograno»/«grano») e sono elencate con il motivo nel test;
   - **6-ter, dizionario v9:** quello che la composizione faceva pensare diventa allergene dichiarato: +Solfiti a maionese, senape, ketchup, Worcestershire, hoisin, teriyaki e alle salse che le contengono (salsa rosa, tonnata, caesar, aioli, wasabi, curry, pasta di curry thai); salsa barbecue +Pesce e regime «pesce». Solo dove l'utente non aveva cambiato allergeni o regime;
-  - migrazione per versione (`ingredient-seed-version` = 9): i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
+  - **6-quater, dizionario v10 (stress test finale):** voci nuove e prudenti per parole generiche che nascondevano un allergene: "Frutta a guscio" (frutta a guscio, arachidi), "Frutta secca" (frutta a guscio, arachidi, solfiti), "Frutta disidratata" (uvetta, uva passa, albicocche/prugne/fichi secchi: solfiti), Pan di Spagna, Crema pasticcera, Salumi/insaccati (con il salame), Mortadella, Wurstel, Insalata russa, Bastoncini di pesce, Surimi, Olive all'ascolana, Olive ripiene; Biscotti +uova +latte/lattosio e Dado da brodo +glutine +lattosio (solo se non personalizzati);
+  - migrazione per versione (`ingredient-seed-version` = 10). Le voci iniziali cancellate **prima** della Fase 6 (main non le registrava) possono ricomparire, con gli allergeni prudenti: non si possono distinguere da quelle mai cancellate;: i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
   - **voci iniziali eliminate o rinominate dall'utente non ricompaiono** (`ingredient-seed-deleted`, anche nel backup come `dictionarySeedDeleted`); importando un backup di un dizionario precedente, il dizionario si aggiorna come al caricamento.
+
+- **Conto (6-quater):** chi è segnato come saldato ha l'importo registrato (`billSplit.paidCents`); se la quota poi cambia, la riga lo dice ("saldato 0,80 € · nuova quota 0,92 € (differenza 0,12 €)") con "Segna la nuova quota come saldata". Un bambino al seguito (`linkedChildrenIds` di un adulto presente, il primo) non dà soldi a nessuno: la sua quota passa all'adulto ("Giulia (con Emma)").
+- **Porzioni (6-quater):** se i piatti sono per un numero di porzioni diverso da quello degli ospiti (per esempio cene migrate con bambini), un avviso offre "Aggiorna porzioni".
+- **Supermercato (6-quater):** una voce presa in parte mostra solo quanto manca; le salse pronte stanno in Dispensa.
 
 ## File
 - `index.html`: l'app.
