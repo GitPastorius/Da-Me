@@ -5,7 +5,7 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `0c19deb3c4d0753448d2a15494a438c05f0baca05f448adf5c0ffabf084eb388`
+- SHA-256: `53d7a1e99d97c1831548670a74f6fef01d1237fc0e4325714ee2793754fa2d0c`
 - Ramo: `fase7`, creato da `main` (merge `28e942f`, impronta `2f12e5b9…3e03`, cioè la Fase 6 fino alla 6-quater): contiene la **Fase 7** sopra la Fase 6, che a sua volta contiene le Fasi 5, 4, 3a–3c, 2, 1-bis e 1, 24/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
@@ -76,3 +76,6 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 - `manifest.webmanifest`: installazione come app (icone in `icone/`).
 - `qrcode.min.js`: qrcodejs 1.0.0 (davidshimjs, licenza MIT in `qrcode.LICENSE`), copia locale per i QR offline.
 - `sw.js`: uso offline (attivo solo su http/https). **A ogni rilascio** aggiornare `VERSION` in `sw.js` con le prime 12 cifre dello SHA-256 di `index.html`.
+
+## Fase 8 (25/12/2026)
+- Avviso "È pronta una nuova versione" con il pulsante Aggiorna: l'app controlla gli aggiornamenti all'apertura, quando torna in primo piano e ogni ora.
