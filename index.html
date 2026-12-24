@@ -3101,12 +3101,20 @@ function attachEmojiPicker(config){
     if(current && !candidates.includes(current)) candidates.unshift(current);
     $(choicesId).innerHTML = candidates.slice(0, 8).map(e =>
       `<button type="button" class="emoji-choice-btn ${e===current?'active':''}" data-emoji="${e}">${e}</button>`
-    ).join('') + `<button type="button" class="emoji-more-btn" data-emoji-more="1">Altre…</button>`;
+    ).join('');
     $(choicesId).querySelectorAll('[data-emoji]').forEach(btn=>{
       btn.addEventListener('click', ()=> choose(btn.getAttribute('data-emoji')));
     });
-    $(choicesId).querySelector('[data-emoji-more]').addEventListener('click', ()=> openEmojiGrid(getEmoji(), choose));
   }
+  // "Altre…" resta sempre visibile a destra dei suggerimenti (che scorrono); anche un tocco sull'anteprima apre la griglia
+  const more = document.createElement('button');
+  more.type = 'button'; more.className = 'emoji-more-btn'; more.textContent = 'Altre…';
+  more.setAttribute('data-emoji-more', choicesId);
+  more.addEventListener('click', ()=> openEmojiGrid(getEmoji(), choose));
+  $(choicesId).after(more);
+  $(previewId).setAttribute('role', 'button'); $(previewId).setAttribute('tabindex', '0'); $(previewId).setAttribute('aria-label', 'Scegli un\'emoji');
+  $(previewId).style.cursor = 'pointer';
+  $(previewId).addEventListener('click', ()=> openEmojiGrid(getEmoji(), choose));
   function autoPick(){
     if(locked) return;
     const e = bestEmojiFor($(nameInputId).value, ctx());

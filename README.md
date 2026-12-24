@@ -5,7 +5,7 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `8a33f87e011f3fc6cb37152ac0c7de1f76923edc7b9af37b9314d6e9eb51a04c`
+- SHA-256: `0c19deb3c4d0753448d2a15494a438c05f0baca05f448adf5c0ffabf084eb388`
 - Ramo: `fase7`, creato da `main` (merge `28e942f`, impronta `2f12e5b9…3e03`, cioè la Fase 6 fino alla 6-quater): contiene la **Fase 7** sopra la Fase 6, che a sua volta contiene le Fasi 5, 4, 3a–3c, 2, 1-bis e 1, 24/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
@@ -60,7 +60,7 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 - **Emoji delle ricette.**
   - Dizionario molto più ampio (circa 150 gruppi, oltre 1.200 parole: piatti italiani e internazionali, carne, pesce, verdure, frutta, latticini, dolci, pane, salse, bevande).
   - Abbinamento per **parole intere**, senza accenti, con singolare e plurale ("pizze", "funghi", "pesche"); vince la parola più specifica (piatti, bevande e basi prima degli ingredienti, gli ingredienti prima delle parole generiche; a parità, la prima parola del nome). "Pizza per 100g" → 🍕, "Pesto" → 🌿 (non 🍝), "Brodo Tonkotsu" → 🍲, "Pollo al sugo" → 🍗. Se il nome non basta, conta la prima riga utile degli ingredienti (sale, olio, acqua non contano).
-  - Selettore: suggerimenti e **"Altre…"**, che apre una griglia per categorie e un campo dove scrivere qualsiasi emoji con la tastiera (accetta un'emoji sola).
+  - Selettore: suggerimenti che scorrono e **"Altre…"** sempre visibile a destra (anche un tocco sull'anteprima), che apre una griglia per categorie e un campo dove scrivere qualsiasi emoji con la tastiera (accetta un'emoji sola).
   - Un'emoji **scelta a mano** si salva come tale (`emojiManual`) e non viene mai cambiata in automatico; un'emoji vuota o di default 🍽️ non scelta a mano si deduce al salvataggio.
   - **"Suggerisci emoji"** nel menu ⋯ di Ricette e di Ingredienti: anteprima per le voci con emoji vuota o 🍽️, da accettare o cambiare una per una, più "Applica tutte"; in un gruppo a parte ("Forse da cambiare", esclusi da "Applica tutte") quelle con un'emoji che non c'entra né col nome né con gli ingredienti (per esempio "Pesto" con 🍝).
   - Stesso meccanismo per gli ingredienti del dizionario e le voci della spesa (gli amici non hanno emoji).
