@@ -5,7 +5,7 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `e7054ba82828a6b4db728d2d5710ddca0df9d5fcdb0fa3d2eeaf8e861912838b`
+- SHA-256: `80e12d90bea867c3851d68140e5994592ed5ab5255b3a414cc5f93362725f76a`
 - Ramo: `fase6`, creato da `fase5` (commit `ca73144`, impronta `49bf8dda…1201`): contiene la **Fase 6** sopra la Fase 5 (con la 5-bis), che a sua volta contiene la Fase 4 e le Fasi 1, 1-bis, 2, 3a, 3b e 3c, 21/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
@@ -37,6 +37,7 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 - **Portate:**
   - "+ Aggiungi primo" mostra solo i primi (pillole Antipasto · Primo · Secondo · Contorno · Dolce · Tutte, già sulla portata del pulsante); le ricette bloccate restano visibili in rosso; in fondo "Senza portata (n)", chiusa, e "Mostra tutte le portate (n)"; la ricerca guarda in tutte le portate.
   - Una ricetta senza portata aggiunta da "+ Aggiungi primo" riceve il tag "Primo", con avviso e "Annulla".
+  - Se la portata scelta non ha ricette, "Senza portata" si apre da sola (nel foglio "Aggiungi" e nelle pillole di Ricette), con l'invito "Assegna portate ›".
   - Ricette: pillole Tutte · Antipasti · Primi · Secondi · Contorni · Dolci · Senza portata, con i numeri; l'ultima scelta resta (`settings.recipeTabCourse`). `coursesFromRecipe` legge tutti i tag di portata (anche "primi", "dessert"…).
   - Modalità **"Assegna portate"** (menu ⋯ di Ricette, o l'invito "N ricette senza portata"): una riga per ricetta, un tocco su una portata la assegna o la toglie, salvataggio immediato.
 - **Amici › Riepilogo:** linguette `Elenco | Riepilogo`; esigenze per problema ("Glutine — Sara, Marco"): Allergie e Intolleranze in rosso, Diete in giallo, Non ama in grigio; anche le voci scritte a mano; barra dei gruppi; un tocco su una riga filtra l'elenco ("Solo: Glutine (intolleranza) · Mostra tutti ✕"). Testo prudente: "Nessuna esigenza segnata", mai "nessuna allergia".
@@ -46,7 +47,8 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
   - 27 salse nuove (ragù, sugo al pomodoro, hummus, tzatziki, guacamole, aioli, salsa rosa, tartara, tonnata, salsa verde, bagna cauda, ponzu, sriracha, curry, pasta di curry thai, satay, gochujang, wasabi, mostarda di frutta, olandese, caesar, salsa yogurt, agrodolce, chimichurri, harissa, tabasco, gravy) e composizione per le 14 già presenti;
   - curry voce a sé (Senape, Sedano; tolto dai sinonimi di "Erbe aromatiche"); Ketchup +Sedano e Maionese +Senape, solo se l'utente non li aveva cambiati;
   - **6-bis, dizionario v8 (revisione delle coperture):** tolti i sinonimi "Capperi sott'aceto" (ora la riga riconosce Capperi + Aceto, cioè i solfiti) e "Tagliolini cinesi" (ora Tagliolini: uova e glutine); Mirin +Solfiti, Ponzu +Solfiti (contiene mirin), Cioccolato fondente +Lattosio, solo se l'utente non li aveva cambiati. Le altre coperture sono volute (alternative senza glutine o senza latte, lettere in comune come «melograno»/«grano») e sono elencate con il motivo nel test;
-  - migrazione per versione (`ingredient-seed-version` = 8): i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
+  - **6-ter, dizionario v9:** quello che la composizione faceva pensare diventa allergene dichiarato: +Solfiti a maionese, senape, ketchup, Worcestershire, hoisin, teriyaki e alle salse che le contengono (salsa rosa, tonnata, caesar, aioli, wasabi, curry, pasta di curry thai); salsa barbecue +Pesce e regime «pesce». Solo dove l'utente non aveva cambiato allergeni o regime;
+  - migrazione per versione (`ingredient-seed-version` = 9): i campi nuovi si aggiungono solo se mancano; le personalizzazioni restano;
   - **voci iniziali eliminate o rinominate dall'utente non ricompaiono** (`ingredient-seed-deleted`, anche nel backup come `dictionarySeedDeleted`); importando un backup di un dizionario precedente, il dizionario si aggiorna come al caricamento.
 
 ## File

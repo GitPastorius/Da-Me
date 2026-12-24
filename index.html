@@ -3162,7 +3162,7 @@ const PHASE1_SYNONYMS = new Set([
   ...SEED_INGREDIENTS_V3.flatMap(s => s.synonyms || []),
   ...SEED_INGREDIENTS_V7.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 8; // 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
+const SEED_DICTIONARY_VERSION = 9; // 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
 // Fase 2: allergeni corretti nelle voci iniziali. Si aggiornano nei dizionari salvati SOLO se l'utente non li ha cambiati
 // (cioè se sono ancora uguali al valore iniziale precedente).
 // v = versione del seed che introduce la correzione: si applica a chi ha un dizionario salvato con una versione precedente.
@@ -3174,8 +3174,35 @@ const SEED_ALLERGEN_UPDATES = [
   { v: 7, name: 'Ketchup', from: [], to: ['Sedano'] },
   { v: 7, name: 'Maionese', from: ['Uova'], to: ['Uova','Senape'] },
   { v: 8, name: 'Mirin', from: [], to: ['Solfiti'] }, // «vino di riso dolce» copriva «vino»: prudente come il vino
-  { v: 8, name: 'Ponzu', from: ['Soia','Pesce'], to: ['Soia','Pesce','Solfiti'] } // contiene mirin
+  { v: 8, name: 'Ponzu', from: ['Soia','Pesce'], to: ['Soia','Pesce','Solfiti'] }, // contiene mirin
+  // Fase 6-ter (v9): quello che la composizione faceva pensare diventa allergene dichiarato (aceto/vino → solfiti; Worcestershire → pesce)
+  { v: 9, name: 'Maionese', from: ['Uova','Senape'], to: ['Uova','Senape','Solfiti'] },
+  { v: 9, name: 'Senape', from: ['Senape'], to: ['Senape','Solfiti'] },
+  { v: 9, name: 'Ketchup', from: ['Sedano'], to: ['Sedano','Solfiti'] },
+  { v: 9, name: 'Salsa Worcestershire', from: ['Pesce'], to: ['Pesce','Solfiti'] },
+  { v: 9, name: 'Salsa hoisin', from: ['Soia','Sesamo'], to: ['Soia','Sesamo','Solfiti'] },
+  { v: 9, name: 'Salsa barbecue', from: ['Senape','Solfiti'], to: ['Senape','Solfiti','Pesce'] },
+  { v: 9, name: 'Salsa teriyaki', from: ['Soia'], to: ['Soia','Solfiti'] }, // contiene mirin
+  // salse della v7 che contengono le voci qui sopra
+  { v: 9, name: 'Salsa rosa', from: ['Uova','Senape','Sedano','Pesce'], to: ['Uova','Senape','Sedano','Pesce','Solfiti'] },
+  { v: 9, name: 'Salsa tonnata', from: ['Pesce','Uova','Senape'], to: ['Pesce','Uova','Senape','Solfiti'] },
+  { v: 9, name: 'Caesar dressing', from: ['Uova','Pesce','Latte','Senape'], to: ['Uova','Pesce','Latte','Senape','Solfiti'] },
+  { v: 9, name: 'Wasabi', from: ['Senape'], to: ['Senape','Solfiti'] },
+  { v: 9, name: 'Curry', from: ['Senape','Sedano'], to: ['Senape','Sedano','Solfiti'] },
+  { v: 9, name: 'Pasta di curry thai', from: ['Crostacei','Pesce','Senape','Sedano'], to: ['Crostacei','Pesce','Senape','Sedano','Solfiti'] }, // il nome copre «curry»
+  { v: 9, name: 'Aioli', from: ['Uova','Senape'], to: ['Uova','Senape','Solfiti'] }
 ];
+// Fase 6-ter: regime corretto (solo se l'utente non l'ha cambiato): la barbecue con Worcestershire contiene acciughe
+const SEED_DIET_UPDATES = [
+  { v: 9, name: 'Salsa barbecue', from: 'vegetale', to: 'pesce' }
+];
+// Fase 6-ter: le correzioni per versione valgono anche per un'installazione nuova (le definizioni restano quelle finali)
+SEED_INGREDIENTS.forEach(s=>{
+  SEED_ALLERGEN_UPDATES.filter(u => u.v >= 7 && normalizeMatchText(u.name) === normalizeMatchText(s.name)).forEach(u=>{
+    if((s.allergies || []).length === u.from.length && u.from.every(x => (s.allergies || []).includes(x))) s.allergies = [...u.to];
+  });
+  SEED_DIET_UPDATES.filter(u => normalizeMatchText(u.name) === normalizeMatchText(s.name) && s.diet === u.from).forEach(u=>{ s.diet = u.to; });
+});
 // Fase 6-bis: stesse regole per le intolleranze (solo se l'utente non le ha cambiate)
 const SEED_INTOLERANCE_UPDATES = [
   { v: 8, name: 'Cioccolato fondente', from: [], to: ['Lattosio'] } // ha già il latte tra gli allergeni: il lattosio segue
@@ -7368,11 +7395,14 @@ function renderCenaAddList(){
     const others = items.length - main.length - none.length;
     const lab = COURSE_LABEL[filter].toLowerCase();
     html = main.map(rowHtml).join('') || `<div class="cena-add-empty" id="cenaAddEmptyCourse">${savedRecipes.length
-      ? `Nessun ${lab} tra le tue ricette.${none.length ? ' Guarda tra quelle senza portata qui sotto' : ''}${none.length ? ' o crea' : ' Crea'} un ${lab} con il pulsante in fondo.`
+      ? `Nessun ${lab} tra le tue ricette.${none.length ? ' Qui sotto quelle senza portata: puoi sceglierne una' : ''}${none.length ? ' o crearne' : ' Crea'} un${none.length ? 'a' : ''} ${none.length ? 'nuova' : lab} con il pulsante in fondo.`
       : 'Non hai ancora ricette salvate: creane una qui sotto.'}</div>`;
     if(none.length){
-      moreHtml += `<details class="cena-add-group" id="cenaAddNoCourse"${cenaAddState.noCourseOpen ? ' open' : ''}><summary>Senza portata (${none.length})</summary>
+      // Fase 6-ter: se la portata scelta non ha ricette, "Senza portata" si apre da sola, con l'invito ad assegnarle
+      const autoOpen = !main.length;
+      moreHtml += `<details class="cena-add-group" id="cenaAddNoCourse"${cenaAddState.noCourseOpen || autoOpen ? ' open' : ''}><summary>Senza portata (${none.length})</summary>
         <p class="field-hint" style="margin:0 0 8px;">Aggiungendone una da qui, riceve il tag «${COURSE_LABEL[filter]}» (potrai annullare).</p>
+        ${autoOpen ? `<button type="button" class="assign-hint-btn" id="cenaAddAssignBtn"><span>Per non vederle tutte ogni volta, assegna una portata alle ricette</span><b>Assegna portate ›</b></button>` : ''}
         ${none.map(rowHtml).join('')}</details>`;
     }
     if(others > 0) moreHtml += `<button type="button" class="btn ghost" id="cenaAddShowAllBtn" style="width:100%; margin:0 0 8px;">Mostra tutte le portate (${items.length})</button>`;
@@ -7384,6 +7414,8 @@ function renderCenaAddList(){
   $('cenaAddMore').innerHTML = moreHtml;
   const det = $('cenaAddNoCourse');
   if(det) det.addEventListener('toggle', ()=>{ cenaAddState.noCourseOpen = det.open; });
+  const assignBtn = $('cenaAddAssignBtn');
+  if(assignBtn) assignBtn.addEventListener('click', openAssignCourses);
   const allBtn = $('cenaAddShowAllBtn');
   if(allBtn) allBtn.addEventListener('click', ()=>{ cenaAddState.filter = 'all'; renderCenaAddList(); });
   document.querySelectorAll('#cenaAddList [data-cena-pick], #cenaAddMore [data-cena-pick]').forEach(btn=>{
@@ -7840,6 +7872,10 @@ async function loadIngredients(){
     SEED_ALLERGEN_UPDATES.filter(u => seedVersion < u.v).forEach(u=>{
       const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
       if(ing && sameList(ing.allergies || [], u.from)){ ing.allergies = [...u.to]; migrated = true; }
+    });
+    SEED_DIET_UPDATES.filter(u => seedVersion < u.v).forEach(u=>{
+      const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
+      if(ing && ing.diet === u.from){ ing.diet = u.to; migrated = true; }
     });
     SEED_INTOLERANCE_UPDATES.filter(u => seedVersion < u.v).forEach(u=>{
       const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
@@ -9754,6 +9790,7 @@ function updateAssignCoursesHint(){
 function closeAssignCourses(){
   $('assignCoursesSheetOverlay').classList.remove('open');
   if($('tabRicette').style.display !== 'none') renderRecipeTabList();
+  if($('cenaAddSheetOverlay').classList.contains('open')) renderCenaAddList();
 }
 $('openAssignCoursesBtn').addEventListener('click', openAssignCourses);
 $('recipeTabAssignHint').addEventListener('click', openAssignCourses);
@@ -9797,7 +9834,24 @@ function renderRecipeTabList(){
     empty.querySelector('p').textContent = 'Crea la tua prima ricetta con "+ Nuova ricetta", oppure salvane una da Verifica o Abbinamento.';
     return;
   }
-  const visible = savedRecipes.filter(recipeTabMatchesFilters);
+  let visible = savedRecipes.filter(recipeTabMatchesFilters);
+  // Fase 6-ter: una portata senza ricette mostra da sola quelle senza portata, con l'invito ad assegnarle
+  const cvNow = getRecipeTabCourse();
+  if(!visible.length && cvNow && cvNow !== 'none'){
+    const saved = appSettings.recipeTabCourse;
+    appSettings.recipeTabCourse = 'none';
+    const fallback = savedRecipes.filter(recipeTabMatchesFilters);
+    appSettings.recipeTabCourse = saved;
+    if(fallback.length){
+      visible = fallback;
+      const note = document.createElement('button');
+      note.type = 'button'; note.className = 'assign-hint-btn'; note.id = 'recipeTabCourseFallback';
+      note.innerHTML = `<span>Nessuna ricetta tra i ${escapeHtml(COURSE_PLURAL[cvNow])}. Qui sotto le ${fallback.length} senza portata.</span><b>Assegna portate ›</b>`;
+      note.addEventListener('click', openAssignCourses);
+      list.appendChild(note);
+      $('recipeTabAssignHint').style.display = 'none';
+    }
+  }
   if(visible.length === 0){
     empty.style.display = 'block';
     const cv = getRecipeTabCourse();
