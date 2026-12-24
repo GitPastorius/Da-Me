@@ -5,8 +5,8 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `2f12e5b9b37fe15b33d736bf62d262d3beaad24177a8425d67a215e0c3ab3e03`
-- Ramo: `fase6`, creato da `fase5` (commit `ca73144`, impronta `49bf8dda…1201`): contiene la **Fase 6** sopra la Fase 5 (con la 5-bis), che a sua volta contiene la Fase 4 e le Fasi 1, 1-bis, 2, 3a, 3b e 3c, 21/12/2026. Non ancora unito in `main`.
+- SHA-256: `8a33f87e011f3fc6cb37152ac0c7de1f76923edc7b9af37b9314d6e9eb51a04c`
+- Ramo: `fase7`, creato da `main` (merge `28e942f`, impronta `2f12e5b9…3e03`, cioè la Fase 6 fino alla 6-quater): contiene la **Fase 7** sopra la Fase 6, che a sua volta contiene le Fasi 5, 4, 3a–3c, 2, 1-bis e 1, 24/12/2026. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
 
@@ -55,6 +55,21 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 - **Conto (6-quater):** chi è segnato come saldato ha l'importo registrato (`billSplit.paidCents`); se la quota poi cambia, la riga lo dice ("saldato 0,80 € · nuova quota 0,92 € (differenza 0,12 €)") con "Segna la nuova quota come saldata". Un bambino al seguito (`linkedChildrenIds` di un adulto presente, il primo) non dà soldi a nessuno: la sua quota passa all'adulto ("Giulia (con Emma)").
 - **Porzioni (6-quater):** se i piatti sono per un numero di porzioni diverso da quello degli ospiti (per esempio cene migrate con bambini), un avviso offre "Aggiorna porzioni".
 - **Supermercato (6-quater):** una voce presa in parte mostra solo quanto manca; le salse pronte stanno in Dispensa.
+
+## Fase 7
+- **Emoji delle ricette.**
+  - Dizionario molto più ampio (circa 150 gruppi, oltre 1.200 parole: piatti italiani e internazionali, carne, pesce, verdure, frutta, latticini, dolci, pane, salse, bevande).
+  - Abbinamento per **parole intere**, senza accenti, con singolare e plurale ("pizze", "funghi", "pesche"); vince la parola più specifica (piatti, bevande e basi prima degli ingredienti, gli ingredienti prima delle parole generiche; a parità, la prima parola del nome). "Pizza per 100g" → 🍕, "Pesto" → 🌿 (non 🍝), "Brodo Tonkotsu" → 🍲, "Pollo al sugo" → 🍗. Se il nome non basta, conta la prima riga utile degli ingredienti (sale, olio, acqua non contano).
+  - Selettore: suggerimenti e **"Altre…"**, che apre una griglia per categorie e un campo dove scrivere qualsiasi emoji con la tastiera (accetta un'emoji sola).
+  - Un'emoji **scelta a mano** si salva come tale (`emojiManual`) e non viene mai cambiata in automatico; un'emoji vuota o di default 🍽️ non scelta a mano si deduce al salvataggio.
+  - **"Suggerisci emoji"** nel menu ⋯ di Ricette e di Ingredienti: anteprima per le voci con emoji vuota o 🍽️, da accettare o cambiare una per una, più "Applica tutte"; in un gruppo a parte ("Forse da cambiare", esclusi da "Applica tutte") quelle con un'emoji che non c'entra né col nome né con gli ingredienti (per esempio "Pesto" con 🍝).
+  - Stesso meccanismo per gli ingredienti del dizionario e le voci della spesa (gli amici non hanno emoji).
+- **Basi e salse fuori dalle portate.**
+  - Sono basi le ricette con tag Base, Salsa, Condimento, Brodo, Sugo, Impasto o Componente (anche al plurale) e quelle usate come componente di un'altra ricetta.
+  - "Assegna portate": chip **"Base / salsa"** (tag "Base"); le basi senza portata sono in fondo nella sezione chiusa **"Basi e salse (n)"**, dove si possono riassegnare; non contano in "Senza portata".
+  - Ricette: pillola **"Basi e salse"**; "Senza portata" e l'invito "N ricette senza portata" non le contano.
+  - Foglio "+ Aggiungi primo": le basi compaiono solo con "Tutte"/"Mostra tutte le portate", in fondo sotto "Basi e salse", o cercandole per nome; aggiungerne una non le dà il tag della portata. Tolta la casella "Mostra anche le ricette usate come componenti".
+  - Una ricetta che è sia base sia portata (un sugo che è anche un primo) resta nella sua portata.
 
 ## File
 - `index.html`: l'app.
