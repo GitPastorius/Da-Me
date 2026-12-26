@@ -674,6 +674,20 @@
   .step-view-chip{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color: var(--mustard); background: var(--mustard-soft); padding:2px 8px; border-radius:99px; border:none; cursor:pointer; }
   .step-view-chip.done{ color: var(--ink-soft); background: var(--line); text-decoration: line-through; opacity:0.75; }
   .step-view-check{ flex-shrink:0; width:22px; height:22px; accent-color:var(--teal); margin-top:2px; }
+  /* Fase 9: timer */
+  .step-timers{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .step-timer-btn{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:none; border-radius:99px; background: var(--mustard-soft); color: var(--mustard); font-family:'Public Sans', sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; }
+  .step-timer-btn:active{ filter:brightness(0.92); }
+  .timer-bar{ position:fixed; top:max(8px, env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:calc(100% - 24px); max-width:536px; z-index:95; display:flex; flex-direction:column; gap:6px; pointer-events:none; }
+  .timer-bar:empty{ display:none; }
+  .timer-list{ display:flex; flex-direction:column; gap:6px; }
+  .timer-chip{ pointer-events:auto; display:flex; align-items:center; gap:8px; background: var(--ink); color: var(--on-ink); border-radius:14px; padding:4px 6px 4px 14px; box-shadow:0 6px 18px rgba(0,0,0,0.22); }
+  .timer-chip .timer-time{ font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:19px; min-width:68px; }
+  .timer-chip .timer-label{ flex:1; min-width:0; font-size:13px; opacity:0.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .timer-chip .timer-mini{ flex-shrink:0; min-width:44px; min-height:44px; border:none; border-radius:10px; background:rgba(255,255,255,0.14); color:inherit; font-family:'Public Sans', sans-serif; font-weight:600; font-size:14px; cursor:pointer; }
+  .timer-chip.ringing{ background:#B3261E; color:#fff; animation: timerPulse 0.9s ease-in-out infinite; }
+  @keyframes timerPulse{ 0%,100%{ box-shadow:0 6px 18px rgba(0,0,0,0.22); } 50%{ box-shadow:0 0 0 5px rgba(179,38,30,0.35); } }
+  @media (prefers-reduced-motion: reduce){ .timer-chip.ringing{ animation:none; } }
 
   .component-row{ display:flex; align-items:center; gap:10px; background: var(--paper); border-radius:12px; padding:10px 13px; margin-bottom:6px; cursor:pointer; }
   .component-row input[type=checkbox]{ width:20px; height:20px; accent-color: var(--teal); flex-shrink:0; }
@@ -1947,6 +1961,12 @@
     </div>
     <div class="free-tags" id="customIntoleranceTags"></div>
 
+    <label class="field-label">Scelte alimentari</label>
+    <div class="chip-select" id="exclusionChips"></div>
+    <div class="field-hint">Per religione, salute o scelta personale: il piatto risulta "non va bene" se le contiene.</div>
+    <select id="exclusionPreset" class="search-input" style="margin-top:8px;" aria-label="Preimposta le scelte da una tradizione"></select>
+    <div class="field-hint" id="exclusionPresetHint"></div>
+
     <label class="field-label">Cosa gli piace</label>
     <div class="free-tag-input">
       <input type="text" id="likeInput" placeholder="Es. piccante, formaggi...">
@@ -1983,12 +2003,22 @@
   <div id="cookModeInner" style="width:100%; max-width:560px; margin:0 auto; display:flex; flex-direction:column; height:100%; color:white; padding:20px; user-select:none; -webkit-user-select:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
       <button type="button" id="cookModeCloseBtn" aria-label="Chiudi la modalità cucina" style="background:rgba(255,255,255,0.12); color:white; border:none; border-radius:50%; width:44px; height:44px; font-size:18px; cursor:pointer;">✕</button>
+      <button type="button" id="cookModeTimerToggle" aria-expanded="false" aria-controls="cookModeTimerPanel" style="background:rgba(255,255,255,0.12); color:white; border:none; border-radius:99px; min-height:44px; padding:0 16px; font-size:14px; font-weight:600; font-family:'Public Sans',sans-serif; cursor:pointer;">⏱ Timer</button>
       <button type="button" id="cookModeResetBtn" style="background:none; border:none; color:rgba(255,255,255,0.6); font-size:13px; font-family:'Public Sans',sans-serif; cursor:pointer; min-height:44px; padding:0 8px;">Azzera spunte</button>
     </div>
+    <div id="cookModeTimerPanel" class="cook-no-nav" style="display:none; background:rgba(255,255,255,0.1); border-radius:14px; padding:10px; margin-bottom:8px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;" id="cookModeTimerPresets"></div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="text" inputmode="decimal" enterkeyhint="done" id="cookModeTimerMinutes" placeholder="Minuti" aria-label="Minuti del timer" style="flex:1; min-width:0; min-height:44px; border-radius:10px; border:none; padding:0 12px; font-size:16px;">
+        <button type="button" id="cookModeTimerStartBtn" style="min-height:44px; padding:0 18px; border:none; border-radius:10px; background:#6FBBA5; color:#10221c; font-weight:700; font-size:15px; font-family:'Public Sans',sans-serif; cursor:pointer;">Avvia</button>
+      </div>
+    </div>
+    <div id="cookModeTimers" class="timer-list cook-no-nav" style="margin-bottom:6px;"></div>
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
       <div id="cookModeStepLabel" style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.6; margin-bottom:14px; text-align:center;"></div>
       <div id="cookModeStepText" style="font-family:'Fraunces',serif; font-size:clamp(28px, 8vw, 32px); line-height:1.35; font-weight:600; text-align:center; margin-bottom:18px;"></div>
       <div id="cookModeChips" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px;"></div>
+      <div id="cookModeStepTimers" class="step-timers cook-no-nav" style="justify-content:center; margin:0 0 14px;"></div>
       <label style="display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; align-self:center; min-height:44px; padding:0 14px;">
         <input type="checkbox" id="cookModeStepCheck" style="width:28px; height:28px; accent-color:#6FBBA5;">
         <span style="font-size:17px; opacity:0.85;">Fatto</span>
@@ -2126,6 +2156,9 @@
       <button id="ingredientCustomIntoleranceAddBtn" type="button">+</button>
     </div>
     <div class="free-tags" id="ingredientCustomIntoleranceTags"></div>
+
+    <label class="field-label">Contiene queste scelte alimentari</label>
+    <div class="chip-select" id="ingredientExclusionChips"></div>
 
     <label class="field-label">Alternative suggerite</label>
     <div class="free-tag-input">
@@ -2766,6 +2799,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="timer-bar" id="timerBar" aria-live="polite"></div>
 <div class="sheet-overlay" id="composeSheetOverlay">
   <div class="sheet" id="composeSheet" role="dialog" aria-labelledby="composeSheetTitle">
     <div class="sheet-handle"></div>
@@ -2777,6 +2811,20 @@
 <script>
 const ALLERGENI = ['Uova','Arachidi','Latte','Soia','Frutta a guscio','Sesamo','Lupini','Molluschi','Crostacei','Senape','Pesce','Sedano','Solfiti'];
 const INTOLLERANZE = ['Glutine','Lattosio'];
+// Fase 9: scelte alimentari (religione, salute, gusto). Si salvano nella lista delle intolleranze dell'amico, così backup, codici
+// di condivisione e importazioni le portano già; si mostrano e si valutano a parte («Esclusione», rosso).
+const ESCLUSIONI = ['Alcol','Maiale','Manzo','Aglio e cipolla'];
+const INTOLL_E_ESCL = [...INTOLLERANZE, ...ESCLUSIONI];
+const isEsclusione = (x) => ESCLUSIONI.some(e => normalizeMatchText(e) === normalizeMatchText(x));
+// «Preimposta da…»: spunta le esclusioni tipiche di una tradizione. Il nome della tradizione NON viene salvato: restano solo le esclusioni, modificabili.
+const ESCLUSIONI_PRESETS = [
+  { key:'islam', label:'Islam', excl:['Alcol','Maiale'], note:'La carne halal (macellazione rituale) non si può controllare dalla ricetta.' },
+  { key:'ebraismo', label:'Ebraismo', excl:['Maiale'], note:'Kosher: crostacei, molluschi, carne con latticini e macellazione rituale non si controllano da soli.' },
+  { key:'induismo', label:'Induismo', excl:['Manzo'], note:'Molti sono vegetariani: se serve, scegli anche la dieta.' },
+  { key:'giainismo', label:'Giainismo', excl:['Aglio e cipolla'], diet:'Vegetariano', note:'Alcune comunità escludono anche altre radici e tuberi.' },
+  { key:'avventisti', label:'Avventisti', excl:['Maiale','Alcol'], note:'Molti sono anche vegetariani.' },
+  { key:'mormoni', label:'Mormoni', excl:['Alcol'], note:'Caffè e tè non si controllano.' }
+];
 const DIETE = ['Onnivoro','Vegetariano','Vegano','Pescetariano'];
 const STORAGE_KEY = 'friends-list';
 const DIET_TYPES = [
@@ -3251,7 +3299,7 @@ const SEED_EXTRA_SYNONYMS = {
   'Lupini': ['Lupino','Farina di lupini'],
   'Vino': ['Vino bianco','Vino rosso','Marsala','Vermut','Spumante','Prosecco'],
   'Manzo': ['Vitello','Bresaola','Roast beef','Carne macinata','Macinato'],
-  'Maiale': ['Salame','Mortadella','Wurstel','Würstel','Cotechino','Zampone','Lardo','Coppa','Nduja','Porchetta','Lonza'],
+  'Maiale': ['Salame','Mortadella','Wurstel','Würstel','Cotechino','Zampone','Lardo','Coppa','Nduja','Porchetta','Lonza','Strutto','Sugna','Salamella','Capocollo','Testa in cassetta'],
   'Pollo': ['Petto di pollo','Pollo intero'],
   'Pomodoro': ['Pomodori','Pomodorini','Passata di pomodoro','Pelati','Concentrato di pomodoro','Polpa di pomodoro'],
   'Cipolla': ['Cipolle','Scalogno','Cipollotto'],
@@ -3448,16 +3496,22 @@ const SEED_INGREDIENTS_V10 = [
   {name:'Olive all\'ascolana', diet:'carne', allergies:['Uova','Latte'], intolerances:['Glutine','Lattosio'], alternatives:[], synonyms:['Olive ascolane'], caution:'Ripiene di carne e formaggio, impanate.'},
   {name:'Olive ripiene', diet:'pesce', allergies:['Pesce','Frutta a guscio','Latte'], intolerances:['Lattosio'], alternatives:[], synonyms:[], caution:'Il ripieno cambia: acciughe, mandorle, formaggio, peperoni. Controlla l\'etichetta.'}
 ];
-SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V7, ...SEED_INGREDIENTS_V10);
+// Fase 9 (v11): liquori e porro (le altre voci con alcol, maiale, manzo, aglio e cipolla sono già nel dizionario e ricevono il segno dagli aggiornamenti più sotto)
+const SEED_INGREDIENTS_V11 = [
+  {name:'Liquore', diet:'vegetale', allergies:[], intolerances:['Alcol'], alternatives:['Succo di frutta','Aroma alimentare senza alcol'], synonyms:['Liquori','Rum','Grappa','Brandy','Cognac','Whisky','Whiskey','Vodka','Gin','Limoncello','Sambuca','Alchermes','Maraschino','Kirsch','Triple sec','Cointreau','Grand Marnier','Distillato'], caution:'Cuocendo, l\'alcol non sparisce del tutto.'},
+  {name:'Porro', diet:'vegetale', allergies:[], intolerances:['Aglio e cipolla'], alternatives:['Sedano','Finocchio'], synonyms:['Porri'], caution:''}
+];
+SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V7, ...SEED_INGREDIENTS_V10, ...SEED_INGREDIENTS_V11);
 // Sinonimi introdotti dal dizionario ampliato: nel carrello mantengono il proprio nome (vedi addIngredientsToCart)
 const PHASE1_SYNONYMS = new Set([
   ...Object.values(SEED_EXTRA_SYNONYMS).flat(),
   ...SEED_INGREDIENTS_V2.flatMap(s => s.synonyms || []),
   ...SEED_INGREDIENTS_V3.flatMap(s => s.synonyms || []),
   ...SEED_INGREDIENTS_V7.flatMap(s => s.synonyms || []),
-  ...SEED_INGREDIENTS_V10.flatMap(s => s.synonyms || [])
+  ...SEED_INGREDIENTS_V10.flatMap(s => s.synonyms || []),
+  ...SEED_INGREDIENTS_V11.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 10; // 10 = Fase 6-quater (frutta a guscio/secca/disidratata, pan di Spagna, crema pasticcera, salumi, mortadella, wurstel, insalata russa, bastoncini, surimi, olive ripiene; biscotti e dado prudenti); 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
+const SEED_DICTIONARY_VERSION = 11; // 11 = Fase 9 (scelte alimentari: alcol, maiale, manzo, aglio e cipolla; liquori e porro); 10 = Fase 6-quater (frutta a guscio/secca/disidratata, pan di Spagna, crema pasticcera, salumi, mortadella, wurstel, insalata russa, bastoncini, surimi, olive ripiene; biscotti e dado prudenti); 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
 // Fase 2: allergeni corretti nelle voci iniziali. Si aggiornano nei dizionari salvati SOLO se l'utente non li ha cambiati
 // (cioè se sono ancora uguali al valore iniziale precedente).
 // v = versione del seed che introduce la correzione: si applica a chi ha un dizionario salvato con una versione precedente.
@@ -3503,8 +3557,52 @@ SEED_INGREDIENTS.forEach(s=>{
 const SEED_INTOLERANCE_UPDATES = [
   { v: 8, name: 'Cioccolato fondente', from: [], to: ['Lattosio'] }, // ha già il latte tra gli allergeni: il lattosio segue
   { v: 10, name: 'Biscotti', from: ['Glutine'], to: ['Glutine','Lattosio'] },
-  { v: 10, name: 'Dado da brodo', from: [], to: ['Glutine','Lattosio'] } // molti dadi e brodi granulari contengono frumento o latte
+  { v: 10, name: 'Dado da brodo', from: [], to: ['Glutine','Lattosio'] }, // molti dadi e brodi granulari contengono frumento o latte
+  // Fase 9 (v11): scelte alimentari. Rosso: contengono di sicuro (o quasi sempre) alcol, maiale, manzo, aglio o cipolla
+  { v: 11, name: 'Vino', from: [], to: ['Alcol'] },
+  { v: 11, name: 'Birra', from: ['Glutine'], to: ['Glutine','Alcol'] },
+  { v: 11, name: 'Birra senza glutine', from: [], to: ['Alcol'] },
+  { v: 11, name: 'Sake', from: [], to: ['Alcol'] },
+  { v: 11, name: 'Mirin', from: ['Glutine'], to: ['Glutine','Alcol'] },
+  { v: 11, name: 'Salsa teriyaki', from: ['Glutine'], to: ['Glutine','Alcol'] }, // mirin e sake
+  { v: 11, name: 'Ponzu', from: ['Glutine'], to: ['Glutine','Alcol'] }, // mirin
+  { v: 11, name: 'Manzo', from: [], to: ['Manzo'] },
+  { v: 11, name: 'Maiale', from: [], to: ['Maiale'] },
+  { v: 11, name: 'Prosciutto', from: [], to: ['Maiale'] },
+  { v: 11, name: 'Pancetta', from: [], to: ['Maiale'] },
+  { v: 11, name: 'Salumi', from: ['Lattosio'], to: ['Lattosio','Maiale'] },
+  { v: 11, name: 'Mortadella', from: [], to: ['Maiale'] },
+  { v: 11, name: 'Cipolla', from: [], to: ['Aglio e cipolla'] },
+  { v: 11, name: 'Aglio', from: [], to: ['Aglio e cipolla'] },
+  { v: 11, name: 'Pesto', from: ['Lattosio'], to: ['Lattosio','Aglio e cipolla'] },
+  { v: 11, name: 'Aioli', from: [], to: ['Aglio e cipolla'] }
 ];
+// Fase 9 (v11): giallo «da verificare»: la voce può contenere la scelta alimentare, dipende dal prodotto
+const SEED_EXCLUSION_MAYBE = {
+  'Gelatina': ['Maiale','Manzo'],
+  'Ragù': ['Maiale','Manzo','Alcol','Aglio e cipolla'],
+  'Wurstel': ['Maiale','Manzo'],
+  'Salumi': ['Manzo'],
+  'Olive all\'ascolana': ['Maiale','Manzo'],
+  'Brodo di carne': ['Maiale','Manzo','Aglio e cipolla'],
+  'Dado da brodo': ['Maiale','Manzo','Aglio e cipolla'],
+  'Brodo vegetale': ['Aglio e cipolla'],
+  'Aceto': ['Alcol'],
+  'Salsa Worcestershire': ['Alcol','Aglio e cipolla'],
+  'Sugo al pomodoro': ['Aglio e cipolla'],
+  'Hummus': ['Aglio e cipolla'],
+  'Tzatziki': ['Aglio e cipolla'],
+  'Guacamole': ['Aglio e cipolla'],
+  'Chimichurri': ['Aglio e cipolla'],
+  'Salsa verde': ['Aglio e cipolla'],
+  'Harissa': ['Aglio e cipolla'],
+  'Gochujang': ['Aglio e cipolla'],
+  'Bagna cauda': ['Aglio e cipolla']
+};
+SEED_INGREDIENTS.forEach(sd => {
+  const m = SEED_EXCLUSION_MAYBE[sd.name];
+  if(m && sd.maybe === undefined) sd.maybe = [...m];
+});
 // Sinonimi tolti da una voce (di solito perché passano a un'altra voce, che li riprende subito dopo)
 const SEED_SYNONYMS_REMOVED = [
   { v: 4, name: 'Cioccolato fondente', syns: ['Cacao','Cacao amaro'] },
@@ -3519,7 +3617,9 @@ const SEED_SYNONYMS_REMOVED = [
   { v: 10, name: 'Frutta', syns: ['Uvetta','Uva sultanina','Fichi secchi'] },
   { v: 10, name: 'Maiale', syns: ['Salame','Mortadella','Wurstel','Würstel'] },
   { v: 10, name: 'Biscotti', syns: ['Pan di Spagna'] },
-  { v: 10, name: 'Pesce', syns: ['Surimi'] }
+  { v: 10, name: 'Pesce', syns: ['Surimi'] },
+  // Fase 9 (v11): il porro diventa una voce a sé (aglio e cipolla)
+  { v: 11, name: 'Verdure', syns: ['Porro','Porri'] }
 ];
 const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
 // Installazione nuova: le definizioni iniziali seguono già le ultime correzioni di sinonimi e intolleranze
@@ -3870,8 +3970,9 @@ let friendGroupFilter = 'all';
 // Rosso: allergie e intolleranze · giallo: diete · grigio: gusti ("non ama"). Si mostrano anche le voci scritte a mano.
 const NEEDS_KINDS = [
   { kind: 'allergies', title: 'Allergie', color: 'red', field: 'allergies', what: 'allergia' },
-  { kind: 'intolerances', title: 'Intolleranze', color: 'red', field: 'intolerances', what: 'intolleranza' },
+  { kind: 'intolerances', title: 'Intolleranze', color: 'red', field: 'intolerances', what: 'intolleranza', except: true },
   { kind: 'diet', title: 'Diete', color: 'yellow', field: 'diet', what: 'dieta' },
+  { kind: 'exclusions', title: 'Scelte alimentari', color: 'yellow', field: 'intolerances', what: 'scelta', only: true },
   { kind: 'dislikes', title: 'Non ama', color: 'grey', field: 'dislikes', what: 'non ama' }
 ];
 function personNeedValues(p, kind){
@@ -3880,7 +3981,8 @@ function personNeedValues(p, kind){
     return d && d.toLowerCase() !== 'onnivoro' ? [d] : [];
   }
   const k = NEEDS_KINDS.find(x => x.kind === kind);
-  return ((p && p[k.field]) || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
+  return ((p && p[k.field]) || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean)
+    .filter(x => k.only ? isEsclusione(x) : (k.except ? !isEsclusione(x) : true));
 }
 // Funzione pura: per ogni tipo, l'elenco { key, label, people } ordinato per numero di persone e poi per nome
 function buildPeopleNeedsIndex(people){
@@ -4014,7 +4116,7 @@ function render(){
     if(f.isChild) tags.push(`<span class="tag diet">🧒 ${personBirthYear(f) != null ? getPersonAgeBand(f, null).age + ' anni' : 'bambino/a'}</span>`);
     if(f.diet && f.diet !== 'Onnivoro') tags.push(`<span class="tag diet">${escapeHtml(f.diet)}</span>`);
     (f.allergies || []).forEach(a => tags.push(`<span class="tag allergy">${escapeHtml(a)}</span>`));
-    (f.intolerances || []).forEach(i => tags.push(`<span class="tag intolerance">${escapeHtml(i)}</span>`));
+    (f.intolerances || []).forEach(i => tags.push(`<span class="tag ${isEsclusione(i) ? 'diet' : 'intolerance'}">${escapeHtml(i)}</span>`));
     (f.likes || []).forEach(l => tags.push(`<span class="tag like">${escapeHtml(l)}</span>`));
     (f.dislikes || []).forEach(d => tags.push(`<span class="tag dislike">${escapeHtml(d)}</span>`));
     const actualIdx = friends.findIndex(x => x.id === f.id);
@@ -4218,8 +4320,9 @@ function openAdd(guestMode){
   buildSingleSelectChips($('dietChips'), DIETE, ()=>currentDiet, (v)=>currentDiet=v, 'sel-diet');
   buildChips($('allergyChips'), ALLERGENI, currentAllergies, 'sel-allergy');
   buildChips($('intoleranceChips'), INTOLLERANZE, currentIntolerances, 'sel-intolerance');
+  buildExclusionUI();
   renderCustomTags($('customAllergyTags'), currentAllergies, ALLERGENI, 'allergy');
-  renderCustomTags($('customIntoleranceTags'), currentIntolerances, INTOLLERANZE, 'intolerance');
+  renderCustomTags($('customIntoleranceTags'), currentIntolerances, INTOLL_E_ESCL, 'intolerance');
   renderFreeTags($('likeTags'), draftLikes, 'like');
   renderFreeTags($('dislikeTags'), draftDislikes, 'dislike');
   openSheet();
@@ -4263,8 +4366,9 @@ function openEdit(id){
   buildSingleSelectChips($('dietChips'), DIETE, ()=>currentDiet, (v)=>currentDiet=v, 'sel-diet');
   buildChips($('allergyChips'), ALLERGENI, currentAllergies, 'sel-allergy');
   buildChips($('intoleranceChips'), INTOLLERANZE, currentIntolerances, 'sel-intolerance');
+  buildExclusionUI();
   renderCustomTags($('customAllergyTags'), currentAllergies, ALLERGENI, 'allergy');
-  renderCustomTags($('customIntoleranceTags'), currentIntolerances, INTOLLERANZE, 'intolerance');
+  renderCustomTags($('customIntoleranceTags'), currentIntolerances, INTOLL_E_ESCL, 'intolerance');
   renderFreeTags($('likeTags'), draftLikes, 'like');
   renderFreeTags($('dislikeTags'), draftDislikes, 'dislike');
   openSheet();
@@ -4420,11 +4524,32 @@ $('customIntoleranceAddBtn').addEventListener('click', ()=>{
   if(v && !currentIntolerances.includes(v)){
     currentIntolerances.push(v);
     $('customIntoleranceInput').value = '';
-    renderCustomTags($('customIntoleranceTags'), currentIntolerances, INTOLLERANZE, 'intolerance');
+    renderCustomTags($('customIntoleranceTags'), currentIntolerances, INTOLL_E_ESCL, 'intolerance');
   }
 });
 $('customAllergyInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('customAllergyAddBtn').click(); }});
 $('customIntoleranceInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('customIntoleranceAddBtn').click(); }});
+
+// Fase 9: scelte alimentari nella scheda amico
+function buildExclusionUI(){
+  buildChips($('exclusionChips'), ESCLUSIONI, currentIntolerances, 'sel-intolerance');
+  const sel = $('exclusionPreset');
+  if(!sel.options.length){
+    sel.innerHTML = '<option value="">Preimposta da…</option>' + ESCLUSIONI_PRESETS.map(p => `<option value="${p.key}">${escapeHtml(p.label)}</option>`).join('');
+  }
+  sel.value = '';
+}
+$('exclusionPreset').addEventListener('change', ()=>{
+  const p = ESCLUSIONI_PRESETS.find(x => x.key === $('exclusionPreset').value);
+  if(!p) return;
+  p.excl.forEach(e => { if(!currentIntolerances.includes(e)) currentIntolerances.push(e); });
+  if(p.diet && currentDiet === 'Onnivoro'){
+    currentDiet = p.diet;
+    buildSingleSelectChips($('dietChips'), DIETE, ()=>currentDiet, (v)=>currentDiet=v, 'sel-diet');
+  }
+  buildExclusionUI();
+  $('exclusionPresetHint').textContent = `Applicato: ${p.excl.join(', ')}${p.diet ? ' · dieta ' + p.diet.toLowerCase() : ''}. Il nome della tradizione non viene salvato; puoi togliere o aggiungere voci. ${p.note || ''}`.trim();
+});
 
 $('favoriteStarBtn').addEventListener('click', ()=>{
   currentIsFavorite = !currentIsFavorite;
@@ -8303,6 +8428,13 @@ async function loadIngredients(){
       const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(u.name));
       if(ing && sameList(ing.intolerances || [], u.from)){ ing.intolerances = [...u.to]; migrated = true; }
     });
+    // Fase 9 (v11): «può contenere» (giallo) per le voci iniziali, solo se il campo manca
+    if(seedVersion < 11){
+      Object.entries(SEED_EXCLUSION_MAYBE).forEach(([name, list])=>{
+        const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(name));
+        if(ing && ing.maybe === undefined){ ing.maybe = [...list]; migrated = true; }
+      });
+    }
     // Fase 6 (v7): composizione, avvertenze e filtro «Salse» per le salse già presenti, solo se il campo manca
     // (gli allergeni non si toccano qui; un campo già scritto o cancellato dall'utente resta com'è)
     if(seedVersion < 7){
@@ -8459,7 +8591,8 @@ function openIngredientView(id, fromId){
   $('ingredientViewTitle').textContent = (ing.emoji ? ing.emoji + ' ' : '') + ing.name;
   $('ingredientViewDiet').innerHTML = `<span class="diet-badge ${escapeHtml(ing.diet)}">${escapeHtml(dietBadgeLabel(ing.diet))}</span>${ing.kind === 'salsa' ? ' <span class="ing-kind">salsa o condimento pronto</span>' : ''}${ing.isBasic ? ' <span class="tag group">🧂 base</span>' : ''}`;
   const al = [...(ing.allergies || []).map(a => `<span class="tag allergy">${escapeHtml(a)}</span>`), ...(ing.intolerances || []).map(i => `<span class="tag intolerance">${escapeHtml(i)}</span>`)];
-  $('ingredientViewAllergens').innerHTML = al.length ? al.join('') : '<span class="ing-none">Nessun allergene segnato nel dizionario.</span>';
+  const maybeTags = (ing.maybe || []).map(x => `<span class="tag diet">forse ${escapeHtml(String(x).toLowerCase())}</span>`);
+  $('ingredientViewAllergens').innerHTML = (al.length || maybeTags.length) ? [...al, ...maybeTags].join('') : '<span class="ing-none">Nessun allergene segnato nel dizionario.</span>';
   const comp = ing.composition || [];
   $('ingredientViewCompBlock').style.display = comp.length ? '' : 'none';
   $('ingredientViewComp').innerHTML = comp.map((c, i) => {
@@ -8540,8 +8673,9 @@ function openAddIngredient(){
   buildDietTypeChips();
   buildChips($('ingredientAllergyChips'), ALLERGENI, currentIngredientAllergies, 'sel-allergy');
   buildChips($('ingredientIntoleranceChips'), INTOLLERANZE, currentIngredientIntolerances, 'sel-intolerance');
+  buildChips($('ingredientExclusionChips'), ESCLUSIONI, currentIngredientIntolerances, 'sel-intolerance');
   renderCustomTags($('ingredientCustomAllergyTags'), currentIngredientAllergies, ALLERGENI, 'allergy');
-  renderCustomTags($('ingredientCustomIntoleranceTags'), currentIngredientIntolerances, INTOLLERANZE, 'intolerance');
+  renderCustomTags($('ingredientCustomIntoleranceTags'), currentIngredientIntolerances, INTOLL_E_ESCL, 'intolerance');
   renderIngredientSynonymTags();
   currentIngredientAlternatives = [];
   renderFreeTags($('ingredientAltTags'), currentIngredientAlternatives, 'alt');
@@ -8572,8 +8706,9 @@ function openEditIngredient(id){
   buildDietTypeChips();
   buildChips($('ingredientAllergyChips'), ALLERGENI, currentIngredientAllergies, 'sel-allergy');
   buildChips($('ingredientIntoleranceChips'), INTOLLERANZE, currentIngredientIntolerances, 'sel-intolerance');
+  buildChips($('ingredientExclusionChips'), ESCLUSIONI, currentIngredientIntolerances, 'sel-intolerance');
   renderCustomTags($('ingredientCustomAllergyTags'), currentIngredientAllergies, ALLERGENI, 'allergy');
-  renderCustomTags($('ingredientCustomIntoleranceTags'), currentIngredientIntolerances, INTOLLERANZE, 'intolerance');
+  renderCustomTags($('ingredientCustomIntoleranceTags'), currentIngredientIntolerances, INTOLL_E_ESCL, 'intolerance');
   renderIngredientSynonymTags();
   currentIngredientAlternatives = [...(ing.alternatives || [])];
   renderFreeTags($('ingredientAltTags'), currentIngredientAlternatives, 'alt');
@@ -8621,7 +8756,7 @@ $('ingredientCustomIntoleranceAddBtn').addEventListener('click', ()=>{
   if(v && !currentIngredientIntolerances.includes(v)){
     currentIngredientIntolerances.push(v);
     $('ingredientCustomIntoleranceInput').value = '';
-    renderCustomTags($('ingredientCustomIntoleranceTags'), currentIngredientIntolerances, INTOLLERANZE, 'intolerance');
+    renderCustomTags($('ingredientCustomIntoleranceTags'), currentIngredientIntolerances, INTOLL_E_ESCL, 'intolerance');
   }
 });
 $('ingredientCustomAllergyInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('ingredientCustomAllergyAddBtn').click(); }});
@@ -9167,7 +9302,9 @@ const RESTRICTION_EQUIVALENTS = {
   'uovo':'uova', 'arachide':'arachidi', 'noccioline':'arachidi',
   'frutta secca':'frutta a guscio', 'frutta secca a guscio':'frutta a guscio', 'noci':'frutta a guscio', 'nocciole':'frutta a guscio', 'mandorle':'frutta a guscio',
   'crostaceo':'crostacei', 'mollusco':'molluschi', 'frutti di mare':'molluschi',
-  'solfito':'solfiti', 'anidride solforosa':'solfiti', 'lupino':'lupini', 'pinolo':'pinoli', 'senapa':'senape'
+  'solfito':'solfiti', 'anidride solforosa':'solfiti', 'lupino':'lupini', 'pinolo':'pinoli', 'senapa':'senape',
+  'alcool':'alcol', 'alcolici':'alcol', 'alcolico':'alcol', 'suino':'maiale', 'carne di maiale':'maiale', 'bovino':'manzo', 'carne di manzo':'manzo',
+  'aglio':'aglio e cipolla', 'cipolla':'aglio e cipolla', 'aglio e cipolle':'aglio e cipolla', 'cipolle':'aglio e cipolla'
 };
 function canonicalRestriction(s){
   const n = normalizeMatchText(s);
@@ -9196,10 +9333,10 @@ function evaluateFriend(friend, parsed){
   };
   const seen = new Set();
   (friend.allergies || []).forEach(a=>{ const k = canonicalRestriction(a); if(seen.has(k)) return; seen.add(k); pushRestriction(a, 'Allergia'); });
-  (friend.intolerances || []).forEach(i=>{ const k = canonicalRestriction(i); if(seen.has(k)) return; seen.add(k); pushRestriction(i, 'Intolleranza'); });
+  (friend.intolerances || []).forEach(i=>{ const k = canonicalRestriction(i); if(seen.has(k)) return; seen.add(k); pushRestriction(i, isEsclusione(i) ? 'Esclusione' : 'Intolleranza'); });
   // Voci personalizzate (non categorie del dizionario, es. "kiwi", "pomodoro"): se il termine compare nel testo
   // di una riga (anche già riconosciuta, anche di un componente) è un problema, a prescindere dal dizionario.
-  const standardKeys = new Set([...ALLERGENI, ...INTOLLERANZE].map(canonicalRestriction));
+  const standardKeys = new Set([...ALLERGENI, ...INTOLLERANZE, ...ESCLUSIONI].map(canonicalRestriction));
   const checkCustomText = (label, kind) => {
     const key = canonicalRestriction(label);
     if(!key || standardKeys.has(key)) return;
@@ -9215,6 +9352,13 @@ function evaluateFriend(friend, parsed){
   if(dConflict){
     problems.push(buildDietProblem(diet, dConflict, matched));
   }
+  // Fase 9: voci che «possono contenere» una scelta alimentare (gelatina, dado, ragù, aceto…): giallo, mai verde. Se la stessa scelta è già rossa, non si ripete.
+  (friend.intolerances || []).filter(isEsclusione).forEach(label=>{
+    if(problems.some(pr => pr.text.startsWith(`Esclusione: ${label} `))) return;
+    const key = canonicalRestriction(label);
+    const maybeSources = matched.filter(m => (m.maybe || []).map(canonicalRestriction).includes(key));
+    if(maybeSources.length) warnings.push(`Da verificare: può contenere ${label.toLowerCase()} (${[...new Set(maybeSources.map(x => x.name))].join(', ')})`);
+  });
 
   // Righe che il dizionario non conosce: per chi ha allergie, intolleranze o una dieta non si può dire "va bene"
   const hasRestrictions = (friend.allergies || []).length > 0 || (friend.intolerances || []).length > 0 || ['Vegano','Vegetariano','Pescetariano'].includes(diet);
@@ -10798,11 +10942,13 @@ function renderStepCardsView(r){
         <div class="step-view-body">
           <p class="step-view-text">${escapeHtml(st.text)}</p>
           ${chips.length ? `<div class="step-view-chips">${chipsHtml}</div>` : ''}
+          ${stepTimerButtonsHtml(st.text, `${r.name} · passo ${st.sectionIndex != null && plan.multiSection ? st.sectionIndex + 1 : i + 1}`)}
         </div>
         ${state.started ? `<label class="step-check-hit"><input type="checkbox" class="step-view-check" data-step-key="${escapeHtml(st.key)}" ${done ? 'checked' : ''} aria-label="Passo fatto"></label>` : ''}
       </div>
     `;
   }).join('');
+  bindStepTimerButtons(list);
   list.querySelectorAll('.step-view-check').forEach(cb=>{
     cb.addEventListener('change', async ()=>{
       state.checked[cb.getAttribute('data-step-key')] = cb.checked;
@@ -10887,6 +11033,7 @@ function openCookMode(r){
   cookModeCurrentStep = firstOpen >= 0 ? firstOpen : 0;
   renderCookModeStep();
   $('cookModeOverlay').classList.add('open');
+  renderTimers();
   requestWakeLock();
   // Fase 3a: schermo intero vero (senza barre del browser), se il browser lo consente; disattivabile nelle impostazioni
   if(appSettings.stepsAvviaMode !== 'cards' && document.fullscreenEnabled && !document.fullscreenElement){
@@ -10920,6 +11067,8 @@ function renderCookModeStep(){
       renderCookModeStep();
     });
   });
+  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, `${r.name} · passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1}`, true) : '';
+  bindStepTimerButtons($('cookModeStepTimers'));
   $('cookModeStepCheck').checked = !!(st && state.checked[st.key]);
   $('cookModeDots').innerHTML = steps.length <= 24 ? steps.map((_, idx) => `<span style="width:6px; height:6px; border-radius:50%; background:${idx===i ? 'white' : 'rgba(255,255,255,0.3)'};"></span>`).join('') : `<span style="font-size:13px; opacity:0.7;">${i+1}/${steps.length}</span>`;
   $('cookModePrevBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
@@ -10946,7 +11095,7 @@ let cookTouchStart = null;
 let cookSuppressClickUntil = 0;
 $('cookModeInner').addEventListener('click', (e)=>{
   if(Date.now() < cookSuppressClickUntil) return;
-  if(e.target.closest('button, input, label, a, select, textarea')) return;
+  if(e.target.closest('button, input, label, a, select, textarea, .cook-no-nav')) return;
   const rect = $('cookModeInner').getBoundingClientRect();
   cookModeGo((e.clientX - rect.left) < rect.width / 2 ? -1 : 1);
 });
@@ -10967,6 +11116,8 @@ $('cookModeInner').addEventListener('touchend', (e)=>{
 }, { passive: true });
 $('cookModeCloseBtn').addEventListener('click', ()=>{
   $('cookModeOverlay').classList.remove('open');
+  $('cookModeTimerPanel').style.display = 'none';
+  renderTimers();
   releaseWakeLock();
   if(document.fullscreenElement && document.exitFullscreen){ try{ const pr = document.exitFullscreen(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){} }
   const r = savedRecipes.find(x=>x.id===cookModeRecipeId);
@@ -10982,6 +11133,211 @@ $('cookModeResetBtn').addEventListener('click', async ()=>{
   renderCookModeStep();
   showToast('Spunte azzerate');
 });
+
+// ---- Fase 9: timer ----
+// I tempi scritti nel passo ("15 minuti", "1 ora e mezza", "mezz'ora", "8-10 min") diventano un pulsante. Più timer insieme, anche
+// con la barra in alto sempre visibile. Ogni timer ricorda l'ORA DI FINE, non i secondi che mancano: se lo schermo si spegne o la
+// scheda va in secondo piano il conto resta giusto. Suono e vibrazione partono solo se la pagina è attiva (limite dei browser).
+const TIMER_STORAGE_KEY = 'dame_timers';
+let timers = [];
+let timerTickHandle = null;
+let timerAudio = null;
+let timerRingHandle = null;
+let timerRingUntil = 0;
+
+function formatTimerDuration(sec){
+  sec = Math.round(sec);
+  if(sec < 60) return `${sec} sec`;
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+  if(h) return `${h} h${m ? ' ' + m + ' min' : ''}`;
+  return `${m} min${r ? ' ' + r + ' s' : ''}`;
+}
+function formatTimerClock(ms){
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), r = total % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return h ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+}
+// Cerca i tempi nel testo di un passo. Restituisce [{ seconds, display }]; per un intervallo ("8-10 minuti") parte dal minimo.
+function parseStepDurations(text){
+  const src = String(text || '').toLowerCase().replace(/[’`´]/g, "'");
+  const found = [];
+  const taken = [];
+  const free = (a, b) => !taken.some(([x, y]) => a < y && b > x);
+  const add = (m, sec, display) => {
+    const a = m.index, b = m.index + m[0].length;
+    if(!free(a, b) || !(sec >= 5 && sec <= 86400)) return;
+    taken.push([a, b]);
+    found.push({ at: a, seconds: Math.round(sec), display: display || formatTimerDuration(sec) });
+  };
+  const num = (x) => parseFloat(String(x).replace(',', '.'));
+  let m;
+  // «1 ora e 30 minuti», «1h30»
+  const reHM = /(\d+)\s*(?:ore|ora|h)\s*(?:e\s*)?(\d{1,2})\s*(?:minuti|minuto|min)?\b/g;
+  while((m = reHM.exec(src))){ if(/h\s*\d/.test(m[0]) || /(minuti|minuto|min)/.test(m[0])) add(m, num(m[1]) * 3600 + num(m[2]) * 60); }
+  // frasi fisse
+  [[/un'?\s?ora e mezz[ao]/g, 5400], [/un'?\s?ora e un quarto/g, 4500], [/tre quarti d'?\s?ora/g, 2700], [/un quarto d'?\s?ora/g, 900], [/mezz'?\s?ora/g, 1800],
+   [/(?:un'?\s?ora)(?![a-zàèéìòù])/g, 3600]].forEach(([re, sec])=>{ while((m = re.exec(src))) add(m, sec, null); });
+  // numeri con unità, anche intervalli: «15 minuti», «1,5 ore», «8-10 min», «30 secondi»
+  const reN = /(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|—|a)\s*(\d+(?:[.,]\d+)?))?\s*(ore|ora|h|minuti|minuto|min|secondi|secondo|sec)(?![a-zàèéìòù])/g;
+  while((m = reN.exec(src))){
+    const unit = m[3].startsWith('s') ? 1 : (m[3].startsWith('m') ? 60 : 3600);
+    const lo = num(m[1]) * unit, hi = m[2] ? num(m[2]) * unit : null;
+    if(hi != null && hi < lo) continue;
+    const display = hi != null ? `${formatTimerDuration(lo).replace(/ (min|sec|h)$/, '')}–${formatTimerDuration(hi)}` : null;
+    add(m, lo, display);
+  }
+  const seen = new Set();
+  return found.sort((a, b) => a.at - b.at).filter(f => { if(seen.has(f.seconds)) return false; seen.add(f.seconds); return true; }).slice(0, 3);
+}
+function stepTimerButtonsHtml(text, label, big){
+  const ds = parseStepDurations(text);
+  if(!ds.length) return '';
+  return `<div class="step-timers">${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}" aria-label="Avvia un timer di ${escapeHtml(d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`.replace('<div class="step-timers">', big ? '<div class="step-timers" style="justify-content:center;">' : '<div class="step-timers">');
+}
+function bindStepTimerButtons(container){
+  container.querySelectorAll('.step-timer-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      startTimer(parseInt(btn.getAttribute('data-timer-sec'), 10), btn.getAttribute('data-timer-label') || 'Timer');
+    });
+  });
+}
+function loadTimers(){
+  try{
+    const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+    const a = raw ? JSON.parse(raw) : [];
+    const now = Date.now();
+    timers = (Array.isArray(a) ? a : []).filter(t => t && typeof t.endAt === 'number' && t.endAt > now - 12 * 3600 * 1000 && typeof t.id === 'string')
+      .map(t => ({ id: t.id, label: String(t.label || 'Timer').slice(0, 80), endAt: t.endAt, fired: t.endAt <= now, ringing: false }));
+  }catch(e){ timers = []; }
+}
+function saveTimers(){
+  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
+}
+function ensureTimerAudio(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!timerAudio) timerAudio = new AC();
+    if(timerAudio.state === 'suspended') timerAudio.resume();
+  }catch(e){ /* niente suono: restano vibrazione e avviso a schermo */ }
+}
+function timerBeep(){
+  if(!timerAudio) return;
+  [0, 0.45, 0.9].forEach(delay=>{
+    try{
+      const o = timerAudio.createOscillator(), g = timerAudio.createGain();
+      const t0 = timerAudio.currentTime + delay;
+      o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.45, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+      o.connect(g); g.connect(timerAudio.destination); o.start(t0); o.stop(t0 + 0.4);
+    }catch(e){}
+  });
+}
+function ringOnce(){
+  timerBeep();
+  try{ if(navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]); }catch(e){}
+}
+function startRinging(){
+  timerRingUntil = Date.now() + 90 * 1000; // dopo un minuto e mezzo smette da solo; il timer resta rosso finché non lo chiudi
+  if(timerRingHandle) return;
+  ringOnce();
+  timerRingHandle = setInterval(()=>{
+    if(!timers.some(t => t.ringing) || Date.now() > timerRingUntil){ clearInterval(timerRingHandle); timerRingHandle = null; timers.forEach(t => { t.ringing = false; }); renderTimers(); return; }
+    ringOnce();
+  }, 2200);
+}
+function startTimer(seconds, label){
+  if(!(seconds > 0)) return;
+  ensureTimerAudio();
+  const t = { id: 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: Date.now() + seconds * 1000, fired: false, ringing: false };
+  timers.push(t);
+  saveTimers();
+  renderTimers();
+  ensureTimerTicker();
+  showToast(`Timer avviato: ${formatTimerDuration(seconds)}`);
+}
+function timerAction(id, act){
+  const t = timers.find(x => x.id === id);
+  if(!t) return;
+  if(act === 'stop'){ timers = timers.filter(x => x.id !== id); }
+  if(act === 'plus'){ t.endAt = Math.max(t.endAt, Date.now()) + 60000; t.fired = false; t.ringing = false; }
+  saveTimers();
+  renderTimers();
+}
+function timerChipHtml(t){
+  const left = t.endAt - Date.now();
+  return `<div class="timer-chip ${t.ringing ? 'ringing' : ''}" data-timer-id="${escapeHtml(t.id)}">
+    <span class="timer-time" data-timer-time>${t.fired ? (t.ringing ? 'Scaduto' : '00:00') : formatTimerClock(left)}</span>
+    <span class="timer-label">${t.fired ? '⏰ ' : ''}${escapeHtml(t.label)}</span>
+    <button type="button" class="timer-mini" data-timer-act="plus" aria-label="Aggiungi un minuto">+1</button>
+    <button type="button" class="timer-mini" data-timer-act="stop" aria-label="${t.fired ? 'Ferma e chiudi il timer' : 'Annulla il timer'}">✕</button>
+  </div>`;
+}
+function renderTimers(){
+  const cook = $('cookModeOverlay').classList.contains('open');
+  const html = timers.slice().sort((a, b) => a.endAt - b.endAt).map(timerChipHtml).join('');
+  $('timerBar').innerHTML = cook ? '' : html;
+  $('cookModeTimers').innerHTML = cook ? html : '';
+}
+function tickTimers(){
+  const now = Date.now();
+  let changed = false;
+  timers.forEach(t=>{
+    if(!t.fired && t.endAt <= now){
+      t.fired = true; t.ringing = true; changed = true;
+      startRinging();
+    }
+  });
+  if(changed) renderTimers();
+  else document.querySelectorAll('[data-timer-id]').forEach(el=>{
+    const t = timers.find(x => x.id === el.getAttribute('data-timer-id'));
+    const out = el.querySelector('[data-timer-time]');
+    if(t && out && !t.fired) out.textContent = formatTimerClock(t.endAt - now);
+  });
+  if(!timers.length && timerTickHandle){ clearInterval(timerTickHandle); timerTickHandle = null; }
+}
+function ensureTimerTicker(){
+  if(!timerTickHandle) timerTickHandle = setInterval(tickTimers, 500);
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') tickTimers(); });
+[$('timerBar'), $('cookModeTimers')].forEach(box=>{
+  box.addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-timer-act]');
+    const chip = e.target.closest('[data-timer-id]');
+    if(b && chip){ e.stopPropagation(); timerAction(chip.getAttribute('data-timer-id'), b.getAttribute('data-timer-act')); }
+  });
+});
+// Timer manuale in modalità cucina
+$('cookModeTimerPresets').innerHTML = [1, 3, 5, 10, 15, 20, 30].map(m => `<button type="button" class="step-timer-btn" data-manual-min="${m}" style="background:rgba(255,255,255,0.14); color:white;">${m} min</button>`).join('');
+$('cookModeTimerToggle').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  const open = $('cookModeTimerPanel').style.display === 'none';
+  $('cookModeTimerPanel').style.display = open ? 'block' : 'none';
+  $('cookModeTimerToggle').setAttribute('aria-expanded', String(open));
+});
+function startManualTimer(minutes){
+  const r = savedRecipes.find(x => x.id === cookModeRecipeId);
+  startTimer(Math.round(minutes * 60), r ? `${r.name} · timer` : 'Timer');
+  $('cookModeTimerPanel').style.display = 'none';
+  $('cookModeTimerToggle').setAttribute('aria-expanded', 'false');
+}
+$('cookModeTimerPresets').addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-manual-min]');
+  if(b){ e.stopPropagation(); startManualTimer(parseInt(b.getAttribute('data-manual-min'), 10)); }
+});
+$('cookModeTimerStartBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  const v = parseFloat(($('cookModeTimerMinutes').value || '').replace(',', '.'));
+  if(!(v > 0) || v > 1440){ showToast('Scrivi i minuti, per esempio 12'); return; }
+  $('cookModeTimerMinutes').value = '';
+  startManualTimer(v);
+});
+$('cookModeTimerMinutes').addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); $('cookModeTimerStartBtn').click(); } });
+loadTimers();
+renderTimers();
+if(timers.length) ensureTimerTicker();
 
 // Unisce il testo della ricetta madre con quello dei componenti spuntati, ciascuno scalato
 // in base al PROPRIO riferimento (non a quello della madre), usando lo stesso numero di persone reali.
@@ -13725,7 +14081,9 @@ function renderImportSharePreview(pkg){
     const rows = [];
     if(d.diet) rows.push(`Regime: ${escapeHtml(d.diet)}`);
     if(d.allergies && d.allergies.length) rows.push(`Allergie: ${d.allergies.map(escapeHtml).join(', ')}`);
-    if(d.intolerances && d.intolerances.length) rows.push(`Intolleranze: ${d.intolerances.map(escapeHtml).join(', ')}`);
+    const dIntol = (d.intolerances || []).filter(x => !isEsclusione(x)), dEscl = (d.intolerances || []).filter(isEsclusione);
+    if(dIntol.length) rows.push(`Intolleranze: ${dIntol.map(escapeHtml).join(', ')}`);
+    if(dEscl.length) rows.push(`Scelte alimentari: ${dEscl.map(escapeHtml).join(', ')}`);
     if(d.likes && d.likes.length) rows.push(`Piace: ${d.likes.map(escapeHtml).join(', ')}`);
     if(d.dislikes && d.dislikes.length) rows.push(`Non piace: ${d.dislikes.map(escapeHtml).join(', ')}`);
     const existing = friends.find(f => f.name.toLowerCase() === (d.name || '').toLowerCase());
@@ -14264,6 +14622,7 @@ function normalizeIngredient(d, strict){
   if('composition' in d) out.composition = nAsStrArr(d.composition);
   if('caution' in d) out.caution = nAsStr(d.caution, '');
   if('kind' in d) out.kind = nAsStr(d.kind, '');
+  if('maybe' in d) out.maybe = nAsStrArr(d.maybe);
   return out;
 }
 function normalizeRecipe(r, strict){
