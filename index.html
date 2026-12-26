@@ -15016,7 +15016,33 @@ async function renderBackupReminder(){
 // ---- Fase 2: service worker per l'uso offline, solo quando l'app è servita via http/https (non da file locale) ----
 function registerServiceWorker(){
   if(!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
-  navigator.serviceWorker.register('sw.js').catch(()=>{ /* offline non disponibile: l'app funziona comunque */ });
+  // Fase 8: avviso "nuova versione". Ogni rilascio cambia sw.js (VERSION), quindi il browser installa il nuovo
+  // service worker; quando prende il controllo di una pagina che ne aveva già uno, mostriamo il banner.
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const check = () => { reg.update().catch(()=>{}); };
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') check(); });
+    setInterval(check, 60 * 60 * 1000);
+  }).catch(()=>{ /* offline non disponibile: l'app funziona comunque */ });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if(hadController) showUpdateBanner();
+  });
+}
+
+function showUpdateBanner(){
+  if(document.getElementById('updateBanner')) return;
+  const box = getAppAlertsContainer();
+  const el = document.createElement('div');
+  el.id = 'updateBanner';
+  el.setAttribute('role', 'status');
+  el.className = 'field-hint';
+  el.style.cssText = 'display:flex; align-items:center; gap:8px; margin:12px 52px 12px 0; padding:10px 12px; border:1px solid var(--accent, var(--line)); border-radius:12px; background:var(--paper); font-weight:600;';
+  el.innerHTML = `<span style="flex:1;">✨ È pronta una nuova versione di Da Me.</span>
+    <button type="button" class="btn primary" data-update="now" style="flex:0 0 auto; padding:6px 12px; font-size:13px;">Aggiorna</button>
+    <button type="button" class="btn ghost" data-update="later" style="flex:0 0 auto; padding:6px 10px; font-size:12.5px;">Dopo</button>`;
+  el.querySelector('[data-update="now"]').addEventListener('click', () => location.reload());
+  el.querySelector('[data-update="later"]').addEventListener('click', () => el.remove());
+  box.prepend(el);
 }
 
 async function initApp(){
