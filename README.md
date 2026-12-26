@@ -3,10 +3,14 @@
 App per la gestione di cene ed eventi tra amici (ricette, allergie, carrello, conti).
 Pagina unica `index.html`, senza server: i dati restano nel browser.
 
+## Fase 9 (26/12/2026)
+- **Scelte alimentari**: nuove esclusioni Alcol, Maiale, Manzo, Aglio e cipolla (nella scheda amico e negli ingredienti), salvate insieme alle intolleranze. "Preimposta da…" (Islam, Ebraismo, Induismo, Giainismo, Avventisti, Mormoni) spunta solo le esclusioni: il nome della tradizione non viene salvato. Ingredienti che *possono* contenerle (gelatina, ragù, dado…) danno un avviso giallo "Da verificare". Dizionario v11 (Liquore, Porro).
+- **Timer**: i tempi scritti nei passi ("10 minuti", "1 ora e 30", "mezz'ora", "8-10 min") diventano un pulsante "Avvia". Più timer insieme, barra sempre visibile (anche in modalità cucina, dove c'è anche un timer manuale), suono e vibrazione alla fine, +1 minuto, restano dopo la chiusura dell'app (il conto usa l'ora di fine).
+
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `53d7a1e99d97c1831548670a74f6fef01d1237fc0e4325714ee2793754fa2d0c`
-- Ramo: `fase7`, creato da `main` (merge `28e942f`, impronta `2f12e5b9…3e03`, cioè la Fase 6 fino alla 6-quater): contiene la **Fase 7** sopra la Fase 6, che a sua volta contiene le Fasi 5, 4, 3a–3c, 2, 1-bis e 1, 24/12/2026. Non ancora unito in `main`.
+- SHA-256: `3ea64d84e28adb5748efed7850b583b19fc7ab59fa8e3020d244af73ef1cbb97`
+- Ramo: `fase9`, creato da `main` (`0542ec6`, Fasi 1–8): aggiunge la **Fase 9**. Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
 
