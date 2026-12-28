@@ -3580,7 +3580,7 @@ const SEED_INGREDIENTS_V12 = [
   {name:'Distillato', diet:'vegetale', allergies:[], intolerances:['Alcol'], alternatives:['Succo di frutta','Aroma alimentare senza alcol'], synonyms:['Distillati','Superalcolico','Superalcolici','Acquavite','Rum','Grappa','Brandy','Cognac','Armagnac','Calvados','Whisky','Whiskey','Bourbon','Vodka','Gin','Tequila','Limoncello','Sambuca','Alchermes','Maraschino','Kirsch','Triple sec','Cointreau','Grand Marnier'], caution:'Cuocendo, l\'alcol non sparisce del tutto.'},
   {name:'Carne macinata', diet:'carne', allergies:[], intolerances:[], alternatives:['Macinato vegetale'], synonyms:['Macinato','Macinato misto','Carne trita','Trito di carne','Carne tritata'], caution:'Il macinato del banco è spesso misto manzo e maiale: chiedi o leggi l\'etichetta.'},
   {name:'Dado di carne', diet:'carne', allergies:['Sedano'], intolerances:['Glutine','Lattosio'], alternatives:['Dado vegetale','Brodo fatto in casa'], synonyms:['Dado di manzo','Dado di pollo','Dado di gallina','Dado di vitello','Dado di manzo e pollo'], caution:''},
-  {name:'Dado di pesce', diet:'pesce', allergies:['Pesce','Sedano'], intolerances:['Glutine','Lattosio'], alternatives:['Dado vegetale'], synonyms:['Dado di crostacei'], caution:''}
+  {name:'Dado di pesce', diet:'pesce', allergies:['Pesce','Crostacei','Sedano'], intolerances:['Glutine','Lattosio'], alternatives:['Dado vegetale'], synonyms:['Dado di crostacei'], caution:''}
 ];
 SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V7, ...SEED_INGREDIENTS_V10, ...SEED_INGREDIENTS_V11, ...SEED_INGREDIENTS_V12);
 // Sinonimi introdotti dal dizionario ampliato: nel carrello mantengono il proprio nome (vedi addIngredientsToCart)
@@ -3691,7 +3691,16 @@ const SEED_EXCLUSION_MAYBE = {
   'Curry': ['Aglio e cipolla'],
   'Salsa barbecue': ['Aglio e cipolla','Alcol'],
   'Dado di carne': ['Maiale','Manzo','Aglio e cipolla'],
-  'Dado di pesce': ['Aglio e cipolla']
+  'Dado di pesce': ['Aglio e cipolla'],
+  // quello che la composizione faceva pensare (vino, cognac, aglio) diventa «può contenere»
+  'Senape': ['Alcol'],
+  'Salsa rosa': ['Alcol'],
+  'Salsa olandese': ['Alcol'],
+  'Salsa hoisin': ['Aglio e cipolla'],
+  'Sriracha': ['Aglio e cipolla'],
+  'Pasta di curry thai': ['Aglio e cipolla'],
+  'Caesar dressing': ['Aglio e cipolla'],
+  'Salsa yogurt': ['Aglio e cipolla']
 };
 SEED_INGREDIENTS.forEach(sd => {
   const m = SEED_EXCLUSION_MAYBE[sd.name];
@@ -9306,7 +9315,7 @@ function pluralVariants(term){
 }
 // Elenco dei termini cercabili, dal più lungo al più corto (ricalcolato solo quando il dizionario cambia)
 // La cache si invalida quando il dizionario viene salvato (saveIngredients) o cambia elenco/lunghezza.
-const WHOLE_WORD_ONLY_TERMS = new Set(['porro','porri','porre']);
+const WHOLE_WORD_ONLY_TERMS = new Set(['porro','porri','porre','aglio']); // «aglio» non dentro «taglio», «dettaglio»
 let matchTermsCache = { source: null, length: -1, valid: false, terms: [] };
 function invalidateMatchTerms(){ matchTermsCache.valid = false; }
 function getMatchTerms(){

@@ -10,10 +10,23 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 ## Fase 10 (28/12/2026)
 - **Prove delle ricette**: pulsante "🧪 Prove della ricetta" nella scheda. "Nuova prova" apre la modifica e salva la ricetta cambiata come prova successiva (diventa la principale). Ogni prova conserva ingredienti, procedimento, porzioni e tempi, con data, voto a stelle e nota ("Com'è andata"). "Usa come principale" riporta una prova precedente senza perdere le altre; l'elenco mostra anche cosa è cambiato rispetto alla prova prima. I campi della ricetta restano quelli della principale, quindi cene, carrello e condivisione non cambiano; le cene già composte tengono il testo che avevano. Le prove sono nel backup (`recipes[].trials`, `trialId`), senza cambiare lo schema.
 
+## Fase 10 — revisione (28/12/2026)
+Revisione a tre (utilizzatore, designer, programmatore) delle Fasi 9 e 10, prima di pubblicare la 10. Test: `t20` (Fase 9) e `t21` (Fase 10).
+- **Sicurezza, dizionario v12** (migrazione per versione: personalizzazioni e voci cancellate rispettate; anche per «Importa solo ingredienti» da un dizionario vecchio):
+  - salamella, capocollo e testa in cassetta tornano tra i **Salumi** con i loro allergeni (nella v11 erano sotto Maiale, senza allergeni: verdi per chi è allergico al latte);
+  - **Liquore** prudente (frutta a guscio, latte, uova: amaretto, nocino, crema di whisky, zabov…) e **Distillato** a sé (rum, grappa, gin, vodka… solo alcol); «rum» e «gin» solo a parola intera (niente «crumble», «ginger»), «porri» non è «porridge»;
+  - **Carne macinata** a sé, gialla per maiale e manzo; **Dado di carne** e **Dado di pesce** a sé; il dado generico e il brodo pronto sono gialli («può contenere carne») per vegetariani, vegani e pescetariani; erba cipollina = cipolla; «forse» anche per ketchup, curry, barbecue;
+  - rete di sicurezza sul testo delle righe per le scelte alimentari («brodo di maiale», «macinato di manzo e maiale»: rosso; «senza aglio» no).
+- **Scelte alimentari**: un solo nome («Scelta alimentare: Maiale (da Pancetta)»); rosso «Senza maiale» ovunque (scheda, Chi viene, Riepilogo), giallo per «può contenere»; forma canonica («alcool», «suino», «alcolici»); **Uova** e **Miele** (Giainismo: aglio e cipolla, uova, miele, vegetariano); il «può contenere» si vede a parte nella scheda dell'ingrediente e si modifica; i gialli restano visibili sotto un rosso (cena, Quale ricetta); il prezzo nell'invito è un intervallo quando le quote sono diverse.
+- **Timer**: «1 ora e 30», «1 ora e mezza», «2 ore e mezza», «25'», «30''», «dieci minuti», «2 minuti e 30 secondi»; gli intervalli partono dal massimo e lo dicono («10 min (8–10)»); doppio tocco senza doppioni; barra compatta su una riga (+N) con spazio riservato (`--timer-h`); un timer finito resta rosso finché non tocchi **Fermato**; ✕ con **Annulla**; i timer finiti ad app chiusa danno un avviso solo; l'audio si sblocca al primo tocco; schermo acceso finché c'è un timer in corso; modalità cucina con sfondo scuro fisso.
+- **Prove**: la prova 1 nasce solo alla prima «Nuova prova»; componenti e gruppi entrano nella prova; «Cosa è cambiato» confronta con la prova di partenza (`trials[].from`); le **cene tengono la loro prova** (`dish.trialId`): semaforo, spesa, componenti e scheda aperta dalla cena usano la stessa versione, con «Aggiorna alla prova principale»; un codice o «Importa solo ricette» su una ricetta con prove crea una **prova nuova** invece di sovrascrivere; durante «Nuova prova» non c'è «Elimina ricetta» e «Annulla» torna alle Prove.
+- **Contrasti**: grigi del tema b ≥ 4,9:1; pulsanti primari del tema scuro con testo scuro; pulsanti del banner da 44 px.
+- Nuovi campi (facoltativi, schema del backup invariato): `ingredient.maybe` modificabile, `dish.trialId`, `recipe.trials[].from`, `.created`, `.snap.components`, `.snap.componentGroups`. Il backup si chiama `da-me-backup-….json`.
+
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `e6094eb81cc55ab83b32e708be400fd644f97251ef8a6b6f984020e84f1e4e24`
-- Ramo: `fase10`, creato da `main` (`af9a47c`, Fasi 1–9): aggiunge la **Fase 10**. Non ancora unito in `main`.
+- SHA-256: `33a6239bbfaa28228b6f606ff23fcfec5d0baa9c4e25f5ac76ce20bce3fe681d`
+- Ramo: `fase10`, creato da `main` (`af9a47c`, Fasi 1–9): aggiunge la **Fase 10** e la **revisione** (Fase 10 — revisione). Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
 
