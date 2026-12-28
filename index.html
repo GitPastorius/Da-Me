@@ -738,6 +738,7 @@
   .cook-plan-line{ background:rgba(255,255,255,0.08); border-radius:12px; padding:8px 12px; font-size:13.5px; color:rgba(255,255,255,0.88); margin-bottom:6px; text-align:center; }
   .cook-plan-line b{ font-family:'IBM Plex Mono', monospace; color:#9FD3C3; font-weight:500; }
   /* Fase 10: piano di cottura (pagina Cena, sezione 7) */
+  .cacc, [data-cp-item]{ scroll-margin-top: calc(var(--timer-h, 0px) + 12px); }
   .cacc-num.new{ background: var(--plum-soft); color: var(--plum); }
   .cacc-badge{ font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.08em; background: var(--plum-soft); color: var(--plum); padding:2px 7px; border-radius:99px; font-weight:600; margin-left:8px; vertical-align:2px; }
   .cp-today{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:#212A20; color:#fff; border:none; border-radius:14px; padding:12px 14px; margin:0 0 12px; cursor:pointer; font-size:14px; line-height:1.35; font-family:'Public Sans', sans-serif; min-height:56px; }
@@ -799,6 +800,8 @@
   .cp-prev-note{ font-size:12.5px; color: var(--mustard); margin:-2px 2px 8px; line-height:1.4; }
   .cp-prev-ctl{ display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:13px; color: var(--mustard); font-weight:600; flex-wrap:wrap; }
   .cp-cal-btn{ min-height:44px; border-radius:99px; border:none; padding:0 14px; font-weight:600; font-size:13px; cursor:pointer; background: var(--slate-soft); color: var(--slate); font-family:'Public Sans', sans-serif; margin:2px 0 8px; }
+  .cp-done-row{ display:flex; align-items:center; gap:8px; width:100%; min-height:44px; margin:10px 0 2px; padding:8px 12px; border-radius:12px; border:1px solid var(--line); background: var(--teal-soft); color: var(--teal); font-weight:700; font-size:14px; cursor:pointer; text-align:left; font-family:'Public Sans', sans-serif; }
+  .cp-done-row small{ margin-left:auto; font-weight:500; color: var(--ink-soft); font-size:12px; }
   .cp-tl-item{ display:flex; gap:10px; position:relative; }
   .cp-tl-time{ width:48px; flex:0 0 48px; font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:500; padding-top:12px; text-align:right; color: var(--ink); }
   .cp-tl-time small{ display:block; font-size:10px; color: var(--ink-soft); }
@@ -7731,7 +7734,7 @@ function renderCenaPage(ev){
 
   // 1) Quando
   const w = ev.weather && ev.weather.date === ev.date && (ev.weather.time || '') === (ev.time || '') ? ev.weather : null;
-  const whenSum = ev.date ? [shortDateLabel(ev.date).replace(/^(\w{3})\w*/, '$1'), ev.time || '', w ? `${w.emoji} ${w.label.toLowerCase()}, ${Math.round(w.temp)}°` : ''].filter(Boolean).join(' · ') : 'Data da decidere';
+  const whenSum = ev.date ? [shortDateLabel(ev.date).replace(/^(\S{3})\S*/, '$1'), ev.time || '', w ? `${w.emoji} ${w.label.toLowerCase()}, ${Math.round(w.temp)}°` : ''].filter(Boolean).join(' · ') : 'Data da decidere';
   const body1 = status !== 'archived' ? `
     <div class="cena-when">
       <label style="flex:1.4;"><span class="field-label" style="margin-top:0; display:block;">Data</span><input type="date" class="summary-date-input search-input" data-summary-id="${ev.id}" value="${escapeHtml(ev.date || '')}" style="margin-bottom:0;"></label>
@@ -11474,7 +11477,7 @@ function renderCookModeStep(){
       renderCookModeStep();
     });
   });
-  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, cookModeCtx ? cookPlanTimerLabel(cookModeCtx, st) : `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true, st.key) : '';
+  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, cookModeCtx ? cookPlanTimerLabel(cookModeCtx, st) : `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true, st.key, cookModeCtx ? `${cookModeCtx.evId}|${cookModeCtx.dishId}:${st.key}` : '') : '';
   bindStepTimerButtons($('cookModeStepTimers'));
   $('cookModeStepCd').setAttribute('data-step-cd', st ? st.key : '');
   $('cookModeStepCd').removeAttribute('data-cd-state');
@@ -11643,16 +11646,16 @@ function parseStepDurations(text){
   return res;
 }
 // key (Fase 10): il passo a cui appartiene il timer ("ricetta:indice"), per il conto alla rovescia dentro il passo
-function stepTimerButtonsHtml(text, label, big, key){
+function stepTimerButtonsHtml(text, label, big, key, plan){
   const ds = parseStepDurations(text);
   if(!ds.length) return '';
-  return `<div class="step-timers"${big ? ' style="justify-content:center;"' : ''}>${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}"${key ? ` data-timer-key="${escapeHtml(key)}"` : ''} aria-label="Avvia un timer di ${escapeHtml(d.aria || d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`;
+  return `<div class="step-timers"${big ? ' style="justify-content:center;"' : ''}>${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}"${key ? ` data-timer-key="${escapeHtml(key)}"` : ''}${plan ? ` data-timer-plan="${escapeHtml(plan)}"` : ''} aria-label="Avvia un timer di ${escapeHtml(d.aria || d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`;
 }
 function bindStepTimerButtons(container){
   container.querySelectorAll('.step-timer-btn').forEach(btn=>{
     btn.addEventListener('click', (e)=>{
       e.stopPropagation();
-      startTimer(parseInt(btn.getAttribute('data-timer-sec'), 10), btn.getAttribute('data-timer-label') || 'Timer', btn.getAttribute('data-timer-key') || '');
+      startTimer(parseInt(btn.getAttribute('data-timer-sec'), 10), btn.getAttribute('data-timer-label') || 'Timer', btn.getAttribute('data-timer-key') || '', btn.getAttribute('data-timer-plan') || '');
     });
   });
 }
@@ -11663,12 +11666,12 @@ function loadTimers(){
     const now = Date.now();
     timers = (Array.isArray(a) ? a : []).filter(t => t && typeof t.endAt === 'number' && t.endAt > now - 12 * 3600 * 1000 && typeof t.id === 'string')
       .map(t => ({ id: t.id, label: String(t.label || 'Timer').slice(0, 80), endAt: t.endAt, startedAt: typeof t.startedAt === 'number' ? t.startedAt : 0,
-        dur: typeof t.dur === 'number' ? t.dur : 0, key: typeof t.key === 'string' ? t.key.slice(0, 120) : '', ack: !!t.ack, ackAt: typeof t.ackAt === 'number' ? t.ackAt : 0, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
+        dur: typeof t.dur === 'number' ? t.dur : 0, key: typeof t.key === 'string' ? t.key.slice(0, 120) : '', plan: typeof t.plan === 'string' ? t.plan.slice(0, 260) : '', ack: !!t.ack, ackAt: typeof t.ackAt === 'number' ? t.ackAt : 0, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
     timerMissedNotice = timers.some(t => t.missed);
   }catch(e){ timers = []; }
 }
 function saveTimers(){
-  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, key: t.key || '', ack: !!t.ack, ackAt: t.ackAt || 0 })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
+  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, key: t.key || '', plan: t.plan || '', ack: !!t.ack, ackAt: t.ackAt || 0 })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
 }
 function ensureTimerAudio(){
   try{
@@ -11728,13 +11731,13 @@ async function updateTimerWakeLock(){
     }else if(!running && timerWakeLock){ const w = timerWakeLock; timerWakeLock = null; w.release().catch(()=>{}); }
   }catch(e){ /* non disponibile: si continua senza */ }
 }
-function startTimer(seconds, label, key){
+function startTimer(seconds, label, key, plan){
   if(!(seconds > 0)) return;
   ensureTimerAudio();
   const now = Date.now();
   // doppio tocco con le mani in pasta: stesso timer avviato da meno di 5 secondi → non ne creo un secondo
   if(timers.some(t => t.label === (label || 'Timer') && t.dur === seconds && now - t.startedAt < 5000)){ showToast('Timer già avviato'); return; }
-  const t = { id: 't_' + now.toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: now + seconds * 1000, startedAt: now, dur: seconds, key: key || '', ack: false, fired: false, ringing: false };
+  const t = { id: 't_' + now.toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: now + seconds * 1000, startedAt: now, dur: seconds, key: key || '', plan: plan || '', ack: false, fired: false, ringing: false };
   timers.push(t);
   saveTimers();
   renderTimers();
@@ -11819,7 +11822,7 @@ function refreshStepCountdowns(){
     if(due){
       if(el.getAttribute('data-cd-state') !== 'due:' + due.id){
         el.setAttribute('data-cd-state', 'due:' + due.id);
-        el.innerHTML = `<span>⏰ Finito${list.length > 1 && run.length ? ` · altri ${run.length} in corso` : ''}</span><button type="button" class="cd-ack" data-cd-ack="${escapeHtml(due.id)}" aria-label="Fermato: spegni l'avviso del timer">Fermato</button>`;
+        el.innerHTML = `<span>⏰ Finito${list.length > 1 && run.length ? ` · altri ${run.length} in corso` : ''}</span><button type="button" class="cd-ack" data-cd-ack="${escapeHtml(due.id)}" aria-label="Fermato: spegni l'avviso del timer">Fermato</button>${due.plan ? `<button type="button" class="cd-ack" data-cd-ackdone="${escapeHtml(due.id)}" aria-label="Fermato e segna come fatta l'azione del piano">Fermato · segna fatto</button>` : ''}`;
       }
       el.classList.add('due');
       el.hidden = false;
@@ -11838,7 +11841,20 @@ function refreshStepCountdowns(){
 }
 document.addEventListener('click', (e)=>{
   const b = e.target.closest('[data-cd-ack]');
-  if(b){ e.stopPropagation(); timerAction(b.getAttribute('data-cd-ack'), 'ack'); }
+  if(b){ e.stopPropagation(); timerAction(b.getAttribute('data-cd-ack'), 'ack'); return; }
+  // Fase 10: il timer viene da un'azione del piano → «Fermato · segna fatto» (un tocco, ma scelto da te: il timer non spunta da solo)
+  const d = e.target.closest('[data-cd-ackdone]');
+  if(d){
+    e.stopPropagation();
+    const t = timers.find(x => x.id === d.getAttribute('data-cd-ackdone'));
+    const plan = t && t.plan ? t.plan.split('|') : null;
+    timerAction(d.getAttribute('data-cd-ackdone'), 'ack');
+    if(plan && plan.length === 2) setCookPlanDone(plan[0], plan[1], true).then(()=>{
+      if($('cookModeOverlay').classList.contains('open')){ if(typeof renderCookModeStep === 'function') renderCookModeStep(); }
+      else if(openCenaId === plan[0]) renderDinnerSummariesList();
+      showToast('Timer fermato e azione segnata come fatta');
+    });
+  }
 }, true);
 // Spazio riservato in alto: la barra non copre ✕, titoli, rotella e avvisi (conta solo la riga chiusa; l'elenco aperto sta sopra la pagina)
 function updateTimerSpace(){
@@ -11935,7 +11951,7 @@ if(timers.length){
 // fare il giorno prima, vanno il giorno prima, in avanti dall'ora scelta. Dati della cena: ev.cookPlan (facoltativo).
 const COOK_PLAN_COLORS = ['#4F6D35', '#A8361F', '#8A6508', '#7B4B94', '#3E5C76', '#2F6B5E'];
 const COOK_PLAN_SLOT = { antipasto: 0, primo: 1, secondo: 2, contorno: 2, dolce: 3, altro: 0 };
-let cookPlanUi = { view: 'time', open: null, allWarn: false };
+let cookPlanUi = { view: 'time', open: null, allWarn: false, showDone: false };
 let planNowOverride = null; // solo per le prove automatiche: «adesso» finto, in millisecondi
 function planNowMs(){ return planNowOverride != null ? planNowOverride : Date.now(); }
 
@@ -12218,13 +12234,16 @@ function cookPlanBannerHtml(ev, plan, withTitle){
   if((ev.status || 'draft') === 'archived') return '';
   const nowMin = cpNowMin(ev);
   if(nowMin == null) return '';
-  const next = cookPlanNext(plan, nowMin);
-  if(!next) return '';
   const day = cpDay(nowMin);
+  // il giorno prima il banner resta finché le azioni del giorno prima non sono fatte, anche dopo il loro orario
+  const prevLeft = day === -1 ? plan.entries.find(e => e.day < 0 && !e.done) : null;
+  let next = cookPlanNext(plan, nowMin);
+  if(prevLeft && (!next || next.day >= 0)) next = prevLeft;
+  if(!next) return '';
   const what = `${escapeHtml(cpHHMM(next.start))} · ${escapeHtml(next.info.emoji)} ${escapeHtml(cpShortAction(next.text))}`;
   const tt = withTitle ? ` · ${escapeHtml(ev.title || 'Cena')}` : '';
   if(day === 0) return `<button type="button" class="cp-today" data-cp-goto="${escapeHtml(ev.id)}"><span><b>Oggi si cucina${tt}</b>${what}</span><span class="go" aria-hidden="true">›</span></button>`;
-  if(day === -1 && next.day === -1) return `<button type="button" class="cp-today prev" data-cp-goto="${escapeHtml(ev.id)}"><span><b>📌 Domani c'è la cena${tt} · oggi si prepara</b>${what}</span><span class="go" aria-hidden="true">›</span></button>`;
+  if(day === -1 && next.day === -1 || day === -1 && prevLeft) return `<button type="button" class="cp-today prev" data-cp-goto="${escapeHtml(ev.id)}"><span><b>📌 Domani c'è la cena${tt} · oggi si prepara</b>${what}</span><span class="go" aria-hidden="true">›</span></button>`;
   return '';
 }
 function cookPlanSectionData(ev, editable){
@@ -12290,8 +12309,10 @@ function cookPlanSectionData(ev, editable){
     h += `<div class="cp-pills" role="group" aria-label="Vista del piano"><button type="button" class="cp-pill ${cookPlanUi.view === 'time' ? 'on' : ''}" data-cp-view="time" aria-pressed="${cookPlanUi.view === 'time'}">In ordine di tempo</button><button type="button" class="cp-pill ${cookPlanUi.view === 'dish' ? 'on' : ''}" data-cp-view="dish" aria-pressed="${cookPlanUi.view === 'dish'}">Per piatto</button></div>`;
     const confKeys = new Set(C.flatMap(c => c.busy.map(e => e.key)));
     const nextKey = next ? next.key : null;
-    const prev = E.filter(e => e.day < 0);
-    const today = E.filter(e => e.day >= 0);
+    // le azioni fatte stanno in una riga chiusa «✓ N fatte ›» (vista in ordine di tempo), che si apre con un tocco
+    const visible = (e) => cookPlanUi.showDone || !e.done;
+    const prev = E.filter(e => e.day < 0 && visible(e));
+    const today = E.filter(e => e.day >= 0 && visible(e));
     const prevBox = () => {
       if(!prev.length) return '';
       const reasons = plan.dishes.filter(x => x.prevReason).map(x => `${x.emoji} ${x.d.name}: ${x.prevReason}`);
@@ -12302,10 +12323,11 @@ function cookPlanSectionData(ev, editable){
         <div class="cp-tl">${cookPlanListHtml(ev, prev.map(e => ({ e, t: e.start })), nowMin, confKeys, nextKey, true)}</div></div>`;
     };
     if(cookPlanUi.view === 'time'){
+      if(doneN) h += `<button type="button" class="cp-done-row" data-cp-showdone aria-expanded="${!!cookPlanUi.showDone}">✓ ${doneN} fatt${doneN === 1 ? 'a' : 'e'} <span aria-hidden="true">${cookPlanUi.showDone ? '▾' : '›'}</span><small>${cookPlanUi.showDone ? 'tocca per nasconderle' : 'tocca per vederle'}</small></button>`;
       h += prevBox();
       const serveRows = plan.slots.map(s => ({ serve: s, t: s.t }));
       const rows = [...today.map(e => ({ e, t: e.start })), ...serveRows].sort((a, b) => a.t - b.t || (a.serve ? 1 : 0) - (b.serve ? 1 : 0));
-      h += `<div class="cp-day">${escapeHtml(cpDayLong(ev, 0))} · il giorno della cena</div><div class="cp-tl">${cookPlanListHtml(ev, rows, nowMin, confKeys, nextKey, false)}</div>`;
+      h += `<div class="cp-day">${ev.date ? escapeHtml(cpDayLong(ev, 0)) + ' · ' : ''}il giorno della cena</div><div class="cp-tl">${cookPlanListHtml(ev, rows, nowMin, confKeys, nextKey, false)}</div>`;
     }else{
       plan.dishes.forEach(x => {
         const act = x.entries.reduce((s, e) => s + e.act, 0);
@@ -12356,7 +12378,7 @@ function cookPlanItemHtml(ev, e, confKeys, nextKey){
   if(confKeys.has(e.key)) meta.push(`<span class="cp-chip-w">⚠ sovrapposto</span>`);
   if(e.shift) meta.push(`<span class="cp-chip-m">↕ spostato a mano ${e.shift > 0 ? '+' : '−'}${Math.abs(e.shift)} min</span>`);
   const label = `${e.info.emoji} ${cpShortAction(e.text)}`.slice(0, 80);
-  const timers = stepTimerButtonsHtml(e.st.text, label, false, e.stepKey);
+  const timers = stepTimerButtonsHtml(e.st.text, label, false, e.stepKey, `${ev.id}|${e.key}`);
   const dishLine = e.isBase ? e.info.d.name : `${e.info.d.name} · ${e.section}`;
   return `<div class="${cls}" data-cp-item="${escapeHtml(e.key)}">
     <div class="cp-tl-time ${e.shift ? 'moved' : ''}">${cpHHMM(e.start)}${e.day > 0 ? `<small>${escapeHtml(cpDayShort(ev, e.day))}</small>` : ''}</div>
@@ -12428,7 +12450,7 @@ function bindCookPlanHandlers(ev, list){
   if(toggle) toggle.addEventListener('click', () => { try{ localStorage.setItem('dame_plan_seen', '1'); }catch(e){} });
   if(!sec) return;
   sec.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-cp-serve],[data-cp-cooks],[data-cp-gap],[data-cp-prev],[data-cp-view],[data-cp-open],[data-cp-done],[data-cp-fix],[data-cp-move],[data-cp-est],[data-cp-cook],[data-cp-skip],[data-cp-unskip],[data-cp-ics],[data-cp-notify],[data-cp-allwarn]');
+    const t = e.target.closest('[data-cp-serve],[data-cp-cooks],[data-cp-gap],[data-cp-prev],[data-cp-view],[data-cp-open],[data-cp-done],[data-cp-fix],[data-cp-move],[data-cp-est],[data-cp-cook],[data-cp-skip],[data-cp-unskip],[data-cp-ics],[data-cp-notify],[data-cp-allwarn],[data-cp-showdone]');
     if(!t || !sec.contains(t)) return;
     e.stopPropagation();
     const a = (n) => t.getAttribute(n);
@@ -12455,6 +12477,7 @@ function bindCookPlanHandlers(ev, list){
       return;
     }
     if(t.hasAttribute('data-cp-allwarn')){ cookPlanUi.allWarn = true; rerender(); return; }
+    if(t.hasAttribute('data-cp-showdone')){ cookPlanUi.showDone = !cookPlanUi.showDone; rerender(); return; }
     if(t.hasAttribute('data-cp-est')){ openCookPlanEst(ev.id, a('data-cp-est')); return; }
     if(t.hasAttribute('data-cp-cook')){ openCookModeFromPlan(ev.id, a('data-cp-cook')); return; }
     if(t.hasAttribute('data-cp-ics')){ downloadCookPlanIcs(ev); return; }
@@ -12494,6 +12517,7 @@ function bindCookPlanHandlers(ev, list){
     const t = e.target.closest('[data-cp-est]');
     if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); openCookPlanEst(ev.id, t.getAttribute('data-cp-est')); }
   });
+  bindStepTimerButtons(sec); // «⏱ Avvia» nelle azioni del piano (i timer della Fase 9, legati al passo e all'azione)
   refreshStepCountdowns();
 }
 function openCookModeFromPlan(evId, key){

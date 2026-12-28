@@ -37,11 +37,19 @@ Nella pagina della cena c'è la sezione **7 · Piano di cottura**, dopo «Invito
 - **Piatti portati dagli ospiti** fuori dal piano: una voce di «Chi porta cosa» legata al piatto che ne ripete il nome («Tiramisù — Luca»); gli extra (vino) sono elencati in «Non nel piano».
 - **Promemoria dentro l'app**: banner «Oggi si cucina» in cima alla cena e nell'elenco Cene (il giorno prima «Domani c'è la cena · oggi si prepara»), card «prossima azione», un avviso all'ora di ogni azione e, se l'utente la permette, una notifica di sistema **solo con l'app aperta**. Nel calendario solo su richiesta: «📅 Aggiungi al calendario» crea un `.ics` con le sole azioni del giorno prima, ognuna con un avviso 10 minuti prima (VALARM). Niente promemoria automatici.
 - **Conto alla rovescia dentro il passo**: in modalità cucina, nei passi della scheda e nel piano, un passo con un timer in corso mostra «⏱ 12:40 rimasti» sotto il testo; alla fine diventa rosso come la barra, con «Fermato». I timer ricordano il passo (`timer.key`).
+- **Dopo la verifica dell'utilizzatore:**
+  - «⏱ Avvia» nelle azioni del piano ora avvia il timer;
+  - il banner del giorno prima resta finché le azioni del giorno prima non sono fatte, anche dopo il loro orario;
+  - toccando il banner, la testata del piano non finisce sotto la barra dei timer (`scroll-margin-top` da `--timer-h`);
+  - in una cena senza data non c'è più «il giorno della cena» ripetuto;
+  - nel riassunto di «Quando» i giorni sono Lun, Mar, Mer, Gio, Ven, Sab, Dom (prima «Marì», «Lunì»);
+  - il timer non spunta da solo «fatto»: quando il timer viene da un'azione del piano (`timer.plan`), sulla pastiglia rossa c'è anche **«Fermato · segna fatto»**;
+  - nella vista in ordine di tempo le azioni fatte stanno in una riga chiusa **«✓ N fatte ›»**, che si apre con un tocco.
 - Dati nuovi, facoltativi (schema del backup invariato): `event.cookPlan = { gap, cooks, prevAt, shifts, done, skip }`, `recipe.stepTimes` (anche nelle prove, nel backup, nell'importazione e nei codici di condivisione). Le cene senza piano funzionano con i valori predefiniti e non scrivono niente finché non si tocca il piano.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `c76f5122a41a951b4ff30a9b2bebf83b8052974fde79ae26566a147798394dbe`
+- SHA-256: `594d47c7f3066a0af69029b87b3b3d4aa6f80791ea24836769b47bb839487c9d`
 - Ramo: `fase10`, creato da `main` (`af9a47c`, Fasi 1–9): aggiunge la **Fase 10**, la **revisione** (Fase 10 — revisione) e il **piano di cottura** (Fase 10 — Piano di cottura). Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
