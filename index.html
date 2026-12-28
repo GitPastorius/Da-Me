@@ -728,6 +728,13 @@
   #cookModeOverlay .timer-chip{ background:rgba(255,255,255,0.14); color:#fff; box-shadow:none; border:1px solid rgba(255,255,255,0.28); }
   #cookModeOverlay .timer-chip.due, #cookModeOverlay .timer-chip.ringing{ background:#B3261E; border-color:#fff; }
   #cookModeStepLabel{ opacity:0.85 !important; font-weight:600; }
+  /* Fase 10: conto alla rovescia dentro il passo (stesso rosso della barra dei timer alla fine) */
+  .step-cd{ display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; padding:6px 12px; min-height:34px; border-radius:99px; background: var(--mustard-soft); color: var(--mustard); font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:500; }
+  .step-cd[hidden]{ display:none !important; }
+  .step-cd.due{ background:#B3261E; color:#fff; font-family:'Public Sans', sans-serif; font-weight:700; }
+  .step-cd .cd-ack{ min-height:36px; min-width:44px; padding:0 12px; border:none; border-radius:10px; background:#fff; color:#8C1D18; font-weight:700; font-size:13px; cursor:pointer; font-family:'Public Sans', sans-serif; }
+  #cookModeStepCd{ align-self:center; margin:0 auto 14px; background:rgba(217,169,74,0.18); color:#F0C46A; font-size:18px; padding:8px 16px; }
+  #cookModeStepCd.due{ background:#B3261E; color:#fff; }
 
   .component-row{ display:flex; align-items:center; gap:10px; background: var(--paper); border-radius:12px; padding:10px 13px; margin-bottom:6px; cursor:pointer; }
   .component-row input[type=checkbox]{ width:20px; height:20px; accent-color: var(--teal); flex-shrink:0; }
@@ -2064,6 +2071,7 @@
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
       <div id="cookModeStepLabel" style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.6; margin-bottom:14px; text-align:center;"></div>
       <div id="cookModeStepText" style="font-family:'Fraunces',serif; font-size:clamp(28px, 8vw, 32px); line-height:1.35; font-weight:600; text-align:center; margin-bottom:18px;"></div>
+      <div id="cookModeStepCd" class="step-cd cook-no-nav" data-step-cd="" hidden></div>
       <div id="cookModeChips" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px;"></div>
       <div id="cookModeStepTimers" class="step-timers cook-no-nav" style="justify-content:center; margin:0 0 14px;"></div>
       <label style="display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; align-self:center; min-height:44px; padding:0 14px;">
@@ -11175,14 +11183,16 @@ function renderStepCardsView(r){
         <div class="step-view-num">${(plan.multiSection ? st.sectionIndex : i) + 1}</div>
         <div class="step-view-body">
           <p class="step-view-text">${escapeHtml(st.text)}</p>
+          <div class="step-cd" data-step-cd="${escapeHtml(st.key)}" hidden></div>
           ${chips.length ? `<div class="step-view-chips">${chipsHtml}</div>` : ''}
-          ${stepTimerButtonsHtml(st.text, `Passo ${st.sectionIndex != null && plan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`)}
+          ${stepTimerButtonsHtml(st.text, `Passo ${st.sectionIndex != null && plan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, false, st.key)}
         </div>
         ${state.started ? `<label class="step-check-hit"><input type="checkbox" class="step-view-check" data-step-key="${escapeHtml(st.key)}" ${done ? 'checked' : ''} aria-label="Passo fatto"></label>` : ''}
       </div>
     `;
   }).join('');
   bindStepTimerButtons(list);
+  refreshStepCountdowns();
   list.querySelectorAll('.step-view-check').forEach(cb=>{
     cb.addEventListener('change', async ()=>{
       state.checked[cb.getAttribute('data-step-key')] = cb.checked;
@@ -11301,8 +11311,11 @@ function renderCookModeStep(){
       renderCookModeStep();
     });
   });
-  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true) : '';
+  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true, st.key) : '';
   bindStepTimerButtons($('cookModeStepTimers'));
+  $('cookModeStepCd').setAttribute('data-step-cd', st ? st.key : '');
+  $('cookModeStepCd').removeAttribute('data-cd-state');
+  refreshStepCountdowns();
   $('cookModeStepCheck').checked = !!(st && state.checked[st.key]);
   $('cookModeDots').innerHTML = steps.length <= 24 ? steps.map((_, idx) => `<span style="width:6px; height:6px; border-radius:50%; background:${idx===i ? 'white' : 'rgba(255,255,255,0.3)'};"></span>`).join('') : `<span style="font-size:13px; opacity:0.7;">${i+1}/${steps.length}</span>`;
   $('cookModePrevBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
@@ -11450,18 +11463,21 @@ function parseStepDurations(text){
     }else add(m, lo);
   }
   const seen = new Set();
-  return found.sort((a, b) => a.at - b.at).filter(f => { if(seen.has(f.seconds)) return false; seen.add(f.seconds); return true; }).slice(0, 3);
+  const res = found.sort((a, b) => a.at - b.at).filter(f => { if(seen.has(f.seconds)) return false; seen.add(f.seconds); return true; }).slice(0, 3);
+  res.src = src; // Fase 10 (piano di cottura): il testo normalizzato, per leggere il verbo vicino a ogni tempo
+  return res;
 }
-function stepTimerButtonsHtml(text, label, big){
+// key (Fase 10): il passo a cui appartiene il timer ("ricetta:indice"), per il conto alla rovescia dentro il passo
+function stepTimerButtonsHtml(text, label, big, key){
   const ds = parseStepDurations(text);
   if(!ds.length) return '';
-  return `<div class="step-timers"${big ? ' style="justify-content:center;"' : ''}>${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}" aria-label="Avvia un timer di ${escapeHtml(d.aria || d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`;
+  return `<div class="step-timers"${big ? ' style="justify-content:center;"' : ''}>${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}"${key ? ` data-timer-key="${escapeHtml(key)}"` : ''} aria-label="Avvia un timer di ${escapeHtml(d.aria || d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`;
 }
 function bindStepTimerButtons(container){
   container.querySelectorAll('.step-timer-btn').forEach(btn=>{
     btn.addEventListener('click', (e)=>{
       e.stopPropagation();
-      startTimer(parseInt(btn.getAttribute('data-timer-sec'), 10), btn.getAttribute('data-timer-label') || 'Timer');
+      startTimer(parseInt(btn.getAttribute('data-timer-sec'), 10), btn.getAttribute('data-timer-label') || 'Timer', btn.getAttribute('data-timer-key') || '');
     });
   });
 }
@@ -11472,12 +11488,12 @@ function loadTimers(){
     const now = Date.now();
     timers = (Array.isArray(a) ? a : []).filter(t => t && typeof t.endAt === 'number' && t.endAt > now - 12 * 3600 * 1000 && typeof t.id === 'string')
       .map(t => ({ id: t.id, label: String(t.label || 'Timer').slice(0, 80), endAt: t.endAt, startedAt: typeof t.startedAt === 'number' ? t.startedAt : 0,
-        dur: typeof t.dur === 'number' ? t.dur : 0, ack: !!t.ack, ackAt: typeof t.ackAt === 'number' ? t.ackAt : 0, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
+        dur: typeof t.dur === 'number' ? t.dur : 0, key: typeof t.key === 'string' ? t.key.slice(0, 120) : '', ack: !!t.ack, ackAt: typeof t.ackAt === 'number' ? t.ackAt : 0, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
     timerMissedNotice = timers.some(t => t.missed);
   }catch(e){ timers = []; }
 }
 function saveTimers(){
-  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, ack: !!t.ack, ackAt: t.ackAt || 0 })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
+  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, key: t.key || '', ack: !!t.ack, ackAt: t.ackAt || 0 })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
 }
 function ensureTimerAudio(){
   try{
@@ -11537,13 +11553,13 @@ async function updateTimerWakeLock(){
     }else if(!running && timerWakeLock){ const w = timerWakeLock; timerWakeLock = null; w.release().catch(()=>{}); }
   }catch(e){ /* non disponibile: si continua senza */ }
 }
-function startTimer(seconds, label){
+function startTimer(seconds, label, key){
   if(!(seconds > 0)) return;
   ensureTimerAudio();
   const now = Date.now();
   // doppio tocco con le mani in pasta: stesso timer avviato da meno di 5 secondi → non ne creo un secondo
   if(timers.some(t => t.label === (label || 'Timer') && t.dur === seconds && now - t.startedAt < 5000)){ showToast('Timer già avviato'); return; }
-  const t = { id: 't_' + now.toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: now + seconds * 1000, startedAt: now, dur: seconds, ack: false, fired: false, ringing: false };
+  const t = { id: 't_' + now.toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: now + seconds * 1000, startedAt: now, dur: seconds, key: key || '', ack: false, fired: false, ringing: false };
   timers.push(t);
   saveTimers();
   renderTimers();
@@ -11614,7 +11630,41 @@ function renderTimers(){
   $('timerBar').innerHTML = cook ? '' : barHtml;
   $('cookModeTimers').innerHTML = cook ? list.map(t => timerChipHtml(t)).join('') : '';
   updateTimerSpace();
+  refreshStepCountdowns();
 }
+// Fase 10: «⏱ 12:40 rimasti» sotto il testo dei passi che hanno un timer in corso (modalità cucina, passi della scheda,
+// piano di cottura). Alla fine diventa rosso come la barra dei timer, con «Fermato».
+function refreshStepCountdowns(){
+  const now = Date.now();
+  document.querySelectorAll('[data-step-cd]').forEach(el=>{
+    const key = el.getAttribute('data-step-cd');
+    const list = key ? timers.filter(t => t.key === key) : [];
+    const due = list.find(t => t.fired && !t.ack);
+    const run = list.filter(t => !t.fired).sort((a, b) => a.endAt - b.endAt);
+    if(due){
+      if(el.getAttribute('data-cd-state') !== 'due:' + due.id){
+        el.setAttribute('data-cd-state', 'due:' + due.id);
+        el.innerHTML = `<span>⏰ Finito${list.length > 1 && run.length ? ` · altri ${run.length} in corso` : ''}</span><button type="button" class="cd-ack" data-cd-ack="${escapeHtml(due.id)}" aria-label="Fermato: spegni l'avviso del timer">Fermato</button>`;
+      }
+      el.classList.add('due');
+      el.hidden = false;
+    }else if(run.length){
+      if(el.getAttribute('data-cd-state') !== 'run'){ el.setAttribute('data-cd-state', 'run'); el.innerHTML = '<span data-cd-text></span>'; }
+      el.classList.remove('due');
+      el.querySelector('[data-cd-text]').textContent = `⏱ ${formatTimerClock(run[0].endAt - now)} rimasti${run.length > 1 ? ` · +${run.length - 1}` : ''}`;
+      el.hidden = false;
+    }else{
+      el.removeAttribute('data-cd-state');
+      el.classList.remove('due');
+      el.innerHTML = '';
+      el.hidden = true;
+    }
+  });
+}
+document.addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-cd-ack]');
+  if(b){ e.stopPropagation(); timerAction(b.getAttribute('data-cd-ack'), 'ack'); }
+}, true);
 // Spazio riservato in alto: la barra non copre ✕, titoli, rotella e avvisi (conta solo la riga chiusa; l'elenco aperto sta sopra la pagina)
 function updateTimerSpace(){
   const head = $('timerBar').querySelector('.timer-head');
@@ -11642,6 +11692,7 @@ function tickTimers(){
     const out = el.querySelector('[data-timer-time]');
     if(t && out && !t.fired) out.textContent = formatTimerClock(t.endAt - now);
   });
+  if(!changed) refreshStepCountdowns();
   if(!timers.length && timerTickHandle){ clearInterval(timerTickHandle); timerTickHandle = null; }
 }
 function ensureTimerTicker(){
