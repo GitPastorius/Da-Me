@@ -735,6 +735,134 @@
   .step-cd .cd-ack{ min-height:36px; min-width:44px; padding:0 12px; border:none; border-radius:10px; background:#fff; color:#8C1D18; font-weight:700; font-size:13px; cursor:pointer; font-family:'Public Sans', sans-serif; }
   #cookModeStepCd{ align-self:center; margin:0 auto 14px; background:rgba(217,169,74,0.18); color:#F0C46A; font-size:18px; padding:8px 16px; }
   #cookModeStepCd.due{ background:#B3261E; color:#fff; }
+  .cook-plan-line{ background:rgba(255,255,255,0.08); border-radius:12px; padding:8px 12px; font-size:13.5px; color:rgba(255,255,255,0.88); margin-bottom:6px; text-align:center; }
+  .cook-plan-line b{ font-family:'IBM Plex Mono', monospace; color:#9FD3C3; font-weight:500; }
+  /* Fase 10: piano di cottura (pagina Cena, sezione 7) */
+  .cacc-num.new{ background: var(--plum-soft); color: var(--plum); }
+  .cacc-badge{ font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.08em; background: var(--plum-soft); color: var(--plum); padding:2px 7px; border-radius:99px; font-weight:600; margin-left:8px; vertical-align:2px; }
+  .cp-today{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:#212A20; color:#fff; border:none; border-radius:14px; padding:12px 14px; margin:0 0 12px; cursor:pointer; font-size:14px; line-height:1.35; font-family:'Public Sans', sans-serif; min-height:56px; }
+  .cp-today b{ color:#9FD3C3; display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-family:'IBM Plex Mono', monospace; font-weight:500; }
+  .cp-today.prev b{ color:#F0C46A; }
+  .cp-today .go{ margin-left:auto; color:#9FD3C3; font-size:20px; }
+  html[data-theme="dark"] .cp-today, html[data-theme="dark"] .cp-next{ background:#0B0E0F; border:1px solid var(--line); }
+  .cp-serve{ display:flex; align-items:center; gap:8px; background: var(--teal-soft); border-radius:14px; padding:10px 10px 10px 14px; }
+  .cp-serve .lbl{ flex:1; font-size:14px; color: var(--teal); font-weight:600; line-height:1.3; }
+  .cp-serve .lbl small{ display:block; font-weight:400; color: var(--ink-soft); font-size:12px; }
+  .cp-time{ font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:500; color: var(--ink); min-width:66px; text-align:center; }
+  .cp-step{ width:44px; height:44px; flex:0 0 44px; border-radius:12px; border:1px solid var(--line); background: var(--paper); color: var(--teal); font-size:13px; font-weight:700; cursor:pointer; font-family:'Public Sans', sans-serif; }
+  .cp-step:disabled{ opacity:.35; cursor:default; }
+  .cp-seg{ display:flex; background: var(--bg); border-radius:12px; padding:3px; gap:3px; flex:1; }
+  .cp-seg button{ flex:1; min-height:42px; border:none; background:none; border-radius:10px; font-weight:600; font-size:13.5px; color: var(--ink-soft); cursor:pointer; font-family:'Public Sans', sans-serif; }
+  .cp-seg button.on{ background: var(--paper); color: var(--teal); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .cp-opt{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .cp-opt .k{ font-size:13px; color: var(--ink-soft); font-weight:600; width:86px; flex:0 0 86px; }
+  .cp-gap{ display:flex; align-items:center; gap:6px; flex:1; justify-content:flex-end; }
+  .cp-gap span{ font-family:'IBM Plex Mono', monospace; font-size:14px; min-width:56px; text-align:center; }
+  .cp-next{ border-radius:14px; padding:10px 10px 10px 14px; margin-top:12px; background:#212A20; color:#fff; display:flex; gap:12px; align-items:center; }
+  .cp-next .t{ font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:500; color:#9FD3C3; }
+  .cp-next .w{ flex:1; min-width:0; font-size:14px; line-height:1.35; }
+  .cp-next .w small{ display:block; opacity:.75; font-size:12px; }
+  .cp-next .w small.late{ color:#F2A08C; opacity:1; font-weight:600; }
+  .cp-next button{ min-height:44px; min-width:44px; border:none; border-radius:12px; background:rgba(255,255,255,.14); color:#fff; font-weight:600; font-size:13px; cursor:pointer; padding:0 12px; font-family:'Public Sans', sans-serif; }
+  .cp-warn{ background: var(--mustard-soft); border:1px solid var(--mustard); color: var(--mustard); border-radius:12px; padding:10px 12px; font-size:13.5px; margin-top:10px; line-height:1.45; }
+  .cp-warn .acts{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .cp-warn .acts button, .cp-more-btn{ min-height:44px; border-radius:10px; border:1px solid var(--mustard); background: var(--paper); color: var(--mustard); font-weight:700; font-size:13px; padding:0 12px; cursor:pointer; font-family:'Public Sans', sans-serif; text-align:left; }
+  .cp-ok{ background: var(--teal-soft); color: var(--teal); border-radius:12px; padding:10px 12px; font-size:13.5px; margin-top:10px; }
+  .cp-note{ font-size:12.5px; color: var(--ink-soft); background: var(--bg); border-radius:10px; padding:8px 10px; margin-top:12px; line-height:1.45; }
+  .cp-note button{ min-height:36px; border:none; background:none; color: var(--teal); font-weight:700; cursor:pointer; padding:0 4px; font-size:12.5px; text-decoration:underline; font-family:'Public Sans', sans-serif; }
+  .cp-gantt{ margin-top:14px; background: var(--bg); border-radius:12px; padding:10px 10px 6px; }
+  .cp-gantt-title{ display:flex; justify-content:space-between; font-size:12px; color: var(--ink-soft); font-weight:600; margin-bottom:6px; }
+  .cp-g-area{ position:relative; }
+  .cp-g-lane{ position:relative; height:18px; margin-bottom:5px; }
+  .cp-g-lane .em{ position:absolute; left:0; top:0; width:20px; font-size:13px; line-height:18px; }
+  .cp-g-track{ position:absolute; left:22px; right:0; top:0; bottom:0; }
+  .cp-g-seg{ position:absolute; top:3px; height:12px; border-radius:3px; min-width:2px; }
+  .cp-g-seg.pas, .cp-bar .p{ opacity:.55; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.65) 0 3px, transparent 3px 6px); }
+  .cp-g-seg.done{ opacity:.25; }
+  .cp-g-axis{ position:relative; height:16px; margin-left:22px; font-family:'IBM Plex Mono', monospace; font-size:10px; color: var(--ink-soft); }
+  .cp-g-axis span{ position:absolute; transform:translateX(-50%); }
+  .cp-g-mark{ position:absolute; top:-2px; bottom:0; width:0; border-left:2px dashed var(--teal); pointer-events:none; }
+  .cp-g-mark.now{ border-left:2px solid var(--brick); }
+  .cp-g-mark.conf{ border-left:6px solid var(--mustard); opacity:.45; }
+  .cp-g-legend{ display:flex; gap:12px; font-size:11.5px; color: var(--ink-soft); margin-top:2px; flex-wrap:wrap; }
+  .cp-g-legend i{ display:inline-block; width:16px; height:9px; border-radius:2px; background: var(--ink-soft); vertical-align:-1px; margin-right:4px; }
+  .cp-g-legend i.p{ opacity:.55; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.65) 0 3px, transparent 3px 6px); }
+  .cp-pills{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+  .cp-pill{ min-height:44px; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background: var(--paper); color: var(--ink-soft); font-weight:600; font-size:13px; cursor:pointer; font-family:'Public Sans', sans-serif; }
+  .cp-pill.on{ background: var(--teal); border-color: var(--teal); color:#fff; }
+  html[data-theme="dark"] .cp-pill.on{ color: var(--on-ink); }
+  .cp-day{ display:flex; align-items:center; gap:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color: var(--ink-soft); margin:18px 0 8px; }
+  .cp-day::after{ content:""; flex:1; height:1px; background: var(--line); }
+  .cp-prev{ background: var(--mustard-soft); border:1px solid var(--mustard); border-radius:14px; padding:4px 10px 8px; margin:12px 0 4px; }
+  .cp-prev .cp-day{ color: var(--mustard); margin:8px 0 6px; }
+  .cp-prev .cp-day::after{ background: var(--mustard); opacity:.35; }
+  .cp-prev-note{ font-size:12.5px; color: var(--mustard); margin:-2px 2px 8px; line-height:1.4; }
+  .cp-prev-ctl{ display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:13px; color: var(--mustard); font-weight:600; flex-wrap:wrap; }
+  .cp-cal-btn{ min-height:44px; border-radius:99px; border:none; padding:0 14px; font-weight:600; font-size:13px; cursor:pointer; background: var(--slate-soft); color: var(--slate); font-family:'Public Sans', sans-serif; margin:2px 0 8px; }
+  .cp-tl-item{ display:flex; gap:10px; position:relative; }
+  .cp-tl-time{ width:48px; flex:0 0 48px; font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:500; padding-top:12px; text-align:right; color: var(--ink); }
+  .cp-tl-time small{ display:block; font-size:10px; color: var(--ink-soft); }
+  .cp-tl-time.moved{ color: var(--plum); }
+  .cp-tl-rail{ width:14px; flex:0 0 14px; position:relative; display:flex; justify-content:center; }
+  .cp-tl-rail::before{ content:""; position:absolute; top:0; bottom:0; width:2px; background: var(--line); }
+  .cp-tl-dot{ position:relative; margin-top:14px; width:12px; height:12px; border-radius:50%; border:2px solid var(--paper); box-shadow:0 0 0 1px var(--line); }
+  .cp-card{ flex:1; min-width:0; background: var(--paper); border:1px solid var(--line); border-left:4px solid; border-radius:12px; margin:4px 0; }
+  .cp-prev .cp-card{ border-top-color: var(--mustard); border-right-color: var(--mustard); border-bottom-color: var(--mustard); }
+  .cp-card-row{ display:flex; align-items:flex-start; }
+  .cp-main{ flex:1; min-width:0; display:block; padding:9px 4px 9px 10px; cursor:pointer; background:none; border:none; text-align:left; color: var(--ink); font-family:'Public Sans', sans-serif; }
+  .cp-act{ display:block; font-weight:600; font-size:14.5px; line-height:1.3; }
+  .cp-dish{ display:block; font-size:12px; color: var(--ink-soft); margin-top:1px; }
+  .cp-meta{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; align-items:center; }
+  .cp-chip-a, .cp-chip-p, .cp-chip-e{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; padding:3px 8px; border-radius:99px; display:inline-flex; gap:4px; align-items:center; }
+  .cp-chip-a{ background: var(--ink); color: var(--on-ink); white-space:nowrap; }
+  .cp-chip-p{ background: var(--bg); color: var(--ink-soft); border:1px dashed var(--ink-soft); }
+  .cp-chip-e{ background: var(--mustard-soft); color: var(--mustard); border:1px solid var(--mustard); font-weight:600; cursor:pointer; white-space:nowrap; }
+  .cp-chip-w{ font-size:12px; color: var(--mustard); font-weight:700; }
+  .cp-chip-m{ font-size:11.5px; color: var(--plum); font-weight:700; }
+  .cp-chk{ width:44px; height:44px; flex:0 0 44px; margin:2px 2px 0 0; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer; }
+  .cp-chk span{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line); background: var(--paper); display:flex; align-items:center; justify-content:center; color:#fff; font-size:15px; }
+  .cp-tl-item.done .cp-chk span{ background: var(--teal); border-color: var(--teal); }
+  .cp-tl-item.done .cp-act{ text-decoration:line-through; color: var(--ink-soft); }
+  .cp-tl-item.done .cp-card{ opacity:.72; }
+  .cp-tl-item.passive-only .cp-card{ border-top-style:dashed; border-right-style:dashed; border-bottom-style:dashed; }
+  .cp-tl-item.conf .cp-card{ box-shadow:0 0 0 2px var(--mustard); }
+  .cp-tl-item.next .cp-card{ box-shadow:0 0 0 2px var(--teal); }
+  .cp-bar{ display:flex; height:6px; border-radius:3px; overflow:hidden; margin-top:7px; background: var(--bg); }
+  .cp-bar span{ height:100%; }
+  .cp-more{ display:none; padding:0 10px 10px; }
+  .cp-tl-item.open .cp-more{ display:block; }
+  .cp-full{ font-size:13.5px; line-height:1.45; color: var(--ink); background: var(--bg); border-radius:10px; padding:9px 10px; }
+  .cp-full .src{ display:block; font-size:11.5px; color: var(--ink-soft); margin-top:4px; }
+  .cp-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .cp-btns .step-timers{ margin-top:0; }
+  .cp-mini{ min-height:44px; border-radius:99px; border:none; padding:0 14px; font-weight:600; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-family:'Public Sans', sans-serif; }
+  .cp-mini.est{ background: var(--mustard-soft); color: var(--mustard); }
+  .cp-mini.cook{ background:#212A20; color:#fff; }
+  html[data-theme="dark"] .cp-mini.cook{ background:#0B0E0F; border:1px solid var(--line); }
+  .cp-move{ display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12.5px; color: var(--ink-soft); flex-wrap:wrap; }
+  .cp-move button{ min-height:44px; min-width:48px; border-radius:10px; border:1px solid var(--line); background: var(--paper); color: var(--plum); font-weight:700; font-size:13px; cursor:pointer; padding:0 8px; font-family:'Public Sans', sans-serif; }
+  .cp-move button:disabled{ opacity:.35; cursor:default; }
+  .cp-serve-item .cp-card{ background: var(--teal); border-color: var(--teal); color:#fff; }
+  html[data-theme="dark"] .cp-serve-item .cp-card{ color: var(--on-ink); }
+  .cp-serve-item .cp-main{ color:inherit; cursor:default; padding:10px 12px; }
+  .cp-serve-item .cp-act{ font-family:'Fraunces', serif; font-size:16px; }
+  .cp-serve-item .cp-dish{ color:inherit; opacity:.85; }
+  .cp-serve-item .cp-tl-time{ color: var(--teal); }
+  .cp-now{ display:flex; align-items:center; gap:10px; margin:2px 0; }
+  .cp-now .t{ width:48px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color: var(--brick); font-weight:500; }
+  .cp-now .l{ flex:1; height:2px; background: var(--brick); position:relative; }
+  .cp-now .l::before{ content:""; position:absolute; left:-1px; top:-4px; width:10px; height:10px; border-radius:50%; background: var(--brick); }
+  .cp-now .lab{ font-size:11.5px; color: var(--brick); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+  .cp-group{ margin-top:14px; }
+  .cp-group-head{ display:flex; align-items:center; gap:8px; font-family:'Fraunces', serif; font-weight:600; font-size:16px; margin:0 0 6px; flex-wrap:wrap; }
+  .cp-group-head .sw{ width:10px; height:10px; border-radius:50%; }
+  .cp-group-head small{ font-family:'Public Sans', sans-serif; font-weight:500; color: var(--ink-soft); font-size:12.5px; margin-left:auto; }
+  .cp-group-head button{ min-height:36px; border:none; background:none; color: var(--ink-soft); font-size:12px; text-decoration:underline; cursor:pointer; font-family:'Public Sans', sans-serif; }
+  .cp-est-val{ display:flex; align-items:center; justify-content:center; gap:14px; margin:6px 0; }
+  .cp-est-val .v{ font-family:'IBM Plex Mono', monospace; font-size:24px; font-weight:500; min-width:100px; text-align:center; }
+  .cp-est-row{ background: var(--paper); border:1px solid var(--line); border-radius:12px; padding:8px 12px; margin-top:8px; }
+  .cp-est-row .k{ font-weight:700; font-size:14px; }
+  .cp-est-row .k small{ display:block; font-weight:400; color: var(--ink-soft); font-size:12.5px; }
 
   .component-row{ display:flex; align-items:center; gap:10px; background: var(--paper); border-radius:12px; padding:10px 13px; margin-bottom:6px; cursor:pointer; }
   .component-row input[type=checkbox]{ width:20px; height:20px; accent-color: var(--teal); flex-shrink:0; }
@@ -1589,6 +1717,7 @@
       <p>Tutto quello che serve per ogni cena, in un posto solo.</p>
     </header>
     <div id="ceneFirstRun"></div>
+    <div id="cenePlanBanners"></div>
     <div id="ceneUpcomingList"></div>
     <div id="cenePastBlock" style="display:none;">
       <div class="cena-list-title">Passate</div>
@@ -2068,6 +2197,7 @@
       </div>
     </div>
     <div id="cookModeTimers" class="timer-list cook-no-nav" style="margin-bottom:6px;"></div>
+    <div id="cookModePlanLine" class="cook-plan-line cook-no-nav" style="display:none;"></div>
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
       <div id="cookModeStepLabel" style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.6; margin-bottom:14px; text-align:center;"></div>
       <div id="cookModeStepText" style="font-family:'Fraunces',serif; font-size:clamp(28px, 8vw, 32px); line-height:1.35; font-weight:600; text-align:center; margin-bottom:18px;"></div>
@@ -2088,6 +2218,10 @@
       <div style="font-size:12px; opacity:0.55; text-align:center; margin-top:14px;">Tocca a sinistra o a destra (o scorri) per cambiare passo · schermo sempre acceso</div>
     </div>
   </div>
+</div>
+
+<div class="sheet-overlay" id="planEstOverlay" style="z-index:88;">
+  <div class="sheet" id="planEstSheet" role="dialog" aria-modal="true" aria-labelledby="planEstTitle"></div>
 </div>
 
 <div class="sheet-overlay" id="linkIngredientSheetOverlay">
@@ -7413,6 +7547,17 @@ function renderCeneList(){
     return `<button type="button" class="cena-card" data-open-cena="${escapeHtml(s.id)}"><h3>${escapeHtml(s.title || 'Cena')}</h3>
       <div class="cena-meta">${escapeHtml(when)}</div><div class="cena-stats">${stats.join('')}</div></button>`;
   };
+  // Fase 10: «Oggi si cucina» anche nell'elenco, per le cene di oggi (e di domani, se c'è da preparare il giorno prima)
+  const planBanners = upcoming.map(s => { try{ const nm = cpNowMin(s); if(nm == null || nm < -1440 || nm >= 1440) return ''; return cookPlanBannerHtml(s, buildEventCookPlan(s), true).replace(/data-cp-goto=/, 'data-cp-list-goto='); }catch(e){ return ''; } }).join('');
+  $('cenePlanBanners').innerHTML = planBanners;
+  $('cenePlanBanners').querySelectorAll('[data-cp-list-goto]').forEach(btn => btn.addEventListener('click', ()=>{
+    const id = btn.getAttribute('data-cp-list-goto');
+    openCenaPage(id);
+    cenaOpenSections.add('piano');
+    renderDinnerSummariesList();
+    const sec = document.querySelector('[data-cena-section="piano"]');
+    if(sec) sec.scrollIntoView({ block: 'start' });
+  }));
   $('ceneUpcomingList').innerHTML = upcoming.map(s => cardHtml(s, false)).join('');
   $('cenePastList').innerHTML = past.map(s => cardHtml(s, true)).join('');
   $('cenePastBlock').style.display = past.length ? 'block' : 'none';
@@ -7541,12 +7686,12 @@ async function refreshEventsForPersonChange(personId){
   return changed;
 }
 
-function cenaSection(ev, key, num, title, summary, sumCls, numCls, body){
+function cenaSection(ev, key, num, title, summary, sumCls, numCls, body, badge){
   const open = cenaOpenSections.has(key);
   return `<div class="cacc${open ? ' open' : ''}" data-cena-section="${key}">
     <button type="button" class="cacc-head" data-cena-toggle="${key}" aria-expanded="${open ? 'true' : 'false'}">
       <span class="cacc-num ${numCls || ''}">${numCls === 'done' ? '✓' : num}</span>
-      <span class="cacc-txt"><span class="cacc-title">${escapeHtml(title)}</span><span class="cacc-sum ${sumCls || ''}">${escapeHtml(summary)}</span></span>
+      <span class="cacc-txt"><span class="cacc-title">${escapeHtml(title)}${badge ? `<span class="cacc-badge">${escapeHtml(badge)}</span>` : ''}</span><span class="cacc-sum ${sumCls || ''}">${escapeHtml(summary)}</span></span>
       <span class="cacc-chev" aria-hidden="true">▾</span>
     </button>
     <div class="cacc-body">${body}</div>
@@ -7580,6 +7725,9 @@ function renderCenaPage(ev){
     </div>`;
   if(status === 'archived') html += `<div class="cena-banner">Cena archiviata: la puoi consultare, il conto resta modificabile.</div>`;
   if(status === 'done') html += `<div class="cena-banner">Cena bloccata: menù e ospiti non si modificano. Sbloccala dal menu ⋯.</div>`;
+  // Fase 10: il giorno della cena (e il giorno prima, se c'è qualcosa da preparare) in cima c'è la prossima azione del piano
+  const cookPlanData = cookPlanSectionData(ev, status !== 'archived');
+  html += cookPlanBannerHtml(ev, cookPlanData.plan);
 
   // 1) Quando
   const w = ev.weather && ev.weather.date === ev.date && (ev.weather.time || '') === (ev.time || '') ? ev.weather : null;
@@ -7805,7 +7953,12 @@ function renderCenaPage(ev){
   const invSum = !o.dishes.length ? 'Prima il menù' : (ev.date ? 'Pronto da mandare, con data e menù' : 'Manca la data');
   html += cenaSection(ev, 'invito', 6, 'Invito', invSum, ev.date || !o.dishes.length ? '' : 'warn', '', body6);
 
-  // 7) Conto
+  // 7) Piano di cottura (Fase 10): dopo «Invito» e prima del «Conto», così chi porta cosa resta fuori dal piano
+  let planSeen = false;
+  try{ planSeen = !!localStorage.getItem('dame_plan_seen'); }catch(e){}
+  html += cenaSection(ev, 'piano', 7, 'Piano di cottura', cookPlanData.sum, cookPlanData.sumCls, cookPlanData.numCls, cookPlanData.body, planSeen ? '' : 'NUOVO');
+
+  // 8) Conto
   let contoSum = 'Da impostare', contoBody;
   const billPeople = getBillParticipants(ev);
   if(!billPeople.length){
@@ -7835,7 +7988,7 @@ function renderCenaPage(ev){
       ${split.transfers.length ? '<div class="field-hint">Tocca una riga quando quella persona ha pagato.</div>' : ''}
       <button type="button" class="btn ghost" data-open-billsplit="${ev.id}" style="width:100%; margin-top:8px;">Apri il conto completo</button>`;
   }
-  html += cenaSection(ev, 'conto', 7, 'Conto', contoSum, '', ev.billSplit && ev.billSplit.mode ? 'done' : '', contoBody);
+  html += cenaSection(ev, 'conto', 8, 'Conto', contoSum, '', ev.billSplit && ev.billSplit.mode ? 'done' : '', contoBody);
 
   html += `<label class="field-label" style="margin-top:14px;">Nota</label>
     <textarea class="summary-note-input" data-summary-id="${ev.id}" rows="2" placeholder="Una nota per te (facoltativa)...">${escapeHtml(ev.note || '')}</textarea>`;
@@ -7843,6 +7996,7 @@ function renderCenaPage(ev){
   list.innerHTML = html;
   bindCenaPageHandlers(ev, list);
   bindEventActionHandlers(list);
+  bindCookPlanHandlers(ev, list);
 }
 
 function bindCenaPageHandlers(ev, list){
@@ -11074,7 +11228,7 @@ function buildCookPlan(state){
     const list = getRecipeSteps(sec.recipe);
     if(list.length) sectionsWithSteps++;
     // Fase 3c (N5): le quantità scritte nel passo seguono la stessa scala delle etichette ("Tostare 640 g riso")
-    list.forEach((text, i) => steps.push({ key: `${sec.recipe.id}:${i}`, text: scaleStepText(text, sec.recipe.ingredientsText || '', sec.factor), sectionName: sec.name, sectionIndex: i, sectionLength: list.length, ingText: sec.ingText, isBase: !!sec.isBase }));
+    list.forEach((text, i) => steps.push({ key: `${sec.recipe.id}:${i}`, text: scaleStepText(text, sec.recipe.ingredientsText || '', sec.factor), raw: text, recipe: sec.recipe, sectionName: sec.name, sectionIndex: i, sectionLength: list.length, ingText: sec.ingText, isBase: !!sec.isBase }));
   });
   return { steps, multiSection: sectionsWithSteps > 1 };
 }
@@ -11269,7 +11423,16 @@ document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState === 'visible' && $('cookModeOverlay').classList.contains('open')) requestWakeLock();
 });
 
+// Fase 10: aperta dal piano di cottura, la modalità cucina usa il piatto della cena (la sua prova e i suoi componenti),
+// parte dal passo scelto, mostra l'orario del piano e la spunta «Fatto» è quella del piano (ev.cookPlan.done)
+let cookModeCtx = null; // { evId, dishId, recipe }
+function cookModeRecipe(){ return cookModeCtx ? cookModeCtx.recipe : recipeForView(cookModeRecipeId); }
+function cookStepChecked(r, st){
+  if(cookModeCtx){ const ev = dinnerSummaries.find(x => x.id === cookModeCtx.evId); return !!(ev && ev.cookPlan && ev.cookPlan.done && ev.cookPlan.done[`${cookModeCtx.dishId}:${st.key}`]); }
+  return !!ensureCookingState(r).checked[st.key];
+}
 function openCookMode(r){
+  cookModeCtx = null;
   cookModeRecipeId = r.id;
   cookModePlan = buildCookPlan(getRecipeViewState());
   const state = ensureCookingState(r);
@@ -11286,7 +11449,7 @@ function openCookMode(r){
 }
 
 function renderCookModeStep(){
-  const r = recipeForView(cookModeRecipeId);
+  const r = cookModeRecipe();
   if(!r) return;
   const steps = cookModePlan.steps;
   const state = ensureCookingState(r);
@@ -11311,12 +11474,15 @@ function renderCookModeStep(){
       renderCookModeStep();
     });
   });
-  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true, st.key) : '';
+  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, cookModeCtx ? cookPlanTimerLabel(cookModeCtx, st) : `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true, st.key) : '';
   bindStepTimerButtons($('cookModeStepTimers'));
   $('cookModeStepCd').setAttribute('data-step-cd', st ? st.key : '');
   $('cookModeStepCd').removeAttribute('data-cd-state');
   refreshStepCountdowns();
-  $('cookModeStepCheck').checked = !!(st && state.checked[st.key]);
+  const planLine = st && cookModeCtx ? cookPlanLineFor(cookModeCtx, st) : '';
+  $('cookModePlanLine').innerHTML = planLine;
+  $('cookModePlanLine').style.display = planLine ? 'block' : 'none';
+  $('cookModeStepCheck').checked = !!(st && cookStepChecked(r, st));
   $('cookModeDots').innerHTML = steps.length <= 24 ? steps.map((_, idx) => `<span style="width:6px; height:6px; border-radius:50%; background:${idx===i ? 'white' : 'rgba(255,255,255,0.3)'};"></span>`).join('') : `<span style="font-size:13px; opacity:0.7;">${i+1}/${steps.length}</span>`;
   $('cookModePrevBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
   $('cookModeNextBtn').style.visibility = i >= steps.length - 1 ? 'hidden' : 'visible';
@@ -11328,9 +11494,10 @@ function cookModeGo(delta){
   renderCookModeStep();
 }
 $('cookModeStepCheck').addEventListener('change', async ()=>{
-  const r = recipeForView(cookModeRecipeId);
+  const r = cookModeRecipe();
   const st = cookModePlan.steps[cookModeCurrentStep];
   if(!r || !st) return;
+  if(cookModeCtx){ await setCookPlanDone(cookModeCtx.evId, `${cookModeCtx.dishId}:${st.key}`, $('cookModeStepCheck').checked); return; }
   const state = ensureCookingState(r);
   state.checked[st.key] = $('cookModeStepCheck').checked;
   await saveRecipesToStorage();
@@ -11367,12 +11534,20 @@ $('cookModeCloseBtn').addEventListener('click', ()=>{
   renderTimers();
   releaseWakeLock();
   if(document.fullscreenElement && document.exitFullscreen){ try{ const pr = document.exitFullscreen(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){} }
+  if(cookModeCtx){ cookModeCtx = null; if(openCenaId) renderDinnerSummariesList(); return; }
   const r = recipeForView(cookModeRecipeId);
   if(r) renderStepCardsView(r);
 });
 $('cookModeResetBtn').addEventListener('click', async ()=>{
-  const r = recipeForView(cookModeRecipeId);
+  const r = cookModeRecipe();
   if(!r) return;
+  if(cookModeCtx){
+    const ev = dinnerSummaries.find(x => x.id === cookModeCtx.evId);
+    if(ev && ev.cookPlan && ev.cookPlan.done){ cookModePlan.steps.forEach(st => { delete ev.cookPlan.done[`${cookModeCtx.dishId}:${st.key}`]; }); await saveDinnerSummaries(); }
+    renderCookModeStep();
+    showToast('Spunte del piatto azzerate');
+    return;
+  }
   const state = ensureCookingState(r);
   state.checked = {};
   state.checkedChips = {};
@@ -11722,7 +11897,7 @@ $('cookModeTimerToggle').addEventListener('click', (e)=>{
   $('cookModeTimerToggle').setAttribute('aria-expanded', String(open));
 });
 function startManualTimer(minutes){
-  const r = recipeForView(cookModeRecipeId);
+  const r = cookModeRecipe();
   startTimer(Math.round(minutes * 60), r ? `Timer · ${r.name}` : 'Timer');
   $('cookModeTimerPanel').style.display = 'none';
   $('cookModeTimerToggle').setAttribute('aria-expanded', 'false');
@@ -11750,6 +11925,713 @@ if(timers.length){
     setTimeout(()=> showToast(n === 1 ? 'Un timer è finito mentre l\'app era chiusa' : `${n} timer sono finiti mentre l'app era chiusa`), 400);
   }
 }
+
+// ================== Fase 10: piano di cottura ==================
+// Dalla cena (orario di servizio, portate, piatti con la loro prova e i loro componenti) e dai passi delle ricette nasce un
+// piano: si parte dal servizio di ogni portata e si va all'indietro. Le portate escono una dopo l'altra con un intervallo
+// scelto per ogni cena. I tempi sono quelli scritti nei passi (lo stesso lettore dei timer), il verbo vicino al tempo dice se
+// ci lavori tu (attivo) o se va da solo (passivo); senza tempo scritto c'è una stima «≈» che si corregge e si salva nella
+// ricetta (r.stepTimes, il testo del passo non cambia). Le cose che chiedono 4 ore o più di attesa, o che la ricetta dice di
+// fare il giorno prima, vanno il giorno prima, in avanti dall'ora scelta. Dati della cena: ev.cookPlan (facoltativo).
+const COOK_PLAN_COLORS = ['#4F6D35', '#A8361F', '#8A6508', '#7B4B94', '#3E5C76', '#2F6B5E'];
+const COOK_PLAN_SLOT = { antipasto: 0, primo: 1, secondo: 2, contorno: 2, dolce: 3, altro: 0 };
+let cookPlanUi = { view: 'time', open: null, allWarn: false };
+let planNowOverride = null; // solo per le prove automatiche: «adesso» finto, in millisecondi
+function planNowMs(){ return planNowOverride != null ? planNowOverride : Date.now(); }
+
+function normalizeCookPlan(cp){
+  if(!cp || typeof cp !== 'object' || Array.isArray(cp)) return null;
+  const num = (v, lo, hi, def) => { const n = Math.round(Number(v)); return isFinite(n) && n >= lo && n <= hi ? n : def; };
+  const keyOk = (k) => typeof k === 'string' && k.length <= 200 && /^[A-Za-z0-9_:-]+$/.test(k);
+  const out = { gap: num(cp.gap, 0, 120, 35), cooks: Number(cp.cooks) === 2 ? 2 : 1, prevAt: num(cp.prevAt, 0, 1439, 18 * 60), shifts: {}, done: {}, skip: {} };
+  const obj = (o) => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  Object.keys(obj(cp.shifts)).slice(0, 600).forEach(k => { const v = Math.round(Number(cp.shifts[k])); if(keyOk(k) && isFinite(v) && v !== 0 && Math.abs(v) <= 1440) out.shifts[k] = v; });
+  Object.keys(obj(cp.done)).slice(0, 600).forEach(k => { if(keyOk(k) && cp.done[k] === true) out.done[k] = true; });
+  Object.keys(obj(cp.skip)).slice(0, 200).forEach(k => { if(keyOk(k) && cp.skip[k] === true) out.skip[k] = true; });
+  return out;
+}
+function getCookPlan(ev){ return normalizeCookPlan(ev && ev.cookPlan) || normalizeCookPlan({}); }
+function ensureCookPlan(ev){ ev.cookPlan = getCookPlan(ev); return ev.cookPlan; }
+
+// ---- lettura dei passi ----
+const CP_COOK_RE = /^(cuoc|cottur|bolli|scott|less)/;
+const CP_PASSIVE_RE = /^(sobboll|ripos|lievit|marin|raffredd|rassod|frigo|freezer|congelator|ammollo|scongel|inforn|forno|stufa|stufare|bras|bollore|rapprend|intiepid|addens|solidific)/;
+const CP_ACTIVE_RE = /^(tagli|trit|impast|mescol|gira|giral|mont(a|i|are|ate|ala|alo)$|rosol|salt(a|i|are|ate|ali|alo|ala)$|soffrigg|frigg|mantec|frull|sbollent|tost|sbatt|lavor|serv|impiatt|affett|pulisc|pulir|mond|sbucci|pela(re|te)?$|grattugi|spadell|stend|farcisc|guarnisc|compon|frust|amalgam|incorpor|sgocciol|scol|sciacqu|spenn|condisc|condi$|unisci|aggiung|versa|disponi|sistema|arrotol|riempi|spalm|batt|schiacci|sfum|sforn)/;
+const CP_LET_RE = /^(lascia|lasciale|lascialo|lasciali|lasciala|lasciate|lasciar|lasciare|fai|fate|far|attendi|aspetta)$/;
+function cpWordKind(w){
+  if(CP_LET_RE.test(w)) return 'let';
+  if(CP_COOK_RE.test(w)) return 'cook';
+  if(CP_PASSIVE_RE.test(w)) return 'pas';
+  if(CP_ACTIVE_RE.test(w)) return 'act';
+  return null;
+}
+// Attivo o passivo per un tempo trovato nel testo: conta il verbo più vicino prima del tempo (o, se manca, il primo dopo,
+// nella stessa frase). Cuocere e bollire: sotto i 10 minuti resti lì (attivo), da 10 in su va da solo. «Lascia…» = passivo.
+// Nel dubbio, attivo.
+function cpClassify(src, a, b, segStart, segEnd, minutes){
+  const words = [];
+  const re = /[a-z]+/g;
+  let m;
+  while((m = re.exec(src))){ if(m.index >= segStart && m.index + m[0].length <= segEnd) words.push({ w: m[0], at: m.index, kind: cpWordKind(m[0]) }); }
+  const before = words.filter(x => x.at < a);
+  const after = words.filter(x => x.at >= b);
+  let pick = null, idx = -1;
+  for(let i = before.length - 1; i >= 0; i--){ if(before[i].kind && before[i].kind !== 'let'){ pick = before[i]; idx = i; break; } }
+  let letNear = false;
+  if(pick){ for(let j = Math.max(0, idx - 3); j < idx; j++) if(before[j].kind === 'let') letNear = true; }
+  else{ pick = after.find(x => x.kind && x.kind !== 'let') || null; letNear = before.some(x => x.kind === 'let'); }
+  if(letNear) return 'pas';
+  if(!pick) return 'act';
+  if(pick.kind === 'cook') return minutes >= 10 ? 'pas' : 'act';
+  return pick.kind;
+}
+// Tempo di un passo: { act, pas, est, src } in minuti
+function cookStepTiming(rawText, override, people){
+  if(override && (override.act || override.pas)) return { act: override.act || 0, pas: override.pas || 0, est: false, manual: true, src: 'Tempo corretto da te e salvato nella ricetta.' };
+  const ds = parseStepDurations(rawText);
+  const src = ds.src || String(rawText || '').toLowerCase();
+  if(ds.length){
+    let act = 0, pas = 0;
+    const bits = [];
+    const bounds = [];
+    const punct = /[.;!?]/g;
+    let pm;
+    while((pm = punct.exec(src))) bounds.push(pm.index);
+    const spans = ds.map(d => { const tail = src.slice(d.at).match(/^(?:(?:tra|fra|da)\s+)?[^a-z]*[a-z']*(?:\s*e\s*(?:mezz[ao]|un quarto|tre quarti|\d+\s*[a-z']*))?/); return [d.at, d.at + (tail ? tail[0].length : 1)]; });
+    ds.forEach((d, i) => {
+      const [a, b] = spans[i];
+      const prevEnd = i ? spans[i - 1][1] : 0;
+      const nextStart = i < ds.length - 1 ? spans[i + 1][0] : src.length;
+      const segStart = Math.max(prevEnd, ...bounds.filter(x => x < a).map(x => x + 1), 0);
+      const segEnd = Math.min(nextStart, ...bounds.filter(x => x >= b), src.length);
+      const min = Math.max(1, Math.ceil(d.seconds / 60));
+      const kind = cpClassify(src, a, b, segStart, segEnd, min);
+      if(kind === 'pas'){ pas += min; bits.push(`«${d.display}» va da solo`); }
+      else{ act += min; bits.push(`«${d.display}» ci lavori tu`); }
+    });
+    if(pas && !act && !/^\s*(poi\s+)?(lascia\w*|fai|fate|attendi|aspetta)\b/.test(src)) act = 2; // mettere su, infornare
+    const range = ds.some(d => /\(/.test(d.display));
+    return { act, pas, est: false, src: `Dal passo: ${bits.join(', ')}${act && pas && !bits.some(x => x.includes('ci lavori')) ? ' (+2 min per mettere su)' : ''}${range ? '; negli intervalli conto il massimo, come i timer' : ''}.` };
+  }
+  const t = src;
+  const actRows = [[/\b(tagli|affett|trit|sminuzz|julienne|dadini|cubetti|rondelle|spicchi)/, 10, true], [/\b(mond|pulisc|pulire|lava\b|lavare|sbucci|pela\b|pelare)/, 10, true], [/\b(impast|stend|form[ai] (le|i|delle|dei) )/, 15, false], [/\bscol/, 3, false], [/\b(impiatt|serv|compon|guarnisc|decor|sforma)/, 5, false]];
+  const pasRows = [[/\b(preriscald|accendi il forno|scalda il forno|forno caldo|forno a \d+)/, 15], [/\b(porta(re)? a bollore|ebollizione|a bollire|bollire l'acqua)/, 10], [/\b(raffredd|intiepid)/, 20]];
+  let act = 0, pas = 0;
+  const ar = actRows.find(r => r[0].test(t));
+  if(ar) act = Math.round(ar[1] * (ar[2] && people > 8 ? 1.5 : 1));
+  const pr = pasRows.find(r => r[0].test(t));
+  if(pr) pas = pr[1];
+  if(!act && !pas) act = 5;
+  return { act, pas, est: true, src: 'Nel passo non c\'è un tempo: è una stima, toccala per correggerla.' };
+}
+function cpShortAction(text){
+  let t = String(text || '').replace(/^\d+[.)]\s*/, '').trim();
+  const cut = t.search(/[.;:]\s|[.;:]$/);
+  if(cut > 0) t = t.slice(0, cut);
+  if(t.length > 64) t = t.slice(0, 62).replace(/\s+\S*$/, '') + '…';
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function cpHHMM(m){ const d = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0'); }
+function cpDur(m){ m = Math.round(m); if(m < 60) return m + ' min'; const h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + r : ''); }
+function cpDay(m){ return Math.floor(m / 1440); }
+const cpFloor5 = (m) => Math.floor(m / 5) * 5;
+const cpCeil5 = (m) => Math.ceil(m / 5) * 5;
+function cpDayShort(ev, day){
+  if(!day) return '';
+  if(ev && ev.date){ try{ const [y, mo, d] = ev.date.split('-').map(Number); return new Date(y, mo - 1, d + day).toLocaleDateString('it-IT', { weekday: 'short' }).replace('.', ''); }catch(e){} }
+  return day < 0 ? 'giorno prima' : 'giorno dopo';
+}
+function cpDayLong(ev, day){
+  if(ev && ev.date){
+    try{ const [y, mo, d] = ev.date.split('-').map(Number); const t = new Date(y, mo - 1, d + day).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }catch(e){}
+  }
+  return day < 0 ? 'Il giorno prima' : 'Il giorno della cena';
+}
+function cpWhen(ev, m){ const d = cpDay(m); return (d ? cpDayShort(ev, d) + ' ' : '') + cpHHMM(m); }
+function cpServeMinutes(ev){
+  const mt = /^(\d{1,2}):(\d{2})/.exec(ev.time || '');
+  return mt ? { min: parseInt(mt[1], 10) * 60 + parseInt(mt[2], 10), set: true } : { min: 20 * 60, set: false };
+}
+function cpNowMin(ev){
+  if(!ev.date) return null;
+  const [y, mo, d] = ev.date.split('-').map(Number);
+  const mid = new Date(y, mo - 1, d, 0, 0, 0).getTime();
+  return isFinite(mid) ? Math.floor((planNowMs() - mid) / 60000) : null;
+}
+// Il piatto lo porta un ospite: in «Chi porta cosa» c'è una voce legata al piatto che ne ripete il nome
+function cpDishBroughtBy(ev, d){
+  const words = (x) => normalizeMatchText(x).split(/\s+/).filter(w => w.length > 3);
+  const dn = normalizeMatchText(d.name || '');
+  const b = (Array.isArray(ev.bring) ? ev.bring : []).find(b => b.dishId === d.id && b.what && (normalizeMatchText(b.what).includes(dn) || dn.includes(normalizeMatchText(b.what)) || (words(b.what)[0] && words(b.what)[0] === words(d.name)[0])));
+  return b ? ((findPersonById(b.personId) || {}).name || 'un ospite') : '';
+}
+function cpViewState(d, r){
+  const tv = Number(d.targetValue);
+  const isRef = r.refType === 'ingrediente';
+  let factor = null, target = null;
+  if(d.quantitiesSet && tv > 0){
+    if(isRef){ const b = parseFloat(String(r.refIngredientAmount || '').replace(',', '.')); if(b > 0 && tv !== b) factor = tv / b; }
+    else{ const b = parseFloat(String(r.baseServings || '').replace(',', '.')); target = tv; if(b > 0 && tv !== b) factor = tv / b; }
+  }
+  const comps = Array.isArray(d.componentRecipeIds) ? d.componentRecipeIds : getDefaultComponentIds(r);
+  return { r, rawValue: tv || null, factor, masterText: factor ? scaleIngredientText(r.ingredientsText || '', factor) : (r.ingredientsText || ''), targetPeopleCount: target, componentIds: comps, isIngredientRefView: isRef };
+}
+
+// ---- calcolo del piano ----
+function buildEventCookPlan(ev){
+  const cp = getCookPlan(ev);
+  const serve = cpServeMinutes(ev);
+  const people = eventHeadcount(ev) || 0;
+  const dishes = ev.dishes || [];
+  const out = { cp, serve0: serve.min, hasTime: serve.set, dishes: [], entries: [], excluded: [], noSteps: [], extras: [], skipped: [] };
+  (Array.isArray(ev.bring) ? ev.bring : []).filter(b => !b.dishId && b.what).forEach(b => out.extras.push({ what: b.what, who: (findPersonById(b.personId) || {}).name || '' }));
+  const slotOf = (d) => { const v = COOK_PLAN_SLOT[getDishCourse(d)]; return typeof v === 'number' ? v : 0; };
+  const ranks = [...new Set(dishes.map(slotOf))].sort((a, b) => a - b);
+  dishes.forEach((d, di) => {
+    const r = d.recipeId ? recipeForDish(d) : null;
+    const by = cpDishBroughtBy(ev, d);
+    if(by){ out.excluded.push({ d, why: by }); return; }
+    if(cp.skip[d.id]){ out.skipped.push({ d, r }); return; }
+    if(!r){ out.excluded.push({ d, why: '' }); return; }
+    const plan = buildCookPlan(cpViewState(d, r));
+    if(!plan.steps.length){ out.noSteps.push({ d, r }); return; }
+    const rank = ranks.indexOf(slotOf(d));
+    const T = serve.min + rank * cp.gap;
+    const info = { d, r, emoji: r.emoji || '🍽️', color: COOK_PLAN_COLORS[out.dishes.length % COOK_PLAN_COLORS.length], serveAt: T, course: getDishCourse(d), entries: [], prevReason: '' };
+    // sezioni: componenti (in ordine) e ricetta base, come nella modalità cucina
+    const sections = [];
+    plan.steps.forEach((st, si) => {
+      let sec = sections[sections.length - 1];
+      if(!sec || sec.recipeId !== st.recipe.id){ sec = { recipeId: st.recipe.id, name: st.sectionName, isBase: st.isBase, list: [] }; sections.push(sec); }
+      const real = savedRecipes.find(x => x.id === st.recipe.id) || st.recipe;
+      const k = stepTimeKey(st.raw);
+      const override = (real.stepTimes || {})[k] || (st.recipe.stepTimes || {})[k] || null;
+      const tm = cookStepTiming(st.raw, override, people);
+      const key = `${d.id}:${st.key}`;
+      const e = { key, stepKey: st.key, dishId: d.id, info, st, real, textKey: k, text: st.text, raw: st.raw, act: tm.act, pas: tm.pas, est: tm.est, manual: !!tm.manual, src: tm.src,
+        section: st.sectionName, isBase: st.isBase, idx: st.sectionIndex, secLen: st.sectionLength, planIndex: si, fix: false, pd: false, start: 0,
+        shift: cp.shifts[key] || 0, done: !!cp.done[key] };
+      sec.list.push(e);
+      info.entries.push(e);
+    });
+    // giorno prima: 4 ore o più di attesa, o la ricetta lo dice
+    sections.forEach(sec => {
+      const long = sec.list.find(e => e.pas >= 240);
+      const said = sec.list.find(e => /giorno prima|sera prima|giorno precedente|tutta la notte|una notte|per una notte/.test(normalizeMatchText(e.raw)));
+      sec.pd = !!(long || said);
+      if(sec.pd && !info.prevReason) info.prevReason = long ? `${cpDur(long.pas)} di attesa (${cpShortAction(long.raw).toLowerCase()})` : 'la ricetta dice di farla il giorno prima';
+    });
+    // legati al servizio: l'ultimo passo della ricetta base e quelli subito prima che si fanno all'ultimo (scolare, mantecare…)
+    const base = sections.find(s => s.isBase);
+    if(base && base.list.length){
+      const L = base.list;
+      L[L.length - 1].fix = true;
+      for(let i = L.length - 2; i >= 0 && i >= L.length - 3; i--){
+        if(L[i + 1].fix && /\b(butta|scola|manteca|impiatta|servi|componi|friggi|salta|cuoci (la pasta|gli spaghetti|i noodles|la pasta|il riso|gli gnocchi))/.test(normalizeMatchText(L[i].raw)) && L[i].pas < 15) L[i].fix = true;
+        else break;
+      }
+    }
+    sections.forEach(sec => sec.list.forEach(e => { if(e.fix) e.shift = 0; }));
+    const chainBack = (list, endAt) => { let end = endAt; for(let i = list.length - 1; i >= 0; i--){ const e = list[i]; e.start = cpFloor5(end - e.act - e.pas) + e.shift; end = e.start; } };
+    const chainFwd = (list, startAt) => { let t = startAt; list.forEach(e => { e.start = cpCeil5(t) + e.shift; e.pd = true; t = e.start + e.act + (e.pas >= 60 ? 0 : e.pas); }); };
+    const prevStart = -1440 + cp.prevAt;
+    let baseFirst = T;
+    if(base && base.list.length){
+      if(base.pd){
+        const tail = [];
+        for(let i = base.list.length - 1; i >= 0 && base.list[i].fix; i--) tail.unshift(base.list[i]);
+        const head = base.list.slice(0, base.list.length - tail.length);
+        chainBack(tail, T);
+        chainFwd(head, prevStart);
+        baseFirst = head.length ? head[0].start : (tail[0] ? tail[0].start : T);
+      }else{
+        chainBack(base.list, T);
+        baseFirst = base.list[0].start;
+      }
+    }
+    // i componenti (brodo, uova, salse) sono catene a parte che devono essere pronte prima che cominci la ricetta base
+    let fwdAt = prevStart;
+    sections.filter(s => !s.isBase).forEach(sec => {
+      if(sec.pd){ chainFwd(sec.list, fwdAt); const last = sec.list[sec.list.length - 1]; fwdAt = last.start + last.act + (last.pas >= 60 ? 0 : last.pas); }
+      else chainBack(sec.list, baseFirst);
+    });
+    info.entries.forEach(e => { if(cpDay(e.start) < 0) e.pd = true; e.day = cpDay(e.start); });
+    out.dishes.push(info);
+    out.entries.push(...info.entries);
+  });
+  out.entries.sort((a, b) => a.start - b.start || a.info.serveAt - b.info.serveAt || a.planIndex - b.planIndex);
+  out.conflicts = cookPlanConflicts(out.entries, cp.cooks);
+  out.slots = [...new Set(out.dishes.map(x => x.serveAt))].sort((a, b) => a - b).map((t, i) => ({ t, first: i === 0, dishes: out.dishes.filter(x => x.serveAt === t) }));
+  return out;
+}
+// Sovrapposizioni: contano solo i tempi attivi. Da solo bastano due azioni insieme, in due ne servono tre.
+function cookPlanConflicts(entries, cooks){
+  const items = entries.filter(e => e.act > 0 && !e.done).map(e => ({ e, a: e.start, b: e.start + e.act }));
+  const res = [];
+  const seen = new Set();
+  [...new Set(items.map(x => x.a))].sort((x, y) => x - y).forEach(t => {
+    const busy = items.filter(x => x.a <= t && x.b > t);
+    if(busy.length <= cooks) return;
+    const id = busy.map(x => x.e.key).sort().join('|');
+    if(seen.has(id)) return;
+    seen.add(id);
+    const movable = busy.filter(x => !x.e.fix).sort((x, y) => y.a - x.a)[0];
+    let fix = null;
+    if(movable){
+      const others = busy.filter(x => x !== movable);
+      let target = cpFloor5(Math.min(...others.map(o => o.a)) - movable.e.act);
+      const clash = (t0) => items.filter(o => o !== movable && o.a < t0 + movable.e.act && o.b > t0).length >= cooks;
+      for(let k = 0; k < 60 && clash(target); k++) target -= 5;
+      if(target < movable.a) fix = { key: movable.e.key, delta: target - movable.a, to: target };
+    }
+    res.push({ t, busy: busy.map(x => x.e), fix });
+  });
+  return res;
+}
+// Prossima azione: la prima non fatta che comincia da 15 minuti fa in poi
+function cookPlanNext(plan, nowMin){
+  if(nowMin == null) return null;
+  return plan.entries.find(e => !e.done && e.start >= nowMin - 15) || null;
+}
+function cookPlanRelevantNow(plan, nowMin){
+  if(nowMin == null || !plan.entries.length) return false;
+  const first = plan.entries[0].start;
+  const last = Math.max(...plan.dishes.map(x => x.serveAt));
+  return nowMin >= Math.min(first, -1440) - 12 * 60 && nowMin <= last + 60;
+}
+
+// ---- disegno ----
+function cookPlanTimerLabel(ctx, st){
+  const ev = dinnerSummaries.find(x => x.id === ctx.evId);
+  const d = ev ? (ev.dishes || []).find(x => x.id === ctx.dishId) : null;
+  const r = d ? recipeForDish(d) : null;
+  return `${r && r.emoji ? r.emoji + ' ' : ''}${cpShortAction(st.text)}`.slice(0, 80);
+}
+function cookPlanLineFor(ctx, st){
+  const ev = dinnerSummaries.find(x => x.id === ctx.evId);
+  if(!ev) return '';
+  const e = buildEventCookPlan(ev).entries.find(x => x.key === `${ctx.dishId}:${st.key}`);
+  if(!e) return '';
+  return `Dal piano: <b>${escapeHtml(cpWhen(ev, e.start))}</b>${e.act ? ` · ✋ ${escapeHtml(cpDur(e.act))}` : ''}${e.pas ? ` · poi ${escapeHtml(cpDur(e.pas))} da solo` : ''}${e.done ? ' · ✓ fatto' : ''}`;
+}
+function cookPlanBannerHtml(ev, plan, withTitle){
+  if((ev.status || 'draft') === 'archived') return '';
+  const nowMin = cpNowMin(ev);
+  if(nowMin == null) return '';
+  const next = cookPlanNext(plan, nowMin);
+  if(!next) return '';
+  const day = cpDay(nowMin);
+  const what = `${escapeHtml(cpHHMM(next.start))} · ${escapeHtml(next.info.emoji)} ${escapeHtml(cpShortAction(next.text))}`;
+  const tt = withTitle ? ` · ${escapeHtml(ev.title || 'Cena')}` : '';
+  if(day === 0) return `<button type="button" class="cp-today" data-cp-goto="${escapeHtml(ev.id)}"><span><b>Oggi si cucina${tt}</b>${what}</span><span class="go" aria-hidden="true">›</span></button>`;
+  if(day === -1 && next.day === -1) return `<button type="button" class="cp-today prev" data-cp-goto="${escapeHtml(ev.id)}"><span><b>📌 Domani c'è la cena${tt} · oggi si prepara</b>${what}</span><span class="go" aria-hidden="true">›</span></button>`;
+  return '';
+}
+function cookPlanSectionData(ev, editable){
+  const plan = buildEventCookPlan(ev);
+  const cp = plan.cp;
+  const nowMin = cpNowMin(ev);
+  const E = plan.entries;
+  const C = plan.conflicts;
+  if(!(ev.dishes || []).length) return { plan, sum: 'Prima il menù', sumCls: '', numCls: 'new', body: '<div class="field-hint" style="margin-top:0;">Aggiungi qualche piatto al menù: il piano parte dall\'orario della cena e dai passi delle ricette.</div>' };
+  const doneN = E.filter(e => e.done).length;
+  let sum;
+  if(!E.length) sum = 'Nessun passo nelle ricette';
+  else{
+    const bits = [`si comincia ${cpWhen(ev, E[0].start)}`];
+    const firstToday = E.find(e => e.day >= 0);
+    if(E[0].day < 0 && firstToday) bits.push(`${nowMin != null && cpDay(nowMin) === 0 ? 'oggi' : (ev.date ? cpDayLong(ev, 0).split(' ')[0].slice(0, 3).toLowerCase() : 'la cena')} dalle ${cpHHMM(firstToday.start)}`);
+    if(doneN) bits.push(`${doneN}/${E.length} fatti`);
+    sum = (C.length ? `${C.length} sovrappost${C.length === 1 ? 'a' : 'e'} · ` : '') + bits.join(' · ');
+  }
+  const allDone = E.length && doneN === E.length;
+  const numCls = C.length ? 'warn' : (allDone ? 'done' : 'new');
+  let h = '';
+  // controlli
+  h += `<div class="cp-serve">
+      <span class="lbl">Si mangia alle<small>${plan.hasTime ? 'il piano parte da qui' : 'ora non scelta: uso le 20:00'}</small></span>
+      ${editable ? `<button type="button" class="cp-step" data-cp-serve="-15" aria-label="Un quarto d'ora prima">−15</button>` : ''}
+      <span class="cp-time">${cpHHMM(plan.serve0)}</span>
+      ${editable ? `<button type="button" class="cp-step" data-cp-serve="15" aria-label="Un quarto d'ora dopo">+15</button>` : ''}
+    </div>
+    <div class="cp-opt"><span class="k">Ai fornelli</span><div class="cp-seg" role="group" aria-label="Quante persone cucinano"><button type="button" data-cp-cooks="1" class="${cp.cooks === 1 ? 'on' : ''}" aria-pressed="${cp.cooks === 1}">Da solo</button><button type="button" data-cp-cooks="2" class="${cp.cooks === 2 ? 'on' : ''}" aria-pressed="${cp.cooks === 2}">Siamo in due</button></div></div>
+    <div class="cp-opt"><span class="k">Tra le portate</span><div class="cp-gap"><button type="button" class="cp-step" data-cp-gap="-5" ${cp.gap <= 0 ? 'disabled' : ''} aria-label="5 minuti in meno tra le portate">−5</button><span>${cp.gap} min</span><button type="button" class="cp-step" data-cp-gap="5" ${cp.gap >= 90 ? 'disabled' : ''} aria-label="5 minuti in più tra le portate">+5</button></div></div>`;
+  if(!E.length){
+    h += `<div class="field-hint">Le ricette del menù non hanno ancora il procedimento a passi: scrivilo nella ricetta e il piano si compone da solo.</div>`;
+  }
+  // prossima azione
+  const relevant = cookPlanRelevantNow(plan, nowMin);
+  const next = relevant ? cookPlanNext(plan, nowMin) : null;
+  if(next){
+    const diff = next.start - nowMin;
+    const when = diff > 0 ? `tra ${cpDur(diff)}` : (diff === 0 ? 'adesso' : `adesso · dovevi cominciare ${cpDur(-diff)} fa`);
+    h += `<div class="cp-next" data-cp-next="${escapeHtml(next.key)}"><span class="t">${cpHHMM(next.start)}</span><span class="w">${escapeHtml(next.info.emoji)} ${escapeHtml(cpShortAction(next.text))}<small class="${diff < 0 ? 'late' : ''}">${next.day < 0 ? escapeHtml(cpDayShort(ev, next.day)) + ' · ' : ''}${escapeHtml(when)}</small></span>
+      <button type="button" data-cp-open="${escapeHtml(next.key)}" aria-label="Apri l'azione nel piano">Apri</button><button type="button" data-cp-done="${escapeHtml(next.key)}" aria-label="Segna come fatto">✓</button></div>`;
+    const late = E.filter(e => !e.done && e.start < nowMin - 15 && e.start > nowMin - 24 * 60).length;
+    if(late) h += `<div class="field-hint" style="margin:6px 2px 0;">${late} azion${late === 1 ? 'e' : 'i'} prima di questa non ${late === 1 ? 'è spuntata' : 'sono spuntate'}: spuntale nella timeline quando le hai fatte.</div>`;
+    if('Notification' in window && Notification.permission === 'default') h += `<button type="button" class="cp-pill" data-cp-notify style="margin-top:8px;">🔔 Avvisami quando tocca a me</button><div class="field-hint" style="margin:4px 2px 0;">Una notifica sul telefono all'ora di ogni azione, finché l'app resta aperta. Niente calendario.</div>`;
+    else if('Notification' in window && Notification.permission === 'granted') h += `<div class="field-hint" style="margin:6px 2px 0;">🔔 Ti avviso con una notifica all'ora di ogni azione, finché l'app resta aperta.</div>`;
+  }
+  // sovrapposizioni
+  if(E.length){
+    if(C.length){
+      C.forEach((c, ci) => {
+        if(ci === 1 && !cookPlanUi.allWarn){ h += `<button type="button" class="cp-more-btn" style="margin-top:8px;" data-cp-allwarn>Altre ${C.length - 1} sovrapposizion${C.length - 1 === 1 ? 'e' : 'i'} ›</button>`; }
+        if(ci >= 1 && !cookPlanUi.allWarn) return;
+        const names = c.busy.map(e => `${e.info.emoji} ${cpShortAction(e.text).toLowerCase()}`).join(' e ');
+        const n = c.busy.length === 2 ? 'due' : (c.busy.length === 3 ? 'tre' : c.busy.length);
+        const fe = c.fix ? E.find(e => e.key === c.fix.key) : null;
+        h += `<div class="cp-warn" data-cp-conflict>⚠ <b>${c.t < 0 ? escapeHtml(cpDayShort(ev, cpDay(c.t))) + ' ' : ''}alle ${cpHHMM(c.t)} devi fare ${n} cose</b>: ${escapeHtml(names)}.${(fe || cp.cooks === 1) ? `<div class="acts">${fe ? `<button type="button" data-cp-fix="${escapeHtml(fe.key)}" data-cp-delta="${c.fix.delta}">Anticipa «${escapeHtml(cpShortAction(fe.text).toLowerCase())}» alle ${cpHHMM(c.fix.to)}</button>` : ''}${cp.cooks === 1 ? '<button type="button" data-cp-cooks="2">Siamo in due</button>' : ''}</div>` : ''}</div>`;
+      });
+    }else{
+      h += `<div class="cp-ok">✓ Nessuna sovrapposizione: ${cp.cooks === 1 ? 'ce la fai da solo' : 'in due siete larghi'}.</div>`;
+    }
+    h += cookPlanGanttHtml(ev, plan, nowMin, C);
+    h += `<div class="cp-pills" role="group" aria-label="Vista del piano"><button type="button" class="cp-pill ${cookPlanUi.view === 'time' ? 'on' : ''}" data-cp-view="time" aria-pressed="${cookPlanUi.view === 'time'}">In ordine di tempo</button><button type="button" class="cp-pill ${cookPlanUi.view === 'dish' ? 'on' : ''}" data-cp-view="dish" aria-pressed="${cookPlanUi.view === 'dish'}">Per piatto</button></div>`;
+    const confKeys = new Set(C.flatMap(c => c.busy.map(e => e.key)));
+    const nextKey = next ? next.key : null;
+    const prev = E.filter(e => e.day < 0);
+    const today = E.filter(e => e.day >= 0);
+    const prevBox = () => {
+      if(!prev.length) return '';
+      const reasons = plan.dishes.filter(x => x.prevReason).map(x => `${x.emoji} ${x.d.name}: ${x.prevReason}`);
+      return `<div class="cp-prev" data-cp-prevday><div class="cp-day">📌 Il giorno prima · ${escapeHtml(cpDayLong(ev, -1))}</div>
+        <div class="cp-prev-note">${escapeHtml(reasons.join(' · ') || 'Alcune cose cominciano prima di mezzanotte.')}. Falle il giorno prima e il giorno della cena sei più libero.</div>
+        <div class="cp-prev-ctl">Comincio alle <button type="button" class="cp-step" data-cp-prev="-30" aria-label="Mezz'ora prima">−30</button><span class="cp-time" style="font-size:17px; min-width:54px;">${cpHHMM(cp.prevAt)}</span><button type="button" class="cp-step" data-cp-prev="30" aria-label="Mezz'ora dopo">+30</button></div>
+        ${ev.date ? `<button type="button" class="cp-cal-btn" data-cp-ics="${escapeHtml(ev.id)}">📅 Aggiungi al calendario (${prev.length} azion${prev.length === 1 ? 'e' : 'i'} del giorno prima)</button>` : '<div class="cp-prev-note">Con la data della cena puoi mettere queste azioni nel calendario.</div>'}
+        <div class="cp-tl">${cookPlanListHtml(ev, prev.map(e => ({ e, t: e.start })), nowMin, confKeys, nextKey, true)}</div></div>`;
+    };
+    if(cookPlanUi.view === 'time'){
+      h += prevBox();
+      const serveRows = plan.slots.map(s => ({ serve: s, t: s.t }));
+      const rows = [...today.map(e => ({ e, t: e.start })), ...serveRows].sort((a, b) => a.t - b.t || (a.serve ? 1 : 0) - (b.serve ? 1 : 0));
+      h += `<div class="cp-day">${escapeHtml(cpDayLong(ev, 0))} · il giorno della cena</div><div class="cp-tl">${cookPlanListHtml(ev, rows, nowMin, confKeys, nextKey, false)}</div>`;
+    }else{
+      plan.dishes.forEach(x => {
+        const act = x.entries.reduce((s, e) => s + e.act, 0);
+        const list = x.entries.slice().sort((a, b) => a.start - b.start).map(e => ({ e, t: e.start }));
+        list.push({ serve: { t: x.serveAt, dishes: [x] }, t: x.serveAt });
+        h += `<div class="cp-group"><div class="cp-group-head"><span class="sw" style="background:${x.color}"></span>${escapeHtml(x.emoji)} ${escapeHtml(x.d.name)}<small>tu: ${cpDur(act)} · in tavola ${cpHHMM(x.serveAt)}</small>${editable ? `<button type="button" data-cp-skip="${escapeHtml(x.d.id)}">Togli dal piano</button>` : ''}</div>
+          <div class="cp-tl">${cookPlanListHtml(ev, list, null, confKeys, nextKey, false)}</div></div>`;
+      });
+    }
+  }
+  // fuori dal piano
+  const outBits = [];
+  plan.excluded.forEach(x => outBits.push(`${escapeHtml(x.d.name)}${x.why ? ` (lo porta ${escapeHtml(x.why)})` : ' (senza ricetta)'}`));
+  plan.extras.forEach(x => outBits.push(`${escapeHtml(x.what)}${x.who ? ` (${escapeHtml(x.who)})` : ''}`));
+  plan.noSteps.forEach(x => outBits.push(`${escapeHtml(x.d.name)} (la ricetta non ha passi)`));
+  const skipped = plan.skipped.map(x => `${escapeHtml(x.d.name)}${editable ? ` <button type="button" data-cp-unskip="${escapeHtml(x.d.id)}">Rimetti</button>` : ''}`);
+  if(outBits.length || skipped.length) h += `<div class="cp-note" data-cp-out>${outBits.length ? `Non nel piano: ${outBits.join(', ')}.` : ''}${skipped.length ? ` Tolti a mano: ${skipped.join(', ')}.` : ''}</div>`;
+  if(E.length) h += `<div class="cp-note">Il piano si aggiorna da solo se cambi menù, ricette, ospiti o orario. Gli avvisi restano dentro l'app: la card «prossima azione», il banner «Oggi si cucina» e, se li permetti, le notifiche ad app aperta. Nel calendario va solo quello che aggiungi tu.</div>`;
+  return { plan, sum, sumCls: C.length ? 'warn' : '', numCls, body: h };
+}
+function cookPlanListHtml(ev, rows, nowMin, confKeys, nextKey, isPrev){
+  let h = '', placed = false;
+  const nowIn = nowMin != null && rows.length && (isPrev ? cpDay(nowMin) === -1 : cpDay(nowMin) === 0);
+  rows.forEach(x => {
+    if(nowIn && !placed && x.t >= nowMin){ h += cookPlanNowHtml(nowMin); placed = true; }
+    h += x.serve ? cookPlanServeHtml(x.serve) : cookPlanItemHtml(ev, x.e, confKeys, nextKey);
+  });
+  if(nowIn && !placed && (isPrev || nowMin <= rows[rows.length - 1].t + 120)) h += cookPlanNowHtml(nowMin);
+  return h;
+}
+function cookPlanNowHtml(nowMin){ return `<div class="cp-now" data-cp-now><span class="t">${cpHHMM(nowMin)}</span><span class="l"></span><span class="lab">adesso</span></div>`; }
+function cookPlanServeHtml(s){
+  const first = s.first !== undefined ? s.first : false;
+  const labels = s.dishes.map(x => COURSE_LABEL[x.course] || 'Piatto');
+  return `<div class="cp-tl-item cp-serve-item"><div class="cp-tl-time">${cpHHMM(s.t)}</div><div class="cp-tl-rail"><span class="cp-tl-dot" style="background:var(--teal)"></span></div>
+    <div class="cp-card"><div class="cp-main"><span class="cp-act">${first ? 'Si mangia! ' : ''}${escapeHtml(s.dishes.map(x => x.emoji).join(' '))} In tavola: ${escapeHtml([...new Set(labels)].join(' e ').toLowerCase())}</span><span class="cp-dish">${escapeHtml(s.dishes.map(x => x.d.name).join(' · '))}</span></div></div></div>`;
+}
+function cookPlanItemHtml(ev, e, confKeys, nextKey){
+  const open = cookPlanUi.open === e.key;
+  const cls = ['cp-tl-item', e.done ? 'done' : '', e.act === 0 ? 'passive-only' : '', confKeys.has(e.key) ? 'conf' : '', open ? 'open' : '', e.key === nextKey ? 'next' : ''].filter(Boolean).join(' ');
+  const total = e.act + e.pas;
+  const aPct = total ? Math.max(e.act ? 8 : 0, Math.round(e.act / total * 100)) : 0;
+  const meta = [];
+  if(e.act) meta.push(`<span class="cp-chip-a">✋ tu ${cpDur(e.act)}</span>`);
+  if(e.pas) meta.push(`<span class="cp-chip-p">⏳ ${e.pd && e.pas >= 60 && cpDay(e.start + total) > cpDay(e.start) ? `da solo ${cpDur(e.pas)}, fino a ${escapeHtml(cpWhen(ev, e.start + total))}` : `da solo ${cpDur(e.pas)}${e.pas >= 30 ? ', fino alle ' + cpHHMM(e.start + total) : ''}`}</span>`);
+  if(e.est) meta.push(`<span class="cp-chip-e" role="button" tabindex="0" data-cp-est="${escapeHtml(e.key)}" aria-label="Tempo stimato: modificalo">≈ stima · modifica</span>`);
+  if(e.manual) meta.push(`<span class="cp-chip-m" style="color:var(--teal);">✎ tempo tuo</span>`);
+  if(confKeys.has(e.key)) meta.push(`<span class="cp-chip-w">⚠ sovrapposto</span>`);
+  if(e.shift) meta.push(`<span class="cp-chip-m">↕ spostato a mano ${e.shift > 0 ? '+' : '−'}${Math.abs(e.shift)} min</span>`);
+  const label = `${e.info.emoji} ${cpShortAction(e.text)}`.slice(0, 80);
+  const timers = stepTimerButtonsHtml(e.st.text, label, false, e.stepKey);
+  const dishLine = e.isBase ? e.info.d.name : `${e.info.d.name} · ${e.section}`;
+  return `<div class="${cls}" data-cp-item="${escapeHtml(e.key)}">
+    <div class="cp-tl-time ${e.shift ? 'moved' : ''}">${cpHHMM(e.start)}${e.day > 0 ? `<small>${escapeHtml(cpDayShort(ev, e.day))}</small>` : ''}</div>
+    <div class="cp-tl-rail"><span class="cp-tl-dot" style="background:${e.info.color}"></span></div>
+    <div class="cp-card" style="border-left-color:${e.info.color}">
+      <div class="cp-card-row">
+        <button type="button" class="cp-main" data-cp-open="${escapeHtml(e.key)}" aria-expanded="${open}">
+          <span class="cp-act">${escapeHtml(e.info.emoji)} ${escapeHtml(cpShortAction(e.text))}</span>
+          <span class="cp-dish">${escapeHtml(dishLine)}</span>
+          <span class="cp-meta">${meta.join('')}</span>
+          ${total ? `<span class="cp-bar">${e.act ? `<span style="width:${aPct}%; background:${e.info.color}"></span>` : ''}${e.pas ? `<span class="p" style="width:${100 - aPct}%; background:${e.info.color}"></span>` : ''}</span>` : ''}
+        </button>
+        <button type="button" class="cp-chk" data-cp-done="${escapeHtml(e.key)}" aria-pressed="${e.done}" aria-label="${e.done ? 'Segna come da fare' : 'Segna come fatto'}: ${escapeHtml(cpShortAction(e.text))}"><span>${e.done ? '✓' : ''}</span></button>
+      </div>
+      <div style="padding:0 10px;"><div class="step-cd" data-step-cd="${escapeHtml(e.stepKey)}" hidden></div></div>
+      <div class="cp-more">
+        <div class="cp-full">Passo ${e.idx + 1} di ${e.secLen}${e.isBase ? '' : ' (' + escapeHtml(e.section) + ')'}: ${escapeHtml(e.text)}<span class="src">${escapeHtml(e.src)}</span></div>
+        <div class="cp-btns">${timers}<button type="button" class="cp-mini est" data-cp-est="${escapeHtml(e.key)}">${e.est ? '≈ Correggi il tempo' : '✎ Tempo e tipo'}</button><button type="button" class="cp-mini cook" data-cp-cook="${escapeHtml(e.key)}">👩‍🍳 Modalità cucina</button></div>
+        ${e.fix ? `<div class="cp-move">Legato al servizio: si sposta con l'orario della cena.</div>` :
+          `<div class="cp-move">Sposta: <button type="button" data-cp-move="${escapeHtml(e.key)}" data-cp-by="-15" aria-label="15 minuti prima">−15</button><button type="button" data-cp-move="${escapeHtml(e.key)}" data-cp-by="-5" aria-label="5 minuti prima">−5</button><button type="button" data-cp-move="${escapeHtml(e.key)}" data-cp-by="5" ${e.shift < 0 ? '' : 'disabled'} aria-label="5 minuti dopo">+5</button>${e.shift ? `<button type="button" data-cp-move="${escapeHtml(e.key)}" data-cp-by="reset">Ripristina</button>` : ''}<span style="flex-basis:100%">${e.shift ? `Spostato a mano di ${Math.abs(e.shift)} minuti: resta anche se cambi l'orario della cena.` : 'Più tardi del calcolato non si può: il piatto non sarebbe pronto in tempo.'}</span></div>`}
+      </div>
+    </div></div>`;
+}
+function cookPlanGanttHtml(ev, plan, nowMin, C){
+  const today = plan.entries.filter(e => e.day === 0);
+  if(!today.length) return '';
+  const lo = Math.floor(Math.min(...today.map(e => e.start)) / 60) * 60;
+  const hi = Math.max(lo + 60, Math.ceil(Math.max(...plan.dishes.map(x => x.serveAt), ...today.map(e => e.start + e.act + e.pas)) / 60) * 60);
+  const span = hi - lo;
+  const x = (m) => (Math.max(0, Math.min(span, m - lo)) / span * 100).toFixed(2) + '%';
+  const w = (a, m) => (Math.max(0, Math.min(span, a + m - lo) - Math.max(0, a - lo)) / span * 100).toFixed(2) + '%';
+  const lanes = plan.dishes.map(d => {
+    const segs = d.entries.filter(e => e.day === 0).map(e => {
+      const dn = e.done ? ' done' : '';
+      return (e.act ? `<span class="cp-g-seg${dn}" style="left:${x(e.start)}; width:${w(e.start, Math.max(e.act, 2))}; background:${d.color}"></span>` : '') +
+        (e.pas ? `<span class="cp-g-seg pas${dn}" style="left:${x(e.start + e.act)}; width:${w(e.start + e.act, e.pas)}; background:${d.color}"></span>` : '');
+    }).join('');
+    return `<div class="cp-g-lane"><span class="em">${escapeHtml(d.emoji)}</span><div class="cp-g-track">${segs}</div></div>`;
+  }).join('');
+  const step = span > 8 * 60 ? 120 : 60;
+  let ticks = '';
+  for(let t = lo; t <= hi; t += step) ticks += `<span style="left:${x(t)}">${String(Math.floor(((t % 1440) + 1440) % 1440 / 60)).padStart(2, '0')}</span>`;
+  const marks = `<div class="cp-g-track">${plan.slots.map(s => `<span class="cp-g-mark" style="left:${x(s.t)}"></span>`).slice(0, 1).join('')}
+    ${C.filter(c => cpDay(c.t) === 0).map(c => `<span class="cp-g-mark conf" style="left:${x(c.t)}"></span>`).join('')}
+    ${nowMin != null && nowMin >= lo && nowMin <= hi ? `<span class="cp-g-mark now" style="left:${x(nowMin)}"></span>` : ''}</div>`;
+  return `<div class="cp-gantt" aria-hidden="true"><div class="cp-gantt-title"><span>${escapeHtml(cpDayLong(ev, 0))}, a colpo d'occhio</span><span>${cpHHMM(lo)} → ${cpHHMM(hi)}</span></div>
+    <div class="cp-g-area">${lanes}${marks}</div><div class="cp-g-axis">${ticks}</div>
+    <div class="cp-g-legend"><span><i></i>tu lavori</span><span><i class="p"></i>va da solo</span><span><i style="background:var(--teal); width:3px"></i>si mangia</span>${C.length ? '<span><i style="background:var(--mustard); opacity:.6; width:6px"></i>sovrapposizione</span>' : ''}</div></div>`;
+}
+
+// ---- azioni ----
+async function setCookPlanDone(evId, key, val){
+  const ev = dinnerSummaries.find(x => x.id === evId);
+  if(!ev) return;
+  const cp = ensureCookPlan(ev);
+  if(val) cp.done[key] = true; else delete cp.done[key];
+  await saveDinnerSummaries();
+}
+function bindCookPlanHandlers(ev, list){
+  const sec = list.querySelector('[data-cena-section="piano"]');
+  const rerender = () => renderDinnerSummariesList();
+  list.querySelectorAll('[data-cp-goto]').forEach(btn => btn.addEventListener('click', () => {
+    cenaOpenSections.add('piano');
+    rerender();
+    const s = document.querySelector('[data-cena-section="piano"]');
+    if(s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  const toggle = list.querySelector('[data-cena-toggle="piano"]');
+  if(toggle) toggle.addEventListener('click', () => { try{ localStorage.setItem('dame_plan_seen', '1'); }catch(e){} });
+  if(!sec) return;
+  sec.addEventListener('click', async (e) => {
+    const t = e.target.closest('[data-cp-serve],[data-cp-cooks],[data-cp-gap],[data-cp-prev],[data-cp-view],[data-cp-open],[data-cp-done],[data-cp-fix],[data-cp-move],[data-cp-est],[data-cp-cook],[data-cp-skip],[data-cp-unskip],[data-cp-ics],[data-cp-notify],[data-cp-allwarn]');
+    if(!t || !sec.contains(t)) return;
+    e.stopPropagation();
+    const a = (n) => t.getAttribute(n);
+    if(t.hasAttribute('data-cp-serve')){
+      const by = parseInt(a('data-cp-serve'), 10);
+      const cur = cpServeMinutes(ev).min;
+      const nv = Math.max(0, Math.min(23 * 60 + 45, cur + by));
+      ev.time = cpHHMM(nv);
+      if(ev.autoTitle && typeof suggestEventTitle === 'function') ev.title = suggestEventTitle(ev);
+      await saveDinnerSummaries();
+      rerender();
+      const moved = Object.keys(getCookPlan(ev).shifts).length;
+      showToast(`Piano ricalcolato: si mangia alle ${ev.time}, tutto ${Math.abs(nv - cur)} minuti più ${by > 0 ? 'tardi' : 'presto'}${moved ? '. Gli spostamenti a mano restano' : ''}.`);
+      return;
+    }
+    if(t.hasAttribute('data-cp-view')){ cookPlanUi.view = a('data-cp-view') === 'dish' ? 'dish' : 'time'; rerender(); return; }
+    if(t.hasAttribute('data-cp-open')){
+      const k = a('data-cp-open');
+      cookPlanUi.open = cookPlanUi.open === k ? null : k;
+      if(t.closest('.cp-next')) cookPlanUi.open = k;
+      rerender();
+      const it = document.querySelector(`[data-cp-item="${CSS.escape(k)}"]`);
+      if(it && t.closest('.cp-next')) it.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if(t.hasAttribute('data-cp-allwarn')){ cookPlanUi.allWarn = true; rerender(); return; }
+    if(t.hasAttribute('data-cp-est')){ openCookPlanEst(ev.id, a('data-cp-est')); return; }
+    if(t.hasAttribute('data-cp-cook')){ openCookModeFromPlan(ev.id, a('data-cp-cook')); return; }
+    if(t.hasAttribute('data-cp-ics')){ downloadCookPlanIcs(ev); return; }
+    if(t.hasAttribute('data-cp-notify')){
+      try{ const p = Notification.requestPermission(); if(p && p.then) await p; }catch(err){}
+      rerender();
+      showToast(Notification.permission === 'granted' ? 'Ok: ti avviso con una notifica, finché l\'app è aperta' : 'Notifiche non permesse: restano la card e il banner nell\'app');
+      return;
+    }
+    const cp = ensureCookPlan(ev);
+    if(t.hasAttribute('data-cp-cooks')) cp.cooks = a('data-cp-cooks') === '2' ? 2 : 1;
+    else if(t.hasAttribute('data-cp-gap')) cp.gap = Math.max(0, Math.min(90, cp.gap + parseInt(a('data-cp-gap'), 10)));
+    else if(t.hasAttribute('data-cp-prev')) cp.prevAt = Math.max(6 * 60, Math.min(23 * 60 + 30, cp.prevAt + parseInt(a('data-cp-prev'), 10)));
+    else if(t.hasAttribute('data-cp-done')){ const k = a('data-cp-done'); if(cp.done[k]) delete cp.done[k]; else cp.done[k] = true; }
+    else if(t.hasAttribute('data-cp-fix')){
+      const k = a('data-cp-fix');
+      cp.shifts[k] = (cp.shifts[k] || 0) + parseInt(a('data-cp-delta'), 10);
+      if(!cp.shifts[k]) delete cp.shifts[k];
+      await saveDinnerSummaries();
+      rerender();
+      const e2 = buildEventCookPlan(ev).entries.find(x => x.key === k);
+      showToast(`Anticipato${e2 ? ': «' + cpShortAction(e2.text) + '» alle ' + cpHHMM(e2.start) : ''}. Il piatto resta pronto in tempo.`);
+      return;
+    }
+    else if(t.hasAttribute('data-cp-move')){
+      const k = a('data-cp-move'), by = a('data-cp-by');
+      if(by === 'reset') delete cp.shifts[k];
+      else cp.shifts[k] = Math.min(0, (cp.shifts[k] || 0) + parseInt(by, 10));
+      if(!cp.shifts[k]) delete cp.shifts[k];
+    }
+    else if(t.hasAttribute('data-cp-skip')){ cp.skip[a('data-cp-skip')] = true; }
+    else if(t.hasAttribute('data-cp-unskip')){ delete cp.skip[a('data-cp-unskip')]; }
+    await saveDinnerSummaries();
+    rerender();
+  });
+  sec.addEventListener('keydown', (e) => {
+    const t = e.target.closest('[data-cp-est]');
+    if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); openCookPlanEst(ev.id, t.getAttribute('data-cp-est')); }
+  });
+  refreshStepCountdowns();
+}
+function openCookModeFromPlan(evId, key){
+  const ev = dinnerSummaries.find(x => x.id === evId);
+  const e = ev ? buildEventCookPlan(ev).entries.find(x => x.key === key) : null;
+  if(!e) return;
+  const d = e.info.d, r = recipeForDish(d);
+  if(!r) return;
+  cookModeCtx = { evId, dishId: d.id, recipe: r };
+  cookModeRecipeId = r.id;
+  cookModePlan = buildCookPlan(cpViewState(d, r));
+  const i = cookModePlan.steps.findIndex(st => st.key === e.stepKey);
+  cookModeCurrentStep = i >= 0 ? i : 0;
+  renderCookModeStep();
+  $('cookModeOverlay').classList.add('open');
+  renderTimers();
+  requestWakeLock();
+  if(appSettings.stepsAvviaMode !== 'cards' && document.fullscreenEnabled && !document.fullscreenElement){
+    try{ const pr = document.documentElement.requestFullscreen(); if(pr && pr.catch) pr.catch(()=>{}); }catch(err){}
+  }
+}
+// Foglio del tempo di un passo: minuti di lavoro tuo e minuti che va da solo; si salva nella ricetta (prova principale)
+let cookPlanEstState = null;
+function openCookPlanEst(evId, key){
+  const ev = dinnerSummaries.find(x => x.id === evId);
+  const e = ev ? buildEventCookPlan(ev).entries.find(x => x.key === key) : null;
+  if(!e) return;
+  const real = savedRecipes.find(x => x.id === e.real.id);
+  if(!real) return;
+  const auto = cookStepTiming(e.raw, null, eventHeadcount(ev) || 0);
+  cookPlanEstState = { evId, key, act: e.act, pas: e.pas, auto, realId: real.id, textKey: e.textKey, had: !!(real.stepTimes && real.stepTimes[e.textKey]) };
+  drawCookPlanEst(ev, e, real);
+  $('planEstOverlay').classList.add('open');
+}
+function drawCookPlanEst(ev, e, real){
+  const s = cookPlanEstState;
+  const d = e.info.d;
+  const dishReal = savedRecipes.find(x => x.id === d.recipeId);
+  const t = dishReal ? dishTrial(d, dishReal) : null;
+  const oldTrial = e.isBase && t && dishReal && Array.isArray(dishReal.trials) && t.id !== dishReal.trialId ? { n: t.n, main: (dishReal.trials.find(x => x.id === dishReal.trialId) || {}).n } : null;
+  const mainN = Array.isArray(real.trials) && real.trials.length ? (real.trials.find(x => x.id === real.trialId) || {}).n : null;
+  $('planEstSheet').innerHTML = `<div class="sheet-handle"></div>
+    <h2 id="planEstTitle">${escapeHtml(e.info.emoji)} ${escapeHtml(cpShortAction(e.text))}</h2>
+    <div class="field-hint">«${escapeHtml(e.raw)}»<br>${s.auto.est ? `Il passo non dice quanto ci vuole: ho stimato ${escapeHtml(cpDur(s.auto.act + s.auto.pas))}.` : escapeHtml(s.auto.src)} Correggi se lo sai.</div>
+    <div class="cp-est-row"><div class="k">✋ Ci lavoro io<small>tagliare, mescolare, stare ai fornelli</small></div>
+      <div class="cp-est-val"><button type="button" class="cp-step" id="planEstActM" aria-label="5 minuti in meno di lavoro">−5</button><span class="v" id="planEstActV">${cpDur(s.act)}</span><button type="button" class="cp-step" id="planEstActP" aria-label="5 minuti in più di lavoro">+5</button></div></div>
+    <div class="cp-est-row"><div class="k">⏳ Va da solo<small>cuoce, riposa, raffredda: nel frattempo puoi fare altro</small></div>
+      <div class="cp-est-val"><button type="button" class="cp-step" id="planEstPasM" aria-label="5 minuti in meno di attesa">−5</button><span class="v" id="planEstPasV">${cpDur(s.pas)}</span><button type="button" class="cp-step" id="planEstPasP" aria-label="5 minuti in più di attesa">+5</button></div></div>
+    <div class="field-hint" style="margin-top:10px;">Si salva nella ricetta «${escapeHtml(real.name)}»${mainN ? `, nella prova principale (prova ${mainN})` : ''}, come dato del passo: il testo non cambia e la prossima volta il passo avrà già il suo tempo.${oldTrial ? ` Questa cena usa la prova ${oldTrial.n}: il tempo va comunque nella principale (prova ${oldTrial.main}) e vale per i passi con lo stesso testo.` : ''}</div>
+    ${s.had ? `<button type="button" class="btn ghost" id="planEstReset" style="width:100%; margin-top:6px;">Torna al tempo calcolato (${escapeHtml(cpDur(s.auto.act + s.auto.pas))})</button>` : ''}
+    <div class="sheet-buttons" style="margin-top:10px;"><button type="button" class="btn ghost" id="planEstCancel" style="flex:1;">Annulla</button><button type="button" class="btn primary" id="planEstSave" style="flex:1;" ${s.act + s.pas > 0 ? '' : 'disabled'}>Salva e ricalcola</button></div>`;
+  const step = (k, by) => () => { s[k] = Math.max(0, Math.min(k === 'act' ? 600 : 2880, (by < 0 ? Math.ceil(s[k] / 5) * 5 : Math.floor(s[k] / 5) * 5) + by)); drawCookPlanEst(ev, e, real); };
+  $('planEstActM').onclick = step('act', -5); $('planEstActP').onclick = step('act', 5);
+  $('planEstPasM').onclick = step('pas', -5); $('planEstPasP').onclick = step('pas', 5);
+  $('planEstCancel').onclick = closeCookPlanEst;
+  if($('planEstReset')) $('planEstReset').onclick = () => saveCookPlanEst(true);
+  $('planEstSave').onclick = () => saveCookPlanEst(false);
+}
+function closeCookPlanEst(){ $('planEstOverlay').classList.remove('open'); cookPlanEstState = null; }
+async function saveCookPlanEst(reset){
+  const s = cookPlanEstState;
+  if(!s) return;
+  const real = savedRecipes.find(x => x.id === s.realId);
+  if(!real) return;
+  const st = normalizeStepTimes(real.stepTimes);
+  if(reset) delete st[s.textKey]; else st[s.textKey] = { act: s.act, pas: s.pas };
+  if(Object.keys(st).length) real.stepTimes = st; else delete real.stepTimes;
+  syncCurrentTrial(real);
+  await saveRecipesToStorage();
+  closeCookPlanEst();
+  renderDinnerSummariesList();
+  showToast(reset ? 'Tempo calcolato ripristinato: piano aggiornato' : `Tempo salvato nella ricetta «${real.name}»: piano ricalcolato`);
+}
+$('planEstOverlay').addEventListener('click', (e) => { if(e.target.id === 'planEstOverlay') closeCookPlanEst(); });
+
+// Calendario solo su richiesta: le azioni del giorno prima, con un avviso 10 minuti prima (VALARM). Niente promemoria automatici.
+function cookPlanIcsContent(ev, plan){
+  const list = plan.entries.filter(e => e.day < 0 && !e.done);
+  if(!list.length || !ev.date) return '';
+  const [y, mo, d] = ev.date.split('-').map(Number);
+  const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const esc = (x) => String(x || '').replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
+  const fold = (line) => { const out = []; let l = line; while(l.length > 72){ out.push(l.slice(0, 72)); l = ' ' + l.slice(72); } out.push(l); return out.join('\r\n'); };
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Da Me//Piano di cottura//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  list.forEach(e => {
+    const start = new Date(y, mo - 1, d, 0, e.start);
+    const end = new Date(start.getTime() + Math.max(10, e.act + (e.pas < 60 ? e.pas : 0)) * 60000);
+    const title = `${e.info.emoji} ${cpShortAction(e.text)}`;
+    lines.push('BEGIN:VEVENT', `UID:${e.key.replace(/[^A-Za-z0-9_-]/g, '-')}-${ev.id}@da-me`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+      fold(`SUMMARY:${esc(title)}`), fold(`DESCRIPTION:${esc(`${e.text}\n${e.pas ? 'Poi va da solo ' + cpDur(e.pas) + '.\n' : ''}Per «${ev.title || 'la cena'}» (${e.info.d.name}).`)}`),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', fold(`DESCRIPTION:${esc(title)}`), 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function downloadCookPlanIcs(ev){
+  const ics = cookPlanIcsContent(ev, buildEventCookPlan(ev));
+  if(!ics){ showToast(ev.date ? 'Nessuna azione da fare il giorno prima' : 'Scegli prima la data della cena'); return; }
+  downloadIcsFile(ics, 'piano-giorno-prima.ics');
+}
+
+// Avvisi dentro l'app: all'ora di un'azione un messaggio e, se l'hai permessa, una notifica (solo con l'app aperta)
+let cookPlanNotified = new Set();
+let cookPlanLastMinute = 0;
+try{ cookPlanNotified = new Set(JSON.parse(sessionStorage.getItem('dame_plan_notified') || '[]')); }catch(e){}
+function cookPlanNotify(title, body, tag){
+  try{
+    if(!('Notification' in window) || Notification.permission !== 'granted') return;
+    if(navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(reg => reg.showNotification(title, { body, tag, icon: 'icone/icona-192.png' })).catch(()=>{});
+    else new Notification(title, { body, tag, icon: 'icone/icona-192.png' });
+  }catch(e){ /* niente notifica: resta l'avviso nell'app */ }
+}
+function checkCookPlanReminders(){
+  (dinnerSummaries || []).forEach(ev => {
+    if((ev.status || 'draft') === 'archived' || !ev.date) return;
+    const nowMin = cpNowMin(ev);
+    if(nowMin == null || nowMin < -2 * 1440 || nowMin > 1440) return;
+    const plan = buildEventCookPlan(ev);
+    plan.entries.forEach(e => {
+      if(e.done || e.start > nowMin || e.start <= nowMin - 3) return;
+      const id = `${ev.id}|${e.key}|${e.start}`;
+      if(cookPlanNotified.has(id)) return;
+      cookPlanNotified.add(id);
+      try{ sessionStorage.setItem('dame_plan_notified', JSON.stringify([...cookPlanNotified].slice(-200))); }catch(err){}
+      const title = `${cpHHMM(e.start)} · ${e.info.emoji} ${cpShortAction(e.text)}`;
+      showToast(`⏰ Tocca a te: ${title}`);
+      cookPlanNotify(`Da Me · ${ev.title || 'Cena'}`, title, id);
+    });
+  });
+  // la riga «adesso» e la card si aggiornano se il piano è aperto (non mentre scrivi)
+  const a = document.activeElement;
+  const minute = Math.floor(planNowMs() / 60000);
+  if(minute === cookPlanLastMinute) return;
+  cookPlanLastMinute = minute;
+  if(openCenaId && currentSection === 'riepiloghi' && cenaOpenSections.has('piano') && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !$('planEstOverlay').classList.contains('open') && !$('cookModeOverlay').classList.contains('open')) renderDinnerSummariesList();
+}
+setInterval(checkCookPlanReminders, 30000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') checkCookPlanReminders(); });
 
 // Unisce il testo della ricetta madre con quello dei componenti spuntati, ciascuno scalato
 // in base al PROPRIO riferimento (non a quello della madre), usando lo stesso numero di persone reali.
@@ -12427,6 +13309,7 @@ function trialSnapFrom(r){
   snap.extras = [...(r.extras || [])];
   snap.components = JSON.parse(JSON.stringify(Array.isArray(r.components) ? r.components : []));
   snap.componentGroups = JSON.parse(JSON.stringify(Array.isArray(r.componentGroups) ? r.componentGroups : []));
+  snap.stepTimes = normalizeStepTimes(r.stepTimes); // Fase 10: tempi dei passi corretti a mano (piano di cottura)
   return snap;
 }
 function applyTrialSnap(r, snap){
@@ -12435,6 +13318,27 @@ function applyTrialSnap(r, snap){
   // le prove salvate prima della revisione non hanno i componenti: in quel caso restano quelli di adesso
   if(Array.isArray(snap.components)) r.components = JSON.parse(JSON.stringify(snap.components));
   if(Array.isArray(snap.componentGroups)) r.componentGroups = normalizeComponentGroups(snap.componentGroups);
+  // i tempi dei passi sono legati al testo del passo: passando a un'altra prova si sommano, non si perdono
+  if(snap.stepTimes && typeof snap.stepTimes === 'object') r.stepTimes = normalizeStepTimes({ ...(r.stepTimes || {}), ...snap.stepTimes });
+}
+// Fase 10 (piano di cottura): tempo di un passo corretto a mano, salvato nella ricetta come dato a parte (il testo non cambia).
+// r.stepTimes = { [chiave del testo del passo]: { act, pas } } in minuti: act = ci lavori tu, pas = va da solo.
+function stepTimeKey(text){
+  const t = String(text || '').replace(/^\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  let h = 5381;
+  for(let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+  return 'k' + h.toString(36) + t.length.toString(36);
+}
+function normalizeStepTimes(o){
+  const out = {};
+  if(!o || typeof o !== 'object' || Array.isArray(o)) return out;
+  Object.keys(o).slice(0, 300).forEach(k=>{
+    const v = o[k];
+    if(!/^k[0-9a-z]{1,16}$/.test(k) || !v || typeof v !== 'object') return;
+    const act = Math.max(0, Math.min(1440, Math.round(Number(v.act) || 0))), pas = Math.max(0, Math.min(2880, Math.round(Number(v.pas) || 0)));
+    if(act + pas > 0) out[k] = { act, pas };
+  });
+  return out;
 }
 function trialToday(){ return new Date().toLocaleDateString('sv-SE'); }
 function trialDateLabel(iso){ return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('/') : ''; }
@@ -14708,7 +15612,8 @@ function buildRecipeShareBaseData(recipe){
       cookTime: recipe.cookTime || '',
       restTime: recipe.restTime || '',
       brands: recipe.brands || [],
-      extras: recipe.extras || []
+      extras: recipe.extras || [],
+      ...(recipe.stepTimes && Object.keys(recipe.stepTimes).length ? { stepTimes: normalizeStepTimes(recipe.stepTimes) } : {})
   };
 }
 
@@ -14907,6 +15812,7 @@ function normalizeShareRecipeData(d, depth){
     refType: nAsStr(d.refType, ''), refIngredientName: nAsStr(d.refIngredientName, ''), refIngredientAmount: nAsStr(d.refIngredientAmount, ''),
     refIngredientUnit: nAsStr(d.refIngredientUnit, ''), prepTime: nAsStr(d.prepTime, ''), cookTime: nAsStr(d.cookTime, ''), restTime: nAsStr(d.restTime, ''),
     brands: nAsStrArr(d.brands), extras: nAsStrArr(d.extras) };
+  if(nIsObj(d.stepTimes)){ const st = normalizeStepTimes(d.stepTimes); if(Object.keys(st).length) out.stepTimes = st; }
   if(Array.isArray(d.components) && (depth || 0) < 6){
     out.components = d.components.filter(nIsObj).map(c => {
       const rec = normalizeShareRecipeData(c.recipe, (depth || 0) + 1);
@@ -14977,7 +15883,8 @@ function newRecipeFromShareData(d, nameOverride){
     cookTime: d.cookTime || '',
     restTime: d.restTime || '',
     brands: Array.isArray(d.brands) ? [...d.brands] : [],
-    extras: Array.isArray(d.extras) ? [...d.extras] : []
+    extras: Array.isArray(d.extras) ? [...d.extras] : [],
+    ...(d.stepTimes ? { stepTimes: normalizeStepTimes(d.stepTimes) } : {})
   };
 }
 function sameRecipeContent(r, d){
@@ -15114,6 +16021,7 @@ async function importOneSharePackage(pkg){
         existing.restTime = d.restTime || existing.restTime;
         existing.brands = Array.isArray(d.brands) ? [...d.brands] : existing.brands;
         existing.extras = Array.isArray(d.extras) ? [...d.extras] : existing.extras;
+        if(d.stepTimes) existing.stepTimes = normalizeStepTimes({ ...(existing.stepTimes || {}), ...d.stepTimes });
         // Fase 1-bis: se il codice porta i componenti, sostituiscono quelli della ricetta aggiornata
         if(Array.isArray(d.components)){ existing.components = importSharedComponents(d, 0); existing.componentGroups = normalizeComponentGroups(d.componentGroups); }
       }, 'da un codice');
@@ -15138,7 +16046,8 @@ async function importOneSharePackage(pkg){
         cookTime: d.cookTime || '',
         restTime: d.restTime || '',
         brands: Array.isArray(d.brands) ? [...d.brands] : [],
-        extras: Array.isArray(d.extras) ? [...d.extras] : []
+        extras: Array.isArray(d.extras) ? [...d.extras] : [],
+        ...(d.stepTimes ? { stepTimes: normalizeStepTimes(d.stepTimes) } : {})
       });
     }
     await saveRecipesToStorage();
@@ -15297,6 +16206,7 @@ function mergeImportedRecipes(importedRecipes){
         if(imp.restTime !== undefined) existing.restTime = imp.restTime;
         if(Array.isArray(imp.brands)) existing.brands = [...imp.brands];
         if(Array.isArray(imp.extras)) existing.extras = [...imp.extras];
+        if(imp.stepTimes) existing.stepTimes = normalizeStepTimes({ ...(existing.stepTimes || {}), ...imp.stepTimes });
       }, 'da un backup');
       if(!hadTrials && Array.isArray(imp.trials) && imp.trials.length){ existing.trials = JSON.parse(JSON.stringify(imp.trials)); existing.trialId = imp.trialId || imp.trials[imp.trials.length - 1].id; }
     }else{
@@ -15321,7 +16231,8 @@ function mergeImportedRecipes(importedRecipes){
         brands: Array.isArray(imp.brands) ? [...imp.brands] : [],
         extras: Array.isArray(imp.extras) ? [...imp.extras] : [],
         ...(Array.isArray(imp.trials) && imp.trials.length ? { trials: JSON.parse(JSON.stringify(imp.trials)), trialId: imp.trialId || imp.trials[imp.trials.length - 1].id } : {}),
-        ...(imp.emojiManual ? { emojiManual: true } : {})
+        ...(imp.emojiManual ? { emojiManual: true } : {}),
+        ...(imp.stepTimes ? { stepTimes: normalizeStepTimes(imp.stepTimes) } : {})
       });
     }
     count++;
@@ -15419,6 +16330,7 @@ function normalizeRecipe(r, strict){
   // Fase 3b: gruppi dei componenti (i dati vecchi non li hanno: i componenti restano "parte della ricetta")
   if(r.componentGroups !== undefined) out.componentGroups = normalizeComponentGroups(r.componentGroups);
   if(r.cookingState && !nIsObj(r.cookingState)) delete out.cookingState;
+  if(r.stepTimes !== undefined){ const st = normalizeStepTimes(r.stepTimes); if(Object.keys(st).length) out.stepTimes = st; else delete out.stepTimes; }
   // Fase 10: prove della ricetta
   delete out.trials; delete out.trialId;
   if(Array.isArray(r.trials)){
@@ -15430,6 +16342,7 @@ function normalizeRecipe(r, strict){
       // Fase 10-revisione: componenti e gruppi nella prova (le prove vecchie non li hanno: restano senza)
       if(Array.isArray(sn.components)) snap.components = sn.components.filter(c => nIsObj(c) && c.recipeId != null).map(c => withComponentGroupId({ recipeId: String(c.recipeId), includedByDefault: !!c.includedByDefault }, c.groupId));
       if(Array.isArray(sn.componentGroups)) snap.componentGroups = normalizeComponentGroups(sn.componentGroups);
+      if(nIsObj(sn.stepTimes)) snap.stepTimes = normalizeStepTimes(sn.stepTimes);
       const iso = (x) => /^\d{4}-\d{2}-\d{2}$/.test(nAsStr(x, '')) ? x : '';
       const o = { id: nId(t.id), n: Math.max(1, Math.floor(nAsNum(t.n)) || 1), date: iso(t.date), created: iso(t.created),
         rating: Math.min(5, Math.max(0, Math.floor(nAsNum(t.rating)) || 0)), note: nAsStr(t.note, '').slice(0, 2000), snap };
@@ -15492,6 +16405,8 @@ function normalizeEvent(ev, strict){
     if(bs.partCosts !== undefined) out.billSplit.partCosts = nNumMap(bs.partCosts);
     if(bs.excludeBlocked !== undefined) out.billSplit.excludeBlocked = bs.excludeBlocked !== false;
   }
+  // Fase 10: piano di cottura (facoltativo: le cene vecchie non lo hanno e funzionano con i valori predefiniti)
+  if(ev.cookPlan !== undefined){ const cp = normalizeCookPlan(ev.cookPlan); if(cp) out.cookPlan = cp; else delete out.cookPlan; }
   if(ev.priceLog !== undefined) out.priceLog = Array.isArray(ev.priceLog) ? ev.priceLog.filter(nIsObj).map(p => ({ ...p, name: nAsStr(p.name, ''), price: nAsNum(p.price) || 0 })) : [];
   return out;
 }
