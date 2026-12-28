@@ -263,7 +263,7 @@
   /* Quando la sezione è aperta l'intestazione resta ancorata in alto:
      con liste lunghe puoi richiuderla senza risalire fino in cima */
   .accordion-section.open .accordion-header{
-    position: sticky; top: 0; z-index: 4;
+    position: sticky; top: var(--timer-h, 0px); z-index: 4;
     background: var(--paper);
     border-radius: 16px 16px 0 0;
   }
@@ -403,7 +403,7 @@
   .nav-btn.active{ color: var(--teal); }
 
   .gear-btn{
-    position: fixed; top: 14px; right: 14px;
+    position: fixed; top: calc(14px + var(--timer-h, 0px)); right: 14px;
     width: 38px; height: 38px; border-radius: 50%;
     background: var(--paper); border: 1px solid var(--line);
     font-size: 17px; cursor:pointer;
@@ -426,7 +426,7 @@
     background: var(--bg);
     width:100%; max-width: 560px;
     border-radius: 20px 20px 0 0;
-    max-height: 92vh;
+    max-height: calc(92vh - var(--timer-h, 0px));
     overflow-y:auto;
     padding: 14px 18px 28px;
     animation: slideUp 0.22s ease-out;
@@ -695,16 +695,30 @@
   .step-timers{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
   .step-timer-btn{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:none; border-radius:99px; background: var(--mustard-soft); color: var(--mustard); font-family:'Public Sans', sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; }
   .step-timer-btn:active{ filter:brightness(0.92); }
+  /* Fase 10-revisione: barra compatta (una riga che si apre al tocco) e spazio riservato --timer-h */
+  :root{ --timer-h: 0px; }
+  html.has-timers body{ padding-top: var(--timer-h); }
+  .visually-hidden{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .timer-bar{ position:fixed; top:max(8px, env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:calc(100% - 24px); max-width:536px; z-index:95; display:flex; flex-direction:column; gap:6px; pointer-events:none; }
   .timer-bar:empty{ display:none; }
+  .timer-more-list{ display:flex; flex-direction:column; gap:6px; max-height:60vh; overflow-y:auto; }
   .timer-list{ display:flex; flex-direction:column; gap:6px; }
   .timer-chip{ pointer-events:auto; display:flex; align-items:center; gap:8px; background: var(--ink); color: var(--on-ink); border-radius:14px; padding:4px 6px 4px 14px; box-shadow:0 6px 18px rgba(0,0,0,0.22); }
   .timer-chip .timer-time{ font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:19px; min-width:68px; }
-  .timer-chip .timer-label{ flex:1; min-width:0; font-size:13px; opacity:0.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .timer-chip .timer-mini{ flex-shrink:0; min-width:44px; min-height:44px; border:none; border-radius:10px; background:rgba(255,255,255,0.14); color:inherit; font-family:'Public Sans', sans-serif; font-weight:600; font-size:14px; cursor:pointer; }
+  .timer-chip .timer-label{ flex:1; min-width:0; font-size:13px; opacity:0.9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .timer-chip .timer-sub{ display:block; font-size:11.5px; opacity:0.85; overflow:hidden; text-overflow:ellipsis; }
+  .timer-chip .timer-mini{ flex-shrink:0; min-width:44px; min-height:44px; border:none; border-radius:10px; background:rgba(255,255,255,0.14); color:inherit; font-family:'Public Sans', sans-serif; font-weight:600; font-size:14px; cursor:pointer; padding:0 10px; }
+  .timer-chip .timer-ack{ background:#fff; color:#8C1D18; font-weight:700; }
+  .timer-chip.due{ background:#B3261E; color:#fff; }
   .timer-chip.ringing{ background:#B3261E; color:#fff; animation: timerPulse 0.9s ease-in-out infinite; }
+  .timer-chip.acked{ opacity:0.75; }
   @keyframes timerPulse{ 0%,100%{ box-shadow:0 6px 18px rgba(0,0,0,0.22); } 50%{ box-shadow:0 0 0 5px rgba(179,38,30,0.35); } }
   @media (prefers-reduced-motion: reduce){ .timer-chip.ringing{ animation:none; } }
+  /* Modalità cucina: sfondo scuro fisso in tutti i temi; timer come schede chiare sul fondo scuro */
+  #cookModeOverlay{ background:#1B211A !important; }
+  #cookModeOverlay .timer-chip{ background:rgba(255,255,255,0.14); color:#fff; box-shadow:none; border:1px solid rgba(255,255,255,0.28); }
+  #cookModeOverlay .timer-chip.due, #cookModeOverlay .timer-chip.ringing{ background:#B3261E; border-color:#fff; }
+  #cookModeStepLabel{ opacity:0.85 !important; font-weight:600; }
 
   .component-row{ display:flex; align-items:center; gap:10px; background: var(--paper); border-radius:12px; padding:10px 13px; margin-bottom:6px; cursor:pointer; }
   .component-row input[type=checkbox]{ width:20px; height:20px; accent-color: var(--teal); flex-shrink:0; }
@@ -871,7 +885,7 @@
   .btn.danger:active{ filter: brightness(0.95); }
 
   .toast{
-    position: fixed; top: 18px; left:50%; transform: translateX(-50%);
+    position: fixed; top: calc(18px + var(--timer-h, 0px)); left:50%; transform: translateX(-50%);
     background: var(--ink); color: var(--on-ink); padding: 10px 18px;
     border-radius: 999px; font-size: 13px; z-index: 100;
     opacity:0; transition: opacity 0.25s, transform 0.25s;
@@ -2839,7 +2853,8 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<div class="timer-bar" id="timerBar" aria-live="polite"></div>
+<div class="timer-bar" id="timerBar"></div>
+<div id="timerLive" class="visually-hidden" aria-live="polite"></div>
 <div class="sheet-overlay" id="composeSheetOverlay">
   <div class="sheet" id="composeSheet" role="dialog" aria-labelledby="composeSheetTitle">
     <div class="sheet-handle"></div>
@@ -11108,7 +11123,7 @@ function renderStepCardsView(r){
         <div class="step-view-body">
           <p class="step-view-text">${escapeHtml(st.text)}</p>
           ${chips.length ? `<div class="step-view-chips">${chipsHtml}</div>` : ''}
-          ${stepTimerButtonsHtml(st.text, `${r.name} · passo ${st.sectionIndex != null && plan.multiSection ? st.sectionIndex + 1 : i + 1}`)}
+          ${stepTimerButtonsHtml(st.text, `Passo ${st.sectionIndex != null && plan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`)}
         </div>
         ${state.started ? `<label class="step-check-hit"><input type="checkbox" class="step-view-check" data-step-key="${escapeHtml(st.key)}" ${done ? 'checked' : ''} aria-label="Passo fatto"></label>` : ''}
       </div>
@@ -11233,7 +11248,7 @@ function renderCookModeStep(){
       renderCookModeStep();
     });
   });
-  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, `${r.name} · passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1}`, true) : '';
+  $('cookModeStepTimers').innerHTML = st ? stepTimerButtonsHtml(st.text, `Passo ${cookModePlan.multiSection ? st.sectionIndex + 1 : i + 1} · ${r.name}`, true) : '';
   bindStepTimerButtons($('cookModeStepTimers'));
   $('cookModeStepCheck').checked = !!(st && state.checked[st.key]);
   $('cookModeDots').innerHTML = steps.length <= 24 ? steps.map((_, idx) => `<span style="width:6px; height:6px; border-radius:50%; background:${idx===i ? 'white' : 'rgba(255,255,255,0.3)'};"></span>`).join('') : `<span style="font-size:13px; opacity:0.7;">${i+1}/${steps.length}</span>`;
@@ -11300,16 +11315,21 @@ $('cookModeResetBtn').addEventListener('click', async ()=>{
   showToast('Spunte azzerate');
 });
 
-// ---- Fase 9: timer ----
-// I tempi scritti nel passo ("15 minuti", "1 ora e mezza", "mezz'ora", "8-10 min") diventano un pulsante. Più timer insieme, anche
-// con la barra in alto sempre visibile. Ogni timer ricorda l'ORA DI FINE, non i secondi che mancano: se lo schermo si spegne o la
-// scheda va in secondo piano il conto resta giusto. Suono e vibrazione partono solo se la pagina è attiva (limite dei browser).
+// ---- Fase 9: timer (Fase 10-revisione: lettura dei tempi, barra compatta, fine anche dopo la riapertura) ----
+// I tempi scritti nel passo ("15 minuti", "1 ora e 30", "mezz'ora", "8-10 min", "dieci minuti", "25'") diventano un pulsante. Più timer
+// insieme, in una barra compatta in alto che riserva il suo spazio (--timer-h). Ogni timer ricorda l'ORA DI FINE, non i secondi che
+// mancano: se lo schermo si spegne o l'app si chiude il conto resta giusto. Un timer finito resta rosso finché non tocchi «Fermato»
+// (che non lo cancella); la ✕ lo toglie, con «Annulla». Suono e vibrazione partono solo con la pagina attiva (limite dei browser):
+// dopo la riapertura l'audio si sblocca al primo tocco.
 const TIMER_STORAGE_KEY = 'dame_timers';
 let timers = [];
 let timerTickHandle = null;
 let timerAudio = null;
 let timerRingHandle = null;
 let timerRingUntil = 0;
+let timerBarOpen = false;
+let timerWakeLock = null;
+let timerMissedNotice = false; // timer finiti mentre l'app era chiusa: un avviso solo
 
 function formatTimerDuration(sec){
   sec = Math.round(sec);
@@ -11324,34 +11344,57 @@ function formatTimerClock(ms){
   const pad = (n) => String(n).padStart(2, '0');
   return h ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
 }
-// Cerca i tempi nel testo di un passo. Restituisce [{ seconds, display }]; per un intervallo ("8-10 minuti") parte dal minimo.
+function formatTimerHour(ts){ const d = new Date(ts); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+// Numeri in lettere fino a 60 («dieci», «venticinque», «un»)
+const TIMER_WORD_NUMBERS = (()=>{
+  const m = { un:1, uno:1, una:1, due:2, tre:3, quattro:4, cinque:5, sei:6, sette:7, otto:8, nove:9, dieci:10, undici:11, dodici:12, tredici:13,
+    quattordici:14, quindici:15, sedici:16, diciassette:17, diciotto:18, diciannove:19, venti:20, trenta:30, quaranta:40, cinquanta:50, sessanta:60 };
+  const units = ['uno','due','tre','quattro','cinque','sei','sette','otto','nove'];
+  ['venti','trenta','quaranta','cinquanta'].forEach(t => units.forEach((u, i) => { m[(u === 'uno' || u === 'otto' ? t.slice(0, -1) : t) + u] = m[t] + i + 1; }));
+  return m;
+})();
+// Cerca i tempi nel testo di un passo. Restituisce [{ seconds, display }]. Un intervallo ("8-10 minuti", "tra 5 e 10 minuti") parte dal
+// massimo e lo dice ("10 min (8–10)"): meglio controllare prima che restare indietro senza saperlo.
 function parseStepDurations(text){
-  const src = String(text || '').toLowerCase().replace(/[’`´]/g, "'");
+  let src = String(text || '').toLowerCase().replace(/[’`´]/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // frasi fisse → cifre
+  src = src.replace(/\bun'?\s?ora\b/g, '1 ora').replace(/\bmezz'?\s?ora\b|\bmezza ora\b/g, '30 minuti').replace(/\bun quarto d'?\s?ora\b/g, '15 minuti')
+    .replace(/\btre quarti d'?\s?ora\b/g, '45 minuti').replace(/\bmezzo minuto\b/g, '30 secondi');
+  // numeri in lettere seguiti da un'unità (anche negli intervalli: «tra cinque e dieci minuti»)
+  const words = Object.keys(TIMER_WORD_NUMBERS).sort((a, b) => b.length - a.length).join('|');
+  src = src.replace(new RegExp(`\\b(${words})\\b(?=\\s*(?:(?:-|e|a|o)\\s*(?:\\d+|${words})\\s*)?(?:ore|ora|h\\b|minut|min\\b|second|sec\\b|'))`, 'g'), (w) => String(TIMER_WORD_NUMBERS[w]));
+  src = src.replace(new RegExp(`\\b(${words})\\b`, 'g'), (w, _1, off, all) => /^\s*(?:-|e|a|o)\s*\d+\s*(?:ore|ora|minut|min\b|second|sec\b|')/.test(all.slice(off + w.length)) ? String(TIMER_WORD_NUMBERS[w]) : w);
   const found = [];
   const taken = [];
   const free = (a, b) => !taken.some(([x, y]) => a < y && b > x);
-  const add = (m, sec, display) => {
+  const add = (m, sec, display, aria) => {
     const a = m.index, b = m.index + m[0].length;
     if(!free(a, b) || !(sec >= 5 && sec <= 86400)) return;
     taken.push([a, b]);
-    found.push({ at: a, seconds: Math.round(sec), display: display || formatTimerDuration(sec) });
+    found.push({ at: a, seconds: Math.round(sec), display: display || formatTimerDuration(sec), aria: aria || null });
   };
   const num = (x) => parseFloat(String(x).replace(',', '.'));
+  const unitSec = (u) => u.startsWith('s') || u === "''" ? 1 : (u.startsWith('m') || u === "'" ? 60 : 3600);
   let m;
-  // «1 ora e 30 minuti», «1h30»
-  const reHM = /(\d+)\s*(?:ore|ora|h)\s*(?:e\s*)?(\d{1,2})\s*(?:minuti|minuto|min)?\b/g;
-  while((m = reHM.exec(src))){ if(/h\s*\d/.test(m[0]) || /(minuti|minuto|min)/.test(m[0])) add(m, num(m[1]) * 3600 + num(m[2]) * 60); }
-  // frasi fisse
-  [[/un'?\s?ora e mezz[ao]/g, 5400], [/un'?\s?ora e un quarto/g, 4500], [/tre quarti d'?\s?ora/g, 2700], [/un quarto d'?\s?ora/g, 900], [/mezz'?\s?ora/g, 1800],
-   [/(?:un'?\s?ora)(?![a-zàèéìòù])/g, 3600]].forEach(([re, sec])=>{ while((m = re.exec(src))) add(m, sec, null); });
-  // numeri con unità, anche intervalli: «15 minuti», «1,5 ore», «8-10 min», «30 secondi»
-  const reN = /(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|—|a)\s*(\d+(?:[.,]\d+)?))?\s*(ore|ora|h|minuti|minuto|min|secondi|secondo|sec)(?![a-zàèéìòù])/g;
+  // «1 ora e mezza», «2 ore e un quarto», «1 ora e tre quarti»
+  const reHFrac = /(\d+)\s*(?:ore|ora|h)\s*e\s*(mezz[ao]|un quarto|tre quarti)(?![a-z])/g;
+  while((m = reHFrac.exec(src))) add(m, num(m[1]) * 3600 + (m[2].startsWith('mezz') ? 1800 : (m[2] === 'un quarto' ? 900 : 2700)));
+  // «1 ora e 30», «1 ora 30», «1h30», «2 ore e 15 minuti»
+  const reHM = /(\d+)\s*(?:ore|ora|h)\s*(?:e\s*)?(\d{1,2})(?:\s*(?:minuti|minuto|min|'))?(?![\d.,a-z])/g;
+  while((m = reHM.exec(src))){ if(num(m[2]) < 60) add(m, num(m[1]) * 3600 + num(m[2]) * 60); }
+  // «2 minuti e 30 secondi», «7 min e 30 s», «2'30''»
+  const reMS = /(\d+)\s*(?:minuti|minuto|min|')\s*(?:e\s*)?(\d{1,2})\s*(?:secondi|secondo|sec|s|'')(?![a-z])/g;
+  while((m = reMS.exec(src))){ if(num(m[2]) < 60) add(m, num(m[1]) * 60 + num(m[2])); }
+  // numeri con unità, anche intervalli: «15 minuti», «1,5 ore», «8-10 min», «tra 5 e 10 minuti», «30 secondi», «25'», «30''»
+  const reN = /(?:\b(?:tra|fra|da)\s+)?(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|—|\ba\b|\be\b|\bo\b)\s*(\d+(?:[.,]\d+)?))?\s*(ore|ora|h|minuti|minuto|min|secondi|secondo|sec|''|')(?![a-z'])/g;
   while((m = reN.exec(src))){
-    const unit = m[3].startsWith('s') ? 1 : (m[3].startsWith('m') ? 60 : 3600);
+    const unit = unitSec(m[3]);
     const lo = num(m[1]) * unit, hi = m[2] ? num(m[2]) * unit : null;
     if(hi != null && hi < lo) continue;
-    const display = hi != null ? `${formatTimerDuration(lo).replace(/ (min|sec|h)$/, '')}–${formatTimerDuration(hi)}` : null;
-    add(m, lo, display);
+    if(hi != null){
+      const short = (x) => formatTimerDuration(x).replace(/ (min|sec|h)$/, '');
+      add(m, hi, `${formatTimerDuration(hi)} (${short(lo)}–${short(hi)})`, `${formatTimerDuration(hi)}, il massimo tra ${formatTimerDuration(lo)} e ${formatTimerDuration(hi)}`);
+    }else add(m, lo);
   }
   const seen = new Set();
   return found.sort((a, b) => a.at - b.at).filter(f => { if(seen.has(f.seconds)) return false; seen.add(f.seconds); return true; }).slice(0, 3);
@@ -11359,7 +11402,7 @@ function parseStepDurations(text){
 function stepTimerButtonsHtml(text, label, big){
   const ds = parseStepDurations(text);
   if(!ds.length) return '';
-  return `<div class="step-timers">${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}" aria-label="Avvia un timer di ${escapeHtml(d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`.replace('<div class="step-timers">', big ? '<div class="step-timers" style="justify-content:center;">' : '<div class="step-timers">');
+  return `<div class="step-timers"${big ? ' style="justify-content:center;"' : ''}>${ds.map(d => `<button type="button" class="step-timer-btn" data-timer-sec="${d.seconds}" data-timer-label="${escapeHtml(label)}" aria-label="Avvia un timer di ${escapeHtml(d.aria || d.display)}">⏱ Avvia ${escapeHtml(d.display)}</button>`).join('')}</div>`;
 }
 function bindStepTimerButtons(container){
   container.querySelectorAll('.step-timer-btn').forEach(btn=>{
@@ -11375,11 +11418,13 @@ function loadTimers(){
     const a = raw ? JSON.parse(raw) : [];
     const now = Date.now();
     timers = (Array.isArray(a) ? a : []).filter(t => t && typeof t.endAt === 'number' && t.endAt > now - 12 * 3600 * 1000 && typeof t.id === 'string')
-      .map(t => ({ id: t.id, label: String(t.label || 'Timer').slice(0, 80), endAt: t.endAt, fired: t.endAt <= now, ringing: false }));
+      .map(t => ({ id: t.id, label: String(t.label || 'Timer').slice(0, 80), endAt: t.endAt, startedAt: typeof t.startedAt === 'number' ? t.startedAt : 0,
+        dur: typeof t.dur === 'number' ? t.dur : 0, ack: !!t.ack, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
+    timerMissedNotice = timers.some(t => t.missed);
   }catch(e){ timers = []; }
 }
 function saveTimers(){
-  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
+  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, ack: !!t.ack })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
 }
 function ensureTimerAudio(){
   try{
@@ -11388,6 +11433,17 @@ function ensureTimerAudio(){
     if(!timerAudio) timerAudio = new AC();
     if(timerAudio.state === 'suspended') timerAudio.resume();
   }catch(e){ /* niente suono: restano vibrazione e avviso a schermo */ }
+}
+// Dopo la riapertura l'audio non si può creare da solo: si sblocca al primo tocco, e se un timer è già finito suona subito
+function armTimerAudioOnFirstTouch(){
+  const unlock = ()=>{
+    document.removeEventListener('pointerdown', unlock, true);
+    document.removeEventListener('keydown', unlock, true);
+    ensureTimerAudio();
+    if(timers.some(t => t.fired && !t.ack)) ringOnce();
+  };
+  document.addEventListener('pointerdown', unlock, true);
+  document.addEventListener('keydown', unlock, true);
 }
 function timerBeep(){
   if(!timerAudio) return;
@@ -11406,7 +11462,7 @@ function ringOnce(){
   try{ if(navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]); }catch(e){}
 }
 function startRinging(){
-  timerRingUntil = Date.now() + 90 * 1000; // dopo un minuto e mezzo smette da solo; il timer resta rosso finché non lo chiudi
+  timerRingUntil = Date.now() + 90 * 1000; // dopo un minuto e mezzo il suono smette; il timer resta rosso finché non tocchi «Fermato»
   if(timerRingHandle) return;
   ringOnce();
   timerRingHandle = setInterval(()=>{
@@ -11414,38 +11470,105 @@ function startRinging(){
     ringOnce();
   }, 2200);
 }
+function stopRingingIfIdle(){
+  if(!timers.some(t => t.ringing) && timerRingHandle){ clearInterval(timerRingHandle); timerRingHandle = null; }
+}
+function announceTimer(msg){ const el = $('timerLive'); if(el){ el.textContent = ''; setTimeout(()=>{ el.textContent = msg; }, 30); } }
+// Schermo acceso finché c'è un timer in corso (si rilascia quando non ce ne sono più)
+async function updateTimerWakeLock(){
+  const running = timers.some(t => !t.fired);
+  try{
+    if(running && !timerWakeLock && 'wakeLock' in navigator && document.visibilityState === 'visible'){
+      timerWakeLock = await navigator.wakeLock.request('screen');
+      timerWakeLock.addEventListener && timerWakeLock.addEventListener('release', ()=>{ timerWakeLock = null; });
+    }else if(!running && timerWakeLock){ const w = timerWakeLock; timerWakeLock = null; w.release().catch(()=>{}); }
+  }catch(e){ /* non disponibile: si continua senza */ }
+}
 function startTimer(seconds, label){
   if(!(seconds > 0)) return;
   ensureTimerAudio();
-  const t = { id: 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: Date.now() + seconds * 1000, fired: false, ringing: false };
+  const now = Date.now();
+  // doppio tocco con le mani in pasta: stesso timer avviato da meno di 5 secondi → non ne creo un secondo
+  if(timers.some(t => t.label === (label || 'Timer') && t.dur === seconds && now - t.startedAt < 5000)){ showToast('Timer già avviato'); return; }
+  const t = { id: 't_' + now.toString(36) + Math.random().toString(36).slice(2, 6), label: label || 'Timer', endAt: now + seconds * 1000, startedAt: now, dur: seconds, ack: false, fired: false, ringing: false };
   timers.push(t);
   saveTimers();
   renderTimers();
   ensureTimerTicker();
+  updateTimerWakeLock();
   showToast(`Timer avviato: ${formatTimerDuration(seconds)}`);
+  announceTimer(`Timer avviato: ${formatTimerDuration(seconds)}, ${t.label}`);
 }
 function timerAction(id, act){
-  const t = timers.find(x => x.id === id);
-  if(!t) return;
-  if(act === 'stop'){ timers = timers.filter(x => x.id !== id); }
-  if(act === 'plus'){ t.endAt = Math.max(t.endAt, Date.now()) + 60000; t.fired = false; t.ringing = false; }
+  const ids = id === '*missed' ? timers.filter(t => t.fired && !t.ack).map(t => t.id) : [id];
+  const list = timers.filter(x => ids.includes(x.id));
+  if(!list.length) return;
+  if(act === 'stop'){
+    // ✕: toglie il timer, con «Annulla»
+    const removed = list.map(t => ({ ...t }));
+    timers = timers.filter(x => !ids.includes(x.id));
+    showUndoToast(removed.length === 1 ? (removed[0].fired ? 'Timer chiuso' : 'Timer annullato') : `${removed.length} timer chiusi`, ()=>{
+      timers.push(...removed.map(t => ({ ...t, ringing: false }))); saveTimers(); renderTimers(); ensureTimerTicker(); updateTimerWakeLock();
+    });
+  }
+  if(act === 'ack'){ list.forEach(t => { t.ack = true; t.ringing = false; t.missed = false; }); timerMissedNotice = false; }
+  if(act === 'plus'){ list.forEach(t => { t.endAt = Math.max(t.endAt, Date.now()) + 60000; t.fired = false; t.ringing = false; t.ack = false; t.missed = false; }); ensureTimerTicker(); }
+  stopRingingIfIdle();
   saveTimers();
   renderTimers();
+  updateTimerWakeLock();
 }
-function timerChipHtml(t){
+function timerChipHtml(t, compactExtra){
   const left = t.endAt - Date.now();
-  return `<div class="timer-chip ${t.ringing ? 'ringing' : ''}" data-timer-id="${escapeHtml(t.id)}">
-    <span class="timer-time" data-timer-time>${t.fired ? (t.ringing ? 'Scaduto' : '00:00') : formatTimerClock(left)}</span>
-    <span class="timer-label">${t.fired ? '⏰ ' : ''}${escapeHtml(t.label)}</span>
-    <button type="button" class="timer-mini" data-timer-act="plus" aria-label="Aggiungi un minuto">+1</button>
-    <button type="button" class="timer-mini" data-timer-act="stop" aria-label="${t.fired ? 'Ferma e chiudi il timer' : 'Annulla il timer'}">✕</button>
+  const due = t.fired && !t.ack;
+  const time = !t.fired ? formatTimerClock(left) : (due ? 'Finito' : '00:00');
+  const sub = t.fired ? (t.missed ? `finito alle ${formatTimerHour(t.endAt)}, ad app chiusa` : `finito alle ${formatTimerHour(t.endAt)}`) : '';
+  return `<div class="timer-chip ${due ? 'due' : ''} ${t.ringing ? 'ringing' : ''} ${t.ack ? 'acked' : ''}" data-timer-id="${escapeHtml(t.id)}">
+    <span class="timer-time" data-timer-time>${time}</span>
+    <span class="timer-label">${t.fired ? '⏰ ' : ''}${escapeHtml(t.label)}${sub ? `<small class="timer-sub">${escapeHtml(sub)}</small>` : ''}</span>
+    ${compactExtra || ''}
+    ${due ? '<button type="button" class="timer-mini timer-ack" data-timer-act="ack" aria-label="Fermato: spegni l\'avviso">Fermato</button>' : '<button type="button" class="timer-mini" data-timer-act="plus" aria-label="Aggiungi un minuto">+1</button>'}
+    <button type="button" class="timer-mini" data-timer-act="stop" aria-label="${t.fired ? 'Chiudi il timer' : 'Annulla il timer'}">✕</button>
   </div>`;
+}
+// Ordine: prima quelli finiti da spegnere, poi quelli in corso (il prossimo che finisce), poi quelli già spenti
+function sortedTimers(){
+  const rank = (t) => (t.fired && !t.ack) ? 0 : (!t.fired ? 1 : 2);
+  return timers.slice().sort((a, b) => rank(a) - rank(b) || a.endAt - b.endAt);
 }
 function renderTimers(){
   const cook = $('cookModeOverlay').classList.contains('open');
-  const html = timers.slice().sort((a, b) => a.endAt - b.endAt).map(timerChipHtml).join('');
-  $('timerBar').innerHTML = cook ? '' : html;
-  $('cookModeTimers').innerHTML = cook ? html : '';
+  const list = sortedTimers();
+  const missed = list.filter(t => t.missed && !t.ack);
+  let barHtml = '';
+  if(list.length){
+    let head;
+    if(missed.length > 1){
+      // più timer finiti ad app chiusa: un avviso solo
+      head = `<div class="timer-chip due" data-timer-id="*missed">
+        <span class="timer-time">Finiti</span>
+        <span class="timer-label">⏰ ${missed.length} timer finiti ad app chiusa<small class="timer-sub">${escapeHtml(missed.map(t => t.label.split(' · ')[0] + ' ' + formatTimerHour(t.endAt)).join(', '))}</small></span>
+        <button type="button" class="timer-mini timer-ack" data-timer-act="ack" aria-label="Fermato: spegni gli avvisi">Fermato</button>
+      </div>`;
+    }
+    const others = missed.length > 1 ? list.filter(t => !(t.missed && !t.ack)) : list;
+    const extra = others.length - (head ? 0 : 1);
+    const toggle = extra > 0 ? `<button type="button" class="timer-mini timer-more" data-timer-toggle aria-expanded="${timerBarOpen}" aria-label="${timerBarOpen ? 'Mostra solo il prossimo timer' : 'Mostra tutti i timer'}">${timerBarOpen ? '▴' : '+' + extra}</button>` : '';
+    if(!head) head = timerChipHtml(others[0], toggle);
+    else if(toggle) head = head.replace('</div>', toggle + '</div>');
+    const rest = head && missed.length > 1 ? others : others.slice(1);
+    barHtml = `<div class="timer-head">${head}</div>` + (timerBarOpen && rest.length ? `<div class="timer-more-list">${rest.map(t => timerChipHtml(t)).join('')}</div>` : '');
+  }
+  $('timerBar').innerHTML = cook ? '' : barHtml;
+  $('cookModeTimers').innerHTML = cook ? list.map(t => timerChipHtml(t)).join('') : '';
+  updateTimerSpace();
+}
+// Spazio riservato in alto: la barra non copre ✕, titoli, rotella e avvisi (conta solo la riga chiusa; l'elenco aperto sta sopra la pagina)
+function updateTimerSpace(){
+  const head = $('timerBar').querySelector('.timer-head');
+  const h = head ? Math.ceil(head.getBoundingClientRect().height) + 12 : 0;
+  document.documentElement.style.setProperty('--timer-h', h + 'px');
+  document.documentElement.classList.toggle('has-timers', h > 0);
 }
 function tickTimers(){
   const now = Date.now();
@@ -11454,9 +11577,14 @@ function tickTimers(){
     if(!t.fired && t.endAt <= now){
       t.fired = true; t.ringing = true; changed = true;
       startRinging();
+      announceTimer(`Timer finito: ${t.label}`);
     }
   });
-  if(changed) renderTimers();
+  // i timer già spenti spariscono da soli dopo mezz'ora, così la barra non si allunga
+  const before = timers.length;
+  timers = timers.filter(t => !(t.fired && t.ack && now - t.endAt > 30 * 60 * 1000));
+  if(timers.length !== before){ changed = true; saveTimers(); }
+  if(changed){ renderTimers(); updateTimerWakeLock(); }
   else document.querySelectorAll('[data-timer-id]').forEach(el=>{
     const t = timers.find(x => x.id === el.getAttribute('data-timer-id'));
     const out = el.querySelector('[data-timer-time]');
@@ -11467,14 +11595,21 @@ function tickTimers(){
 function ensureTimerTicker(){
   if(!timerTickHandle) timerTickHandle = setInterval(tickTimers, 500);
 }
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') tickTimers(); });
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible'){ tickTimers(); updateTimerWakeLock(); } });
 [$('timerBar'), $('cookModeTimers')].forEach(box=>{
   box.addEventListener('click', (e)=>{
+    const tg = e.target.closest('[data-timer-toggle]');
+    if(tg){ e.stopPropagation(); timerBarOpen = !timerBarOpen; renderTimers(); return; }
     const b = e.target.closest('[data-timer-act]');
     const chip = e.target.closest('[data-timer-id]');
-    if(b && chip){ e.stopPropagation(); timerAction(chip.getAttribute('data-timer-id'), b.getAttribute('data-timer-act')); }
+    if(b && chip){ e.stopPropagation(); timerAction(chip.getAttribute('data-timer-id'), b.getAttribute('data-timer-act')); return; }
+    // un tocco su un timer che suona lo spegne (come «Fermato»)
+    if(chip){ const t = timers.find(x => x.id === chip.getAttribute('data-timer-id')); if(t && t.ringing){ e.stopPropagation(); timerAction(t.id, 'ack'); } }
   });
 });
+// l'elenco aperto si chiude con un tocco fuori
+document.addEventListener('click', (e)=>{ if(timerBarOpen && !e.target.closest('#timerBar')){ timerBarOpen = false; renderTimers(); } });
+window.addEventListener('resize', updateTimerSpace);
 // Timer manuale in modalità cucina
 $('cookModeTimerPresets').innerHTML = [1, 3, 5, 10, 15, 20, 30].map(m => `<button type="button" class="step-timer-btn" data-manual-min="${m}" style="background:rgba(255,255,255,0.14); color:white;">${m} min</button>`).join('');
 $('cookModeTimerToggle').addEventListener('click', (e)=>{
@@ -11485,7 +11620,7 @@ $('cookModeTimerToggle').addEventListener('click', (e)=>{
 });
 function startManualTimer(minutes){
   const r = savedRecipes.find(x => x.id === cookModeRecipeId);
-  startTimer(Math.round(minutes * 60), r ? `${r.name} · timer` : 'Timer');
+  startTimer(Math.round(minutes * 60), r ? `Timer · ${r.name}` : 'Timer');
   $('cookModeTimerPanel').style.display = 'none';
   $('cookModeTimerToggle').setAttribute('aria-expanded', 'false');
 }
@@ -11503,7 +11638,15 @@ $('cookModeTimerStartBtn').addEventListener('click', (e)=>{
 $('cookModeTimerMinutes').addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); $('cookModeTimerStartBtn').click(); } });
 loadTimers();
 renderTimers();
-if(timers.length) ensureTimerTicker();
+if(timers.length){
+  ensureTimerTicker();
+  armTimerAudioOnFirstTouch();
+  updateTimerWakeLock();
+  if(timerMissedNotice){
+    const n = timers.filter(t => t.missed).length;
+    setTimeout(()=> showToast(n === 1 ? 'Un timer è finito mentre l\'app era chiusa' : `${n} timer sono finiti mentre l'app era chiusa`), 400);
+  }
+}
 
 // Unisce il testo della ricetta madre con quello dei componenti spuntati, ciascuno scalato
 // in base al PROPRIO riferimento (non a quello della madre), usando lo stesso numero di persone reali.
