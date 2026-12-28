@@ -674,6 +674,20 @@
   .step-view-chip{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color: var(--mustard); background: var(--mustard-soft); padding:2px 8px; border-radius:99px; border:none; cursor:pointer; }
   .step-view-chip.done{ color: var(--ink-soft); background: var(--line); text-decoration: line-through; opacity:0.75; }
   .step-view-check{ flex-shrink:0; width:22px; height:22px; accent-color:var(--teal); margin-top:2px; }
+  /* Fase 10: prove delle ricette */
+  .trial-card{ background: var(--paper); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+  .trial-card.main{ border-color: var(--teal); }
+  .trial-head{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .trial-head b{ font-family:'Fraunces', serif; font-size:16.5px; }
+  .trial-stars{ color: var(--mustard); font-size:18px; letter-spacing:2px; margin-top:2px; }
+  .trial-note{ margin-top:6px; font-size:14.5px; line-height:1.45; white-space:pre-line; }
+  .trial-changes{ margin-top:8px; font-size:13.5px; }
+  .trial-changes summary{ cursor:pointer; min-height:32px; display:flex; align-items:center; color: var(--ink-soft); }
+  .trial-changes ul{ margin:4px 0 0; padding-left:18px; line-height:1.5; }
+  .trial-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .trial-actions .btn{ width:auto; min-height:44px; padding:0 14px; font-size:13.5px; }
+  .trial-star{ min-width:44px; min-height:44px; border:none; background:none; font-size:28px; color: var(--mustard); cursor:pointer; padding:0; }
+  .trial-editor{ margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; }
   /* Fase 9: timer */
   .step-timers{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
   .step-timer-btn{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:none; border-radius:99px; background: var(--mustard-soft); color: var(--mustard); font-family:'Public Sans', sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; }
@@ -2405,6 +2419,7 @@
       <span style="font-size:13px;">Includi anche condimenti di base (sale, pepe, olio...)</span>
     </label>
 
+    <button class="btn ghost" id="recipeViewTrialsBtn" type="button" style="width:100%; margin-top:10px;">🧪 Prove della ricetta</button>
     <button class="btn primary" id="recipeViewAddToCenaBtn" type="button" style="width:100%; margin-top:10px;">+ Aggiungi a una cena…</button>
     <div class="sheet-buttons" style="margin-top:8px;">
       <button class="btn ghost" id="recipeViewAddToCartBtn" style="flex:1;"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.15"/><circle cx="20" cy="21" r="1.15"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Aggiungi al carrello</button>
@@ -2416,6 +2431,19 @@
   </div>
 </div>
 
+
+<div class="sheet-overlay" id="recipeTrialsOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2 id="recipeTrialsTitle">Prove</h2>
+    <p class="field-hint" style="margin:0 0 10px;">Ogni prova conserva la ricetta com'era. Quella segnata «Principale» è la ricetta che usi nelle cene e nel carrello: puoi cambiarla quando vuoi, senza perdere le altre.</p>
+    <button class="btn primary" id="recipeTrialsNewBtn" type="button" style="width:100%;">＋ Nuova prova</button>
+    <div id="recipeTrialsList" style="margin-top:14px;"></div>
+    <div class="sheet-buttons" style="margin-top:8px;">
+      <button class="btn ghost" id="recipeTrialsCloseBtn" style="flex:1;">Chiudi</button>
+    </div>
+  </div>
+</div>
 
 <div class="sheet-overlay" id="billSplitSheetOverlay">
   <div class="sheet">
@@ -10655,6 +10683,7 @@ function openRecipeView(id, eventCtx){
   }
   renderExtrasBlock('recipeViewExtrasBlock', 'recipeViewExtrasList', r.extras || []);
   $('recipeViewEditBtn').setAttribute('data-view-edit-id', id);
+  $('recipeViewTrialsBtn').textContent = (r.trials && r.trials.length > 1) ? `🧪 Prove della ricetta (${r.trials.length})` : '🧪 Prove della ricetta';
   $('recipeViewMultiplierInput').value = '1';
   const isIngredientRefView = r.refType === 'ingrediente' && r.refIngredientAmount;
   if(isIngredientRefView){
@@ -11862,7 +11891,11 @@ $('recipeTabIngredientFilter').addEventListener('change', (e)=>{
 });
 
 function openRecipeEditSheet(){ $('recipeEditSheetOverlay').classList.add('open'); }
-function closeRecipeEditSheet(){ $('recipeEditSheetOverlay').classList.remove('open'); }
+function closeRecipeEditSheet(){
+  $('recipeEditSheetOverlay').classList.remove('open');
+  editingNewTrial = false;
+  $('recipeEditSaveBtn').textContent = 'Salva';
+}
 
 let currentRefTypeEdit = 'persone';
 
@@ -11983,6 +12016,179 @@ $('recipeEditBrandAddBtn').addEventListener('click', ()=>{
 });
 $('recipeEditBrandInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('recipeEditBrandAddBtn').click(); }});
 
+// ---- Fase 10: prove della ricetta ----
+// La ricetta resta com'è (i campi di sempre sono la versione "principale", quindi cene, carrello e condivisione non cambiano).
+// In più ha r.trials: ogni prova conserva una copia di ingredienti, procedimento e tempi, con data, voto e nota; r.trialId dice quale è la principale.
+let editingNewTrial = false;
+let trialsRecipeId = null;
+let trialDraft = null;
+function trialSnapFields(){ return ['ingredientsText','stepsText','baseServings','refType','refIngredientName','refIngredientAmount','refIngredientUnit','prepTime','cookTime','restTime']; }
+function trialSnapFrom(r){
+  const snap = {};
+  trialSnapFields().forEach(k => { snap[k] = r[k] == null ? '' : String(r[k]); });
+  snap.extras = [...(r.extras || [])];
+  return snap;
+}
+function trialToday(){ return new Date().toLocaleDateString('sv-SE'); }
+function trialDateLabel(iso){ return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('/') : ''; }
+function ensureTrials(r){
+  if(!Array.isArray(r.trials) || !r.trials.length){
+    const t = { id: uid(), n: 1, date: '', rating: 0, note: '', snap: trialSnapFrom(r) };
+    r.trials = [t];
+    r.trialId = t.id;
+  }
+  if(!r.trials.some(t => t.id === r.trialId)) r.trialId = r.trials[r.trials.length - 1].id;
+  return r.trials;
+}
+// La prova principale rispecchia sempre la ricetta com'è adesso (anche se è stata cambiata da import o altro)
+function syncCurrentTrial(r){
+  if(!Array.isArray(r.trials) || !r.trials.length) return;
+  const cur = r.trials.find(t => t.id === r.trialId);
+  if(cur) cur.snap = trialSnapFrom(r);
+}
+function trialIngredientMap(text){
+  const m = new Map();
+  String(text || '').split('\n').forEach(line => {
+    const t = line.trim();
+    if(!t) return;
+    const p = parseIngredientLine(t);
+    const key = normalizeMatchText(p.name);
+    if(!key) return;
+    const c = canonicalCartUnit(p.unit, p.amount);
+    m.set(key, { line: t, name: p.name, amount: c.amount, unit: c.unit, text: p.amount == null ? '' : `${String(Math.round(p.amount * 100) / 100).replace('.', ',')}${p.unit ? ' ' + p.unit : ''}` });
+  });
+  return m;
+}
+// Cosa è cambiato tra due versioni: righe in più o in meno, quantità diverse, porzioni, procedimento, tempi
+function diffTrialSnaps(prev, cur){
+  const out = [];
+  if(!prev || !cur) return out;
+  const a = trialIngredientMap(prev.ingredientsText), b = trialIngredientMap(cur.ingredientsText);
+  b.forEach((v, k) => { if(!a.has(k)) out.push(`＋ ${v.line}`); });
+  a.forEach((v, k) => { if(!b.has(k)) out.push(`− ${v.line}`); });
+  b.forEach((v, k) => {
+    const o = a.get(k);
+    if(!o) return;
+    const same = (o.amount == null && v.amount == null) ? true : (o.amount != null && v.amount != null && o.unit === v.unit && Math.abs(o.amount - v.amount) < 1e-6);
+    if(!same) out.push(`± ${v.name}: ${o.text || 'senza quantità'} → ${v.text || 'senza quantità'}`);
+  });
+  const norm = (x) => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  if(norm(prev.stepsText) !== norm(cur.stepsText)) out.push('✎ Procedimento modificato');
+  if(norm(prev.baseServings) !== norm(cur.baseServings)) out.push(`👥 Porzioni: ${prev.baseServings || '—'} → ${cur.baseServings || '—'}`);
+  if(['prepTime','cookTime','restTime'].some(k => norm(prev[k]) !== norm(cur[k]))) out.push('⏱ Tempi modificati');
+  return out;
+}
+function trialStarsText(n){ return '★'.repeat(n) + '☆'.repeat(5 - n); }
+function renderTrialsSheet(){
+  const r = savedRecipes.find(x => x.id === trialsRecipeId);
+  if(!r) return;
+  ensureTrials(r);
+  $('recipeTrialsTitle').textContent = `Prove · ${r.name}`;
+  const sorted = [...r.trials].sort((x, y) => y.n - x.n);
+  $('recipeTrialsList').innerHTML = sorted.map(t => {
+    const prev = [...r.trials].filter(x => x.n < t.n).sort((x, y) => y.n - x.n)[0];
+    const changes = prev ? diffTrialSnaps(prev.snap, t.snap) : [];
+    const isMain = t.id === r.trialId;
+    const shown = changes.slice(0, 8).map(c => `<li>${escapeHtml(c)}</li>`).join('') + (changes.length > 8 ? `<li>…e altre ${changes.length - 8}</li>` : '');
+    const draft = trialDraft && trialDraft.id === t.id ? trialDraft : null;
+    const editor = draft ? `<div class="trial-editor">
+        <div class="field-label" style="margin-top:0;">Com'è andata?</div>
+        <div role="group" aria-label="Voto da 1 a 5">${[1,2,3,4,5].map(i => `<button type="button" class="trial-star" data-trial-act="star" data-star="${i}" aria-label="${i} su 5" aria-pressed="${draft.rating === i}">${i <= draft.rating ? '★' : '☆'}</button>`).join('')}</div>
+        <label class="field-label">Quando l'hai fatta</label>
+        <input type="date" id="trialDateInput" value="${escapeHtml(draft.date != null ? draft.date : (t.date || ''))}" style="font-size:16px; min-height:44px;">
+        <label class="field-label">Note</label>
+        <textarea id="trialNoteInput" rows="3" placeholder="Es. impasto troppo morbido, forno più caldo la prossima volta" style="font-size:16px;">${escapeHtml(draft.note != null ? draft.note : (t.note || ''))}</textarea>
+        <div class="trial-actions"><button type="button" class="btn primary" data-trial-act="save-note">Salva</button><button type="button" class="btn ghost" data-trial-act="cancel-note">Annulla</button></div>
+      </div>` : '';
+    return `<div class="trial-card ${isMain ? 'main' : ''}" data-trial-id="${escapeHtml(t.id)}">
+      <div class="trial-head"><b>Prova ${t.n}</b><span class="field-hint" style="margin:0;">${escapeHtml(trialDateLabel(t.date) || (t.n === 1 ? 'originale' : ''))}</span>${isMain ? '<span class="tag alt">Principale</span>' : ''}</div>
+      ${t.rating ? `<div class="trial-stars" role="img" aria-label="${t.rating} stelle su 5">${trialStarsText(t.rating)}</div>` : ''}
+      ${t.note ? `<div class="trial-note">${escapeHtml(t.note)}</div>` : ''}
+      ${changes.length ? `<details class="trial-changes"><summary>Cosa è cambiato rispetto alla prova ${prev.n} (${changes.length})</summary><ul>${shown}</ul></details>` : ''}
+      ${draft ? '' : `<div class="trial-actions">
+        <button type="button" class="btn ghost" data-trial-act="edit-note">✎ Com'è andata</button>
+        ${isMain ? '' : '<button type="button" class="btn ghost" data-trial-act="make-main">Usa come principale</button><button type="button" class="btn ghost" data-trial-act="delete">Elimina</button>'}
+      </div>`}
+      ${editor}
+    </div>`;
+  }).join('');
+}
+async function openTrialsSheet(id){
+  const r = savedRecipes.find(x => x.id === id);
+  if(!r) return;
+  trialsRecipeId = id;
+  trialDraft = null;
+  ensureTrials(r);
+  syncCurrentTrial(r);
+  await saveRecipesToStorage();
+  renderTrialsSheet();
+  $('recipeTrialsOverlay').classList.add('open');
+}
+$('recipeViewTrialsBtn').addEventListener('click', ()=>{ openTrialsSheet($('recipeViewEditBtn').getAttribute('data-view-edit-id')); });
+$('recipeTrialsCloseBtn').addEventListener('click', ()=>{ $('recipeTrialsOverlay').classList.remove('open'); trialDraft = null; });
+$('recipeTrialsOverlay').addEventListener('click', (e)=>{ if(e.target.id === 'recipeTrialsOverlay'){ $('recipeTrialsOverlay').classList.remove('open'); trialDraft = null; } });
+$('recipeTrialsNewBtn').addEventListener('click', async ()=>{
+  const r = savedRecipes.find(x => x.id === trialsRecipeId);
+  if(!r) return;
+  ensureTrials(r);
+  syncCurrentTrial(r);
+  await saveRecipesToStorage();
+  $('recipeTrialsOverlay').classList.remove('open');
+  $('recipeViewOverlay').classList.remove('open');
+  openEditRecipeTab(r.id);
+  editingNewTrial = true;
+  $('recipeEditSheetTitle').textContent = `Nuova prova · ${r.name}`;
+  $('recipeEditSaveBtn').textContent = `Salva come prova ${Math.max(...r.trials.map(t => t.n)) + 1}`;
+});
+$('recipeTrialsList').addEventListener('click', async (e)=>{
+  const b = e.target.closest('[data-trial-act]');
+  const card = e.target.closest('[data-trial-id]');
+  if(!b || !card) return;
+  const r = savedRecipes.find(x => x.id === trialsRecipeId);
+  if(!r) return;
+  const t = r.trials.find(x => x.id === card.getAttribute('data-trial-id'));
+  if(!t) return;
+  const act = b.getAttribute('data-trial-act');
+  if(act === 'edit-note'){ trialDraft = { id: t.id, rating: t.rating || 0 }; renderTrialsSheet(); }
+  else if(act === 'cancel-note'){ trialDraft = null; renderTrialsSheet(); }
+  else if(act === 'star'){
+    const v = parseInt(b.getAttribute('data-star'), 10);
+    trialDraft.note = $('trialNoteInput').value; trialDraft.date = $('trialDateInput').value;
+    trialDraft.rating = trialDraft.rating === v ? 0 : v;
+    renderTrialsSheet();
+  }
+  else if(act === 'save-note'){
+    t.rating = trialDraft ? trialDraft.rating : t.rating;
+    t.note = $('trialNoteInput').value.trim().slice(0, 2000);
+    const d = $('trialDateInput').value;
+    t.date = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
+    trialDraft = null;
+    await saveRecipesToStorage();
+    renderTrialsSheet();
+    showToast('Salvato');
+  }
+  else if(act === 'make-main'){
+    syncCurrentTrial(r); // la versione di adesso resta nella sua prova
+    trialSnapFields().forEach(k => { r[k] = t.snap[k]; });
+    r.extras = [...(t.snap.extras || [])];
+    r.trialId = t.id;
+    delete r.cookingState;
+    await saveRecipesToStorage();
+    renderRecipeTabList();
+    renderTrialsSheet();
+    openRecipeView(r.id, recipeViewEventCtx);
+    showToast(`Ora la ricetta principale è la prova ${t.n}`);
+  }
+  else if(act === 'delete'){
+    const ok = await askConfirm(`Eliminare la prova ${t.n} di «${r.name}»? Non si può annullare.`);
+    if(!ok) return;
+    r.trials = r.trials.filter(x => x.id !== t.id);
+    await saveRecipesToStorage();
+    renderTrialsSheet();
+    openRecipeView(r.id, recipeViewEventCtx);
+  }
+});
+
 $('recipeEditSaveBtn').addEventListener('click', async ()=>{
   const name = $('recipeEditNameInput').value.trim();
   const ingredientsText = $('recipeEditIngredientsInput').value;
@@ -11999,6 +12205,8 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
   const cookTime = $('recipeEditCookTimeInput').value.trim();
   const restTime = $('recipeEditRestTimeInput').value.trim();
   let newRecipeId = null;
+  const newTrialMode = editingNewTrial && !!editingRecipeTabId;
+  let createdTrial = null;
   // Fase 7: un'emoji non scelta a mano e ancora vuota si deduce da nome e ingredienti; quelle scelte a mano restano
   recipeEmojiPicker.finalize();
   const emojiManual = recipeEmojiPicker.isManual();
@@ -12024,6 +12232,16 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
     if($('recipeEditComponentsSection').style.display !== 'none'){
       r.components = JSON.parse(JSON.stringify(currentRecipeComponentsEdit));
       r.componentGroups = normalizeComponentGroups(currentRecipeGroupsEdit);
+    }
+    // Fase 10: con le prove, "Nuova prova" aggiunge una voce e la rende principale; una modifica normale corregge la prova corrente
+    if(newTrialMode){
+      ensureTrials(r);
+      createdTrial = { id: uid(), n: Math.max(...r.trials.map(t => t.n)) + 1, date: trialToday(), rating: 0, note: '', snap: trialSnapFrom(r) };
+      r.trials.push(createdTrial);
+      r.trialId = createdTrial.id;
+      delete r.cookingState;
+    }else{
+      syncCurrentTrial(r);
     }
   }else{
     newRecipeId = uid();
@@ -12069,7 +12287,7 @@ $('recipeEditSaveBtn').addEventListener('click', async ()=>{
     showToast(`Ricetta salvata e aggiunta a «${targetEv.title || 'la cena'}» (${COURSE_LABEL[course] || 'Altro'})`);
     return;
   }
-  showToast('Ricetta salvata');
+  showToast(createdTrial ? `Prova ${createdTrial.n} salvata: ora è la ricetta principale. Dopo averla fatta, scrivi com'è andata dalle Prove.` : 'Ricetta salvata');
 });
 
 $('recipeEditDeleteBtn').addEventListener('click', async ()=>{
@@ -14641,6 +14859,22 @@ function normalizeRecipe(r, strict){
   // Fase 3b: gruppi dei componenti (i dati vecchi non li hanno: i componenti restano "parte della ricetta")
   if(r.componentGroups !== undefined) out.componentGroups = normalizeComponentGroups(r.componentGroups);
   if(r.cookingState && !nIsObj(r.cookingState)) delete out.cookingState;
+  // Fase 10: prove della ricetta
+  delete out.trials; delete out.trialId;
+  if(Array.isArray(r.trials)){
+    const trials = r.trials.filter(nIsObj).map(t => {
+      const sn = nIsObj(t.snap) ? t.snap : {};
+      const snap = {};
+      trialSnapFields().forEach(k => { snap[k] = nAsStr(sn[k], ''); });
+      snap.extras = nAsStrArr(sn.extras);
+      return { id: nId(t.id), n: Math.max(1, Math.floor(nAsNum(t.n)) || 1), date: /^\d{4}-\d{2}-\d{2}$/.test(nAsStr(t.date, '')) ? t.date : '',
+        rating: Math.min(5, Math.max(0, Math.floor(nAsNum(t.rating)) || 0)), note: nAsStr(t.note, '').slice(0, 2000), snap };
+    });
+    if(trials.length){
+      out.trials = trials;
+      out.trialId = trials.some(t => t.id === nAsStr(r.trialId, '')) ? nAsStr(r.trialId, '') : trials[trials.length - 1].id;
+    }
+  }
   return out;
 }
 function normalizeCartItem(it, strict){
