@@ -24,10 +24,25 @@ Revisione a tre (utilizzatore, designer, programmatore) delle Fasi 9 e 10, prima
 - **Contrasti**: grigi del tema b ≥ 4,9:1; pulsanti primari del tema scuro con testo scuro; pulsanti del banner da 44 px.
 - Nuovi campi (facoltativi, schema del backup invariato): `ingredient.maybe` modificabile, `dish.trialId`, `recipe.trials[].from`, `.created`, `.snap.components`, `.snap.componentGroups`. Il backup si chiama `da-me-backup-….json`.
 
+## Fase 10 — Piano di cottura (28/12/2026)
+Nella pagina della cena c'è la sezione **7 · Piano di cottura**, dopo «Invito» e prima del «Conto» (che diventa l'8). Riferimento: l'anteprima approvata `revisione/preview_piano/`. Test: `t22`.
+- **Calcolo all'indietro** dall'orario della cena: le portate escono una dopo l'altra (antipasto, primo, secondo e contorno insieme, dolce) con un **intervallo scelto per ogni cena** (35 minuti all'inizio, ±5). «Si mangia alle» ±15 cambia l'ora della cena e ricalcola tutto. Gli orari si arrotondano ai 5 minuti, verso prima.
+- **Tempi dai passi** delle ricette, con lo stesso lettore dei timer (intervalli al massimo, «1 ora e mezza», numeri in lettere). Usa la **prova che la cena tiene** e i **componenti o gruppi scelti** (ramen: brodo e uova sì, chashu solo se scelto): ogni componente è una catena che deve essere pronta prima che cominci la ricetta base.
+- **Attivo o passivo dal verbo** vicino al tempo: riposare, in forno, marinare, in frigo, lievitare, sobbollire, «lascia…/fai…» vanno da soli (con 2 minuti per «mettere su»); tagliare, tritare, impastare, mescolare, servire sono attivi; cuocere e bollire sono passivi da 10 minuti in su (sotto resti ai fornelli). Nel dubbio, attivo.
+- **Passi senza tempo**: stima «≈» (tagliare 10 min, +50% oltre 8 persone; scolare 3; servire 5; preriscaldare 15 e portare a bollore 10, passivi; altro 5). Il foglio «≈ stima · modifica» (o «✎ Tempo e tipo» su ogni azione) cambia i minuti di lavoro e di attesa e **li salva nella ricetta**, nella prova principale, come dato del passo (`recipe.stepTimes`, chiave dal testo del passo): il testo non cambia. Se la cena tiene una prova vecchia, il tempo va comunque nella principale e vale per i passi con lo stesso testo; il foglio lo dice.
+- **Il giorno prima** in evidenza (riquadro senape 📌): le ricette con 4 ore o più di attesa o che dicono «giorno prima» si fanno il giorno prima, in avanti dall'ora scelta (18:00, ±30); l'ultimo passo da servire resta il giorno della cena.
+- **Sovrapposizioni** solo sui tempi attivi: «Da solo» basta che due azioni si tocchino, «Siamo in due» ne servono tre. L'avviso propone «Anticipa X alle…» (il primo orario libero prima) e «Siamo in due».
+- **Spostamenti a mano** (−15, −5, +5 fino al calcolato, «Ripristina»): **restano** quando cambia l'orario della cena; la riga mostra «↕ spostato a mano». I passi legati al servizio (l'ultimo, scolare, mantecare…) si spostano solo con l'orario.
+- **Su ogni azione**: i timer del passo (quelli della Fase 9), «Modalità cucina» su quel passo (con «Dal piano: 18:05 · poi 2 h da solo»; la spunta «Fatto» è quella del piano), spunta «fatto» salvata nella cena, card **prossima azione** e riga rossa **adesso**. Due viste: «In ordine di tempo» (con la panoramica della giornata) e «Per piatto» (con «Togli dal piano» / «Rimetti»).
+- **Piatti portati dagli ospiti** fuori dal piano: una voce di «Chi porta cosa» legata al piatto che ne ripete il nome («Tiramisù — Luca»); gli extra (vino) sono elencati in «Non nel piano».
+- **Promemoria dentro l'app**: banner «Oggi si cucina» in cima alla cena e nell'elenco Cene (il giorno prima «Domani c'è la cena · oggi si prepara»), card «prossima azione», un avviso all'ora di ogni azione e, se l'utente la permette, una notifica di sistema **solo con l'app aperta**. Nel calendario solo su richiesta: «📅 Aggiungi al calendario» crea un `.ics` con le sole azioni del giorno prima, ognuna con un avviso 10 minuti prima (VALARM). Niente promemoria automatici.
+- **Conto alla rovescia dentro il passo**: in modalità cucina, nei passi della scheda e nel piano, un passo con un timer in corso mostra «⏱ 12:40 rimasti» sotto il testo; alla fine diventa rosso come la barra, con «Fermato». I timer ricordano il passo (`timer.key`).
+- Dati nuovi, facoltativi (schema del backup invariato): `event.cookPlan = { gap, cooks, prevAt, shifts, done, skip }`, `recipe.stepTimes` (anche nelle prove, nel backup, nell'importazione e nei codici di condivisione). Le cene senza piano funzionano con i valori predefiniti e non scrivono niente finché non si tocca il piano.
+
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `53bec0a2f5d3747be22d1479f02b8b1a4b4605773829981c9d5fdd9fc5e5c931`
-- Ramo: `fase10`, creato da `main` (`af9a47c`, Fasi 1–9): aggiunge la **Fase 10** e la **revisione** (Fase 10 — revisione). Non ancora unito in `main`.
+- SHA-256: `c76f5122a41a951b4ff30a9b2bebf83b8052974fde79ae26566a147798394dbe`
+- Ramo: `fase10`, creato da `main` (`af9a47c`, Fasi 1–9): aggiunge la **Fase 10**, la **revisione** (Fase 10 — revisione) e il **piano di cottura** (Fase 10 — Piano di cottura). Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
 
@@ -35,7 +50,7 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 
 ## Struttura (Fase 4)
 - Barra in basso: **Cene** (apertura) · **Ricette** · **Verifica** · **Amici** · **Spesa**. Dalla Fase 6 il dizionario ingredienti è la linguetta **Ricette › Ingredienti** (da Impostazioni c'è ancora "Apri il dizionario").
-- Ogni cena ha una pagina con 7 sezioni in ordine di tempo: Quando, Chi viene, Menù per portate, Quantità e spesa, Chi porta cosa, Invito, Conto.
+- Ogni cena ha una pagina con 7 sezioni in ordine di tempo: Quando, Chi viene, Menù per portate, Quantità e spesa, Chi porta cosa, Invito, Conto (dalla Fase 10 c'è anche il Piano di cottura, tra Invito e Conto: 8 sezioni).
 - Nuovi campi salvati (compatibili con i backup v3): `dish.course`, `dish.ready`, `dish.qtyManual`, `event.bring`, `event.tempGuests`, `event.weather`, `event.autoTitle`, `event.autoQty`.
 
 ## Fase 5
