@@ -919,6 +919,7 @@
   /* Fase 3a: avviso con "Annulla" dopo un'eliminazione */
   .undo-toast{ top:auto; bottom: calc(88px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:10px; padding: 4px 6px 4px 18px; visibility:hidden; }
   .undo-toast.show{ pointer-events:auto; visibility:visible; }
+  .undo-toast.undo-top{ top: calc(18px + var(--timer-h, 0px)); bottom:auto; }
   .undo-toast button{ background:none; border:none; color: var(--on-ink); font-weight:700; text-decoration:underline; font-size:13px; min-height:44px; min-width:44px; padding:0 12px; cursor:pointer; font-family:'Public Sans', sans-serif; }
   .cart-row .cart-edit-btn + .del-btn{ margin-left: 4px; } /* Fase 3a: le due aree da 44 px non si sovrappongono */
   .cart-row .cart-edit-btn{ background:none; color: var(--ink-soft); border:none; border-radius:8px; width:28px; height:28px; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:0; }
@@ -3371,7 +3372,7 @@ const SEED_EXTRA_SYNONYMS = {
   'Sedano': ['Sedano rapa','Costa di sedano','Gambo di sedano'],
   'Senape': ['Mostarda','Semi di senape'],
   'Lupini': ['Lupino','Farina di lupini'],
-  'Vino': ['Vino bianco','Vino rosso','Marsala','Vermut','Spumante','Prosecco'],
+  'Vino': ['Vino bianco','Vino rosso','Marsala','Vermut','Spumante','Prosecco','Vin santo','Vinsanto','Passito','Madeira','Sherry'],
   'Manzo': ['Vitello','Bresaola','Roast beef'],
   'Maiale': ['Salame','Mortadella','Wurstel','Würstel','Cotechino','Zampone','Lardo','Coppa','Nduja','Porchetta','Lonza','Strutto','Sugna'],
   'Pollo': ['Petto di pollo','Pollo intero'],
@@ -3413,7 +3414,7 @@ const SEED_INGREDIENTS_V2 = [
   {name:'Lievito', diet:'vegetale', allergies:[], intolerances:[], alternatives:[], synonyms:['Lievito di birra','Lievito per dolci','Lievito istantaneo','Lievito madre','Bicarbonato','Lievito alimentare','Lievito alimentare in scaglie']},
   {name:'Biscotti', diet:'vegetale', allergies:[], intolerances:['Glutine'], alternatives:['Biscotti senza glutine'], synonyms:['Biscotto','Frollini','Pan di Spagna','Wafer']},
   {name:'Savoiardi', diet:'derivato', allergies:['Uova'], intolerances:['Glutine'], alternatives:['Savoiardi senza glutine'], synonyms:['Savoiardo','Pavesini']},
-  {name:'Amaretti', diet:'derivato', allergies:['Frutta a guscio','Uova'], intolerances:[], alternatives:[], synonyms:['Amaretto','Amaretti morbidi']},
+  {name:'Amaretti', diet:'derivato', allergies:['Frutta a guscio','Uova'], intolerances:[], alternatives:[], synonyms:['Amaretti morbidi']},
   {name:'Mascarpone', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Crema vegetale spalmabile'], synonyms:[]},
   {name:'Yogurt', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio'], alternatives:['Yogurt di soia','Yogurt di cocco'], synonyms:['Yogurt greco','Yoghurt']},
   {name:'Besciamella', diet:'derivato', allergies:['Latte'], intolerances:['Lattosio','Glutine'], alternatives:['Besciamella vegetale senza glutine'], synonyms:['Balsamella']},
@@ -3572,7 +3573,7 @@ const SEED_INGREDIENTS_V10 = [
 ];
 // Fase 9 (v11): liquori e porro (le altre voci con alcol, maiale, manzo, aglio e cipolla sono già nel dizionario e ricevono il segno dagli aggiornamenti più sotto)
 const SEED_INGREDIENTS_V11 = [
-  {name:'Liquore', diet:'vegetale', allergies:['Frutta a guscio','Latte','Uova'], intolerances:['Alcol','Lattosio'], alternatives:['Succo di frutta','Aroma alimentare senza alcol'], synonyms:['Liquori','Liquore dolce','Liquore all\'amaretto','Amaretto di Saronno','Disaronno','Nocino','Frangelico','Crema di whisky','Baileys','Zabov','Vov','Advocaat','Liquore all\'uovo','Crema di limoncello'], caution:'Molti liquori dolci contengono frutta a guscio, latte o uova: controlla l\'etichetta. Cuocendo, l\'alcol non sparisce del tutto.'},
+  {name:'Liquore', diet:'vegetale', allergies:['Frutta a guscio','Latte','Uova'], intolerances:['Alcol','Lattosio'], alternatives:['Succo di frutta','Aroma alimentare senza alcol'], synonyms:['Liquori','Liquore dolce','Amaretto','Liquore all\'amaretto','Amaretto di Saronno','Disaronno','Nocino','Frangelico','Crema di whisky','Baileys','Zabov','Vov','Advocaat','Liquore all\'uovo','Crema di limoncello'], caution:'Molti liquori dolci contengono frutta a guscio, latte o uova: controlla l\'etichetta. Cuocendo, l\'alcol non sparisce del tutto.'},
   {name:'Porro', diet:'vegetale', allergies:[], intolerances:['Aglio e cipolla'], alternatives:['Sedano','Finocchio'], synonyms:['Porri'], caution:''}
 ];
 // Fase 10-revisione (v12): distillati (senza allergeni, ma alcol), macinato e dado di carne a sé, dado di pesce
@@ -3728,6 +3729,7 @@ const SEED_SYNONYMS_REMOVED = [
   { v: 12, name: 'Manzo', syns: ['Carne macinata','Macinato'] },
   { v: 12, name: 'Erbe aromatiche', syns: ['Erba cipollina'] },
   { v: 12, name: 'Dado da brodo', syns: ['Dado di carne'] },
+  { v: 12, name: 'Amaretti', syns: ['Amaretto'] }, // «amaretto» al singolare è il liquore (alcol, frutta a guscio): i biscotti sono «amaretti»
   { v: 12, name: 'Liquore', syns: ['Rum','Grappa','Brandy','Cognac','Whisky','Whiskey','Vodka','Gin','Limoncello','Sambuca','Alchermes','Maraschino','Kirsch','Triple sec','Cointreau','Grand Marnier','Distillato'] }
 ];
 const SEED_VERSION_STORAGE_KEY = 'ingredient-seed-version';
@@ -9321,6 +9323,10 @@ function invalidateMatchTerms(){ matchTermsCache.valid = false; }
 function getMatchTerms(){
   if(matchTermsCache.valid && matchTermsCache.source === ingredients && matchTermsCache.length === ingredients.length) return matchTermsCache.terms;
   const terms = [];
+  // Fase 10-revisione: un plurale/singolare costruito che è già il nome o un sinonimo di un'altra voce non si aggiunge
+  // («amaretto» è il liquore, non il singolare dei biscotti «amaretti»)
+  const explicit = new Map();
+  ingredients.forEach(d => [d.name, ...(d.synonyms || [])].forEach(t => { const n = normalizeMatchText(t); if(n && !explicit.has(n)) explicit.set(n, d); }));
   ingredients.forEach(d=>{
     [d.name, ...(d.synonyms || [])].forEach(t=>{
       const n = normalizeMatchText(t);
@@ -9328,7 +9334,7 @@ function getMatchTerms(){
       // Fase 10-revisione: i termini corti («rum», «gin») e quelli dentro parole comuni («porri» in «porridge») valgono solo a parola intera
       if(n.length <= 3 || WHOLE_WORD_ONLY_TERMS.has(n)) terms.push({ text: n, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(n) + '(?![a-z0-9])', 'g') });
       else terms.push({ text: n, ing: d, wholeWord: false, orig: t });
-      pluralVariants(n).forEach(v => terms.push({ text: v, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(v) + '(?![a-z0-9])', 'g') }));
+      pluralVariants(n).filter(v => !explicit.has(v) || explicit.get(v) === d).forEach(v => terms.push({ text: v, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(v) + '(?![a-z0-9])', 'g') }));
     });
   });
   terms.sort((a,b)=> b.text.length - a.text.length);
@@ -11427,7 +11433,7 @@ function parseStepDurations(text){
   const reHFrac = /(\d+)\s*(?:ore|ora|h)\s*e\s*(mezz[ao]|un quarto|tre quarti)(?![a-z])/g;
   while((m = reHFrac.exec(src))) add(m, num(m[1]) * 3600 + (m[2].startsWith('mezz') ? 1800 : (m[2] === 'un quarto' ? 900 : 2700)));
   // «1 ora e 30», «1 ora 30», «1h30», «2 ore e 15 minuti»
-  const reHM = /(\d+)\s*(?:ore|ora|h)\s*(?:e\s*)?(\d{1,2})(?:\s*(?:minuti|minuto|min|'))?(?![\d.,a-z])/g;
+  const reHM = /(\d+)\s*(?:ore|ora|h)\s*(?:e\s*)?(\d{1,2})(?:\s*(?:minuti|minuto|min|'))?(?!\d|[.,]\d|[a-z])/g; // il punto o la virgola a fine frase vanno bene, «1.5» no
   while((m = reHM.exec(src))){ if(num(m[2]) < 60) add(m, num(m[1]) * 3600 + num(m[2]) * 60); }
   // «2 minuti e 30 secondi», «7 min e 30 s», «2'30''»
   const reMS = /(\d+)\s*(?:minuti|minuto|min|')\s*(?:e\s*)?(\d{1,2})\s*(?:secondi|secondo|sec|s|'')(?![a-z])/g;
@@ -11466,12 +11472,12 @@ function loadTimers(){
     const now = Date.now();
     timers = (Array.isArray(a) ? a : []).filter(t => t && typeof t.endAt === 'number' && t.endAt > now - 12 * 3600 * 1000 && typeof t.id === 'string')
       .map(t => ({ id: t.id, label: String(t.label || 'Timer').slice(0, 80), endAt: t.endAt, startedAt: typeof t.startedAt === 'number' ? t.startedAt : 0,
-        dur: typeof t.dur === 'number' ? t.dur : 0, ack: !!t.ack, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
+        dur: typeof t.dur === 'number' ? t.dur : 0, ack: !!t.ack, ackAt: typeof t.ackAt === 'number' ? t.ackAt : 0, fired: t.endAt <= now, missed: t.endAt <= now && !t.ack, ringing: false }));
     timerMissedNotice = timers.some(t => t.missed);
   }catch(e){ timers = []; }
 }
 function saveTimers(){
-  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, ack: !!t.ack })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
+  try{ localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timers.map(t => ({ id: t.id, label: t.label, endAt: t.endAt, startedAt: t.startedAt, dur: t.dur, ack: !!t.ack, ackAt: t.ackAt || 0 })))); }catch(e){ /* senza archivio il timer funziona lo stesso, ma non sopravvive alla chiusura */ }
 }
 function ensureTimerAudio(){
   try{
@@ -11547,7 +11553,7 @@ function startTimer(seconds, label){
   announceTimer(`Timer avviato: ${formatTimerDuration(seconds)}, ${t.label}`);
 }
 function timerAction(id, act){
-  const ids = id === '*missed' ? timers.filter(t => t.fired && !t.ack).map(t => t.id) : [id];
+  const ids = id === '*missed' ? timers.filter(t => t.missed && !t.ack).map(t => t.id) : [id];
   const list = timers.filter(x => ids.includes(x.id));
   if(!list.length) return;
   if(act === 'stop'){
@@ -11556,9 +11562,9 @@ function timerAction(id, act){
     timers = timers.filter(x => !ids.includes(x.id));
     showUndoToast(removed.length === 1 ? (removed[0].fired ? 'Timer chiuso' : 'Timer annullato') : `${removed.length} timer chiusi`, ()=>{
       timers.push(...removed.map(t => ({ ...t, ringing: false }))); saveTimers(); renderTimers(); ensureTimerTicker(); updateTimerWakeLock();
-    });
+    }, 5000, { top: true });
   }
-  if(act === 'ack'){ list.forEach(t => { t.ack = true; t.ringing = false; t.missed = false; }); timerMissedNotice = false; }
+  if(act === 'ack'){ const now = Date.now(); list.forEach(t => { t.ack = true; t.ackAt = now; t.ringing = false; t.missed = false; }); timerMissedNotice = false; ensureTimerTicker(); }
   if(act === 'plus'){ list.forEach(t => { t.endAt = Math.max(t.endAt, Date.now()) + 60000; t.fired = false; t.ringing = false; t.ack = false; t.missed = false; }); ensureTimerTicker(); }
   stopRingingIfIdle();
   saveTimers();
@@ -11589,22 +11595,21 @@ function renderTimers(){
   const missed = list.filter(t => t.missed && !t.ack);
   let barHtml = '';
   if(list.length){
-    let head;
-    if(missed.length > 1){
-      // più timer finiti ad app chiusa: un avviso solo
-      head = `<div class="timer-chip due" data-timer-id="*missed">
+    // elementi della barra, in ordine: un timer che suona adesso, poi l'avviso unico dei finiti ad app chiusa, poi gli altri
+    const items = [];
+    const ringingNow = list.filter(t => t.ringing && !t.missed);
+    ringingNow.forEach(t => items.push({ t }));
+    if(missed.length > 1) items.push({ group: true });
+    list.forEach(t => { if(ringingNow.includes(t)) return; if(missed.length > 1 && missed.includes(t)) return; items.push({ t }); });
+    const groupHtml = (extra) => `<div class="timer-chip due" data-timer-id="*missed">
         <span class="timer-time">Finiti</span>
         <span class="timer-label">⏰ ${missed.length} timer finiti ad app chiusa<small class="timer-sub">${escapeHtml(missed.map(t => t.label.split(' · ')[0] + ' ' + formatTimerHour(t.endAt)).join(', '))}</small></span>
-        <button type="button" class="timer-mini timer-ack" data-timer-act="ack" aria-label="Fermato: spegni gli avvisi">Fermato</button>
+        ${extra || ''}<button type="button" class="timer-mini timer-ack" data-timer-act="ack" aria-label="Fermato: spegni gli avvisi">Fermato</button>
       </div>`;
-    }
-    const others = missed.length > 1 ? list.filter(t => !(t.missed && !t.ack)) : list;
-    const extra = others.length - (head ? 0 : 1);
-    const toggle = extra > 0 ? `<button type="button" class="timer-mini timer-more" data-timer-toggle aria-expanded="${timerBarOpen}" aria-label="${timerBarOpen ? 'Mostra solo il prossimo timer' : 'Mostra tutti i timer'}">${timerBarOpen ? '▴' : '+' + extra}</button>` : '';
-    if(!head) head = timerChipHtml(others[0], toggle);
-    else if(toggle) head = head.replace('</div>', toggle + '</div>');
-    const rest = head && missed.length > 1 ? others : others.slice(1);
-    barHtml = `<div class="timer-head">${head}</div>` + (timerBarOpen && rest.length ? `<div class="timer-more-list">${rest.map(t => timerChipHtml(t)).join('')}</div>` : '');
+    const html = (it, extra) => it.group ? groupHtml(extra) : timerChipHtml(it.t, extra);
+    const extraN = items.length - 1;
+    const toggle = extraN > 0 ? `<button type="button" class="timer-mini timer-more" data-timer-toggle aria-expanded="${timerBarOpen}" aria-label="${timerBarOpen ? 'Mostra solo il primo timer' : 'Mostra tutti i timer'}">${timerBarOpen ? '▴' : '+' + extraN}</button>` : '';
+    barHtml = `<div class="timer-head">${html(items[0], toggle)}</div>` + (timerBarOpen && extraN > 0 ? `<div class="timer-more-list">${items.slice(1).map(it => html(it)).join('')}</div>` : '');
   }
   $('timerBar').innerHTML = cook ? '' : barHtml;
   $('cookModeTimers').innerHTML = cook ? list.map(t => timerChipHtml(t)).join('') : '';
@@ -11627,9 +11632,9 @@ function tickTimers(){
       announceTimer(`Timer finito: ${t.label}`);
     }
   });
-  // i timer già spenti spariscono da soli dopo mezz'ora, così la barra non si allunga
+  // i timer fermati spariscono da soli dopo un minuto (quelli di prima della riapertura subito), così la barra non si allunga
   const before = timers.length;
-  timers = timers.filter(t => !(t.fired && t.ack && now - t.endAt > 30 * 60 * 1000));
+  timers = timers.filter(t => !(t.fired && t.ack && now - (t.ackAt || 0) > 60 * 1000));
   if(timers.length !== before){ changed = true; saveTimers(); }
   if(changed){ renderTimers(); updateTimerWakeLock(); }
   else document.querySelectorAll('[data-timer-id]').forEach(el=>{
@@ -13775,8 +13780,9 @@ function setCartItemChecked(cart, item, checked){
 
 let undoToastTimer = null;
 let undoToastAction = null;
-function showUndoToast(message, onUndo, ms){
+function showUndoToast(message, onUndo, ms, opts){
   const el = $('undoToast');
+  el.classList.toggle('undo-top', !!(opts && opts.top)); // Fase 10-revisione: i timer lo mostrano in alto, sotto la barra, senza coprire i pulsanti fissi
   $('undoToastText').textContent = message;
   undoToastAction = onUndo;
   el.classList.add('show');
