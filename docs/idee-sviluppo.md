@@ -1,7 +1,7 @@
 # Idee di sviluppo
 
 Raccolta delle idee discusse con l'utente e non ancora realizzate. **Niente qui è implementato**: sono decisioni di progetto da rileggere prima di scrivere codice (il codice citato è quello visto a fine dicembre 2026, da verificare su `main`).
-Ultimo aggiornamento: 30/12/2026.
+Ultimo aggiornamento: 30/12/2026 (sera).
 
 ## Come usarlo
 - Chi lavora su una fase nuova legge qui le idee collegate, aggiorna lo stato e scrive le decisioni prese.
@@ -11,6 +11,8 @@ Ultimo aggiornamento: 30/12/2026.
 | Idea | Stato |
 |---|---|
 | Varianti delle ricette (sotto) | Concordata a grandi linee, **da avviare** |
+| Piatti per bambini (sotto) | Regola **decisa**, da avviare |
+| Componenti mostrati nella loro portata (sotto) | Proposta, **da confermare** |
 | Stampa menù (pulsante "Stampa menù" → pagina pulita, magari con note allergeni, da salvare in PDF dal telefono) | Voluta, non avviata |
 | "Menu per più cene" | Interessante, ma solo come riga piccola sotto un piatto, nessuna schermata nuova |
 | Sostituire un ingrediente (togli 50 g di X, l'app propone Y) | **In pausa** |
@@ -64,3 +66,37 @@ Niente schermate nuove.
 1. Prefisso `[Nome]` nel testo oppure selettore per riga?
 2. Le opzioni di una ricetta valgono anche nelle varianti B, o ogni variante ha le sue?
 3. Quanto pesa la riga di scelta nella scheda ricetta e nel piatto della cena? (vincolo: restare leggera)
+
+---
+
+## Piatti per bambini
+
+**Punto di partenza (verificato nel codice, `main` f6f25f3):** i bambini oggi **contano** nelle quantità con un peso per fascia d'età (`getPersonAgeBand`, `eventPortionCount`, `portionCountOf`). Valori di partenza (`AGE_BANDS_DEFAULT`): sotto 6 anni porzione 50% e quota 0%; da 6 a 16 anni porzione 75% e quota 50%; oltre diventa adulto (100%). Le soglie e le percentuali si cambiano nelle impostazioni (fasce d'età). Quota da pagare e porzioni sono due calcoli separati. **Questo calcolo non si tocca.**
+
+**Regola decisa dall'utente:** una fascia con porzione sugli ingredienti **0%** significa che quei bambini non mangiano i piatti degli adulti e quindi mangiano il **piatto per bambini**; con una porzione maggiore di 0% mangiano i piatti degli adulti ridotti e non serve il piatto per bambini. Nessuna soglia nuova da gestire: si usano le fasce esistenti.
+
+Come funzionerebbe:
+- Una ricetta normale con un segno «Piatto per bambini» (pollo semplice, wurstel, pasta in bianco…). Può essere un primo o un secondo (usa la portata della ricetta). Ricette, carrello, controllo allergie e piano di cottura funzionano già.
+- Nel menù della cena, solo se c'è almeno un bambino in una fascia a 0%, compare una riga «Per i bambini (2): Pollo e patatine · Wurstel…» con un tocco per aggiungere. Non si aggiunge da solo: si propone. All'inizio il piatto più usato o con più stelle (vedi prove).
+- Quantità del piatto per bambini: la ricetta è per «1 bambino» e si moltiplica per i bambini in fasce a 0%.
+- Il bambino che mangia il piatto per bambini continua a contare con il peso della sua fascia negli altri piatti (primo, ecc.): se la fascia è a 0% è proprio lo 0%.
+- Allergie ed esclusioni (maiale, alcol…) valgono anche per questi piatti: se i wurstel non vanno, l'app può proporne un altro.
+- Con le impostazioni di partenza (50% e 75%) la funzione non compare: l'utente la attiva mettendo 0% a una fascia.
+
+---
+
+## Componenti mostrati nella loro portata
+
+**Situazione (screenshot dell'utente, cena con Pulled Pork):** Coleslaw Cremoso è un componente collegato a Pulled Pork. Appare dentro la scheda del secondo, con «Non va bene per: Enrica» e «Nessuna variante: tutti mangiano lo stesso piatto». Non compare tra i **contorni**, non conta per «c'è un piatto per tutti» del contorno e **non è nell'invito**. Nell'invito oggi (`dishInviteName`) un componente entra solo se la ricetta ha gruppi di scelta dichiarati; un componente «parte della ricetta» non viene nominato.
+
+**Proposta (solo visualizzazione, nessun cambio di dati):**
+- Se la ricetta del componente ha un tag di portata (Contorno, Dolce…), la cena lo mostra anche nel blocco di quella portata, come riga più leggera: «🥬 Coleslaw Cremoso · con Pulled Pork», con il suo controllo allergie («Va bene per 14 su 15», «Non va bene per: Enrica»). Toccandola si apre la scelta dei componenti del piatto principale.
+- Nella scheda del piatto principale la scelta dei componenti resta (è lì che si decide), ma il verdetto lungo può ridursi a una riga.
+- Il «c'è un piatto per tutti / niente per…» della portata (`course-cover`) considera anche questi componenti.
+- L'invito elenca il componente nella sua portata, con «(con Pulled Pork)».
+- Basi e salse senza portata (brodo, sugo: `recipeIsBaseOnly`) restano dentro il piatto, come adesso.
+- Quantità, carrello e costi non cambiano. Se si toglie il piatto principale, sparisce anche la riga del componente.
+- Da decidere: se la riga del componente ha la casella «pronto» propria o segue quella del piatto principale.
+- Alternativa scartata: trasformare il componente in un piatto separato (più invasiva, doppioni nel carrello e nelle quantità).
+
+**Attenzione ai nomi:** nella cena «varianti» indica già un'altra cosa (chi mangia il piatto senza un componente, «Marco senza Chashu»). Per le versioni di ricetta descritte sopra conviene usare un altro nome nell'interfaccia (per esempio «versioni»).
