@@ -6558,6 +6558,52 @@ function scaleDishTextBySection(text, r, factor, servedApart){
   }).join('\n');
 }
 
+// Fase 11 (verifica): le spunte della spesa restano quando un piatto si ricalcola (ospiti, opzioni, versione).
+// Prima: le voci del piatto con spunta e quantità; dopo: rimetto la spunta a quelle che restano e dico cosa cambia.
+function cartKeyOf(it){ return it.key || cartMergeKey(it.name, it.unit); }
+function dishCartBefore(cartId, dishId){
+  const cart = carts.find(c => c.id === cartId);
+  const m = new Map();
+  (cart ? cart.items : []).forEach(it => {
+    if(!cartItemSources(it).includes(dishId)) return;
+    const c = it.contributions && it.contributions[dishId] != null ? it.contributions[dishId] : it.amount;
+    m.set(cartKeyOf(it), { name: it.name, amount: c, unit: it.unit || '', checked: !!it.checked });
+  });
+  return m;
+}
+function restoreDishCartChecks(cartId, dishId, before){
+  const cart = carts.find(c => c.id === cartId);
+  const out = { add: [], drop: [], any: [...before.values()].some(b => b.checked) };
+  if(!cart || !out.any) return out;
+  const seen = new Set();
+  cart.items.slice().forEach(it => {
+    if(!cartItemSources(it).includes(dishId)) return;
+    const k = cartKeyOf(it);
+    const b = before.get(k);
+    seen.add(k);
+    const now = it.contributions && it.contributions[dishId] != null ? it.contributions[dishId] : it.amount;
+    if(!b){ out.add.push(it.name); return; }
+    if(!b.checked || it.checked) return;
+    // la voce era spuntata: se un'altra voce spuntata uguale è rimasta (condivisa con un altro piatto) la riunisco, altrimenti rimetto la spunta
+    const twin = cart.items.find(x => x !== it && x.checked && cartKeyOf(x) === k);
+    if(twin && it.amount != null && twin.amount != null){
+      twin.amount = parseFloat((twin.amount + (now || 0)).toFixed(3));
+      twin.contributions = { ...(twin.contributions || {}), [dishId]: now };
+      twin.srcs = [...new Set([...cartItemSources(twin), dishId])];
+      twin.srcNames = { ...(twin.srcNames || {}), ...(it.srcNames || {}) };
+      twin.recipes = [...new Set([...(twin.recipes || []), ...(it.recipes || [])])];
+      cart.items = cart.items.filter(x => x !== it);
+    }else it.checked = true;
+    if(now != null && b.amount != null && now > b.amount + 1e-9) out.add.push(`${it.name}: ${formatQtyNumber(Math.round((now - b.amount) * 100) / 100)}${it.unit ? ' ' + it.unit : ''} in più`);
+  });
+  before.forEach((b, k) => { if(b.checked && !seen.has(k)) out.drop.push(b.name); });
+  return out;
+}
+function dishCartChangeHtml(d){
+  const c = d.cartChange;
+  if(!c || (!c.add.length && !c.drop.length)) return '';
+  return `<div class="cena-variant-cart">🛒 La spesa era già spuntata.${c.add.length ? ` Da aggiungere: ${escapeHtml(c.add.join(', '))}.` : ''}${c.drop.length ? ` Non serve più: ${escapeHtml(c.drop.join(', '))}.` : ''} <button type="button" class="cena-mini-btn" data-dish-cart-ok="${escapeHtml(d.id)}">Ok</button></div>`;
+}
 // Fase 3a: imposta le quantità di UN piatto dell'evento e ricalcola i carrelli.
 // Le voci del carrello sono legate all'id del piatto (R5): due "Ramen" nello stesso evento non si sovrascrivono.
 async function applyDishQuantities(ev, dish, rawValue, opts){
@@ -6575,6 +6621,7 @@ async function applyDishQuantities(ev, dish, rawValue, opts){
   const servedApart = getDishServedApartInfo(ev, dish);
   const cartText = dishOptionText(dish, servedApart.length ? scaleDishTextBySection(baseline, dishRecipe, factor, servedApart) : newText, false); // Fase 11: solo le righe delle opzioni scelte
 
+  const cartBefore = dishCartBefore(ev.cartId, dish.id); // Fase 11 (verifica): le spunte restano
   removeDishFromCart(ev.cartId, dish.id, dish.name);
   // tolgo dal principale anche se stavolta non lo aggiorno: niente quantità vecchie rimaste lì
   if(alsoMain || (dish.cartOptions && dish.cartOptions.alsoMain)) removeDishFromCart('main', dish.id, dish.name);
@@ -6604,6 +6651,9 @@ async function applyDishQuantities(ev, dish, rawValue, opts){
     checkedExtras.forEach(ex => addExtraItemToCart(ex.name, label, ex.amount, ex.unit, dish.id));
   }
   activeCartId = previousActiveCartId;
+  const ch = restoreDishCartChecks(ev.cartId, dish.id, cartBefore);
+  if(ch.add.length || ch.drop.length) dish.cartChange = { add: ch.add, drop: ch.drop };
+  else if(ch.any) delete dish.cartChange;
   await saveCart();
   await saveDinnerSummaries();
   return factor;
@@ -7913,10 +7963,10 @@ async function rememberFamilyUse(r){
   await saveSettings();
 }
 // Tutte le combinazioni da valutare: ogni versione × opzioni (fino a 4 opzioni = 16; oltre, tutte accese, tutte spente e una spenta alla volta)
-function dishCandidateConfigs(r){
+function dishCandidateConfigs(r, d){
   const out = [];
   recipeFamily(r).forEach(v=>{
-    const keys = recipeOptions(v).map(o => o.key);
+    const keys = (d && v.id === d.recipeId ? dishVisibleOptions(d, v) : recipeOptions(v)).map(o => o.key);
     let combos = [];
     if(keys.length <= 4){ for(let m = (1 << keys.length) - 1; m >= 0; m--) combos.push(keys.filter((k, i) => m & (1 << i))); }
     else combos = [keys.slice(), ...keys.map(k => keys.filter(x => x !== k)), []];
@@ -7929,7 +7979,7 @@ function dishConfigVerdict(d, v, on, people){
   const same = v.id === d.recipeId;
   const comps = same && Array.isArray(d.componentRecipeIds) ? d.componentRecipeIds : getDefaultComponentIds(v);
   const text = same ? (d.baselineText || d.ingredientsText || '') : assembleRecipeWithComponentIds(v, v.ingredientsText || '', null, comps);
-  const vd = { id: d.id, recipeId: v.id, ingredientsText: text, componentRecipeIds: comps, optionsOn: [...on], optionsKnown: recipeOptions(v).map(o => o.key) };
+  const vd = { id: d.id, recipeId: v.id, ingredientsText: text, componentRecipeIds: comps, optionsOn: [...on], optionsKnown: (same ? dishVisibleOptions(d, v) : recipeOptions(v)).map(o => o.key) };
   if(same && d.trialId) vd.trialId = d.trialId;
   return getDishVerdicts(vd, people);
 }
@@ -7939,7 +7989,7 @@ function rankDishConfigs(d, people){
   const r = savedRecipes.find(x => x.id === d.recipeId);
   if(!r) return [];
   const curOn = dishOptionsOnSet(d, d.ingredientsText, false).on;
-  const list = dishCandidateConfigs(r).map(c => {
+  const list = dishCandidateConfigs(r, d).map(c => {
     const v = dishConfigVerdict(d, c.v, c.on, people);
     return { ...c, verdict: v, nb: v.blocked.length, nw: v.warned.length, cur: c.v.id === d.recipeId && sameKeys(c.on, curOn || []) };
   });
@@ -7950,10 +8000,14 @@ function rankDishConfigs(d, people){
 }
 // «Spento: Vino, per Marco»: chi avrebbe un rosso se l'opzione spenta fosse accesa
 function configOffNote(d, c, people){
-  const all = recipeOptions(c.v);
+  const all = c.v.id === d.recipeId ? dishVisibleOptions(d, c.v) : recipeOptions(c.v);
   const off = all.filter(o => !c.on.includes(o.key));
-  if(!off.length) return '';
-  return 'Spento: ' + off.map(o => {
+  // Fase 11 (verifica): dice anche cosa riaccende rispetto a ora («Acceso: Vino»)
+  const curOn = dishOptionsOnSet(d, d.ingredientsText, false).on || new Set();
+  const reOn = c.v.id === d.recipeId ? all.filter(o => c.on.includes(o.key) && !curOn.has(o.key)).map(o => o.name) : [];
+  const acc = reOn.length ? 'Acceso: ' + reOn.join(', ') : '';
+  if(!off.length) return acc;
+  return (acc ? acc + ' · ' : '') + 'Spento: ' + off.map(o => {
     const v2 = dishConfigVerdict(d, c.v, [...c.on, o.key], people);
     const extra = v2.blocked.filter(p => !c.verdict.blocked.some(q => q.id === p.id)).map(p => p.name);
     return o.name + (extra.length ? ', per ' + extra.join(', ') : '');
@@ -7968,16 +8022,23 @@ function configWhy(c, people){
   const bad = c.nb ? c.verdict.blocked : c.verdict.warned;
   return bad.map(p => `${p.name}: ${(c.verdict.per[p.id].reasons || []).slice(0, 2).join(', ')}`).join(' · ');
 }
+// Fase 11 (verifica): nel piatto si mostrano solo le opzioni che la sua copia contiene (o che conosceva già):
+// un'opzione aggiunta dopo alla ricetta non compare, e la sua riga, se c'è, conta sempre
+function dishVisibleOptions(d, r){
+  const inCopy = new Set(recipeOptionList(d.baselineText || d.ingredientsText || '').map(o => o.key));
+  const known = Array.isArray(d.optionsKnown) ? toKeySet(d.optionsKnown) : null;
+  return recipeOptions(r).filter(o => inCopy.has(o.key) || (known && known.has(o.key)));
+}
 function dishHasVariants(d){
   const r = d && d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
-  return !!(r && (recipeFamily(r).length > 1 || recipeOptions(r).length));
+  return !!(r && (recipeFamily(r).length > 1 || dishVisibleOptions(d, r).length));
 }
 // Riga chiusa «Versione: X · senza Vino ▾» sotto il piatto; aperta mostra la consigliata, le versioni e le opzioni
 function dishVariantHtml(d, ev, editable, people){
   if(!dishHasVariants(d)) return '';
   const r = savedRecipes.find(x => x.id === d.recipeId);
   const fam = recipeFamily(r);
-  const opts = recipeOptions(r);
+  const opts = dishVisibleOptions(d, r);
   const on = dishOptionsOnSet(d, d.ingredientsText, false).on;
   const off = opts.filter(o => !on.has(o.key)).map(o => 'senza ' + o.name);
   const parts = [fam.length > 1 ? 'Versione: ' + recipeVersionLabel(r) : '', ...off].filter(Boolean);
@@ -8018,41 +8079,15 @@ function dishVariantHtml(d, ev, editable, people){
     const optRow = opts.length ? `<div class="chip-select scroll-row">${opts.map(o => `<button type="button" class="sel-recipetag${on.has(o.key) ? ' on' : ''}" aria-pressed="${on.has(o.key)}" data-dish-option="${escapeHtml(d.id)}" data-option-key="${escapeHtml(o.key)}">${on.has(o.key) ? '☑' : '☐'} ${escapeHtml(o.name)}</button>`).join('')}</div>` : '';
     panel = `<div class="cena-variant-panel">${rec}${vers}${optRow}</div>`;
   }
-  const change = d.cartChange && (d.cartChange.add.length || d.cartChange.drop.length)
-    ? `<div class="cena-variant-cart">🛒 La spesa era già spuntata.${d.cartChange.add.length ? ` Da aggiungere: ${escapeHtml(d.cartChange.add.join(', '))}.` : ''}${d.cartChange.drop.length ? ` Non serve più: ${escapeHtml(d.cartChange.drop.join(', '))}.` : ''} <button type="button" class="cena-mini-btn" data-dish-cart-ok="${escapeHtml(d.id)}">Ok</button></div>` : '';
   const head = editable
     ? `<button type="button" class="cena-variant-toggle" data-dish-variant-toggle="${escapeHtml(d.id)}" aria-expanded="${isOpen}">${escapeHtml(parts.join(' · '))} ${isOpen ? '▴' : '▾'}</button>`
     : `<span>${escapeHtml(parts.join(' · '))}</span>`;
-  return `<div class="cena-dish-variant">${head}${alert}${panel}${change}</div>`;
-}
-// Voci del carrello della cena che vengono da un piatto (per dire cosa cambia se la spesa era già fatta)
-function dishCartSnapshot(ev, dish){
-  const cart = carts.find(c => c.id === ev.cartId);
-  const m = new Map();
-  let anyChecked = false;
-  (cart ? cart.items : []).forEach(it => {
-    if(!cartItemSources(it).includes(dish.id)) return;
-    const c = it.contributions && it.contributions[dish.id] != null ? it.contributions[dish.id] : it.amount;
-    m.set(it.name, { amount: c, unit: it.unit || '' });
-    if(it.checked) anyChecked = true;
-  });
-  return { m, anyChecked };
-}
-function dishCartChange(before, after){
-  const add = [], drop = [];
-  after.m.forEach((v, k) => {
-    const b = before.m.get(k);
-    if(!b) add.push(k);
-    else if(v.amount != null && b.amount != null && v.amount > b.amount + 1e-9) add.push(`${k} (+${formatQtyNumber(Math.round((v.amount - b.amount) * 100) / 100)}${v.unit ? ' ' + v.unit : ''})`);
-  });
-  before.m.forEach((v, k) => { if(!after.m.has(k)) drop.push(k); });
-  return { add, drop };
+  return `<div class="cena-dish-variant">${head}${alert}${panel}</div>`;
 }
 // Cambia versione (ricetta della famiglia) e/o opzioni di un piatto: quantità, spesa e semaforo si ricalcolano
 async function setDishVersionAndOptions(ev, dish, rid, onKeys, closePanel){
   const r = savedRecipes.find(x => x.id === rid);
   if(!ev || !dish || !r) return;
-  const before = dishCartSnapshot(ev, dish);
   if(dish.recipeId !== rid){
     const comps = getDefaultComponentIds(r);
     const masterBase = (r.refType !== 'ingrediente' && r.baseServings) ? parseFloat(r.baseServings) : null;
@@ -8064,14 +8099,11 @@ async function setDishVersionAndOptions(ev, dish, rid, onKeys, closePanel){
     if(Array.isArray(r.trials) && r.trials.length) dish.trialId = r.trialId; else delete dish.trialId;
     if(dish.quantitiesSet && !dish.qtyManual){ const n = dishPortionCount(ev, dish); if(n) dish.targetValue = n; }
   }
-  const keys = recipeOptions(r).map(o => o.key);
+  const keys = dishVisibleOptions(dish, r).map(o => o.key);
   if(keys.length){ dish.optionsOn = (onKeys ? [...onKeys] : [...recipeOptionsOn(r)]).filter(k => keys.includes(k)); dish.optionsKnown = keys; }
   else { delete dish.optionsOn; delete dish.optionsKnown; }
   await rememberFamilyUse(r);
   await setEventDishComponents(ev, dish, Array.isArray(dish.componentRecipeIds) ? dish.componentRecipeIds : getDefaultComponentIds(r), true);
-  const after = dishCartSnapshot(ev, dish);
-  const ch = before.anyChecked ? dishCartChange(before, after) : { add: [], drop: [] };
-  if(ch.add.length || ch.drop.length) dish.cartChange = ch; else delete dish.cartChange;
   if(closePanel) cenaVariantOpen.delete(dish.id); // consigliata o proposta scelta: la riga si richiude
   await saveDinnerSummaries();
   renderDinnerSummariesList();
@@ -8107,13 +8139,15 @@ function kidsRowHtml(ev, editable){
   const kids = kidsZeroPeople(ev);
   if(!kids.length || !editable) return '';
   const list = kidsDishProposals(ev);
+  const inMenu = (ev.dishes || []).filter(dishIsKids);
   const chips = list.slice(0, 8).map(r => {
     const v = courseComponentVerdict(r, kids);
     const why = v.status === 'ok' ? 'va bene' : (v.blocked.length ? 'non va per ' + v.blocked.map(p => p.name).join(', ') : 'da verificare');
     return `<button type="button" class="kids-chip ${v.status}" data-kids-add="${escapeHtml(r.id)}" aria-label="Aggiungi ${escapeHtml(r.name)} per i bambini: ${escapeHtml(why)}">${LIGHT_GLYPH[v.status] || ''} ${escapeHtml((r.emoji ? r.emoji + ' ' : '') + r.name)} +</button>`;
   }).join('');
   return `<div class="cena-kids"><div class="course-head"><span class="course-name">Per i bambini (${kids.length})</span></div>
-    ${chips ? `<div class="chip-select scroll-row">${chips}</div>` : `<div class="field-hint" style="margin:0;">Metti il tag «Bambini» a una ricetta per vederla qui.</div>`}</div>`;
+    ${inMenu.length ? `<div class="field-hint" style="margin:0 0 6px;">Già nel menù: ${escapeHtml(inMenu.map(d => d.name).join(', '))}</div>` : ''}
+    ${chips ? `<div class="chip-select scroll-row">${chips}</div>` : (inMenu.length ? '' : `<div class="field-hint" style="margin:0;">Metti il tag «Bambini» a una ricetta per vederla qui.</div>`)}</div>`;
 }
 // ---- Fase 11: stampa menù ----
 let printMenuEventId = null;
@@ -8262,6 +8296,7 @@ function renderCenaPage(ev){
         ${by ? `<div class="cena-dish-by">${by}</div>` : ''}
         ${dishVersionHtml(d, ev, editable)}
         ${dishVariantHtml(d, ev, editable, people)}
+        ${dishCartChangeHtml(d)}
         <div class="cena-dish-why ${line.cls}">${escapeHtml(line.text)}</div>
         ${editable ? `<div class="cena-dish-tools">${courseSel}<button type="button" class="cena-mini-btn danger" data-remove-dish="${escapeHtml(d.id)}" data-summary-id-2="${escapeHtml(ev.id)}" aria-label="Togli ${escapeHtml(d.name)} dal menù">Togli</button></div>` : ''}
       </div>
@@ -13765,7 +13800,7 @@ function renderRecipeViewVariantRow(r){
   const evd = getRecipeViewEventDish();
   const inEvent = !!(evd && evd.dish.recipeId === r.id);
   const fam = recipeFamily(r);
-  const opts = recipeOptions(r);
+  const opts = inEvent ? dishVisibleOptions(evd.dish, r) : recipeOptions(r);
   const showVers = fam.length > 1 && !inEvent && !recipeViewVersion;
   if(!showVers && !opts.length){ row.style.display = 'none'; row.innerHTML = ''; note.style.display = 'none'; return; }
   const on = inEvent ? dishOptionsOnSet(evd.dish, r.ingredientsText, false).on : recipeOptionsOn(r);
@@ -13887,7 +13922,8 @@ function askConfirmInfo(message, detail){
   const p = askConfirm(message, 'Ho capito', detail);
   $('confirmTitle').textContent = 'Novità: opzioni';
   $('confirmOkBtn').className = 'btn primary';
-  return p.then(v => { $('confirmOkBtn').className = 'btn danger'; return v; });
+  $('confirmCancelBtn').style.display = 'none'; // basta «Ho capito»
+  return p.then(v => { $('confirmOkBtn').className = 'btn danger'; $('confirmCancelBtn').style.display = ''; return v; });
 }
 
 function openRecipeEditSheet(){ renderEditOptionChips(); $('recipeEditSheetOverlay').classList.add('open'); }

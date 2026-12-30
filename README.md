@@ -59,12 +59,16 @@ Versioni e opzioni delle ricette, piatti per bambini, componenti nella loro port
 - **Piatti per bambini**: tag «Bambini» (badge 🧒; mettendolo, persone = 1). Solo se nella cena c'è un bambino in una fascia con porzione 0%, sotto il menù compare «Per i bambini (N)» con le ricette taggate (più usate, poi più stelle) e il verdetto per quei bambini; un tocco le aggiunge. Quantità: 1 a bambino delle fasce a 0%; il calcolo delle fasce non cambia.
 - **Componenti nella loro portata**: un componente con un tag di portata (Coleslaw, contorno del Pulled Pork) compare anche lì come riga leggera «🥬 Coleslaw cremoso · con Pulled Pork» con il verdetto e la sua casella «pronto» (`dish.compReady`); conta per «c'è un piatto per tutti» della portata ed entra nell'invito come «Coleslaw cremoso (con Pulled Pork)». Basi e salse restano dentro il piatto. Quantità, carrello e costi invariati.
 - **Stampa menù**: voce nel menu ⋯ della cena; anteprima con «Includi allergeni» (spento di partenza: numeri dei 14 allergeni, legenda e nota fissa sulle tracce), poi `window.print` (dal telefono «Salva come PDF»). `@media print`: solo testo, titolo, data, persone, portate, versione e opzioni in corsivo, componenti, «Per i bambini». Mai nomi degli ospiti; gli allergeni vengono dallo stesso testo filtrato del controllo e della spesa.
+- **Dopo la verifica dell'utilizzatore** (`revisione/tavolo11/verifica.md`):
+  - quando un piatto si ricalcola (ospite aggiunto, opzione spenta, altra versione) le spunte della spesa **restano** sulle voci che restano; sotto il piatto compare «Da aggiungere: riso: 80 g in più» o «Non serve più: vino bianco» (per tutti i piatti, non solo quelli con versioni);
+  - il piatto mostra solo le opzioni che la sua copia contiene (`dishVisibleOptions`): un'opzione aggiunta dopo alla ricetta non compare (se la sua riga è nel piatto, conta sempre);
+  - l'avviso «Novità: opzioni» ha solo «Ho capito»; la riga dei bambini dice «Già nel menù: …»; la Consigliata dice anche cosa riaccende («Acceso: Vino»).
 - **Non fatto**: «Menu per più cene» (da chiarire con l'utente) e il gruppo di opzioni «una sola a scelta» (rimandato).
 - Dati nuovi, facoltativi (schema del backup invariato): `recipe.familyId`, `recipe.versionName`, `dish.optionsOn`, `dish.optionsKnown`, `dish.compReady`, `dish.cartChange`, `appSettings.recipeOptionsOff`, `appSettings.familyLast`, `appSettings.optionLabelsNoticeShown`.
 
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `99aeffca945713ac471524f8b332c21930997cc201043eb05f4a827f692ec882`
+- SHA-256: `88df23bc2b5977ea209137c027eaeabf2e19ea302ea281a2be52243010f0cb40`
 - Ramo: `fase11`, creato da `main` (`e6000e7`, Fasi 1–10): aggiunge la **Fase 11** (versioni e opzioni, piatti per bambini, componenti nella portata, stampa menù). Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
