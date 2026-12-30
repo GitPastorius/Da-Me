@@ -14,7 +14,7 @@ Ultimo aggiornamento: 30/12/2026 (Fase 11).
 | Piatti per bambini (sotto) | **Fatta** (Fase 11) |
 | Componenti mostrati nella loro portata (sotto) | **Fatta** (Fase 11), con casella «pronto» propria |
 | Stampa menù (sotto) | **Fatta** (Fase 11) |
-| "Menu per più cene" | **Da chiarire con l'utente**: non è chiaro cosa intende (vedi in fondo); non implementata |
+| "Menu per più cene" | **Scartata** (30/12): nemmeno l'utente ricorda a cosa si riferisse |
 | Sostituire un ingrediente (togli 50 g di X, l'app propone Y) | **In pausa** |
 | Prompt pronto per un assistente IA ("Copia prompt": ricetta + domanda, da incollare in Claude/Gemini/ChatGPT) | **In pausa**; chiave API personale solo più avanti e mai come unico modo |
 | Valori nutrizionali (tabella propria solo per ~40 ingredienti comuni, oppure stima IA) | **In pausa** |
@@ -122,6 +122,6 @@ Come funzionerebbe:
 
 ---
 
-## Menu per più cene — da chiarire
+## Menu per più cene — scartata
 
-Nella Fase 11 il tavolo non ha capito cosa si intende: un piatto cucinato una volta e servito in più cene (avanzi, «Avanza per: …»), oppure un promemoria per non ripetere un piatto agli stessi amici («Già servito a: Cena 12/10, stessi 3 ospiti»)? **Non implementato**: chiedere all'utente quale delle due (o altro), poi decidere. Vincolo già noto: solo una riga piccola sotto il piatto, nessuna schermata nuova.
+Nella Fase 11 il tavolo non ha capito cosa si intende: un piatto cucinato una volta e servito in più cene (avanzi, «Avanza per: …»), oppure un promemoria per non ripetere un piatto agli stessi amici («Già servito a: Cena 12/10, stessi 3 ospiti»)? **Scartata il 30/12/2026**: l'utente non ricorda a cosa si riferisse e preferisce ignorarla. Si può riprendere se torna utile. Vincolo già noto: solo una riga piccola sotto il piatto, nessuna schermata nuova.
