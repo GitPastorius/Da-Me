@@ -7,10 +7,50 @@ Pagina unica `index.html`, senza server: i dati restano nel browser.
 - **Scelte alimentari**: nuove esclusioni Alcol, Maiale, Manzo, Aglio e cipolla (nella scheda amico e negli ingredienti), salvate insieme alle intolleranze. "Preimposta da…" (Islam, Ebraismo, Induismo, Giainismo, Avventisti, Mormoni) spunta solo le esclusioni: il nome della tradizione non viene salvato. Ingredienti che *possono* contenerle (gelatina, ragù, dado…) danno un avviso giallo "Da verificare". Dizionario v11 (Liquore, Porro).
 - **Timer**: i tempi scritti nei passi ("10 minuti", "1 ora e 30", "mezz'ora", "8-10 min") diventano un pulsante "Avvia". Più timer insieme, barra sempre visibile (anche in modalità cucina, dove c'è anche un timer manuale), suono e vibrazione alla fine, +1 minuto, restano dopo la chiusura dell'app (il conto usa l'ora di fine).
 
+## Fase 10 (28/12/2026)
+- **Prove delle ricette**: pulsante "🧪 Prove della ricetta" nella scheda. "Nuova prova" apre la modifica e salva la ricetta cambiata come prova successiva (diventa la principale). Ogni prova conserva ingredienti, procedimento, porzioni e tempi, con data, voto a stelle e nota ("Com'è andata"). "Usa come principale" riporta una prova precedente senza perdere le altre; l'elenco mostra anche cosa è cambiato rispetto alla prova prima. I campi della ricetta restano quelli della principale, quindi cene, carrello e condivisione non cambiano; le cene già composte tengono il testo che avevano. Le prove sono nel backup (`recipes[].trials`, `trialId`), senza cambiare lo schema.
+
+## Fase 10 — revisione (28/12/2026)
+Revisione a tre (utilizzatore, designer, programmatore) delle Fasi 9 e 10, prima di pubblicare la 10. Test: `t20` (Fase 9) e `t21` (Fase 10).
+- **Sicurezza, dizionario v12** (migrazione per versione: personalizzazioni e voci cancellate rispettate; anche per «Importa solo ingredienti» da un dizionario vecchio):
+  - salamella, capocollo e testa in cassetta tornano tra i **Salumi** con i loro allergeni (nella v11 erano sotto Maiale, senza allergeni: verdi per chi è allergico al latte);
+  - **Liquore** prudente (frutta a guscio, latte, uova: amaretto, nocino, crema di whisky, zabov…) e **Distillato** a sé (rum, grappa, gin, vodka… solo alcol); «rum» e «gin» solo a parola intera (niente «crumble», «ginger»), «porri» non è «porridge»;
+  - **Carne macinata** a sé, gialla per maiale e manzo; **Dado di carne** e **Dado di pesce** a sé; il dado generico e il brodo pronto sono gialli («può contenere carne») per vegetariani, vegani e pescetariani; erba cipollina = cipolla; «forse» anche per ketchup, curry, barbecue;
+  - rete di sicurezza sul testo delle righe per le scelte alimentari («brodo di maiale», «macinato di manzo e maiale»: rosso; «senza aglio» no).
+- **Scelte alimentari**: un solo nome («Scelta alimentare: Maiale (da Pancetta)»); rosso «Senza maiale» ovunque (scheda, Chi viene, Riepilogo), giallo per «può contenere»; forma canonica («alcool», «suino», «alcolici»); **Uova** e **Miele** (Giainismo: aglio e cipolla, uova, miele, vegetariano); il «può contenere» si vede a parte nella scheda dell'ingrediente e si modifica; i gialli restano visibili sotto un rosso (cena, Quale ricetta); il prezzo nell'invito è un intervallo quando le quote sono diverse.
+- **Timer**: «1 ora e 30», «1 ora e mezza», «2 ore e mezza», «25'», «30''», «dieci minuti», «2 minuti e 30 secondi»; gli intervalli partono dal massimo e lo dicono («10 min (8–10)»); doppio tocco senza doppioni; barra compatta su una riga (+N) con spazio riservato (`--timer-h`); un timer finito resta rosso finché non tocchi **Fermato**; ✕ con **Annulla**; i timer finiti ad app chiusa danno un avviso solo; l'audio si sblocca al primo tocco; schermo acceso finché c'è un timer in corso; modalità cucina con sfondo scuro fisso.
+- **Prove**: la prova 1 nasce solo alla prima «Nuova prova»; componenti e gruppi entrano nella prova; «Cosa è cambiato» confronta con la prova di partenza (`trials[].from`); le **cene tengono la loro prova** (`dish.trialId`): semaforo, spesa, componenti e scheda aperta dalla cena usano la stessa versione, con «Aggiorna alla prova principale»; un codice o «Importa solo ricette» su una ricetta con prove crea una **prova nuova** invece di sovrascrivere; durante «Nuova prova» non c'è «Elimina ricetta» e «Annulla» torna alle Prove.
+- **Riverifica**: «1 ora e 30.» a fine frase (anche «,», «)», «!») dà 1 h 30 («1.5 ore» resta decimale); «amaretto» al singolare è il liquore (alcol, frutta a guscio), «amaretti» i biscotti; vin santo, passito, madeira, sherry sono vino; un timer che suona adesso sta in testa alla barra anche con l'avviso dei finiti ad app chiusa; dopo «Fermato» i timer si tolgono da soli dopo un minuto; «Timer annullato · Annulla» compare in alto e non copre i pulsanti fissi.
+- **Contrasti**: grigi del tema b ≥ 4,9:1; pulsanti primari del tema scuro con testo scuro; pulsanti del banner da 44 px.
+- Nuovi campi (facoltativi, schema del backup invariato): `ingredient.maybe` modificabile, `dish.trialId`, `recipe.trials[].from`, `.created`, `.snap.components`, `.snap.componentGroups`. Il backup si chiama `da-me-backup-….json`.
+
+## Fase 10 — Piano di cottura (28/12/2026)
+Nella pagina della cena c'è la sezione **7 · Piano di cottura**, dopo «Invito» e prima del «Conto» (che diventa l'8). Riferimento: l'anteprima approvata `revisione/preview_piano/`. Test: `t22`.
+- **Calcolo all'indietro** dall'orario della cena: le portate escono una dopo l'altra (antipasto, primo, secondo e contorno insieme, dolce) con un **intervallo scelto per ogni cena** (35 minuti all'inizio, ±5). «Si mangia alle» ±15 cambia l'ora della cena e ricalcola tutto. Gli orari si arrotondano ai 5 minuti, verso prima.
+- **Tempi dai passi** delle ricette, con lo stesso lettore dei timer (intervalli al massimo, «1 ora e mezza», numeri in lettere). Usa la **prova che la cena tiene** e i **componenti o gruppi scelti** (ramen: brodo e uova sì, chashu solo se scelto): ogni componente è una catena che deve essere pronta prima che cominci la ricetta base.
+- **Attivo o passivo dal verbo** vicino al tempo: riposare, in forno, marinare, in frigo, lievitare, sobbollire, «lascia…/fai…» vanno da soli (con 2 minuti per «mettere su»); tagliare, tritare, impastare, mescolare, servire sono attivi; cuocere e bollire sono passivi da 10 minuti in su (sotto resti ai fornelli). Nel dubbio, attivo.
+- **Passi senza tempo**: stima «≈» (tagliare 10 min, +50% oltre 8 persone; scolare 3; servire 5; preriscaldare 15 e portare a bollore 10, passivi; altro 5). Il foglio «≈ stima · modifica» (o «✎ Tempo e tipo» su ogni azione) cambia i minuti di lavoro e di attesa e **li salva nella ricetta**, nella prova principale, come dato del passo (`recipe.stepTimes`, chiave dal testo del passo): il testo non cambia. Se la cena tiene una prova vecchia, il tempo va comunque nella principale e vale per i passi con lo stesso testo; il foglio lo dice.
+- **Il giorno prima** in evidenza (riquadro senape 📌): le ricette con 4 ore o più di attesa o che dicono «giorno prima» si fanno il giorno prima, in avanti dall'ora scelta (18:00, ±30); l'ultimo passo da servire resta il giorno della cena.
+- **Sovrapposizioni** solo sui tempi attivi: «Da solo» basta che due azioni si tocchino, «Siamo in due» ne servono tre. L'avviso propone «Anticipa X alle…» (il primo orario libero prima) e «Siamo in due».
+- **Spostamenti a mano** (−15, −5, +5 fino al calcolato, «Ripristina»): **restano** quando cambia l'orario della cena; la riga mostra «↕ spostato a mano». I passi legati al servizio (l'ultimo, scolare, mantecare…) si spostano solo con l'orario.
+- **Su ogni azione**: i timer del passo (quelli della Fase 9), «Modalità cucina» su quel passo (con «Dal piano: 18:05 · poi 2 h da solo»; la spunta «Fatto» è quella del piano), spunta «fatto» salvata nella cena, card **prossima azione** e riga rossa **adesso**. Due viste: «In ordine di tempo» (con la panoramica della giornata) e «Per piatto» (con «Togli dal piano» / «Rimetti»).
+- **Piatti portati dagli ospiti** fuori dal piano: una voce di «Chi porta cosa» legata al piatto che ne ripete il nome («Tiramisù — Luca»); gli extra (vino) sono elencati in «Non nel piano».
+- **Promemoria dentro l'app**: banner «Oggi si cucina» in cima alla cena e nell'elenco Cene (il giorno prima «Domani c'è la cena · oggi si prepara»), card «prossima azione», un avviso all'ora di ogni azione e, se l'utente la permette, una notifica di sistema **solo con l'app aperta**. Nel calendario solo su richiesta: «📅 Aggiungi al calendario» crea un `.ics` con le sole azioni del giorno prima, ognuna con un avviso 10 minuti prima (VALARM). Niente promemoria automatici.
+- **Conto alla rovescia dentro il passo**: in modalità cucina, nei passi della scheda e nel piano, un passo con un timer in corso mostra «⏱ 12:40 rimasti» sotto il testo; alla fine diventa rosso come la barra, con «Fermato». I timer ricordano il passo (`timer.key`).
+- **Dopo la verifica dell'utilizzatore:**
+  - «⏱ Avvia» nelle azioni del piano ora avvia il timer;
+  - il banner del giorno prima resta finché le azioni del giorno prima non sono fatte, anche dopo il loro orario;
+  - toccando il banner, la testata del piano non finisce sotto la barra dei timer (`scroll-margin-top` da `--timer-h`);
+  - in una cena senza data non c'è più «il giorno della cena» ripetuto;
+  - nel riassunto di «Quando» i giorni sono Lun, Mar, Mer, Gio, Ven, Sab, Dom (prima «Marì», «Lunì»);
+  - il timer non spunta da solo «fatto»: quando il timer viene da un'azione del piano (`timer.plan`), sulla pastiglia rossa c'è anche **«Fermato · segna fatto»**;
+  - nella vista in ordine di tempo le azioni fatte stanno in una riga chiusa **«✓ N fatte ›»**, che si apre con un tocco.
+- Dati nuovi, facoltativi (schema del backup invariato): `event.cookPlan = { gap, cooks, prevAt, shifts, done, skip }`, `recipe.stepTimes` (anche nelle prove, nel backup, nell'importazione e nei codici di condivisione). Le cene senza piano funzionano con i valori predefiniti e non scrivono niente finché non si tocca il piano.
+
 ## Versione di riferimento
 - File: `index.html` (ex `amici-a-tavola.html`)
-- SHA-256: `3ea64d84e28adb5748efed7850b583b19fc7ab59fa8e3020d244af73ef1cbb97`
-- Ramo: `fase9`, creato da `main` (`0542ec6`, Fasi 1–8): aggiunge la **Fase 9**. Non ancora unito in `main`.
+- SHA-256: `594d47c7f3066a0af69029b87b3b3d4aa6f80791ea24836769b47bb839487c9d`
+- Ramo: `fase10`, creato da `main` (`af9a47c`, Fasi 1–9): aggiunge la **Fase 10**, la **revisione** (Fase 10 — revisione) e il **piano di cottura** (Fase 10 — Piano di cottura). Non ancora unito in `main`.
 - Il commit iniziale era `ac59e98` (`eea4fd1c…71ee`).
 - Ultima modifica del file originale: 31/10/2026
 
@@ -18,7 +58,7 @@ Prima di ogni modifica, ricalcolare l'impronta (`sha256sum index.html`) e confro
 
 ## Struttura (Fase 4)
 - Barra in basso: **Cene** (apertura) · **Ricette** · **Verifica** · **Amici** · **Spesa**. Dalla Fase 6 il dizionario ingredienti è la linguetta **Ricette › Ingredienti** (da Impostazioni c'è ancora "Apri il dizionario").
-- Ogni cena ha una pagina con 7 sezioni in ordine di tempo: Quando, Chi viene, Menù per portate, Quantità e spesa, Chi porta cosa, Invito, Conto.
+- Ogni cena ha una pagina con 7 sezioni in ordine di tempo: Quando, Chi viene, Menù per portate, Quantità e spesa, Chi porta cosa, Invito, Conto (dalla Fase 10 c'è anche il Piano di cottura, tra Invito e Conto: 8 sezioni).
 - Nuovi campi salvati (compatibili con i backup v3): `dish.course`, `dish.ready`, `dish.qtyManual`, `event.bring`, `event.tempGuests`, `event.weather`, `event.autoTitle`, `event.autoQty`.
 
 ## Fase 5
