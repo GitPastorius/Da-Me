@@ -1,7 +1,7 @@
 # Idee di sviluppo
 
-Raccolta delle idee discusse con l'utente e non ancora realizzate. **Niente qui è implementato**: sono decisioni di progetto da rileggere prima di scrivere codice (il codice citato è quello visto a fine dicembre 2026, da verificare su `main`).
-Ultimo aggiornamento: 30/12/2026 (sera).
+Raccolta delle idee discusse con l'utente. Le prime quattro sono **realizzate nella Fase 11** (ramo `fase11`, vedi il README); le altre sono decisioni di progetto da rileggere prima di scrivere codice.
+Ultimo aggiornamento: 30/12/2026 (Fase 11).
 
 ## Come usarlo
 - Chi lavora su una fase nuova legge qui le idee collegate, aggiorna lo stato e scrive le decisioni prese.
@@ -10,11 +10,11 @@ Ultimo aggiornamento: 30/12/2026 (sera).
 ## Stato in breve
 | Idea | Stato |
 |---|---|
-| Varianti delle ricette (sotto) | Concordata a grandi linee, **da avviare** |
-| Piatti per bambini (sotto) | Regola **decisa**, da avviare |
-| Componenti mostrati nella loro portata (sotto) | Proposta, **da confermare** |
-| Stampa menù (pulsante "Stampa menù" → pagina pulita, magari con note allergeni, da salvare in PDF dal telefono) | Voluta, non avviata |
-| "Menu per più cene" | Interessante, ma solo come riga piccola sotto un piatto, nessuna schermata nuova |
+| Varianti delle ricette: «versioni» e «opzioni» (sotto) | **Fatta** (Fase 11); il gruppo «una sola a scelta» è **rimandato** |
+| Piatti per bambini (sotto) | **Fatta** (Fase 11) |
+| Componenti mostrati nella loro portata (sotto) | **Fatta** (Fase 11), con casella «pronto» propria |
+| Stampa menù (sotto) | **Fatta** (Fase 11) |
+| "Menu per più cene" | **Scartata** (30/12): nemmeno l'utente ricorda a cosa si riferisse |
 | Sostituire un ingrediente (togli 50 g di X, l'app propone Y) | **In pausa** |
 | Prompt pronto per un assistente IA ("Copia prompt": ricetta + domanda, da incollare in Claude/Gemini/ChatGPT) | **In pausa**; chiave API personale solo più avanti e mai come unico modo |
 | Valori nutrizionali (tabella propria solo per ~40 ingredienti comuni, oppure stima IA) | **In pausa** |
@@ -26,6 +26,15 @@ Già fatte (per non riproporle): timer nei passi e nella modalità cucina, esclu
 ---
 
 ## Varianti delle ricette
+
+### Decisioni della Fase 11 (tavolo a tre, 30/12/2026)
+- **Nomi in interfaccia**: «versioni» (tipo B) e «opzioni» (tipo A); «varianti» resta solo per «Marco senza Chashu». Rinominati anche il banner «Variante per «cena»» → «Per «cena»» e il campo «Attenzione / varianti» → «Attenzione / alternative».
+- **Domanda 1 — prefisso**: `[Nome] …` / `[senza Nome] …` a inizio riga (regola `^\[(senza\s+)?([^\]]{1,24})\]\s+`), con i chip «+ Opzione» nel modulo. Niente selettore per riga.
+- **Domanda 2**: ogni versione ha le sue opzioni («Crea versione» le copia, poi vivono da sole).
+- **Domanda 3 — peso**: nella scheda una sola riga di chip scorrevole (versioni · opzioni), nascosta se non serve; nel piatto della cena una riga chiusa «Versione: X · senza Vino ▾» che si apre al tocco.
+- **Da decidere → deciso**: opzioni **accese** di partenza (la ricetta come è scritta), l'app ricorda l'ultima scelta; righe spente **barrate e grigie** negli ingredienti della scheda, nascoste in passi, carrello, modalità cucina e piano; «Consigliata» anche con una sola persona.
+- **Sicurezza**: fuori da una cena il controllo legge tutte le righe (caso peggiore) e dice cosa porta un'opzione; nella cena filtra solo con `dish.optionsOn` salvato (nomi sconosciuti o mancanti → caso peggiore); una riga con un'etichetta che il piatto non conosce conta sempre. I testi esistenti con `[qualcosa]` a inizio riga sono elencati una volta in un avviso.
+- **Rimandato**: il gruppo di opzioni «una sola a scelta» (vino **oppure** gorgonzola, sintassi possibile `[Vino|Gorgonzola]`, da costruire come `componentGroups` modo `one`). Per ora si fanno con due opzioni o con due versioni.
 
 Non sono le **prove** (quelle sono versioni nel tempo della stessa ricetta, con una "principale"). Le varianti sono versioni **parallele**, tutte valide: si sceglie quale usare ogni volta. Esempio: «Risotto al radicchio» con vino, con gorgonzola, senza nessuno dei due.
 
@@ -71,6 +80,8 @@ Niente schermate nuove.
 
 ## Piatti per bambini
 
+**Decisioni della Fase 11 (fatto):** il segno è il tag «Bambini» (badge 🧒, nessun campo nuovo); mettendo il tag le persone della ricetta diventano 1. La riga «Per i bambini (N): … +» compare sotto il menù solo con un bambino in una fascia a porzione 0%, con il verdetto per quei bambini, ordinata per più usate e più stelle; non si aggiunge da sola. Quantità = ricetta per 1 bambino × bambini delle fasce a 0%.
+
 **Punto di partenza (verificato nel codice, `main` f6f25f3):** i bambini oggi **contano** nelle quantità con un peso per fascia d'età (`getPersonAgeBand`, `eventPortionCount`, `portionCountOf`). Valori di partenza (`AGE_BANDS_DEFAULT`): sotto 6 anni porzione 50% e quota 0%; da 6 a 16 anni porzione 75% e quota 50%; oltre diventa adulto (100%). Le soglie e le percentuali si cambiano nelle impostazioni (fasce d'età). Quota da pagare e porzioni sono due calcoli separati. **Questo calcolo non si tocca.**
 
 **Regola decisa dall'utente:** una fascia con porzione sugli ingredienti **0%** significa che quei bambini non mangiano i piatti degli adulti e quindi mangiano il **piatto per bambini**; con una porzione maggiore di 0% mangiano i piatti degli adulti ridotti e non serve il piatto per bambini. Nessuna soglia nuova da gestire: si usano le fasce esistenti.
@@ -87,6 +98,8 @@ Come funzionerebbe:
 
 ## Componenti mostrati nella loro portata
 
+**Decisioni della Fase 11 (fatto):** riga leggera rientrata nella portata del componente con verdetto in una riga; tocco → scelta componenti del principale; **casella «pronto» propria** (il coleslaw si prepara il giorno prima); conta nel «c'è un piatto per tutti» della portata; nell'invito «Coleslaw (con Pulled Pork)». Basi e salse restano dentro il piatto.
+
 **Situazione (screenshot dell'utente, cena con Pulled Pork):** Coleslaw Cremoso è un componente collegato a Pulled Pork. Appare dentro la scheda del secondo, con «Non va bene per: Enrica» e «Nessuna variante: tutti mangiano lo stesso piatto». Non compare tra i **contorni**, non conta per «c'è un piatto per tutti» del contorno e **non è nell'invito**. Nell'invito oggi (`dishInviteName`) un componente entra solo se la ricetta ha gruppi di scelta dichiarati; un componente «parte della ricetta» non viene nominato.
 
 **Proposta (solo visualizzazione, nessun cambio di dati):**
@@ -100,3 +113,15 @@ Come funzionerebbe:
 - Alternativa scartata: trasformare il componente in un piatto separato (più invasiva, doppioni nel carrello e nelle quantità).
 
 **Attenzione ai nomi:** nella cena «varianti» indica già un'altra cosa (chi mangia il piatto senza un componente, «Marco senza Chashu»). Per le versioni di ricetta descritte sopra conviene usare un altro nome nell'interfaccia (per esempio «versioni»).
+
+---
+
+## Stampa menù
+
+**Decisioni della Fase 11 (fatto):** voce «Stampa menù» nel menu ⋯ della cena, anteprima e `@media print` (solo testo, verticale): titolo, data, persone, portate come titoletti, piatto in grassetto con versione e opzioni in corsivo, componenti rientrati, sezione «Per i bambini». Interruttore «Includi allergeni» spento di partenza: numeri dei 14 allergeni accanto ai piatti, legenda e nota fissa sulle tracce. Mai nomi degli ospiti né «non va bene per». Usa lo stesso testo filtrato (versione e opzioni) del carrello. Dal telefono `window.print` → «Salva come PDF»; se non c'è, istruzioni.
+
+---
+
+## Menu per più cene — scartata
+
+Nella Fase 11 il tavolo non ha capito cosa si intende: un piatto cucinato una volta e servito in più cene (avanzi, «Avanza per: …»), oppure un promemoria per non ripetere un piatto agli stessi amici («Già servito a: Cena 12/10, stessi 3 ospiti»)? **Scartata il 30/12/2026**: l'utente non ricorda a cosa si riferisse e preferisce ignorarla. Si può riprendere se torna utile. Vincolo già noto: solo una riga piccola sotto il piatto, nessuna schermata nuova.
