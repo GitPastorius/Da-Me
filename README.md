@@ -3,6 +3,8 @@
 App per la gestione di cene ed eventi tra amici (ricette, allergie, carrello, conti).
 Pagina unica `index.html`, senza server: i dati restano nel browser.
 
+Idee e sviluppi futuri (non ancora realizzati): [`docs/idee-sviluppo.md`](docs/idee-sviluppo.md).
+
 ## Fase 9 (26/12/2026)
 - **Scelte alimentari**: nuove esclusioni Alcol, Maiale, Manzo, Aglio e cipolla (nella scheda amico e negli ingredienti), salvate insieme alle intolleranze. "Preimposta da…" (Islam, Ebraismo, Induismo, Giainismo, Avventisti, Mormoni) spunta solo le esclusioni: il nome della tradizione non viene salvato. Ingredienti che *possono* contenerle (gelatina, ragù, dado…) danno un avviso giallo "Da verificare". Dizionario v11 (Liquore, Porro).
 - **Timer**: i tempi scritti nei passi ("10 minuti", "1 ora e 30", "mezz'ora", "8-10 min") diventano un pulsante "Avvia". Più timer insieme, barra sempre visibile (anche in modalità cucina, dove c'è anche un timer manuale), suono e vibrazione alla fine, +1 minuto, restano dopo la chiusura dell'app (il conto usa l'ora di fine).

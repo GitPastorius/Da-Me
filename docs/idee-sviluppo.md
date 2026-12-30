@@ -1,0 +1,66 @@
+# Idee di sviluppo
+
+Raccolta delle idee discusse con l'utente e non ancora realizzate. **Niente qui è implementato**: sono decisioni di progetto da rileggere prima di scrivere codice (il codice citato è quello visto a fine dicembre 2026, da verificare su `main`).
+Ultimo aggiornamento: 30/12/2026.
+
+## Come usarlo
+- Chi lavora su una fase nuova legge qui le idee collegate, aggiorna lo stato e scrive le decisioni prese.
+- Regole dell'utente che valgono sempre: l'app non deve appesantirsi (niente schermate nuove se basta una riga), piccole aggiunte con un tocco, tutto deve funzionare anche da telefono.
+
+## Stato in breve
+| Idea | Stato |
+|---|---|
+| Varianti delle ricette (sotto) | Concordata a grandi linee, **da avviare** |
+| Stampa menù (pulsante "Stampa menù" → pagina pulita, magari con note allergeni, da salvare in PDF dal telefono) | Voluta, non avviata |
+| "Menu per più cene" | Interessante, ma solo come riga piccola sotto un piatto, nessuna schermata nuova |
+| Sostituire un ingrediente (togli 50 g di X, l'app propone Y) | **In pausa** |
+| Prompt pronto per un assistente IA ("Copia prompt": ricetta + domanda, da incollare in Claude/Gemini/ChatGPT) | **In pausa**; chiave API personale solo più avanti e mai come unico modo |
+| Valori nutrizionali (tabella propria solo per ~40 ingredienti comuni, oppure stima IA) | **In pausa** |
+| Dispensa | Accantonata (troppo difficile da tenere aggiornata) |
+| Promemoria | Non serve |
+
+Già fatte (per non riproporle): timer nei passi e nella modalità cucina, esclusioni alimentari con preset delle tradizioni (Fase 9); prove delle ricette (Fase 10); piano di cottura (Fase 10, altra chat); modalità supermercato (Fase 5B).
+
+---
+
+## Varianti delle ricette
+
+Non sono le **prove** (quelle sono versioni nel tempo della stessa ricetta, con una "principale"). Le varianti sono versioni **parallele**, tutte valide: si sceglie quale usare ogni volta. Esempio: «Risotto al radicchio» con vino, con gorgonzola, senza nessuno dei due.
+
+### Due tipi di variante (decisione dell'utente)
+**Tipo A — stessa ricetta con un ingrediente in più (opzione).** Gli ingredienti che si possono mettere o no sono segnati come opzionali; quando l'opzione è accesa entrano nell'elenco ingredienti, nel carrello **e nel procedimento** (il passo "sfuma con il vino" compare solo se c'è il vino).
+
+**Tipo B — ricette diverse, scollegate nei contenuti.** Se senza gorgonzola serve più grana, un brodo più saporito, quantità diverse di riso, brodo o radicchio, è una ricetta a sé. Le varianti B restano **separate** e non cambiano insieme: la modifica della base non si propaga (decisione dell'utente). Al massimo un avviso: «Ci sono altre 2 varianti: vuoi controllarle?».
+
+Regola pratica: se cambiano poche righe, opzione (A); se cambiano quantità di base o procedimento in modo ampio, variante separata (B).
+
+### Come potrebbero stare insieme
+- **B = ricette vere collegate.** Ogni variante B è una ricetta normale con un legame alla ricetta di base (es. `variantOf` o un identificativo di famiglia). Tutto il resto funziona senza modifiche: carrello, cene, controllo allergie, prove (ogni variante ha le sue), backup. Nella lista ricette una sola scheda per famiglia («Risotto al radicchio · 3 versioni»). Un pulsante «Crea variante» copia la ricetta e chiede il nome.
+- **A = opzioni dentro la ricetta.** Proposta di scrittura, da confermare: righe etichettate nel testo con un prefisso tra parentesi quadre, sia negli ingredienti sia nel procedimento:
+  ```
+  [Vino] 100 ml vino bianco
+  [Gorgonzola] 80 g gorgonzola
+  [senza Gorgonzola] 40 g grana in più
+  ...
+  [Vino] Sfuma con il vino e lascia evaporare.
+  ```
+  Il prefisso `[Nome]` vuol dire «solo se l'opzione Nome è accesa»; `[senza Nome]` vuol dire «solo se è spenta» (così si copre anche il caso «se non metto il gorgonzola metto più grana» senza una ricetta separata). Vantaggi: il testo resta leggibile e condivisibile, il backup non cambia, le prove copiano le etichette da sole, le quantità si scalano come ora. Un aiuto nel modulo di modifica (pulsante per inserire l'etichetta) evita di scriverla a mano.
+  Alternativa da valutare: scelta per riga con un selettore «Solo con…» invece del prefisso.
+- Un gruppo di opzioni «una sola a scelta» (vino **oppure** gorgonzola) è la stessa idea dei gruppi già presenti nei componenti (`componentGroups`, modo `one`/`many`): riusare quel concetto.
+- I **componenti** esistenti restano per piatti composti da più pezzi (ramen: brodo, noodles, topping). Le varianti servono per scegliere una versione intera.
+
+### Cosa deve fare l'interfaccia
+Niente schermate nuove.
+1. **Cucino per me o la famiglia.** Apro la ricetta: in alto una riga «Versione: Classica · Con gorgonzola · Per chi evita il latte» (varianti B) e sotto gli interruttori delle opzioni (A). Scelgo, imposto le persone, avvio i passi. L'app ricorda l'ultima scelta. Facoltativo: se esiste un gruppo «Famiglia», segnare quale versione va bene per tutti.
+2. **Cena con ospiti.** Scelgo gli ospiti e aggiungo il piatto. L'app valuta ogni variante e ogni combinazione di opzioni con le regole già presenti (allergie, intolleranze, diete, esclusioni come alcol e maiale) e propone una versione: «Consigliata: Con gorgonzola (va bene per tutti)», da confermare con un tocco. Ordine: prima nessun rosso e nessun giallo, poi solo gialli («Da verificare»), poi la meno problematica. A parità, la variante con più stelle nelle prove, poi l'ultima usata. Le altre restano scelte possibili con il motivo: «Con vino: Marco non beve alcol». Per le opzioni (A) la proposta spegne quelle che creano un rosso. Se nessuna va bene a tutti, propone la meno problematica e dice per chi; può offrire di creare una nuova variante dalla più vicina.
+3. **Qualcuno arriva all'ultimo.** Aggiunto l'ospite, sotto il piatto compare: «Con Marco la versione «Con vino» non va. Spegni il vino / passa a «Con gorgonzola»?». Un tocco, e quantità e spesa si ricalcolano. Va risolto insieme al punto già aperto nel piano: se la spesa era già fatta, mostrare cosa cambia (cosa aggiungere, cosa non serve più) — è lo stesso problema di «ricalcolo spesa quando cambiano gli ospiti».
+
+### Dati (da definire)
+- Il piatto in cena salva già una copia del testo della ricetta (`ingredientsText`, `baselineText`) e `recipeId`; per le varianti servirebbe: l'`recipeId` della variante B scelta e l'elenco delle opzioni A accese (come già avviene per `componentRecipeIds`).
+- Le opzioni A vanno lette ovunque si leggono ingredienti e passi: `parseRecipe` / `evaluateFriend` (controllo ospiti), `getRecipeSteps` / `buildCookPlan` (passi, modalità cucina, timer), scalatura quantità, `autoApplyEventQuantities` e carrello, condivisione e backup (il testo con le etichette viaggia già così).
+- Da decidere: opzioni accese o spente di partenza; come si mostra una riga disattivata nella lista ingredienti (nascosta o barrata); se una variante A può essere «consigliata» anche con una sola persona selezionata.
+
+### Domande aperte
+1. Prefisso `[Nome]` nel testo oppure selettore per riga?
+2. Le opzioni di una ricetta valgono anche nelle varianti B, o ogni variante ha le sue?
+3. Quanto pesa la riga di scelta nella scheda ricetta e nel piatto della cena? (vincolo: restare leggera)
