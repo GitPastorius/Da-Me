@@ -3022,6 +3022,123 @@
 <div class="toast undo-toast" id="undoToast" role="status"><span id="undoToastText"></span><button type="button" id="undoToastBtn">Annulla</button></div>
 
 <script>
+// ---- Fase 11: OPZIONI delle ricette. Una riga che comincia con «[Vino] » vale solo con l'opzione Vino accesa,
+// «[senza Vino] » solo con l'opzione spenta (ingredienti e passi). Una parentesi a metà riga è testo normale.
+// Sicurezza: fuori da una cena il controllo allergie legge TUTTE le righe (caso peggiore); nel piatto di una cena filtra
+// solo se dish.optionsOn è salvato e nomina opzioni che esistono; una riga con un'etichetta sconosciuta conta sempre.
+const OPTION_PREFIX_RE = /^\[(senza\s+)?([^\]]{1,24})\]\s+/i;
+function optionKey(n){ return normalizeMatchText(String(n || '')).trim(); }
+function optionLineInfo(line){
+  const s = String(line || '').replace(/^\s+/, '');
+  const nm = s.match(/^(\d+[.)]\s*)/);
+  const head = nm ? nm[1] : '';
+  const m = s.slice(head.length).match(OPTION_PREFIX_RE);
+  if(!m) return null;
+  const name = m[2].trim();
+  const key = optionKey(name);
+  if(!key) return null;
+  return { neg: !!m[1], name, key, head, rest: s.slice(head.length + m[0].length) };
+}
+function stripOptionPrefix(line){ const p = optionLineInfo(line); return p ? p.head + p.rest : line; }
+function stripOptionPrefixes(text){ return String(text || '').split('\n').map(stripOptionPrefix).join('\n'); }
+// Opzioni nominate in uno o più testi: [{ key, name }] nell'ordine in cui compaiono
+function recipeOptionList(){
+  const out = [], seen = new Set();
+  [...arguments].forEach(t => String(t || '').split('\n').forEach(l => { const p = optionLineInfo(l); if(p && !seen.has(p.key)){ seen.add(p.key); out.push({ key: p.key, name: p.name }); } }));
+  return out;
+}
+function recipeOptions(r){ return r ? recipeOptionList(r.ingredientsText, r.stepsText) : []; }
+function toKeySet(x){ return x == null ? null : (x instanceof Set ? x : new Set([...x].map(optionKey))); }
+// Tengo la riga? onSet null = caso peggiore (sempre); etichetta fuori da «known» = sempre
+function optionLineKept(p, onSet, known){
+  if(!p || !onSet) return true;
+  if(known && !known.has(p.key)) return true;
+  const on = onSet.has(p.key);
+  return p.neg ? !on : on;
+}
+// Filtro centrale: toglie le righe escluse e il prefisso da quelle tenute
+function applyRecipeOptions(text, onSet, known){
+  const on = toKeySet(onSet), kn = toKeySet(known);
+  return String(text || '').split('\n').filter(l => optionLineKept(optionLineInfo(l), on, kn)).map(stripOptionPrefix).join('\n');
+}
+// Scheda ricetta: ultima scelta ricordata per ricetta (di partenza tutte accese)
+function recipeOptionsOn(r){
+  const off = new Set((((appSettings && appSettings.recipeOptionsOff) || {})[r && r.id] || []).map(optionKey));
+  return new Set(recipeOptions(r).map(o => o.key).filter(k => !off.has(k)));
+}
+async function setRecipeOptionOn(r, key, on){
+  if(!r) return;
+  const all = (appSettings.recipeOptionsOff && typeof appSettings.recipeOptionsOff === 'object') ? appSettings.recipeOptionsOff : {};
+  const off = new Set((all[r.id] || []).map(optionKey));
+  if(on) off.delete(key); else off.add(key);
+  if(off.size) all[r.id] = [...off]; else delete all[r.id];
+  appSettings.recipeOptionsOff = all;
+  await saveSettings();
+}
+// Piatto di una cena. forCheck = controllo allergie: senza optionsOn salvato, o se nomina un'opzione che non esiste più, caso peggiore.
+// Per spesa e passi, senza optionsOn vale la ricetta come è scritta (tutte accese).
+function dishOptionKnown(d, text){
+  const r = d && d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+  return new Set([...recipeOptions(r), ...recipeOptionList(text)].map(o => o.key));
+}
+function dishOptionsOnSet(d, text, forCheck){
+  const present = dishOptionKnown(d, text);
+  if(!d || !Array.isArray(d.optionsOn)) return forCheck ? { on: null, known: null } : { on: present, known: null };
+  const on = toKeySet(d.optionsOn);
+  const known = Array.isArray(d.optionsKnown) ? toKeySet(d.optionsKnown) : null;
+  if(forCheck && (!known || [...on].some(k => !present.has(k)))) return { on: null, known: null };
+  return { on, known: known || present };
+}
+function dishOptionText(d, text, forCheck){
+  const s = dishOptionsOnSet(d, text, forCheck);
+  return applyRecipeOptions(text, s.on, s.known);
+}
+// Le opzioni spente di un piatto (per «senza Vino»): solo quelle che il piatto conosce
+function dishOptionsOffNames(d){
+  if(!d || !Array.isArray(d.optionsOn)) return [];
+  const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
+  const on = toKeySet(d.optionsOn), known = toKeySet(d.optionsKnown || []);
+  return recipeOptions(r).filter(o => known.has(o.key) && !on.has(o.key)).map(o => o.name);
+}
+// Cosa porta un'opzione: «Con Vino: alcol», «Senza Gorgonzola: glutine» (letto sulle sole righe dell'opzione)
+function recipeOptionAllergenNotes(r){
+  const out = [];
+  const lines = String((r && r.ingredientsText) || '').split('\n').map(l => ({ l, p: optionLineInfo(l) })).filter(x => x.p);
+  recipeOptions(r).forEach(o => [false, true].forEach(neg => {
+    const own = lines.filter(x => x.p.key === o.key && x.p.neg === neg).map(x => x.p.rest);
+    if(!own.length) return;
+    const tags = optionTextAllergens(own.join('\n'));
+    if(tags.length) out.push(`${neg ? 'Senza' : 'Con'} ${o.name}: ${tags.join(', ')}`);
+  }));
+  return out;
+}
+function optionTextAllergens(text){
+  const parsed = parseRecipe(text);
+  const tags = [...parsed.allergensPresent, ...parsed.intolerancesPresent].map(t => String(t).toLowerCase());
+  Object.keys(EXCLUSION_TEXT_TERMS).forEach(k => { if(findExclusionTextLine(parsed, k) && !tags.includes(k)) tags.push(k); });
+  ['carne', 'pesce'].forEach(k => { if(parsed.dietTypesPresent.has(k) && !tags.includes(k)) tags.push(k); });
+  return [...new Set(tags)];
+}
+// Testi già salvati con «[qualcosa] » a inizio riga: ora sono opzioni (avviso una tantum)
+function recipesWithOptionLabels(){
+  return (savedRecipes || []).filter(r => recipeOptions(r).length).map(r => `${r.name}: ${recipeOptions(r).map(o => '[' + o.name + ']').join(', ')}`);
+}
+// ---- Fase 11: VERSIONI (ricette normali collegate da familyId) ----
+function recipeFamily(r){
+  if(!r || !r.familyId) return r ? [r] : [];
+  const fam = savedRecipes.filter(x => x.familyId === r.familyId);
+  return fam.length ? fam : [r];
+}
+function recipeVersionLabel(r){ return (r && (r.versionName || r.name)) || ''; }
+function newFamilyId(){ return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+// ---- Fase 11: piatti per bambini (tag «Bambini») ----
+function recipeIsKids(r){ return !!(r && (r.tags || []).some(t => normalizeMatchText(t) === 'bambini')); }
+function dishIsKids(d){ return recipeIsKids(d && d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null); }
+// Bambini della cena in una fascia con porzione 0%: mangiano il piatto per bambini
+function kidsZeroPeople(ev){ return getEventPeople(ev).filter(p => p.isChild && getPersonAgeBand(p, ev).portion === 0); }
+function dishPortionCount(ev, d){ return dishIsKids(d) ? kidsZeroPeople(ev).length : eventPortionCount(ev); }
+// Sigle dei 14 allergeni (ordine del Regolamento UE 1169/2011) per la stampa del menù
+const ALLERGEN_PRINT_ORDER = ['Glutine','Crostacei','Uova','Pesce','Arachidi','Soia','Latte','Frutta a guscio','Sedano','Senape','Sesamo','Solfiti','Lupini','Molluschi'];
 const ALLERGENI = ['Uova','Arachidi','Latte','Soia','Frutta a guscio','Sesamo','Lupini','Molluschi','Crostacei','Senape','Pesce','Sedano','Solfiti'];
 const INTOLLERANZE = ['Glutine','Lattosio'];
 // Fase 9: scelte alimentari (religione, salute, gusto). Si salvano nella lista delle intolleranze dell'amico, così backup, codici
@@ -5905,8 +6022,9 @@ function getDishCheckText(d){
     const compText = assembleRecipeWithComponentIds(r, '', null, d.componentRecipeIds);
     if(compText.trim()) text += '\n' + compText;
   }
-  return text;
+  return dishOptionText(d, text, true); // Fase 11: opzioni del piatto (caso peggiore se non sono salvate)
 }
+function getDishBaseCheckText(d){ return dishOptionText(d, getDishBaseText(d), true); }
 
 // Nome del piatto nel riepilogo: se nell'evento ci sono più piatti con lo stesso nome, aggiungo i componenti scelti
 function getDishSummaryLabel(dish, allDishes){
@@ -5933,7 +6051,7 @@ function buildAllergenSummaryDetailed(selectedPeople, dishes){
   const composeByDish = new Map();
   dishList.forEach(d=>{
     const r = d.recipeId ? savedRecipes.find(x => x.id === d.recipeId) : null;
-    if(r && r.components && r.components.length) composeByDish.set(d, composeEvaluate(r, d.componentRecipeIds || [], selectedPeople || [], getDishBaseText(d)));
+    if(r && r.components && r.components.length) composeByDish.set(d, composeEvaluate(r, d.componentRecipeIds || [], selectedPeople || [], getDishBaseCheckText(d)));
   });
   const pushLine = (text, level) => { if(seenTexts.has(text)) return; seenTexts.add(text); results.push({ text, level }); };
   (selectedPeople || []).forEach(p=>{
@@ -6319,7 +6437,7 @@ function getDishServedApartInfo(ev, dish){
   if(!r || !r.components || !r.components.length) return [];
   const people = ((ev && ev.guestIds) || []).map(id => findPersonById(id)).filter(Boolean);
   if(!people.length) return [];
-  const ce = composeEvaluate(r, dish.componentRecipeIds || [], people, getDishBaseText(dish));
+  const ce = composeEvaluate(r, dish.componentRecipeIds || [], people, getDishBaseCheckText(dish));
   const diners = people.filter(p => !ce.perPerson[p.id].blocked.length);
   if(!diners.length) return [];
   const out = [];
@@ -6377,7 +6495,7 @@ async function applyDishQuantities(ev, dish, rawValue, opts){
   // Fase 3c (N2): nel carrello i componenti serviti a parte valgono solo per chi li mangia
   const dishRecipe = dish.recipeId ? savedRecipes.find(x => x.id === dish.recipeId) : null;
   const servedApart = getDishServedApartInfo(ev, dish);
-  const cartText = servedApart.length ? scaleDishTextBySection(baseline, dishRecipe, factor, servedApart) : newText;
+  const cartText = dishOptionText(dish, servedApart.length ? scaleDishTextBySection(baseline, dishRecipe, factor, servedApart) : newText, false); // Fase 11: solo le righe delle opzioni scelte
 
   removeDishFromCart(ev.cartId, dish.id, dish.name);
   // tolgo dal principale anche se stavolta non lo aggiorno: niente quantità vecchie rimaste lì
@@ -6602,7 +6720,7 @@ function getBillExclusionParts(ev, participants){
     const label = getDishSummaryLabel(d, ev.dishes);
     const sections = breakdown.byDish[d.id] || {};
     if(r && r.components && r.components.length){
-      const ce = composeEvaluate(r, d.componentRecipeIds || [], participants, getDishBaseText(d));
+      const ce = composeEvaluate(r, d.componentRecipeIds || [], participants, getDishBaseCheckText(d));
       const secMap = getDishSectionToComponentMap(r);
       const costOfComp = {};
       let mainCost = 0;
@@ -7057,7 +7175,7 @@ async function reproposeEvent(eventId){
   const previousActiveCartId = activeCartId;
   activeCartId = newCart.id;
   newDishes.forEach(d=>{
-    if(d.ingredientsText) addIngredientsToCart(getDishSummaryLabel(d, newDishes), d.ingredientsText, true, d.id);
+    if(d.ingredientsText) addIngredientsToCart(getDishSummaryLabel(d, newDishes), dishOptionText(d, d.ingredientsText, false), true, d.id);
   });
   activeCartId = previousActiveCartId;
 
@@ -7425,7 +7543,7 @@ function getDishVerdicts(d, people){
   const r = recipeForDish(d);
   const parsed = parseRecipe(getDishCheckText(d));
   if(r && r.components && r.components.length){
-    const ce = composeEvaluate(r, d.componentRecipeIds || [], people, getDishBaseText(d));
+    const ce = composeEvaluate(r, d.componentRecipeIds || [], people, getDishBaseCheckText(d));
     people.forEach(p=>{
       const o = ce.perPerson[p.id];
       if(!o){ per[p.id] = { status:'ok', reasons:[] }; return; }
@@ -9542,6 +9660,8 @@ function parseRecipe(text){
   const lineMatches = [];
   let missingComponents = 0;
   lines.forEach(line=>{
+    line = stripOptionPrefix(line).trim(); // Fase 11: «[Vino] 100 ml vino» si riconosce come «100 ml vino» (qui contano tutte le righe)
+    if(!line) return;
     if(/^—\s+.+\s+—$/.test(line)) return; // intestazione di un componente (es. "— Chashu —"), non un ingrediente
     if(line === MISSING_COMPONENT_LINE){ missingComponents++; return; } // Fase 1-bis: componente eliminato
     const matches = matchLineIngredients(line);
@@ -11164,9 +11284,13 @@ function renderIngredientRowsView(containerEl, text){
 }
 
 // ---- Procedimento a passi con spunte (persistenti finché non premi di nuovo "Avvia") ----
-function getRecipeSteps(r){
-  return (r.stepsText || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => s.replace(/^\d+[.)]\s*/, ''));
+// Fase 11: i passi seguono le opzioni (senza onSet: l'ultima scelta della scheda); idx = posizione nel testo completo
+function getRecipeStepsDetailed(r, onSet){
+  const on = onSet === undefined ? recipeOptionsOn(r) : toKeySet(onSet);
+  return (r.stepsText || '').split('\n').map(s => s.trim()).filter(Boolean).map((s, idx) => ({ s, idx, p: optionLineInfo(s) }))
+    .filter(x => optionLineKept(x.p, on, null)).map(x => ({ text: stripOptionPrefix(x.s).replace(/^\d+[.)]\s*/, ''), idx: x.idx }));
 }
+function getRecipeSteps(r, onSet){ return getRecipeStepsDetailed(r, onSet).map(x => x.text); }
 function recipeHasAnySteps(r){
   if(getRecipeSteps(r).length) return true;
   return (r.components || []).some(c => { const comp = savedRecipes.find(x => x.id === c.recipeId); return comp && getRecipeSteps(comp).length; });
@@ -11190,11 +11314,15 @@ function getRecipeViewState(){
   }else if(!isNaN(rawValue) && rawValue > 0 && rawValue !== 1){
     factor = rawValue;
   }
-  const masterText = factor != null ? scaleIngredientText(r.ingredientsText || '', factor) : (r.ingredientsText || '');
+  const rawMasterText = factor != null ? scaleIngredientText(r.ingredientsText || '', factor) : (r.ingredientsText || '');
+  // Fase 11: opzioni del piatto se la scheda è aperta da una cena, altrimenti l'ultima scelta della scheda
+  const evd = getRecipeViewEventDish();
+  const onSet = (evd && evd.dish.recipeId === r.id) ? dishOptionsOnSet(evd.dish, r.ingredientsText, false).on : recipeOptionsOn(r);
+  const masterText = applyRecipeOptions(rawMasterText, onSet);
   // per i componenti, il numero di persone reali è il valore del moltiplicatore SOLO se la madre è "a persone"
   const targetPeopleCount = (!isIngredientRefView && !isNaN(rawValue) && rawValue > 0) ? rawValue : null;
   const componentIds = (r.components && r.components.length) ? getRecipeViewCheckedComponentIds() : [];
-  return { r, rawValue, factor, masterText, targetPeopleCount, componentIds, isIngredientRefView };
+  return { r, rawValue, factor, masterText, rawMasterText, onSet, targetPeopleCount, componentIds, isIngredientRefView };
 }
 function scaledComponentText(comp, targetPeopleCount){
   let t = comp.ingredientsText || '';
@@ -11228,10 +11356,10 @@ function buildCookPlan(state){
   const steps = [];
   let sectionsWithSteps = 0;
   sections.forEach(sec=>{
-    const list = getRecipeSteps(sec.recipe);
+    const list = getRecipeStepsDetailed(sec.recipe, sec.isBase && state.onSet ? state.onSet : undefined);
     if(list.length) sectionsWithSteps++;
     // Fase 3c (N5): le quantità scritte nel passo seguono la stessa scala delle etichette ("Tostare 640 g riso")
-    list.forEach((text, i) => steps.push({ key: `${sec.recipe.id}:${i}`, text: scaleStepText(text, sec.recipe.ingredientsText || '', sec.factor), raw: text, recipe: sec.recipe, sectionName: sec.name, sectionIndex: i, sectionLength: list.length, ingText: sec.ingText, isBase: !!sec.isBase }));
+    list.forEach(({ text, idx }, i) => steps.push({ key: `${sec.recipe.id}:${idx}`, text: scaleStepText(text, stripOptionPrefixes(sec.recipe.ingredientsText || ''), sec.factor), raw: text, recipe: sec.recipe, sectionName: sec.name, sectionIndex: i, sectionLength: list.length, ingText: sec.ingText, isBase: !!sec.isBase }));
   });
   return { steps, multiSection: sectionsWithSteps > 1 };
 }
@@ -12090,7 +12218,9 @@ function cpViewState(d, r){
     else{ const b = parseFloat(String(r.baseServings || '').replace(',', '.')); target = tv; if(b > 0 && tv !== b) factor = tv / b; }
   }
   const comps = Array.isArray(d.componentRecipeIds) ? d.componentRecipeIds : getDefaultComponentIds(r);
-  return { r, rawValue: tv || null, factor, masterText: factor ? scaleIngredientText(r.ingredientsText || '', factor) : (r.ingredientsText || ''), targetPeopleCount: target, componentIds: comps, isIngredientRefView: isRef };
+  const onSet = dishOptionsOnSet(d, r.ingredientsText, false).on; // Fase 11: le opzioni del piatto
+  const raw = factor ? scaleIngredientText(r.ingredientsText || '', factor) : (r.ingredientsText || '');
+  return { r, rawValue: tv || null, factor, masterText: applyRecipeOptions(raw, onSet), onSet, targetPeopleCount: target, componentIds: comps, isIngredientRefView: isRef };
 }
 
 // ---- calcolo del piano ----
@@ -13859,7 +13989,11 @@ function scaleIngredientText(text, factor){
   if(factor == null || !isFinite(factor) || factor === 1) return text;
   return text.split('\n').map(line=>{
     const leadingSpace = line.match(/^(\s*)/)[1];
-    const rest = line.slice(leadingSpace.length);
+    let rest = line.slice(leadingSpace.length);
+    // Fase 11: il prefisso dell'opzione («[Vino] ») resta davanti, la quantità dopo si scala
+    const opt = rest.match(OPTION_PREFIX_RE);
+    const optText = opt ? opt[0] : '';
+    if(opt) rest = rest.slice(optText.length);
     const q = parseLeadingQuantity(rest);
     if(!q) return line;
     const remainder = rest.slice(q.len);
@@ -13869,7 +14003,7 @@ function scaleIngredientText(text, factor){
     const lo = roundQuantity(q.lo * factor, kind);
     const hi = roundQuantity(q.hi * factor, kind);
     const numText = q.isRange && hi !== lo ? `${formatQtyNumber(lo)}-${formatQtyNumber(hi)}` : formatQtyNumber(hi);
-    return leadingSpace + numText + agreeQtyRemainder(remainder, unitWord, q.hi, hi);
+    return leadingSpace + optText + numText + agreeQtyRemainder(remainder, unitWord, q.hi, hi);
   }).join('\n');
 }
 // Fase 3c: accordo del plurale dopo la scala ("1 carota" ×2 → "2 carote", "1 costa di sedano" → "2 coste", "2 cucchiai" ×0,5 →
@@ -14105,7 +14239,7 @@ function isKnownIngredientUnit(word, rest){
   return true;
 }
 function parseIngredientLine(line){
-  const trimmed = line.trim();
+  const trimmed = stripOptionPrefix(String(line).trim()).trim();
   // Fase 3a: stessa lettura della quantità usata per scalare (intervalli, frazioni, virgola).
   // Per un intervallo ("2-3 spicchi") la quantità da comprare è l'estremo più alto.
   const q = parseLeadingQuantity(trimmed);
