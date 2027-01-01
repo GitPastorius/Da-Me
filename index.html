@@ -3933,6 +3933,135 @@ const SEED_INGREDIENTS_V12 = [
   {name:'Dado di pesce', diet:'pesce', allergies:['Pesce','Crostacei','Sedano'], intolerances:['Glutine','Lattosio'], alternatives:['Dado vegetale'], synonyms:['Dado di crostacei'], caution:''}
 ];
 SEED_INGREDIENTS.push(...SEED_INGREDIENTS_V7, ...SEED_INGREDIENTS_V10, ...SEED_INGREDIENTS_V11, ...SEED_INGREDIENTS_V12);
+// ---- Fase 12 (dizionario v13): ricette in inglese. I nomi inglesi sono sinonimi delle voci che ci sono già (allergeni compresi):
+// valgono solo a parola intera («egg» non dentro «eggplant», «salt» non dentro «saltare») e non si aggiungono se la parola c'è già
+// in italiano. Esclusi di proposito: «chili» (in italiano sono i chilogrammi), «sole», «date», «port», «ale», «shellfish»
+// (crostacei e molluschi insieme: meglio «da verificare»), «pepperoni» (si confonde con i peperoni).
+const SEED_EN_SYNONYMS = {
+  'Farina 00': ['flour','all-purpose flour','all purpose flour','plain flour','wheat flour','bread flour','cake flour','self-raising flour','self-rising flour','whole wheat flour','wholemeal flour','wheat','semolina','semolina flour','spelt flour','rye flour'],
+  'Pasta di semola': ['macaroni','dry pasta','durum wheat pasta'],
+  'Pane': ['bread','white bread','sandwich bread','bread slices','burger buns','buns','flatbread','pita','pita bread','croutons','breadsticks'],
+  'Latte': ['milk','whole milk','skim milk','skimmed milk','semi-skimmed milk','milk powder','powdered milk','buttermilk','evaporated milk','condensed milk','sweetened condensed milk'],
+  'Latte senza lattosio': ['lactose-free milk','lactose free milk'],
+  'Latte di soia': ['soy milk','soya milk','soy cream','soy yogurt','soy yoghurt'],
+  'Latte di riso': ['rice milk'], 'Latte di cocco': ['coconut milk','coconut cream'], 'Latte di mandorla': ['almond milk'],
+  'Avena': ['oat milk','oats','rolled oats','oatmeal','oat flour','oat cream'],
+  'Panna': ['cream','heavy cream','whipping cream','double cream','single cream','sour cream','cooking cream','whipped cream','creme fraiche'],
+  'Burro': ['butter','unsalted butter','salted butter','clarified butter'],
+  'Burro di arachidi': ['peanut butter'], 'Burro di cacao': ['cocoa butter'],
+  'Parmigiano': ['parmesan','parmesan cheese','grated parmesan','pecorino romano'],
+  'Formaggio': ['cheese','cream cheese','goat cheese','blue cheese','grated cheese','cottage cheese','swiss cheese','gruyere'],
+  'Mozzarella': ['mozzarella cheese','buffalo mozzarella'], 'Ricotta': ['ricotta cheese'], 'Mascarpone': ['mascarpone cheese'],
+  'Yogurt': ['greek yogurt','plain yogurt','natural yogurt'],
+  'Uova': ['egg','eggs','egg yolk','egg yolks','yolk','yolks','egg white','egg whites','whole egg','whole eggs','beaten egg','hard-boiled eggs'],
+  'Maionese': ['mayonnaise','mayo'], 'Miele': ['honey'],
+  'Arachidi': ['peanut','peanuts','peanut oil','groundnut oil','roasted peanuts'],
+  'Mandorle': ['almond','almonds','sliced almonds','flaked almonds','ground almonds','almond paste','marzipan'],
+  'Farina di mandorle': ['almond flour','almond meal'],
+  'Noci': ['walnut','walnuts','pecan','pecans'],
+  'Nocciole': ['hazelnut','hazelnuts','ground hazelnuts'], 'Pistacchi': ['pistachio','pistachios'], 'Anacardi': ['cashew','cashews'],
+  'Pinoli': ['pine nuts','pine nut','pignoli'],
+  'Frutta a guscio': ['nuts','mixed nuts','tree nuts'],
+  'Frutta disidratata': ['dried fruit','raisins','sultanas','dried apricots','prunes','dried figs','dried cranberries'],
+  'Sesamo': ['sesame','sesame seeds','sesame oil','tahini','sesame paste'],
+  'Soia': ['soy','soya','soybeans','soy beans','soy lecithin','soybean sprouts'],
+  'Salsa di soia': ['soy sauce','soya sauce','light soy sauce','dark soy sauce'],
+  'Tofu': ['silken tofu','firm tofu','smoked tofu'],
+  'Gamberi': ['shrimp','shrimps','prawn','prawns','king prawns','lobster','lobsters','crab','crabs','crab meat','crayfish','langoustine','langoustines'],
+  'Cozze': ['mussels','mussel'], 'Vongole': ['clams','clam'],
+  'Calamari': ['squid','octopus','cuttlefish','oyster','oysters','scallop','scallops','snails'],
+  'Tonno': ['tuna','canned tuna'], 'Salmone': ['salmon','smoked salmon','salmon fillet','salmon fillets'],
+  'Acciughe': ['anchovy','anchovies','anchovy fillets','anchovy paste'],
+  'Pesce': ['fish','white fish','fish fillet','fish fillets','cod','salt cod','sea bass','sea bream','trout','swordfish','mackerel','sardines','haddock','hake','halibut','plaice','monkfish','turbot','tilapia'],
+  'Dashi': ['bonito flakes'],
+  'Sedano': ['celery','celeriac','celery stalk','celery stalks','celery root'],
+  'Senape': ['mustard','dijon mustard','mustard seeds','wholegrain mustard','yellow mustard'],
+  'Lupini': ['lupin','lupins','lupini beans','lupin flour'],
+  'Vino': ['wine','white wine','red wine','dry white wine'],
+  'Birra': ['beer','lager','stout'], 'Birra senza glutine': ['gluten-free beer','gluten free beer'],
+  'Aceto': ['vinegar','white wine vinegar','red wine vinegar','balsamic vinegar','apple cider vinegar','cider vinegar','rice vinegar'],
+  'Pollo': ['chicken','chicken breast','chicken breasts','chicken thighs','chicken thigh','chicken wings','chicken legs','chicken drumsticks','whole chicken'],
+  'Manzo': ['beef','steak','ground beef','minced beef','beef mince','veal','beef steak','sirloin','brisket'],
+  'Carne macinata': ['ground meat','minced meat','mince'],
+  'Maiale': ['pork','pork chops','pork loin','pork shoulder','pork belly','spare ribs','sausage','sausages','lard'],
+  'Prosciutto': ['ham','cooked ham','cured ham','parma ham'], 'Pancetta': ['streaky bacon'],
+  'Salumi': ['cold cuts','cured meats','deli meats'], 'Wurstel': ['hot dogs','frankfurters'],
+  'Tacchino': ['turkey','turkey breast'], 'Agnello': ['lamb','lamb chops','leg of lamb'], 'Coniglio': ['rabbit'], 'Anatra': ['duck','duck breast'],
+  'Gelatina': ['gelatin','gelatine','gelatin sheets'],
+  'Olio extravergine d\'oliva': ['extra virgin olive oil','extra-virgin olive oil','evoo'],
+  'Olio': ['olive oil','oil'], 'Olio di semi': ['vegetable oil','seed oil','frying oil'],
+  'Olio di girasole': ['sunflower oil','corn oil','canola oil','rapeseed oil'],
+  'Sale': ['salt','sea salt','kosher salt','table salt','coarse salt','fine salt'],
+  'Pepe': ['pepper','black pepper','ground pepper','white pepper','peppercorns'],
+  'Peperoni': ['bell pepper','bell peppers','red pepper','green pepper','yellow pepper','chilli','chili pepper','chilli pepper','chili flakes','chilli flakes','chili powder','jalapeno'],
+  'Acqua': ['water','warm water','cold water','boiling water'],
+  'Riso': ['rice','arborio rice','basmati rice','jasmine rice','long grain rice','brown rice','risotto rice','sushi rice'],
+  'Pasta di riso': ['rice noodles','rice vermicelli'], 'Farina di riso': ['rice flour'],
+  'Farina di mais': ['cornmeal','cornstarch','corn starch','cornflour','corn flour','maize flour'],
+  'Farina di ceci': ['chickpea flour','gram flour'], 'Farina di grano saraceno': ['buckwheat flour','buckwheat'], 'Farina di cocco': ['coconut flour'],
+  'Mix di farine senza glutine': ['gluten-free flour','gluten free flour','gluten-free flour mix'],
+  'Pasta senza glutine': ['gluten-free pasta','gluten free pasta'], 'Pane senza glutine': ['gluten-free bread','gluten free bread','gluten-free breadcrumbs'],
+  'Pangrattato': ['breadcrumbs','bread crumbs'],
+  'Orzo': ['barley','pearl barley','malt','barley malt'], 'Farro': ['spelt','emmer'], 'Couscous': ['bulgur wheat'], 'Segale': ['rye','rye bread'],
+  'Seitan': ['wheat gluten','vital wheat gluten'],
+  'Biscotti': ['cookies','cookie','biscuits','shortbread','digestive biscuits','graham crackers'],
+  'Savoiardi': ['ladyfingers','lady fingers','sponge fingers'], 'Pan di Spagna': ['sponge cake'],
+  'Pasta sfoglia': ['puff pastry'], 'Pasta frolla': ['shortcrust pastry','shortcrust','pie crust','pie dough'],
+  'Pasta all\'uovo': ['egg pasta','fresh pasta','lasagna sheets'], 'Gnocchi': ['potato gnocchi'], 'Noodles': ['wheat noodles','udon noodles'],
+  'Besciamella': ['bechamel','bechamel sauce','white sauce'],
+  'Cioccolato': ['chocolate','milk chocolate','white chocolate','chocolate chips','chocolate chunks'],
+  'Cioccolato fondente': ['dark chocolate','bittersweet chocolate','semisweet chocolate','semi-sweet chocolate'],
+  'Cacao': ['cocoa','cocoa powder','unsweetened cocoa'], 'Nutella': ['hazelnut spread','chocolate hazelnut spread'], 'Pesto': ['basil pesto'],
+  'Crema pasticcera': ['pastry cream','custard'],
+  'Zucchero': ['sugar','brown sugar','caster sugar','granulated sugar','icing sugar','powdered sugar','confectioners sugar'],
+  'Lievito': ['yeast','dry yeast','active dry yeast','instant yeast','fresh yeast','baking powder','baking soda','bicarbonate of soda','nutritional yeast'],
+  'Erbe aromatiche': ['herbs','fresh herbs','dried herbs','basil','parsley','rosemary','sage','oregano','thyme','bay leaf','bay leaves','mint','dill','cilantro','coriander','ginger','cinnamon','vanilla','vanilla extract','paprika','cumin','turmeric','cardamom','saffron','spices','tarragon','marjoram'],
+  'Cipolla': ['onion','onions','red onion','white onion','yellow onion','shallot','shallots','spring onion','spring onions','scallion','scallions','green onions','chives'],
+  'Aglio': ['garlic','garlic clove','garlic cloves','clove of garlic','cloves of garlic','garlic powder','minced garlic'],
+  'Porro': ['leek','leeks'],
+  'Funghi': ['mushroom','mushrooms','button mushrooms','porcini mushrooms','dried porcini'],
+  'Funghi shiitake': ['shiitake mushrooms','oyster mushrooms','chanterelles'],
+  'Patate': ['potato','potatoes','new potatoes'],
+  'Pomodoro': ['tomato','tomatoes','cherry tomatoes','canned tomatoes','chopped tomatoes','tomato paste','tomato puree','crushed tomatoes','peeled tomatoes'],
+  'Sugo al pomodoro': ['tomato sauce','marinara sauce','pasta sauce'], 'Ragù': ['bolognese sauce','meat sauce'],
+  'Verdure': ['vegetables','mixed vegetables','carrot','carrots','zucchini','courgette','courgettes','eggplant','eggplants','aubergine','aubergines','spinach','lettuce','cabbage','cauliflower','asparagus','pumpkin','butternut squash','squash','cucumber','cucumbers','green beans','artichoke','artichokes','kale','arugula','beetroot','radishes','sweet potato','sweet potatoes','fennel'],
+  'Legumi': ['chickpeas','chick peas','lentils','beans','kidney beans','black beans','white beans','cannellini beans','peas','green peas','fava beans','broad beans'],
+  'Frutta': ['fruit','lemon','lemons','lemon juice','lemon zest','lime juice','orange','oranges','orange juice','orange zest','apple','apples','pear','pears','banana','bananas','strawberries','berries','blueberries','raspberries','peaches','apricots','pineapple','grapes','cherries','dates','figs','pomegranate','melon','watermelon','plums','chestnuts'],
+  'Cocco': ['coconut','desiccated coconut','shredded coconut'], 'Noce moscata': ['nutmeg'],
+  'Olive': ['olives','black olives','green olives','kalamata olives'], 'Capperi': ['capers'],
+  'Mais': ['corn','sweet corn','sweetcorn','corn kernels'],
+  'Brodo vegetale': ['vegetable broth','vegetable stock'],
+  'Brodo di carne': ['chicken broth','chicken stock','beef broth','beef stock','meat stock','meat broth','bone broth'],
+  'Dado da brodo': ['stock cube','stock cubes','bouillon cube','bouillon cubes','bouillon','vegetable stock cube'],
+  'Dado di carne': ['chicken stock cube','beef stock cube','chicken bouillon','beef bouillon'],
+  'Dado di pesce': ['fish stock','fish stock cube','fish broth'],
+  'Alghe': ['seaweed','nori sheets'], 'Ketchup': ['tomato ketchup','catsup'],
+  'Salsa Worcestershire': ['worcestershire sauce'], 'Salsa teriyaki': ['teriyaki sauce'], 'Salsa hoisin': ['hoisin sauce'],
+  'Pasta di curry thai': ['curry paste','thai curry paste'], 'Salsa tartara': ['tartar sauce'], 'Salsa olandese': ['hollandaise sauce'],
+  'Salsa satay': ['satay sauce','peanut sauce'], 'Salsa agrodolce': ['sweet and sour'],
+  'Liquore': ['liqueur','liqueurs','coffee liqueur','irish cream'], 'Distillato': ['spirits','liquor']
+};
+// v13, in italiano: correzioni trovate controllando le alternative («funghi ostrica» non sono ostriche; «panna d'avena» non è panna)
+const SEED_V13_IT_SYNONYMS = { 'Avena': ['Panna d\'avena','Panna di avena','Bevanda d\'avena'], 'Funghi shiitake': ['Funghi ostrica','Funghi pleurotus'] };
+const EN_SYNONYM_TERMS = new Set();
+const SEED_V13_SYNONYMS = {};
+(function(){
+  const taken = new Set(SEED_INGREDIENTS.flatMap(s => [s.name, ...(s.synonyms || [])]).map(normalizeMatchText));
+  const add = (name, list, en) => {
+    const sd = SEED_INGREDIENTS.find(s => s.name === name);
+    if(!sd) return;
+    list.forEach(t => {
+      const n = normalizeMatchText(t);
+      if(!n || taken.has(n)) return; // c'è già in italiano (pasta, tofu, pesto…): resta com'è
+      taken.add(n);
+      if(en) EN_SYNONYM_TERMS.add(n);
+      sd.synonyms = [...(sd.synonyms || []), t];
+      (SEED_V13_SYNONYMS[name] = SEED_V13_SYNONYMS[name] || []).push(t);
+    });
+  };
+  Object.entries(SEED_V13_IT_SYNONYMS).forEach(([k, v]) => add(k, v, false));
+  Object.entries(SEED_EN_SYNONYMS).forEach(([k, v]) => add(k, v, true));
+})();
 // Sinonimi introdotti dal dizionario ampliato: nel carrello mantengono il proprio nome (vedi addIngredientsToCart)
 const PHASE1_SYNONYMS = new Set([
   ...Object.values(SEED_EXTRA_SYNONYMS).flat(),
@@ -3943,7 +4072,7 @@ const PHASE1_SYNONYMS = new Set([
   ...SEED_INGREDIENTS_V11.flatMap(s => s.synonyms || []),
   ...SEED_INGREDIENTS_V12.flatMap(s => s.synonyms || [])
 ].map(x => normalizeMatchText(x)));
-const SEED_DICTIONARY_VERSION = 12; // 12 = Fase 10-revisione (salamella, capocollo e testa in cassetta tornano tra i Salumi con i loro allergeni; liquori dolci prudenti e distillati a sé; carne macinata, dado di carne e di pesce a sé; erba cipollina = cipolla; miele come scelta alimentare; «forse» anche per ketchup, curry, barbecue); 11 = Fase 9 (scelte alimentari: alcol, maiale, manzo, aglio e cipolla; liquori e porro); 10 = Fase 6-quater (frutta a guscio/secca/disidratata, pan di Spagna, crema pasticcera, salumi, mortadella, wurstel, insalata russa, bastoncini, surimi, olive ripiene; biscotti e dado prudenti); 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
+const SEED_DICTIONARY_VERSION = 13; // 13 = Fase 12 (nomi inglesi come sinonimi, a parola intera; «funghi ostrica» e «panna d'avena» riconosciuti); 12 = Fase 10-revisione (salamella, capocollo e testa in cassetta tornano tra i Salumi con i loro allergeni; liquori dolci prudenti e distillati a sé; carne macinata, dado di carne e di pesce a sé; erba cipollina = cipolla; miele come scelta alimentare; «forse» anche per ketchup, curry, barbecue); 11 = Fase 9 (scelte alimentari: alcol, maiale, manzo, aglio e cipolla; liquori e porro); 10 = Fase 6-quater (frutta a guscio/secca/disidratata, pan di Spagna, crema pasticcera, salumi, mortadella, wurstel, insalata russa, bastoncini, surimi, olive ripiene; biscotti e dado prudenti); 9 = Fase 6-ter (gli avvisi della composizione diventano allergeni: solfiti a maionese, senape, ketchup, Worcestershire, hoisin e alle salse che li contengono; pesce alla barbecue); 8 = Fase 6-bis (revisione delle coperture: capperi sott'aceto e tagliolini cinesi non coprono più aceto e tagliolini; mirin +solfiti; fondente +lattosio); 7 = Fase 6 (salse con composizione, curry voce a sé, ketchup +sedano, maionese +senape); 6 = Fase 3c-bis (olio di semi = arachidi, oli di un seme solo a parte); 5 = Fase 3c (olio, olive, capperi, brodi, alghe, mais, salse, frutta, verdure, spezie); 3 = Fase 1-bis (noodles, soba, miso, mirin, dashi, frumento); 4 = Fase 2 (pinoli, gnocchi, fondente, cacao)
 // Fase 2: allergeni corretti nelle voci iniziali. Si aggiornano nei dizionari salvati SOLO se l'utente non li ha cambiati
 // (cioè se sono ancora uguali al valore iniziale precedente).
 // v = versione del seed che introduce la correzione: si applica a chi ha un dizionario salvato con una versione precedente.
@@ -9351,7 +9480,8 @@ async function loadIngredients(){
     });
     // Fase 1: una sola volta, aggiunge ai dizionari già salvati i nuovi sinonimi degli ingredienti iniziali
     // (senza toccare allergeni, prezzi o altro che l'utente può aver personalizzato).
-    if(seedVersion < SEED_DICTIONARY_VERSION){
+    // Fase 12: dalla v12 in poi si aggiungono solo i sinonimi nuovi della versione (un sinonimo tolto dall'utente non torna)
+    if(seedVersion < 12){
       SEED_INGREDIENTS.forEach(seed=>{
         if(!Array.isArray(seed.synonyms) || seed.synonyms.length === 0) return;
         const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(seed.name));
@@ -9359,6 +9489,17 @@ async function loadIngredients(){
         if(!Array.isArray(ing.synonyms)) ing.synonyms = [];
         seed.synonyms.forEach(syn=>{
           if(termOwner(syn, ing)) return; // Fase 3c: già usato dall'utente in un'altra voce
+          if(!ing.synonyms.some(x => normalizeMatchText(x) === normalizeMatchText(syn))){ ing.synonyms.push(syn); migrated = true; }
+        });
+      });
+    }
+    if(seedVersion >= 12 && seedVersion < 13){
+      Object.entries(SEED_V13_SYNONYMS).forEach(([name, syns])=>{
+        const ing = ingredients.find(x => normalizeMatchText(x.name) === normalizeMatchText(name));
+        if(!ing) return; // voce cancellata o rinominata dall'utente: non si tocca
+        if(!Array.isArray(ing.synonyms)) ing.synonyms = [];
+        syns.forEach(syn=>{
+          if(termOwner(syn, ing)) return;
           if(!ing.synonyms.some(x => normalizeMatchText(x) === normalizeMatchText(syn))){ ing.synonyms.push(syn); migrated = true; }
         });
       });
@@ -10107,6 +10248,11 @@ function getMatchTerms(){
       const n = normalizeMatchText(t);
       if(!n) return;
       // Fase 10-revisione: i termini corti («rum», «gin») e quelli dentro parole comuni («porri» in «porridge») valgono solo a parola intera
+      // Fase 12: i nomi inglesi solo a parola intera, con il plurale in -s («egg» non dentro «eggplant», «salt» non dentro «saltati»)
+      if(EN_SYNONYM_TERMS.has(n)){
+        [n, ...(/^[a-z]+$/.test(n) && !n.endsWith('s') && !explicit.has(n + 's') ? [n + 's'] : [])].forEach(v => terms.push({ text: v, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(v) + '(?![a-z0-9])', 'g') }));
+        return;
+      }
       if(n.length <= 3 || WHOLE_WORD_ONLY_TERMS.has(n)) terms.push({ text: n, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(n) + '(?![a-z0-9])', 'g') });
       else terms.push({ text: n, ing: d, wholeWord: false, orig: t });
       pluralVariants(n).filter(v => !explicit.has(v) || explicit.get(v) === d).forEach(v => terms.push({ text: v, ing: d, wholeWord: true, orig: t, re: new RegExp('(^|[^a-z0-9])' + escapeRegExp(v) + '(?![a-z0-9])', 'g') }));
@@ -10259,23 +10405,28 @@ const RESTRICTION_EQUIVALENTS = {
   'solfito':'solfiti', 'anidride solforosa':'solfiti', 'lupino':'lupini', 'pinolo':'pinoli', 'senapa':'senape',
   'alcool':'alcol', 'alcolici':'alcol', 'alcolico':'alcol', 'suino':'maiale', 'carne di maiale':'maiale', 'bovino':'manzo', 'carne di manzo':'manzo',
   'aglio':'aglio e cipolla', 'cipolla':'aglio e cipolla', 'aglio e cipolle':'aglio e cipolla', 'cipolle':'aglio e cipolla',
-  'suini':'maiale', 'carne suina':'maiale', 'bovini':'manzo', 'carne bovina':'manzo', 'superalcolici':'alcol', 'liquori':'alcol', 'vino e alcolici':'alcol'
+  'suini':'maiale', 'carne suina':'maiale', 'bovini':'manzo', 'carne bovina':'manzo', 'superalcolici':'alcol', 'liquori':'alcol', 'vino e alcolici':'alcol',
+  // Fase 12: allergie scritte in inglese
+  'milk':'latte', 'dairy':'latte', 'cow milk':'latte', 'lactose':'lattosio', 'egg':'uova', 'eggs':'uova', 'peanut':'arachidi', 'peanuts':'arachidi',
+  'tree nuts':'frutta a guscio', 'nuts':'frutta a guscio', 'soy':'soia', 'soya':'soia', 'fish':'pesce', 'crustaceans':'crostacei', 'molluscs':'molluschi', 'mollusks':'molluschi',
+  'sesame':'sesamo', 'celery':'sedano', 'mustard':'senape', 'lupin':'lupini', 'sulphites':'solfiti', 'sulfites':'solfiti', 'wheat':'glutine', 'celiac':'glutine', 'coeliac':'glutine',
+  'alcohol':'alcol', 'pork':'maiale', 'beef':'manzo', 'honey':'miele'
 };
 // Fase 10-revisione: rete di sicurezza sul testo delle righe per le scelte alimentari («brodo di maiale», «macinato di manzo e maiale»,
 // «1 bicchiere di liquore»): se la parola c'è, è rosso, anche se il dizionario ha riconosciuto una voce più lunga. «senza aglio» non conta.
 const EXCLUSION_TEXT_TERMS = {
-  'maiale': ['maiale','maiali','suino','suini','suina','suine'],
-  'manzo': ['manzo','manzi','vitello','vitelli','vitellone','bovino','bovina','bovini','bue'],
-  'alcol': ['alcol','alcool','alcolico','alcolica','alcolici','alcoliche','liquore','liquori','superalcolico','superalcolici','grappa','rum','gin','vodka','whisky','cognac','brandy'],
-  'aglio e cipolla': ['aglio','cipolla','cipolle','cipollotto','cipollotti','cipollina','cipolline','scalogno','scalogni','porro','porri'],
-  'uova': ['uovo','uova','tuorlo','tuorli','albume','albumi'],
-  'miele': ['miele']
+  'maiale': ['maiale','maiali','suino','suini','suina','suine','pork','ham','bacon','lard'],
+  'manzo': ['manzo','manzi','vitello','vitelli','vitellone','bovino','bovina','bovini','bue','beef','veal'],
+  'alcol': ['alcol','alcool','alcolico','alcolica','alcolici','alcoliche','liquore','liquori','superalcolico','superalcolici','grappa','rum','gin','vodka','whisky','cognac','brandy','alcohol','liqueur','liquor'],
+  'aglio e cipolla': ['aglio','cipolla','cipolle','cipollotto','cipollotti','cipollina','cipolline','scalogno','scalogni','porro','porri','garlic','onion','onions','shallot','shallots','leek','leeks','scallion','scallions','chives'],
+  'uova': ['uovo','uova','tuorlo','tuorli','albume','albumi','egg','eggs','yolk','yolks'],
+  'miele': ['miele','honey']
 };
 function findExclusionTextLine(parsed, key){
   const terms = EXCLUSION_TEXT_TERMS[key];
   if(!terms) return null;
   const re = new RegExp('(^|[^a-z0-9])(' + terms.map(escapeRegExp).join('|') + ')(?![a-z0-9])');
-  const neg = new RegExp('(senza|no|niente)\\s+(' + terms.map(escapeRegExp).join('|') + ')(?![a-z0-9])');
+  const neg = new RegExp('(senza|no|niente|without)\\s+(' + terms.map(escapeRegExp).join('|') + ')(?![a-z0-9])');
   const hit = (parsed.lineMatches || []).find(lm => { const n = normalizeMatchText(lm.line); return re.test(n) && !neg.test(n); });
   return hit ? hit.line : null;
 }
@@ -15074,12 +15225,13 @@ function parseLeadingQuantity(s){
   return { lo, hi: isNaN(hi) ? lo : hi, len: m[0].length, isRange: m[2] != null };
 }
 // Tipo di quantità, per arrotondare in modo da spesa: pezzi interi, mezze unità, grammi interi...
-const HALF_STEP_UNITS = new Set(['cucchiaio','cucchiai','cucchiaino','cucchiaini','tazza','tazze','tazzina','tazzine','bicchiere','bicchieri','pizzico','pizzichi','manciata','manciate','noce','noci','goccio','gocce','filo','fili','cup','tbsp','tsp']);
+const HALF_STEP_UNITS = new Set(['cucchiaio','cucchiai','cucchiaino','cucchiaini','tazza','tazze','tazzina','tazzine','bicchiere','bicchieri','pizzico','pizzichi','manciata','manciate','noce','noci','goccio','gocce','filo','fili','cup','tbsp','tsp',
+  'cups','tbsps','tbs','tsps','tablespoon','tablespoons','teaspoon','teaspoons','pinch','pinches']);
 function quantityKind(unit){
   const u = normalizeMatchText(unit);
   if(!u) return 'piece';
-  if(['g','gr','grammo','grammi','mg','ml','millilitro','millilitri','cl','dl','oz'].includes(u)) return 'small';
-  if(['kg','chilo','chili','l','lt','litro','litri','hg','etto','etti','lb'].includes(u)) return 'large';
+  if(['g','gr','grammo','grammi','mg','ml','millilitro','millilitri','cl','dl','oz','ounce','ounces'].includes(u)) return 'small';
+  if(['kg','chilo','chili','l','lt','litro','litri','hg','etto','etti','lb','lbs','pound','pounds'].includes(u)) return 'large';
   if(HALF_STEP_UNITS.has(u)) return 'half';
   return 'piece';
 }
@@ -15339,7 +15491,9 @@ const KNOWN_INGREDIENT_UNITS = new Set(['g','gr','grammo','grammi','hg','etto','
   'spicchio','spicchi','fetta','fette','pezzo','pezzi','pz','manciata','manciate','noce','noci','bustina','bustine','foglio','fogli',
   'foglia','foglie','rametto','rametti','mazzetto','mazzetti','ciuffo','ciuffi','scatola','scatole','lattina','lattine','barattolo','barattoli',
   'vasetto','vasetti','confezione','confezioni','panetto','panetti','cubetto','cubetti','goccio','gocce','filo','fili','bottiglia','bottiglie',
-  'cespo','cespi','gambo','gambi','costa','coste','testa','teste','vaschetta','vaschette','busta','buste','cup','tbsp','tsp','oz','lb']);
+  'cespo','cespi','gambo','gambi','costa','coste','testa','teste','vaschetta','vaschette','busta','buste','cup','tbsp','tsp','oz','lb',
+  // Fase 12: unità inglesi (restano come scritte, nessuna conversione)
+  'cups','tbsps','tbs','tsps','tablespoon','tablespoons','teaspoon','teaspoons','ounce','ounces','lbs','pound','pounds','pinch','pinches','clove','cloves','slice','slices']);
 function isKnownIngredientUnit(word, rest){
   const w = normalizeMatchText(word);
   if(!KNOWN_INGREDIENT_UNITS.has(w)) return false;
@@ -15381,9 +15535,11 @@ const UNIT_SINGULAR_PLURAL = [['cucchiaio','cucchiai'],['cucchiaino','cucchiaini
   ['spicchio','spicchi'],['fetta','fette'],['pezzo','pezzi'],['manciata','manciate'],['noce','noci'],['bustina','bustine'],['foglio','fogli'],['foglia','foglie'],
   ['rametto','rametti'],['mazzetto','mazzetti'],['ciuffo','ciuffi'],['scatola','scatole'],['lattina','lattine'],['barattolo','barattoli'],['vasetto','vasetti'],
   ['confezione','confezioni'],['panetto','panetti'],['cubetto','cubetti'],['goccio','gocce'],['filo','fili'],['bottiglia','bottiglie'],['cespo','cespi'],
-  ['gambo','gambi'],['costa','coste'],['testa','teste'],['vaschetta','vaschette'],['busta','buste']];
+  ['gambo','gambi'],['costa','coste'],['testa','teste'],['vaschetta','vaschette'],['busta','buste'],
+  ['cup','cups'],['tablespoon','tablespoons'],['teaspoon','teaspoons'],['ounce','ounces'],['pound','pounds'],['pinch','pinches'],['clove','cloves'],['slice','slices']];
 const UNIT_TO_SINGULAR = {}; const UNIT_TO_PLURAL = {};
 UNIT_SINGULAR_PLURAL.forEach(([s, p]) => { UNIT_TO_SINGULAR[s] = s; UNIT_TO_SINGULAR[p] = s; UNIT_TO_PLURAL[s] = p; });
+Object.assign(UNIT_TO_SINGULAR, { tbsp: 'tbsp', tbsps: 'tbsp', tbs: 'tbsp', tsp: 'tsp', tsps: 'tsp', lb: 'lb', lbs: 'lb', oz: 'oz' }); // «2 tbsp» resta «2 tbsp»
 function canonicalCartUnit(unit, amount){
   const u = normalizeMatchText(unit);
   const conv = CART_UNIT_TO_BASE[u];
