@@ -14452,11 +14452,12 @@ function stepEnterContinuation(value, pos){
   if(!m[5].trim()){ const v = value.slice(0, start) + value.slice(end); return { value: v, selStart: start, selEnd: start }; }
   const mark = m[2] ? `${parseInt(m[2], 10) + 1}${m[3]} ` : `${m[4]} `;
   const ins = '\n' + m[1] + mark;
-  return { value: value.slice(0, pos) + ins + value.slice(pos), selStart: pos + ins.length, selEnd: pos + ins.length };
+  const keep = value.slice(0, pos).replace(/[ \t]+$/, ''); // niente spazi in fondo alla riga
+  return { value: keep + ins + value.slice(pos), selStart: keep.length + ins.length, selEnd: keep.length + ins.length };
 }
 function insertAtCursorText(value, a, b, text){
   const pre = value.slice(0, a), post = value.slice(b);
-  const t = (pre && !/\s$/.test(pre) ? ' ' : '') + text + (post && !/^[\s.,;]/.test(post) ? ' ' : '');
+  const t = (pre && !/\s$/.test(pre) ? ' ' : '') + text + (/^[\s.,;]/.test(post) ? '' : ' '); // dopo il chip si continua a scrivere
   return { value: pre + t + post, selStart: a + t.length, selEnd: a + t.length };
 }
 const STEP_CHIPS = [
