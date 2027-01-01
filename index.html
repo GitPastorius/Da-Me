@@ -927,6 +927,12 @@
     font-size: 13px; color: var(--ink-soft); background: var(--bg);
     padding: 6px 10px; border-radius: 8px; margin-bottom: 8px;
   }
+  /* Fase 12: alternative toccabili (aspetto provvisorio, da rivedere con il designer) */
+  .reason-alt .alt-sugg{ display:inline; font:inherit; color: var(--ink); background:none; border:none; padding:2px 0; margin:0 6px 0 0; text-decoration: underline dotted; text-underline-offset:3px; cursor:pointer; min-height:0; }
+  .reason-alt .alt-sugg.alt-bad, .reason-alt .alt-sugg.alt-unv{ color: var(--ink-soft); }
+  .reason-alt .alt-note{ font-size:12px; color: var(--mustard); }
+  .reason-alt .alt-actions{ display:flex; gap:8px; margin:6px 0 4px; flex-wrap:wrap; }
+  .reason-alt .alt-actions button{ font:inherit; font-size:12.5px; padding:8px 12px; border-radius:99px; border:1px solid var(--line); background: var(--paper); color: var(--ink); cursor:pointer; }
 
   .chip-select{ display:flex; flex-wrap:wrap; gap:12px 8px; } /* Fase 3a: righe a 12px per le aree da 44 px */
   .chip-select.scroll-row, .filter-bar.scroll-row{
@@ -2402,6 +2408,7 @@
       <button id="ingredientAltAddBtn" type="button">+</button>
     </div>
     <div class="free-tags" id="ingredientAltTags"></div>
+    <div class="field-hint" id="ingredientAltHiddenRow" style="display:none;"></div>
 
     <label class="friend-check-row" style="border-bottom:none; padding-top:14px;">
       <input type="checkbox" id="ingredientIsSauceCheckbox">
@@ -9227,6 +9234,19 @@ let currentIngredientMaybe = [];
 let currentIngredientSynonyms = [];
 let currentIngredientSynonymPrices = {};
 let currentIngredientAlternatives = [];
+let currentIngredientAltHidden = []; // Fase 12: alternative «non proporre più», riattivabili qui
+function renderIngredientAltHidden(){
+  const row = $('ingredientAltHiddenRow');
+  row.style.display = currentIngredientAltHidden.length ? 'block' : 'none';
+  row.innerHTML = currentIngredientAltHidden.length ? 'Non proposte: ' + currentIngredientAltHidden.map((t, i) => `<button type="button" class="tag alt" data-alt-reactivate="${i}" title="Riattiva">${escapeHtml(t)} ↺</button>`).join(' ') : '';
+}
+$('ingredientAltHiddenRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-alt-reactivate]');
+  if(!b) return;
+  const t = currentIngredientAltHidden.splice(parseInt(b.getAttribute('data-alt-reactivate'), 10), 1)[0];
+  renderIngredientAltHidden();
+  if(t) showToast(`«${t}» torna tra le alternative (salva per confermare)`);
+});
 
 function dietBadgeLabel(code){
   const found = DIET_TYPES.find(d=>d.code===code);
@@ -9590,6 +9610,7 @@ function openAddIngredient(){
   renderIngredientSynonymTags();
   currentIngredientAlternatives = [];
   renderFreeTags($('ingredientAltTags'), currentIngredientAlternatives, 'alt');
+  currentIngredientAltHidden = []; renderIngredientAltHidden();
   currentIngredientComposition = [];
   renderFreeTags($('ingredientCompTags'), currentIngredientComposition, 'diet');
   $('ingredientCautionInput').value = '';
@@ -9625,6 +9646,7 @@ function openEditIngredient(id){
   renderIngredientSynonymTags();
   currentIngredientAlternatives = [...(ing.alternatives || [])];
   renderFreeTags($('ingredientAltTags'), currentIngredientAlternatives, 'alt');
+  currentIngredientAltHidden = [...(ing.altHidden || [])]; renderIngredientAltHidden();
   currentIngredientComposition = [...(ing.composition || [])];
   renderFreeTags($('ingredientCompTags'), currentIngredientComposition, 'diet');
   $('ingredientCautionInput').value = ing.caution || '';
@@ -9788,6 +9810,8 @@ $('ingredientSaveBtn').addEventListener('click', async ()=>{
     ing.intolerances = [...currentIngredientIntolerances];
     ing.maybe = currentIngredientMaybe.filter(x => !currentIngredientIntolerances.some(i => canonicalRestriction(i) === canonicalRestriction(x)));
     ing.alternatives = [...currentIngredientAlternatives];
+    ing.altHidden = [...currentIngredientAltHidden];
+    ing.altFav = (ing.altFav || []).filter(x => currentIngredientAlternatives.some(y => normalizeMatchText(y) === normalizeMatchText(x)));
     ing.synonyms = [...currentIngredientSynonyms];
     ing.synonymPrices = JSON.parse(JSON.stringify(currentIngredientSynonymPrices));
     ing.isBasic = isBasic;
@@ -10177,8 +10201,8 @@ function buildIntoleranceProblem(intol, matched){
 function buildDietProblem(friendDiet, conflict, matched){
   const sources = matched.filter(m=>m.diet === conflict.code);
   const names = sources.map(s=>s.name).join(', ');
-  const alternatives = [...new Set(sources.flatMap(s=>s.alternatives || []))];
-  return { text: `Regime ${friendDiet}: ${conflict.message}${names ? ' (' + names + ')' : ''}`, alternatives };
+  const alts = collectAlternatives(sources);
+  return { text: `Regime ${friendDiet}: ${conflict.message}${names ? ' (' + names + ')' : ''}`, alternatives: alts.list, altSrc: alts.src };
 }
 
 // Cerca un termine (senza maiuscole/accenti, anche al singolare/plurale) nelle righe della ricetta; restituisce la riga trovata
@@ -10273,10 +10297,10 @@ function evaluateFriend(friend, parsed){
     if(!sources.length) return;
     redKeys.add(key);
     const names = sources.map(s=>s.name);
-    const alternatives = [...new Set(sources.flatMap(s=>s.alternatives || []))];
+    const alts = collectAlternatives(sources); // Fase 12: senza le nascoste, preferite in cima, con la voce di provenienza
     // «Manzo (da Manzo)» → «Manzo»: la fonte si scrive solo se dice qualcosa in più
     const extra = kind === 'Scelta alimentare' ? names.filter(n => normalizeMatchText(n) !== normalizeMatchText(label)) : names;
-    problems.push({ text: `${kind}: ${label}${extra.length ? ' (da ' + names.join(', ') + ')' : ''}`, alternatives });
+    problems.push({ text: `${kind}: ${label}${extra.length ? ' (da ' + names.join(', ') + ')' : ''}`, alternatives: alts.list, altSrc: alts.src });
   };
   const seen = new Set();
   (friend.allergies || []).forEach(a=>{ const k = canonicalRestriction(a); if(seen.has(k)) return; seen.add(k); pushRestriction(a, 'Allergia'); });
@@ -10352,6 +10376,200 @@ function evaluateFriend(friend, parsed){
   return { friend, status, problems, warnings, positives };
 }
 
+// ---- Fase 12: alternative più sicure e personalizzabili ----
+// Passo 1. Ogni alternativa del dizionario di partenza ha una scheda interna (assegnata dall'app, l'utente non la vede né la compila):
+// che cosa contiene (a), il regime (d) e se va comunque controllata sull'etichetta (u). Si valuta come un ingrediente vero con
+// evaluateFriend, quindi «Latte delattosato» (contiene latte) non si propone mai a chi è allergico al latte, il seitan mai a un celiaco.
+// Valori prudenti e coerenti con il dizionario; rivisti a mano uno per uno (elenco nel rapporto della Fase 12).
+const ALT_INFO_LIST = [
+  ['Farina di riso',[],'vegetale'], ['Farina di mais',[],'vegetale'], ['Mix di farine senza glutine',[],'vegetale'],
+  ['Pasta di riso',[],'vegetale'], ['Pasta di mais',[],'vegetale'], ['Pane senza glutine',[],'vegetale'], ['Pangrattato senza glutine',[],'vegetale'],
+  ['Latte di soia',['Soia'],'vegetale'], ['Latte d\'avena',['Glutine'],'vegetale'], ['Latte di riso',[],'vegetale'],
+  ['Latte delattosato',['Latte'],'derivato'], // solo per l'intolleranza al lattosio: le proteine del latte restano
+  ['Panna di soia',['Soia'],'vegetale'], ['Panna d\'avena',['Glutine'],'vegetale'],
+  ['Margarina vegetale',[],'vegetale',1], ['Olio di semi',['Arachidi'],'vegetale'],
+  ['Lievito alimentare in scaglie',[],'vegetale'], ['Formaggio vegetale',['Frutta a guscio','Soia'],'vegetale'],
+  ['Mozzarella vegetale (soia)',['Soia'],'vegetale'], ['Ricotta vegetale (soia o mandorla)',['Soia','Frutta a guscio'],'vegetale'],
+  ['Semi di lino macinati + acqua',[],'vegetale'], ['Aquafaba (acqua di ceci)',[],'vegetale'], ['Sostituto uovo vegetale confezionato',[],'vegetale',1],
+  ['Maionese vegana senza uova',['Senape','Soia','Solfiti'],'vegetale'],
+  ['Sciroppo d\'agave',[],'vegetale'], ['Sciroppo d\'acero',[],'vegetale'],
+  ['Semi di girasole',[],'vegetale'], ['Semi di zucca',[],'vegetale'], ['Semi di zucca o di girasole',[],'vegetale'], ['Burro di semi di girasole',[],'vegetale'],
+  ['Farina di semi di girasole',[],'vegetale'], ['Semi di papavero',[],'vegetale'],
+  ['Ceci',[],'vegetale'], ['Lenticchie',[],'vegetale'], ['Coconut aminos',[],'vegetale'],
+  ['Tempeh',['Soia'],'vegetale'], ['Tofu',['Soia'],'vegetale'], ['Tofu affumicato',['Soia'],'vegetale'], ['Tofu marinato',['Soia','Glutine'],'vegetale'],
+  ['Funghi ostrica',[],'vegetale'], ['Cuori di carciofo',[],'vegetale'], ['Funghi',[],'vegetale'],
+  ['Carote marinate affumicate',[],'vegetale'], ['Capperi (per la sapidità)',[],'vegetale'], ['Finocchio',[],'vegetale'], ['Sedano',['Sedano'],'vegetale'],
+  ['Curcuma con un filo di aceto',['Solfiti'],'vegetale'], ['Brodo vegetale',['Sedano'],'vegetale'], ['Succo d\'uva',[],'vegetale'],
+  ['Seitan (attenzione: contiene glutine)',['Glutine','Soia'],'vegetale'], ['Seitan (contiene glutine)',['Glutine','Soia'],'vegetale'], ['Seitan',['Glutine','Soia'],'vegetale'],
+  ['Prosciutto vegetale',['Soia','Glutine'],'vegetale'], ['Pomodori secchi',[],'vegetale'], ['Pancetta vegetale (soia/funghi)',['Soia'],'vegetale'],
+  ['Pasta sfoglia senza glutine',['Latte','Lattosio'],'derivato'], ['Frolla senza glutine',['Uova','Latte','Lattosio'],'derivato'],
+  ['Riso',[],'vegetale'], ['Quinoa',[],'vegetale'], ['Couscous di mais',[],'vegetale'],
+  ['Avena certificata senza glutine',[],'vegetale',1], // alcuni celiaci non tollerano nemmeno l'avena certificata
+  ['Birra senza glutine',['Alcol'],'vegetale'], ['Biscotti senza glutine',['Uova','Latte','Lattosio'],'derivato'], ['Savoiardi senza glutine',['Uova'],'derivato'],
+  ['Crema vegetale spalmabile',[],'vegetale',1], ['Yogurt di soia',['Soia'],'vegetale'], ['Yogurt di cocco',[],'vegetale'],
+  ['Besciamella vegetale senza glutine',['Soia'],'vegetale'], ['Crema spalmabile senza frutta a guscio',['Latte','Lattosio','Soia'],'derivato',1],
+  ['Pesto senza formaggio e senza frutta secca',['Aglio e cipolla'],'vegetale'],
+  ['Cioccolato fondente senza latte',['Soia'],'vegetale'], ['Fondente certificato senza latte',['Soia'],'vegetale'],
+  ['Gnocchi senza glutine e senza uova',[],'vegetale'], ['Brodo fatto in casa senza sedano',[],'vegetale'], ['Brodo fatto in casa',[],'vegetale',1],
+  ['Succo di limone',[],'vegetale'], ['Agar agar',[],'vegetale'], ['Olio di girasole',[],'vegetale'], ['Olio extravergine d\'oliva',[],'vegetale'],
+  ['Noodles di riso',[],'vegetale'], ['Soba 100% grano saraceno certificata',[],'vegetale'], ['Miso di riso certificato senza glutine',['Soia'],'vegetale'],
+  ['Mirin certificato senza glutine',['Solfiti','Alcol'],'vegetale'], ['Aceto di riso con un po\' di zucchero',['Solfiti'],'vegetale'],
+  ['Dashi vegetale (kombu e funghi shiitake)',[],'vegetale'], ['Brodo vegetale senza sedano',[],'vegetale'],
+  ['Salsa barbecue fatta in casa',['Senape','Solfiti'],'vegetale',1], ['Teriyaki con tamari senza glutine',['Soia','Solfiti','Alcol'],'vegetale'],
+  ['Ragù di lenticchie',['Sedano'],'vegetale'], ['Hummus senza tahina',[],'vegetale'], ['Tzatziki con yogurt di soia',['Soia','Aglio e cipolla'],'vegetale'],
+  ['Aioli vegano senza uova',['Senape','Soia','Aglio e cipolla'],'vegetale'], ['Tartara fatta in casa con maionese vegana',['Senape','Soia','Solfiti'],'vegetale'],
+  ['Salsa verde senza acciughe e senza pane',['Uova','Solfiti'],'derivato'], ['Curcuma, cumino e coriandolo separati',[],'vegetale'],
+  ['Pasta di curry vegana',['Senape','Sedano'],'vegetale'], ['Salsa con yogurt di soia',['Soia'],'vegetale'],
+  ['Frutta disidratata senza solfiti (lo dice l\'etichetta)',[],'vegetale'], ['Pan di Spagna senza glutine',['Uova'],'derivato'],
+  ['Crema con bevanda vegetale e amido di mais',['Uova'],'derivato',1], ['Succo di frutta',[],'vegetale'], ['Aroma alimentare senza alcol',[],'vegetale'],
+  ['Macinato vegetale',['Soia','Glutine'],'vegetale'], ['Dado vegetale',['Sedano','Glutine','Lattosio'],'vegetale']
+];
+const ALT_INFO = new Map(ALT_INFO_LIST.map(([t, a, d, u]) => [normalizeMatchText(t), { a, d, u: !!u }]));
+// Regole semplici sul testo, valide anche per le alternative scritte dall'utente: le parole a rischio contano sempre.
+// «senza X» e, per latte e uova, «vegetale/vegano» tolgono la parola (es. «formaggio vegetale», «maionese vegana senza uova»).
+const ALT_TEXT_RULES = [
+  { a: 'Latte', d: 'derivato', veg: true, re: /\b(latte(?! (di|d') ?(soia|riso|cocco|mandorl|avena|nocciol|anacard|canapa|farro))|burro(?! di (cacao|arachidi|semi|mandorl|nocciol|anacard|frutta|girasole))|panna(?! (di|d') ?(soia|riso|cocco|avena))|formagg\w*|ricotta|mozzarella|parmigian\w*|grana|pecorino|yogurt(?! (di|d') ?(soia|cocco))|ghee|caseina|mascarpone|delattosat\w*)/, neg: /senza (latte|lattosio|latticini|formaggio)/ },
+  { a: 'Uova', d: 'derivato', veg: true, re: /\b(uov[aoi]|album[ei]|tuorl[oi])\b/, neg: /senza uov/ },
+  { a: 'Glutine', re: /\b(seitan|frumento|farro|orzo|segale|kamut|spelta|pangrattato|grano(?! saraceno)|pane|avena(?!.*certificat))\b/, neg: /senza glutine|gluten free/ },
+  { a: 'Soia', re: /\b(soia|tofu|tempeh|edamame|miso|shoyu|tamari)\b/, neg: /senza soia/ },
+  { a: 'Frutta a guscio', re: /\b(mandorl[ae]|nocciol[ae]|noc[ei](?! (moscata|di cocco))|anacard[oi]|pistacch[io]+|pinol[oi]|macadamia|pecan)\b/, neg: /senza (frutta a guscio|frutta secca)/ },
+  { a: 'Arachidi', re: /\b(arachid[ei]|noccioline)\b/, neg: /senza arachidi/ },
+  { a: 'Pesce', d: 'pesce', re: /\b(pesce|acciug\w*|alic[ei]|tonno|salmone|bonito|colatura|merluzzo|baccala)\b/, neg: /senza (pesce|acciughe)/ },
+  { a: 'Crostacei', d: 'pesce', re: /\b(gamber\w*|crostace\w*|granchi\w*|scamp[io]|astice|aragosta)\b/, neg: /senza crostacei/ },
+  { a: 'Sesamo', re: /\b(sesamo|tahin[ai]?)\b/, neg: /senza (sesamo|tahin)/ }
+];
+function altTextRestrictions(text){
+  const n0 = normalizeMatchText(text);
+  const n = n0.replace(/\bsenza ((?! e )[^,;()])+/g, ' '); // «senza acciughe e senza pane»: quelle parole non ci sono
+  const veg = /\b(vegetal[ei]|vegan[oaie]?)\b/.test(n);
+  const out = { a: [], d: 'vegetale' };
+  ALT_TEXT_RULES.forEach(r => {
+    if(r.veg && veg) return;
+    if(!r.re.test(n) || (r.neg && r.neg.test(n0))) return; // «pane senza glutine»: il pane c'è, il glutine no
+    out.a.push(r.a);
+    if(r.d && out.d === 'vegetale') out.d = r.d;
+  });
+  return out;
+}
+// Una ricetta finta di una riga, con un solo ingrediente, per usare le stesse regole delle ricette (evaluateFriend)
+function altPseudoParsed(text, ings){
+  const line = String(text).replace(/\bsenza\s+[^,;()]+/gi, ' ').replace(/\s+/g, ' ').trim() || String(text);
+  return { lines: [line], lineMatches: [{ line, matches: ings, matchedTerms: new Map() }], matchedIngredients: ings,
+    allergensPresent: new Set(ings.flatMap(m => m.allergies || [])), intolerancesPresent: new Set(ings.flatMap(m => m.intolerances || [])),
+    dietTypesPresent: new Set(ings.filter(m => m.diet !== 'vegetale').map(m => m.diet)), unrecognizedLines: [], missingComponents: 0 };
+}
+const DIET_RANK = { vegetale: 0, derivato: 1, pesce: 2, carne: 3 };
+// Profilo di un'alternativa: che cosa contiene e se è verificata. Senza scheda interna: dizionario + regole sul testo;
+// se non si riconosce nulla, o se il testo ha «senza/vegetale/vegano/certificato», è «non verificata» (mai «sicura»).
+function altProfile(text, cache){
+  const k = normalizeMatchText(text);
+  if(cache && cache.has(k)) return cache.get(k);
+  const tx = altTextRestrictions(text);
+  const info = ALT_INFO.get(k);
+  let prof;
+  if(info){
+    const a = [...new Set([...info.a, ...tx.a])];
+    const d = DIET_RANK[tx.d] > DIET_RANK[info.d] ? tx.d : info.d;
+    prof = { parsed: altPseudoParsed(text, [{ id: 'alt:' + k, name: text, allergies: a, intolerances: [], diet: d, alternatives: [] }]), unverified: info.u, known: true };
+  }else{
+    const qualified = /\b(senza|vegetal[ei]|vegan[oaie]?|certificat[oaie])\b/.test(k);
+    const parsed = qualified ? null : parseRecipe(String(text).replace(/\(.*?\)/g, ' '));
+    const found = parsed ? parsed.matchedIngredients : [];
+    const ings = [...found];
+    if(tx.a.length) ings.push({ id: 'alt:' + k, name: text, allergies: tx.a, intolerances: [], diet: tx.d, alternatives: [] });
+    prof = { parsed: altPseudoParsed(text, ings), unverified: !found.length || qualified || !!(parsed && parsed.unrecognizedLines.length), known: false };
+  }
+  if(cache) cache.set(k, prof);
+  return prof;
+}
+// Che cosa non va per una persona: «soia», «glutine», «vegano»… (vuoto = va bene)
+function altIssuesFor(friend, prof){
+  const r = evaluateFriend(friend, prof.parsed);
+  return [...new Set(r.problems.map(pr => {
+    const m = pr.text.match(/^(?:Allergia|Intolleranza|Scelta alimentare): ([^(]+?)(?: \(|$)/);
+    if(m) return m[1].trim().toLowerCase();
+    const d = pr.text.match(/^Regime ([^:]+):/);
+    return d ? d[1].trim().toLowerCase() : pr.text;
+  }))];
+}
+// Passo 3: preferenze globali salvate con l'ingrediente
+function isAltHidden(ing, alt){ const k = normalizeMatchText(alt); return (ing.altHidden || []).some(x => normalizeMatchText(x) === k); }
+function isAltFav(ing, alt){ const k = normalizeMatchText(alt); return (ing.altFav || []).some(x => normalizeMatchText(x) === k); }
+function collectAlternatives(sources){
+  const list = [], src = {};
+  const push = (a, ing) => { const k = normalizeMatchText(a); if(!k || k in src || isAltHidden(ing, a)) return; src[k] = ing.id; list.push(a); };
+  sources.forEach(s => (s.alternatives || []).filter(a => isAltFav(s, a)).forEach(a => push(a, s)));
+  sources.forEach(s => (s.alternatives || []).forEach(a => push(a, s)));
+  return { list, src };
+}
+// Passo 2: ogni alternativa si controlla su tutti gli ospiti. Se non va bene per chi ha il problema si nasconde;
+// se non va bene per altri resta con «non va bene per Lucia (soia)»; senza riscontri è «non verificata».
+function decorateAlternatives(p, owner, guests, cache){
+  const others = (guests || []).filter(g => g && g !== owner && (!owner || g.id !== owner.id));
+  const out = (p.alternatives || []).map(text => {
+    const srcId = (p.altSrc || {})[normalizeMatchText(text)] || '';
+    const ing = srcId ? ingredients.find(i => i.id === srcId) : null;
+    if(ing && isAltHidden(ing, text)) return null; // nascosta dopo il calcolo (tocco su «Non proporre più»)
+    const prof = altProfile(text, cache);
+    if(owner && altIssuesFor(owner, prof).length) return null;
+    const bad = others.map(g => { const iss = altIssuesFor(g, prof); return iss.length ? `${g.name} (${iss.join(', ')})` : null; }).filter(Boolean);
+    return { text, srcId, fav: !!(ing && isAltFav(ing, text)), unverified: prof.unverified, bad };
+  }).filter(Boolean);
+  return [...out.filter(x => x.fav), ...out.filter(x => !x.fav)];
+}
+const ALT_LI_ICON = '<span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg></span>';
+function altLiHtml(p, owner, guests){
+  if(!p.alternatives || !p.alternatives.length) return '';
+  const items = decorateAlternatives(p, owner, guests, altLiHtml.cache || (altLiHtml.cache = new Map()));
+  if(!items.length) return '';
+  const chips = items.map(it => {
+    const note = [it.unverified ? 'non verificata' : '', it.bad.length ? 'non va bene per ' + it.bad.join(', ') : ''].filter(Boolean).join(' · ');
+    return `<button type="button" class="alt-sugg${it.bad.length ? ' alt-bad' : ''}${it.unverified ? ' alt-unv' : ''}" data-alt-text="${escapeHtml(it.text)}" data-alt-ing="${escapeHtml(it.srcId)}">${it.fav ? '★ ' : ''}${escapeHtml(it.text)}${note ? ` <span class="alt-note">(${escapeHtml(note)})</span>` : ''}</button>`;
+  }).join('');
+  return `<li class="reason-alt">${ALT_LI_ICON} Alternative: ${chips}</li>`;
+}
+// Un tocco sul suggerimento apre due azioni sul posto: «Preferita» e «Non proporre più»
+function handleAltSuggestionClick(e, redraw){
+  const act = e.target.closest('[data-alt-act]');
+  if(act){
+    const ing = ingredients.find(i => i.id === act.getAttribute('data-alt-ing'));
+    const text = act.getAttribute('data-alt-text');
+    if(!ing || !text) return;
+    const k = normalizeMatchText(text);
+    if(act.getAttribute('data-alt-act') === 'fav'){
+      if(isAltFav(ing, text)) ing.altFav = (ing.altFav || []).filter(x => normalizeMatchText(x) !== k);
+      else{
+        ing.altFav = [...(ing.altFav || []), text];
+        const i = (ing.alternatives || []).findIndex(x => normalizeMatchText(x) === k);
+        if(i > 0){ const [x] = ing.alternatives.splice(i, 1); ing.alternatives.unshift(x); } // sale in cima alla lista
+      }
+      showToast(isAltFav(ing, text) ? `«${text}» tra le preferite di ${ing.name}` : `«${text}» non è più preferita`);
+    }else{
+      ing.altHidden = [...(ing.altHidden || []).filter(x => normalizeMatchText(x) !== k), text];
+      ing.altFav = (ing.altFav || []).filter(x => normalizeMatchText(x) !== k);
+      showToast(`«${text}» non verrà più proposta. Si riattiva dalla scheda di ${ing.name}`);
+    }
+    altLiHtml.cache = null;
+    saveIngredients();
+    redraw();
+    return;
+  }
+  const b = e.target.closest('.alt-sugg');
+  if(!b) return;
+  const li = b.closest('li');
+  const open = li.querySelector('.alt-actions');
+  const same = open && open.getAttribute('data-for') === b.getAttribute('data-alt-text');
+  if(open) open.remove();
+  if(same || !b.getAttribute('data-alt-ing')) return;
+  const ing = ingredients.find(i => i.id === b.getAttribute('data-alt-ing'));
+  const t = escapeHtml(b.getAttribute('data-alt-text')), id = escapeHtml(b.getAttribute('data-alt-ing'));
+  const bar = document.createElement('span');
+  bar.className = 'alt-actions';
+  bar.setAttribute('data-for', b.getAttribute('data-alt-text'));
+  bar.innerHTML = `<button type="button" data-alt-act="fav" data-alt-text="${t}" data-alt-ing="${id}">${ing && isAltFav(ing, b.getAttribute('data-alt-text')) ? '☆ Non più preferita' : '★ Preferita'}</button><button type="button" data-alt-act="hide" data-alt-text="${t}" data-alt-ing="${id}">Non proporre più</button>`;
+  b.after(bar);
+}
+
 function unrecognizedBannerHtml(unrecognizedLines){
   if(!unrecognizedLines || unrecognizedLines.length === 0) return '';
   const items = unrecognizedLines.map(l => `<button type="button" class="unrecognized-link-btn" data-unrecognized-line="${escapeHtml(l)}">${escapeHtml(l)}</button>`).join(', ');
@@ -10378,6 +10596,7 @@ function renderVerificaResults(results, unrecognizedLines){
 
 function drawVerificaResults(){
   const container = $('verificaResults');
+  altLiHtml.cache = null; // il dizionario può essere cambiato
   const results = lastVerificaResults;
   const counts = {
     ok: results.filter(r=>r.status==='ok').length,
@@ -10399,6 +10618,7 @@ function drawVerificaResults(){
   container.innerHTML = html;
 
   const filtered = verificaFilter === 'all' ? results : results.filter(r => r.status === verificaFilter);
+  const altGuests = results.map(x => x.friend); // Fase 12: le alternative si controllano su tutte le persone selezionate
   filtered.forEach(r=>{
     const card = document.createElement('div');
     card.className = 'result-card ' + r.status;
@@ -10406,7 +10626,7 @@ function drawVerificaResults(){
     r.problems.forEach(p => {
       itemsHtml += `<li class="reason-block">${escapeHtml(p.text)}</li>`;
       if(p.alternatives && p.alternatives.length){
-        itemsHtml += `<li class="reason-alt"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg></span> Alternative: ${p.alternatives.map(a=>escapeHtml(a)).join(', ')}</li>`;
+        itemsHtml += altLiHtml(p, r.friend, altGuests);
       }
     });
     r.warnings.forEach(w => itemsHtml += `<li class="reason-warn">${escapeHtml(w)}</li>`);
@@ -10430,6 +10650,7 @@ function drawVerificaResults(){
   });
 }
 
+$('verificaResults').addEventListener('click', e => handleAltSuggestionClick(e, drawVerificaResults)); // Fase 12
 $('runCheckBtn').addEventListener('click', ()=>{
   const recipeText = $('recipeIngredientsInput').value;
   if(!recipeText.trim()){ showToast('Inserisci gli ingredienti'); clearVerificaResults(); return; }
@@ -10486,6 +10707,7 @@ function renderMatchGroupFilterBar(evaluations){
 
 function drawMatchResults(){
   const container = $('matchResults');
+  altLiHtml.cache = null;
   const allEvaluations = lastMatchEvaluations;
 
   if(allEvaluations.length === 0){
@@ -10534,6 +10756,7 @@ function drawMatchResults(){
     .sort((a,b) => b.score - a.score);
 
   const excluded = evaluations.filter(r => r.status === 'block');
+  const altGuests = allEvaluations.map(x => x.friend); // Fase 12: le alternative si controllano su tutti
 
   if(showRanked){
     if(ranked.length === 0){
@@ -10567,7 +10790,7 @@ function drawMatchResults(){
       r.problems.forEach(p=>{
         itemsHtml += `<li class="reason-block">${escapeHtml(p.text)}</li>`;
         if(p.alternatives && p.alternatives.length){
-          itemsHtml += `<li class="reason-alt"><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg></span> Alternative: ${p.alternatives.map(a=>escapeHtml(a)).join(', ')}</li>`;
+          itemsHtml += altLiHtml(p, r.friend, altGuests);
         }
       });
       sectionHtml += `<div class="result-card block"><h4><span class="icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span> ${escapeHtml(r.friend.name)}</h4><ul>${itemsHtml}</ul></div>`;
@@ -10586,6 +10809,7 @@ function drawMatchResults(){
   });
 }
 
+$('matchResults').addEventListener('click', e => handleAltSuggestionClick(e, drawMatchResults)); // Fase 12
 $('runMatchBtn').addEventListener('click', ()=>{
   const recipeText = $('recipeIngredientsInput').value;
   if(!recipeText.trim()){ showToast('Inserisci gli ingredienti'); clearMatchResults(); return; }
@@ -16950,6 +17174,8 @@ function mergeImportedIngredients(importedIngredients, fromVersion){
       if(Array.isArray(imp.synonyms)) existing.synonyms = [...imp.synonyms];
       if(typeof imp.isBasic === 'boolean') existing.isBasic = imp.isBasic;
       if(Array.isArray(imp.maybe)) existing.maybe = [...imp.maybe];
+      if(Array.isArray(imp.altFav)) existing.altFav = [...imp.altFav]; // Fase 12
+      if(Array.isArray(imp.altHidden)) existing.altHidden = [...imp.altHidden];
     }else{
       ingredients.push({
         id: uid(),
@@ -16961,7 +17187,9 @@ function mergeImportedIngredients(importedIngredients, fromVersion){
         alternatives: Array.isArray(imp.alternatives) ? [...imp.alternatives] : [],
         synonyms: Array.isArray(imp.synonyms) ? [...imp.synonyms] : [],
         isBasic: !!imp.isBasic,
-        ...(Array.isArray(imp.maybe) ? { maybe: [...imp.maybe] } : {})
+        ...(Array.isArray(imp.maybe) ? { maybe: [...imp.maybe] } : {}),
+        ...(Array.isArray(imp.altFav) ? { altFav: [...imp.altFav] } : {}),
+        ...(Array.isArray(imp.altHidden) ? { altHidden: [...imp.altHidden] } : {})
       });
     }
     count++;
@@ -17103,6 +17331,8 @@ function normalizeIngredient(d, strict){
   if('priceUnit' in d) out.priceUnit = nAsStr(d.priceUnit, '');
   if('synonymPrices' in d) out.synonymPrices = nIsObj(d.synonymPrices) ? d.synonymPrices : {};
   if('composition' in d) out.composition = nAsStrArr(d.composition);
+  if('altFav' in d) out.altFav = nAsStrArr(d.altFav); // Fase 12
+  if('altHidden' in d) out.altHidden = nAsStrArr(d.altHidden);
   if('caution' in d) out.caution = nAsStr(d.caution, '');
   if('kind' in d) out.kind = nAsStr(d.kind, '');
   if('maybe' in d) out.maybe = nAsStrArr(d.maybe);
