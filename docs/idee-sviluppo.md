@@ -15,6 +15,7 @@ Ultimo aggiornamento: 01/01/2027.
 | Aiuto alla compilazione: scorciatoie per ingredienti e procedimento (sotto) | Sviluppata, **da avviare** |
 | Revisione grafica della pagina di modifica ricetta da parte di un designer (sotto) | **Decisa** dall'utente, da organizzare |
 | Lingua inglese (sotto) | Idea raccolta, **da decidere** (ambito e momento) |
+| Alternative agli ingredienti non idonei: più precise e personalizzabili (sotto) | Sviluppata, **da avviare**; il passo 1 è una **correzione** da fare presto |
 | Componenti mostrati nella loro portata (sotto) | **Fatta** (Fase 11), con casella «pronto» propria |
 | Stampa menù (sotto) | **Fatta** (Fase 11) |
 | "Menu per più cene" | **Scartata** (30/12): nemmeno l'utente ricorda a cosa si riferisse |
@@ -215,3 +216,34 @@ Tradurre **dopo la revisione grafica della pagina ricetta (designer)**: i testi 
 - Per chi è l'inglese? Solo per lui, per amici che usano l'app, o per condividerla in giro? Se serve solo a leggere ricette inglesi basta la tappa 1; se si vuole l'app in inglese serve tutto.
 - Il dizionario degli ingredienti in inglese va verificato da una persona madrelingua o comunque attenta (nomi degli allergeni inclusi).
 - Altre lingue in futuro? Se sì conviene progettare le tabelle per più di due lingue fin da subito (costa poco).
+
+---
+
+## Alternative agli ingredienti non idonei: più precise e personalizzabili
+
+**Richiesta dell'utente (01/01/2027):** oggi l'app decide da sola cosa proporre al posto di un ingrediente non idoneo: si può personalizzare?
+
+### Come funziona oggi (verificato su `main` a1ed925)
+- Ogni ingrediente del dizionario ha **una sola lista** `alternatives` (nel codice `SEED_INGREDIENTS`, riga ~3629 in poi). Si può già modificare a mano nella scheda ingrediente, campo «Alternative suggerite» (tag `ingredientAltTags`); un'alternativa personalizzata resta salvata nell'ingrediente.
+- Le funzioni `buildAllergenProblem`, `buildIntoleranceProblem` e `buildDietProblem` raccolgono **tutte** le alternative degli ingredienti che causano il problema, senza distinguere il motivo. Si mostrano nei risultati di Verifica e nella cena (righe `reason-alt`).
+- **Errore trovato:** per `Latte` l'elenco è «Latte di soia, Latte d'avena, Latte di riso, Latte delattosato» e compare **identico** sia per l'intolleranza al Lattosio (dove il delattosato va bene) sia per l'allergia al Latte (dove **non va bene**: contiene ancora le proteine del latte). Non è una modifica dell'utente: è il dato di partenza.
+- Le alternative **non vengono controllate sugli altri ospiti**: il latte di soia può comparire anche se a tavola c'è un allergico alla soia.
+- Nota per le correzioni dei dati: quando il dizionario di partenza cambia, le liste modificate dall'utente non vanno sovrascritte (`SEED_INTOLERANCE_UPDATES` agisce solo se l'elenco dell'utente è uguale al vecchio).
+
+### Proposta a gradini
+1. **Correzione (da fare presto, solo dati e filtro).** Un'alternativa vale per il **tipo di problema** giusto: «Latte delattosato» solo per il Lattosio, «Seitan» mai a chi è celiaco o ha l'allergia al glutine, e così via. Proposta tecnica: un'alternativa può portare una nota interna («non per allergia X / non per intolleranza Y»), assegnata dall'app con regole semplici e rivista a mano sulle voci a rischio (latte, uova, glutine, soia, frutta a guscio); l'utente può ancora modificare la lista senza vedere questa parte. Da controllare una per una le voci già presenti.
+2. **Controllo sugli ospiti della cena.** Ogni alternativa viene valutata con le stesse regole delle ricette (`evaluateFriend`) su **tutti** gli ospiti: se crea un problema a qualcuno si nasconde o compare «non va bene per Lucia (soia)». Un'alternativa che non è nel dizionario compare come **«non verificata»**, mai come sicura.
+3. **Preferenze con un tocco, sul suggerimento stesso:** «Preferita» (sale in cima), «Non proporre più» (si nasconde). Nessuna schermata nuova, niente che richieda di aprire la scheda ingrediente. Salvate con l'ingrediente (ordine della lista + elenco delle alternative nascoste, che si può riattivare dalla scheda ingrediente).
+4. **Preferenze per persona:** si usano i campi «piace / non piace» che ogni amico ha già: prima ciò che piace, mai ciò che non piace.
+5. **Scelta salvata nella cena** («latte di soia per Lucia»): resta scritta nella cena, nella stampa del menù e nel «chi porta cosa», e la spesa aggiunge l'ingrediente. Si lega all'idea **in pausa** «Sostituire un ingrediente con la quantità giusta»: conviene farle **insieme**.
+
+### Cosa tenere semplice
+- Una sola lista per ingrediente: le etichette «allergia / intolleranza / dieta» le assegna l'app; tre liste da compilare per ogni ingrediente sarebbero troppo pesanti.
+- I nuovi pulsanti («Preferita», «Non proporre più») stanno dentro il suggerimento che già si vede; l'aspetto finale è da definire con il designer.
+
+### Ordine consigliato
+Passo 1 subito (correzione), poi 2 e 3; 4 dopo; 5 insieme alla sostituzione con le quantità.
+
+### Da decidere con l'utente
+- Le preferenze («Preferita», «Non proporre più») valgono per tutta l'app o per persona? (Il passo 4 copre già la parte per persona.)
+- Vuole che il passo 1 sia fatto **subito**, come correzione a parte, senza aspettare il resto?
