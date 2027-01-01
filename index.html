@@ -1215,6 +1215,7 @@
   .ing-opt-tag{ margin-left:auto; font-size:11px; font-weight:600; color: var(--plum); background: var(--plum-soft); padding:2px 8px; border-radius:99px; white-space:nowrap; }
   .opt-chips{ margin-top:6px; }
   .opt-chips button{ padding:6px 11px; font-size:12.5px; }
+  .opt-chips .sc-more{ font-weight:600; }
   #printMenu{ display:none; }
   .pm h1{ font-size:22px; margin:0 0 2px; }
   .pm h2{ font-size:13px; font-variant: small-caps; letter-spacing:.08em; text-transform: lowercase; margin:14px 0 4px; color: var(--plum); }
@@ -2047,6 +2048,11 @@
           <option value="fullscreen">Passa a schermo intero, un passo alla volta</option>
         </select>
       </div>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Fraunces',serif; font-size:17px; margin:0 0 8px;">Righe degli ingredienti</h3>
+      <div class="field-hint" style="margin:0 0 10px;">Scrive le quantità di tutte le ricette nello stesso modo: «gr» → «g», «lt» → «l», «qb» → «q.b.» in fondo, «2 cucchiaio» → «2 cucchiai». Prima vedi l'anteprima. Fai un backup prima di confermare.</div>
+      <button class="btn ghost" id="uniformAllRecipesBtn" style="width:100%;">Uniforma righe di tutte le ricette</button>
     </div>
     </div>
 
@@ -11994,7 +12000,8 @@ function renderIngredientRowsView(containerEl, text, onSet, knownKeys){
 // Fase 11: i passi seguono le opzioni (senza onSet: l'ultima scelta della scheda); idx = posizione nel testo completo
 function getRecipeStepsDetailed(r, onSet){
   const on = onSet === undefined ? recipeOptionsOn(r) : toKeySet(onSet);
-  return (r.stepsText || '').split('\n').map(s => s.trim()).filter(Boolean).map((s, idx) => ({ s, idx, p: optionLineInfo(s) }))
+  // Fase 12: anche i puntini («- », «• », «* ») si tolgono, come i numeri: le schede numerano da sole
+  return (r.stepsText || '').split('\n').map(s => s.trim()).filter(Boolean).map((s, idx) => { s = s.replace(/^[-•*]\s+/, ''); return { s, idx, p: optionLineInfo(s) }; })
     .filter(x => optionLineKept(x.p, on, null)).map(x => ({ text: stripOptionPrefix(x.s).replace(/^\d+[.)]\s*/, ''), idx: x.idx }));
 }
 function getRecipeSteps(r, onSet){ return getRecipeStepsDetailed(r, onSet).map(x => x.text); }
@@ -14104,7 +14111,8 @@ $('recipeViewNewVersionInput').addEventListener('keydown', e => { if(e.key === '
 function renderEditOptionChips(){
   const names = recipeOptionList($('recipeEditIngredientsInput').value, $('recipeEditStepsInput').value);
   document.querySelectorAll('.opt-chips').forEach(row => {
-    row.innerHTML = `<button type="button" data-opt-insert="">+ Opzione</button>`
+    row.innerHTML = shortcutChipsHtml(row.getAttribute('data-opt-for')) // Fase 12: una sola riga per campo, scorciatoie e opzioni insieme
+      + `<button type="button" data-opt-insert="">+ Opzione</button>`
       + names.map(o => `<button type="button" data-opt-insert="${escapeHtml(o.name)}">[${escapeHtml(o.name)}]</button><button type="button" data-opt-insert="senza ${escapeHtml(o.name)}">[senza ${escapeHtml(o.name)}]</button>`).join('');
   });
 }
@@ -14126,13 +14134,264 @@ function insertOptionLabel(ta, label){
   ta.dispatchEvent(new Event('input', { bubbles: true }));
 }
 document.querySelectorAll('.opt-chips').forEach(row => {
-  row.addEventListener('mousedown', e => { if(e.target.closest('[data-opt-insert]')) e.preventDefault(); });
+  row.addEventListener('mousedown', e => { if(e.target.closest('[data-opt-insert],[data-sc]')) e.preventDefault(); }); // la tastiera resta aperta
   row.addEventListener('click', e => {
+    const sc = e.target.closest('[data-sc]');
+    if(sc){ handleShortcutChip(row, sc); return; }
     const b = e.target.closest('[data-opt-insert]');
     if(b) insertOptionLabel($(row.getAttribute('data-opt-for')), b.getAttribute('data-opt-insert'));
   });
 });
 ['recipeEditIngredientsInput', 'recipeEditStepsInput'].forEach(id => $(id).addEventListener('input', renderEditOptionChips));
+// ---- Fase 12: aiuto alla compilazione (scorciatoie). La logica qui sotto non dipende dall'aspetto: le funzioni «pure»
+// ricevono testo e cursore e restituiscono il testo nuovo e la selezione; la riga di chip è solo un modo di chiamarle
+// (posizione e disegno definitivi li deciderà il designer).
+const QB_TOKEN_RE = /(^|\s)(q\.?\s?b\.?|to taste)(?=\s|,|$)/gi;
+function hasQb(s){ QB_TOKEN_RE.lastIndex = 0; const r = QB_TOKEN_RE.test(String(s || '')); QB_TOKEN_RE.lastIndex = 0; return r; }
+function stripQb(s){ return String(s || '').replace(QB_TOKEN_RE, '$1').replace(/\s{2,}/g, ' ').trim(); }
+const QTY_CHIPS = [ // ordine di partenza; poi conta la frequenza d'uso nelle ricette salvate
+  { id: 'qb', label: 'q.b.' }, { id: 'cucchiaio', amount: '1', unit: 'cucchiaio' }, { id: 'cucchiaino', amount: '1', unit: 'cucchiaino' },
+  { id: 'g', amount: '100', unit: 'g' }, { id: 'ml', amount: '100', unit: 'ml' }, { id: 'pizzico', amount: '1', unit: 'pizzico' },
+  { id: 'spicchio', amount: '1', unit: 'spicchio' }, { id: 'pezzo', amount: '1', unit: '', label: '1 (pezzo)' },
+  { id: 'kg', amount: '1', unit: 'kg' }, { id: 'l', amount: '1', unit: 'l' }, { id: 'manciata', amount: '1', unit: 'manciata' },
+  { id: 'fetta', amount: '1', unit: 'fetta' }, { id: 'rametto', amount: '1', unit: 'rametto' }, { id: 'foglia', amount: '1', unit: 'foglia' },
+  { id: 'bicchiere', amount: '1', unit: 'bicchiere' }, { id: 'tazza', amount: '1', unit: 'tazza' }, { id: 'noce', amount: '1', unit: 'noce', after: 'di ' }
+];
+QTY_CHIPS.forEach(c => { if(!c.label) c.label = `${c.amount} ${c.unit}`; });
+// Unità scritte in modi diversi → forma unica (solo per «Uniforma righe», mai in automatico)
+const UNIFORM_UNIT = { gr: 'g', grammo: 'g', grammi: 'g', lt: 'l', litro: 'l', litri: 'l', chilo: 'kg', chili: 'kg', chilogrammo: 'kg', chilogrammi: 'kg',
+  millilitro: 'ml', millilitri: 'ml', etto: 'hg', etti: 'hg' };
+function qtyChipKeyOfLine(line){
+  const l = stripOptionPrefix(String(line || '').trim());
+  if(!l || /^—\s+.+\s+—$/.test(l)) return null;
+  if(hasQb(l)) return 'qb';
+  const p = parseIngredientLine(l);
+  if(p.amount == null) return null;
+  if(!p.unit) return 'pezzo';
+  const u = normalizeMatchText(p.unit);
+  const base = UNIFORM_UNIT[u] || UNIT_TO_SINGULAR[u] || u;
+  return base === 'hg' ? 'g' : base;
+}
+function orderedQtyChips(recipes){
+  const counts = {};
+  (recipes || []).forEach(r => String(r.ingredientsText || '').split('\n').forEach(l => { const k = qtyChipKeyOfLine(l); if(k) counts[k] = (counts[k] || 0) + 1; }));
+  return QTY_CHIPS.map((c, i) => ({ c, i, n: counts[c.id] || 0 })).sort((a, b) => (b.n - a.n) || (a.i - b.i)).map(x => x.c);
+}
+function lineBounds(v, pos){
+  const start = v.lastIndexOf('\n', pos - 1) + 1;
+  let end = v.indexOf('\n', start);
+  if(end < 0) end = v.length;
+  return { start, end };
+}
+function unitFor(unit, amountText){
+  const n = parseQtyNumber(String(amountText || '').split(/[-–]/).pop().trim());
+  const s = UNIT_TO_SINGULAR[normalizeMatchText(unit)];
+  if(!s) return unit;
+  return (isFinite(n) && n > 1) ? (UNIT_TO_PLURAL[s] || unit) : s;
+}
+// Un tocco su un chip di quantità, sulla riga del cursore. Restituisce { value, selStart, selEnd }.
+function applyQtyChip(value, pos, chip){
+  const { start, end } = lineBounds(value, pos);
+  const line = value.slice(start, end);
+  const opt = optionLineInfo(line);
+  const head = opt ? line.slice(0, line.length - opt.rest.length) : (line.match(/^\s*/) || [''])[0]; // «[Vino] » resta davanti
+  let rest = opt ? opt.rest : line.slice(head.length);
+  let out, s0, s1;
+  if(chip.id === 'qb'){
+    rest = stripQb(rest);
+    const q = parseLeadingQuantity(rest);
+    if(q){ // «q.b.» vuol dire senza quantità: tolgo numero e unità
+      const after = rest.slice(q.len).trim();
+      const wm = after.match(/^(\S+)\s+(.+)$/);
+      rest = wm && isKnownIngredientUnit(wm[1], wm[2]) ? wm[2].replace(/^(di|d')\s*/i, '') : after;
+    }
+    if(rest){ out = head + rest + ' q.b.'; s0 = s1 = start + out.length; }
+    else{ out = head + ' q.b.'; s0 = s1 = start + head.length; } // riga vuota: si scrive subito il nome davanti
+  }else{
+    rest = stripQb(rest);
+    const q = parseLeadingQuantity(rest);
+    let num = chip.amount, name = rest;
+    if(q){
+      num = rest.slice(0, q.len).trim();
+      const after = rest.slice(q.len).trim();
+      const wm = after.match(/^(\S+)(?:\s+(.*))?$/);
+      name = (wm && isKnownIngredientUnit(wm[1], wm[2] || 'di')) ? (wm[2] || '') : after; // l'unità si sostituisce, non si aggiunge
+    }
+    const unit = chip.unit ? unitFor(chip.unit, num) : '';
+    const qty = num + (unit ? ' ' + unit : '');
+    const joiner = chip.after && !/^(di|d')\b/i.test(name) ? chip.after : '';
+    out = head + qty + ' ' + joiner + name;
+    if(!name) out = head + qty + ' ' + joiner;
+    s0 = start + head.length; s1 = s0 + num.length; // il numero resta selezionato: si scrive subito la quantità
+  }
+  return { value: value.slice(0, start) + out + value.slice(end), selStart: s0, selEnd: s1 };
+}
+// «Uniforma righe»: gr/grammi → g, lt/litri → l, qb/Q.B. → «q.b.» in coda, singolare e plurale dell'unità secondo il numero
+function uniformIngredientLine(line){
+  const raw = String(line || '');
+  if(!raw.trim() || /^—\s+.+\s+—$/.test(raw.trim()) || raw.trim() === MISSING_COMPONENT_LINE) return raw;
+  const opt = optionLineInfo(raw);
+  const head = opt ? raw.slice(0, raw.length - opt.rest.length).replace(/^\s+/, '') : '';
+  let rest = (opt ? opt.rest : raw).trim().replace(/\s{2,}/g, ' ');
+  const qb = hasQb(rest);
+  if(qb) rest = stripQb(rest);
+  const q = parseLeadingQuantity(rest);
+  if(q){
+    const num = rest.slice(0, q.len).trim();
+    const after = rest.slice(q.len).trim();
+    const wm = after.match(/^(\S+)(\s+.*)?$/);
+    if(wm && isKnownIngredientUnit(wm[1], (wm[2] || '').trim())){
+      const u = normalizeMatchText(wm[1]);
+      let unit = UNIFORM_UNIT[u] || wm[1];
+      if(UNIT_TO_SINGULAR[normalizeMatchText(unit)]) unit = unitFor(unit, num);
+      rest = `${num} ${unit}${wm[2] || ''}`;
+    }else if(after && num !== rest){
+      rest = `${num} ${after}`;
+    }
+  }
+  if(qb && !/\bto taste\b/i.test(String(line))) rest = rest + ' q.b.';
+  else if(qb) rest = rest + ' to taste'; // in una ricetta inglese resta la forma inglese
+  return head + rest.trim();
+}
+function uniformIngredientsText(text){
+  const changes = [];
+  const out = String(text || '').split('\n').map(l => { const u = uniformIngredientLine(l); if(u !== l && u.trim() !== l.trim()) changes.push([l.trim(), u]); return u.trim() === l.trim() ? l : u; }).join('\n');
+  return { text: out, changes };
+}
+// Procedimento
+const STEP_MARK_RE = /^\s*(?:\d+[.)]\s*|[-•*]\s+)/;
+function selectedLineRange(value, a, b){
+  const s = lineBounds(value, a).start;
+  const e = lineBounds(value, Math.max(a, b)).end;
+  return { s, e };
+}
+function numberStepsText(value, a, b){
+  const all = a === b;
+  const { s, e } = all ? { s: 0, e: value.length } : selectedLineRange(value, a, b);
+  let n = 0;
+  if(!all){ // si continua dal numero della riga precedente
+    const before = value.slice(0, s).split('\n').filter(l => l.trim());
+    const last = before.length ? before[before.length - 1].match(/^\s*(\d+)[.)]/) : null;
+    n = last ? parseInt(last[1], 10) : 0;
+  }
+  const mid = value.slice(s, e).split('\n').map(l => l.trim() ? `${++n}. ${l.replace(STEP_MARK_RE, '').trim()}` : l).join('\n');
+  const v = value.slice(0, s) + mid + value.slice(e);
+  return { value: v, selStart: s + mid.length, selEnd: s + mid.length };
+}
+function unnumberStepsText(value, a, b){
+  const all = a === b;
+  const { s, e } = all ? { s: 0, e: value.length } : selectedLineRange(value, a, b);
+  const mid = value.slice(s, e).split('\n').map(l => l.replace(STEP_MARK_RE, '')).join('\n');
+  return { value: value.slice(0, s) + mid + value.slice(e), selStart: s + mid.length, selEnd: s + mid.length };
+}
+function bulletStepText(value, pos){
+  const { start, end } = lineBounds(value, pos);
+  const line = value.slice(start, end);
+  const bare = line.replace(STEP_MARK_RE, '');
+  const out = /^\s*[-•*]\s+/.test(line) ? bare : '• ' + bare;
+  return { value: value.slice(0, start) + out + value.slice(end), selStart: start + out.length, selEnd: start + out.length };
+}
+// Invio in fondo a «3. testo» → «4. »; Invio su «4. » vuoto chiude l'elenco. null = Invio normale.
+function stepEnterContinuation(value, pos){
+  const { start, end } = lineBounds(value, pos);
+  if(pos !== end) return null;
+  const line = value.slice(start, end);
+  const m = line.match(/^(\s*)(?:(\d+)([.)])|([-•*]))\s*(.*)$/);
+  if(!m) return null;
+  if(!m[5].trim()){ const v = value.slice(0, start) + value.slice(end); return { value: v, selStart: start, selEnd: start }; }
+  const mark = m[2] ? `${parseInt(m[2], 10) + 1}${m[3]} ` : `${m[4]} `;
+  const ins = '\n' + m[1] + mark;
+  return { value: value.slice(0, pos) + ins + value.slice(pos), selStart: pos + ins.length, selEnd: pos + ins.length };
+}
+function insertAtCursorText(value, a, b, text){
+  const pre = value.slice(0, a), post = value.slice(b);
+  const t = (pre && !/\s$/.test(pre) ? ' ' : '') + text + (post && !/^[\s.,;]/.test(post) ? ' ' : '');
+  return { value: pre + t + post, selStart: a + t.length, selEnd: a + t.length };
+}
+const STEP_CHIPS = [
+  { id: 'num', label: '1. 2. 3.' }, { id: 'ins', val: '10 minuti', label: '⏱ 10 minuti' }, { id: 'ins', val: '30 minuti', label: '⏱ 30 minuti' },
+  { id: 'ins', val: '1 ora', label: '⏱ 1 ora' }, { id: 'ins', val: 'a 180 °C', label: '🌡 180 °C' },
+  // dentro «Altro ▾»
+  { id: 'unnum', label: 'Togli numeri' }, { id: 'bullet', label: '• Elenco' }, { id: 'ins', val: '5 minuti', label: '⏱ 5 minuti' },
+  { id: 'ins', val: '15 minuti', label: '⏱ 15 minuti' }, { id: 'ins', val: 'a 160 °C', label: '🌡 160 °C' }, { id: 'ins', val: 'a 200 °C', label: '🌡 200 °C' },
+  { id: 'ins', val: 'a 220 °C', label: '🌡 220 °C' }
+];
+const SHORTCUT_VISIBLE = 5;
+const shortcutMoreOpen = { recipeEditIngredientsInput: false, recipeEditStepsInput: false };
+function shortcutChipsHtml(forId){
+  const isIng = forId === 'recipeEditIngredientsInput';
+  const list = isIng ? orderedQtyChips(savedRecipes).map(c => ({ act: 'qty', val: c.id, label: c.label })) : STEP_CHIPS.map(c => ({ act: c.id, val: c.val || '', label: c.label }));
+  const extra = isIng ? [{ act: 'uniform', val: '', label: 'Uniforma righe' }] : [];
+  const visible = list.slice(0, SHORTCUT_VISIBLE), more = [...list.slice(SHORTCUT_VISIBLE), ...extra];
+  const b = x => `<button type="button" class="sc-chip" data-sc="${x.act}" data-sc-val="${escapeHtml(x.val)}">${escapeHtml(x.label)}</button>`;
+  const open = shortcutMoreOpen[forId];
+  return visible.map(b).join('') + `<button type="button" class="sc-chip sc-more" data-sc="more" aria-expanded="${open}">${open ? 'Meno ▴' : 'Altro ▾'}</button>` + (open ? more.map(b).join('') : '');
+}
+function applyTextEdit(ta, r){
+  if(!r) return;
+  ta.value = r.value;
+  ta.focus();
+  ta.setSelectionRange(r.selStart, r.selEnd);
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function askConfirmPreview(message, okLabel, detail, title){
+  const p = askConfirm(message, okLabel, detail);
+  $('confirmTitle').textContent = title || 'Anteprima';
+  $('confirmOkBtn').className = 'btn primary';
+  return p.then(v => { $('confirmOkBtn').className = 'btn danger'; return v; });
+}
+function changesDetail(changes, max){
+  const items = changes.slice(0, max || 12).map(([a, b]) => `${a} → ${b}`);
+  if(changes.length > (max || 12)) items.push(`… e altre ${changes.length - (max || 12)}`);
+  return items;
+}
+async function uniformEditIngredients(){
+  const ta = $('recipeEditIngredientsInput');
+  const r = uniformIngredientsText(ta.value);
+  if(!r.changes.length){ showToast('Le righe sono già uniformi'); return; }
+  const ok = await askConfirmPreview(`${r.changes.length === 1 ? 'Cambia 1 riga' : 'Cambiano ' + r.changes.length + ' righe'}: prima → dopo.`, 'Uniforma', [{ title: 'Righe', items: changesDetail(r.changes) }]);
+  if(!ok) return;
+  applyTextEdit(ta, { value: r.text, selStart: ta.value.length, selEnd: ta.value.length });
+  showToast('Righe uniformate: salva la ricetta per confermare');
+}
+function handleShortcutChip(row, b){
+  const forId = row.getAttribute('data-opt-for');
+  const ta = $(forId);
+  const act = b.getAttribute('data-sc'), val = b.getAttribute('data-sc-val');
+  const a = typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length, z = typeof ta.selectionEnd === 'number' ? ta.selectionEnd : a;
+  if(act === 'more'){ shortcutMoreOpen[forId] = !shortcutMoreOpen[forId]; renderEditOptionChips(); ta.focus(); ta.setSelectionRange(a, z); return; }
+  if(act === 'uniform'){ uniformEditIngredients(); return; }
+  if(act === 'qty'){ const chip = QTY_CHIPS.find(c => c.id === val); if(chip) applyTextEdit(ta, applyQtyChip(ta.value, a, chip)); return; }
+  if(act === 'num') return applyTextEdit(ta, numberStepsText(ta.value, a, z));
+  if(act === 'unnum') return applyTextEdit(ta, unnumberStepsText(ta.value, a, z));
+  if(act === 'bullet') return applyTextEdit(ta, bulletStepText(ta.value, a));
+  if(act === 'ins') return applyTextEdit(ta, insertAtCursorText(ta.value, a, z, val));
+}
+$('recipeEditStepsInput').addEventListener('keydown', e => {
+  if(e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+  const ta = e.target;
+  if(ta.selectionStart !== ta.selectionEnd) return;
+  const r = stepEnterContinuation(ta.value, ta.selectionStart);
+  if(!r) return;
+  e.preventDefault();
+  applyTextEdit(ta, r);
+});
+// Impostazioni: «Uniforma righe» di tutte le ricette, con anteprima e invito al backup
+async function uniformAllRecipes(){
+  const per = savedRecipes.map(r => ({ r, u: uniformIngredientsText(r.ingredientsText || '') })).filter(x => x.u.changes.length);
+  if(!per.length){ showToast('Le righe di tutte le ricette sono già uniformi'); return; }
+  const n = per.reduce((t, x) => t + x.u.changes.length, 0);
+  const detail = per.slice(0, 8).map(x => ({ title: x.r.name, items: changesDetail(x.u.changes, 4) }));
+  if(per.length > 8) detail.push({ title: 'Altre ricette', items: per.slice(8).map(x => x.r.name) });
+  const ok = await askConfirmPreview(`Cambiano ${n} righe in ${per.length === 1 ? '1 ricetta' : per.length + ' ricette'}. Prima fai un backup (Impostazioni → Backup): la modifica non si annulla.`, 'Uniforma', detail);
+  if(!ok) return;
+  per.forEach(x => { x.r.ingredientsText = x.u.text; });
+  await saveRecipesToStorage();
+  renderSavedRecipesList();
+  showToast(`Uniformate ${n} righe in ${per.length === 1 ? '1 ricetta' : per.length + ' ricette'}`);
+}
+$('uniformAllRecipesBtn').addEventListener('click', uniformAllRecipes);
+
 // Testi già salvati con «[qualcosa] » a inizio riga: un avviso, una volta sola
 async function checkOptionLabelCollisions(){
   if(appSettings.optionLabelsNoticeShown) return;
@@ -15135,7 +15394,8 @@ function canonicalCartUnit(unit, amount){
 const CART_NAME_FILLER = new Set(['di','del','dello','della','dei','degli','delle','d','grande','grandi','piccolo','piccola','piccoli','piccole','medio','media','medi','medie',
   'maturo','matura','maturi','mature','fresco','fresca','freschi','fresche','circa']);
 function cleanWrittenCartName(name){
-  return String(name || '').replace(/\(.*?\)/g, ' ').split(',')[0].replace(/^\s*(di|d')\s*/i, '').replace(/\s+/g, ' ').trim();
+  // Fase 12: «sale q.b.», «q.b. sale», «sale qb» e «salt to taste» sono la stessa voce
+  return stripQb(String(name || '')).replace(/\(.*?\)/g, ' ').split(',')[0].replace(/^\s*(di|d')\s*/i, '').replace(/\s+/g, ' ').trim();
 }
 function canonicalCartItemName(name){
   const words = normalizeMatchText(cleanWrittenCartName(name)).split(/[\s']+/).filter(w => w && !CART_NAME_FILLER.has(w));
