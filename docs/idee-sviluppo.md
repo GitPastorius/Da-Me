@@ -14,6 +14,7 @@ Ultimo aggiornamento: 01/01/2027.
 | Piatti per bambini (sotto) | **Fatta** (Fase 11) |
 | Aiuto alla compilazione: scorciatoie per ingredienti e procedimento (sotto) | Sviluppata, **da avviare** |
 | Revisione grafica della pagina di modifica ricetta da parte di un designer (sotto) | **Decisa** dall'utente, da organizzare |
+| Lingua inglese (sotto) | Idea raccolta, **da decidere** (ambito e momento) |
 | Componenti mostrati nella loro portata (sotto) | **Fatta** (Fase 11), con casella «pronto» propria |
 | Stampa menù (sotto) | **Fatta** (Fase 11) |
 | "Menu per più cene" | **Scartata** (30/12): nemmeno l'utente ricorda a cosa si riferisse |
@@ -182,3 +183,35 @@ Da portare al designer:
 - non decisi: se ingredienti e passi restano campi di testo semplice (scelta attuale, tiene i dati semplici e condivisibili) oppure diventano elenchi di righe.
 
 Vincoli dell'utente: l'interfaccia resta **pulita**, nessuna schermata nuova, un tocco per le cose frequenti.
+
+---
+
+## Lingua inglese
+
+**Richiesta dell'utente (01/01/2027):** aggiungere la lingua inglese all'app. Non ha ancora detto per chi (da chiedere: cambia l'ambito, vedi sotto).
+
+### Che cosa c'è da tradurre (verificato su `main` be32153, ~18.000 righe in un solo `index.html`)
+1. **Interfaccia**: etichette, pulsanti, suggerimenti, messaggi (`showToast`, circa 177 chiamate), testi scritti direttamente nell'HTML e nelle funzioni che disegnano le schede. Attributo `lang="it"`, manifest e nome dell'app.
+2. **Testi generati**: invito (con date), testo per WhatsApp, stampa menù, riepiloghi della cena, frasi composte come «Va bene per 14 su 15 — Enrica: carne» (servono plurali e ordine delle parole).
+3. **Date e numeri**: `toLocaleDateString('it-IT')` (10 punti) e simili; virgola decimale nelle quantità.
+4. **Dizionario degli ingredienti**: oltre cento voci con nomi e sinonimi italiani, allergeni, intolleranze, diete, esclusioni (Fase 9), portate, unità di misura. Senza l'inglese qui una ricetta scritta in inglese («2 tbsp olive oil, 1 cup flour») non viene riconosciuta né dal controllo allergeni né dalla spesa.
+5. **Unità e quantità** in inglese: `tbsp`, `tsp`, `cup`, `oz`, `lb`, `pinch`, `to taste` (il corrispettivo di `q.b.`), con eventuali conversioni (`cup` → ml, `oz` → g) decise dall'utente.
+6. **Contenuti dell'utente** (nomi delle ricette, passi, note): non si traducono da soli; restano come scritti.
+
+### Punto di architettura da decidere prima di tutto
+Nei dati dell'utente (amici, ricette, cene, backup) ci sono valori scritti **in italiano come codici interni**: diete («Onnivoro», «Vegetariano»), allergie e intolleranze («Glutine», «Lattosio»), esclusioni («Alcol», «Maiale»), portate, tag. Se l'interfaccia cambiasse lingua traducendo anche questi valori, un backup fatto in italiano non si leggerebbe più in inglese e viceversa. Regola proposta: **i valori salvati restano quelli di oggi** (chiavi interne), e si traduce solo l'etichetta mostrata. Stessa cosa per i testi in `RESTRICTION_EQUIVALENTS` e `COURSE_TAG_MAP`, che oggi sono chiavi italiane.
+
+### Proposta a tappe (indipendenti)
+1. **Riconoscere le ricette in inglese** (costa poco, serve subito anche con l'app in italiano, per esempio per ricette copiate da siti inglesi): aggiungere i nomi inglesi come sinonimi alle voci del dizionario già esistenti, e le unità inglesi (`tbsp`, `tsp`, `cup`, `oz`, `lb`, `pinch`, `to taste`) a `isKnownIngredientUnit` e alla tabella delle unità. Non cambia nulla per chi scrive in italiano.
+2. **Tabella delle traduzioni** con una funzione `t('chiave')` e, nell'HTML, `data-i18n`; lingua scelta in Impostazioni (predefinita: quella del telefono, modificabile) e salvata in `appSettings`. Da subito **ogni nuovo testo** va scritto con `t()` anche se esiste solo l'italiano, così il debito non cresce; i testi vecchi si spostano a gruppi (una scheda alla volta).
+3. **Traduzione dell'interfaccia** scheda per scheda, con frasi composte e plurali fatti con modelli e non con testo incollato.
+4. **Testi generati e date** nella lingua scelta. L'**invito** ha una lingua sua (può restare italiano anche se l'app è in inglese, e viceversa): scelta nella bozza dell'invito.
+5. **Controlli**: ripetere i test delle schede in entrambe le lingue; testi inglesi più lunghi o più corti non devono rompere le schede su schermo stretto.
+
+### Momento giusto
+Tradurre **dopo la revisione grafica della pagina ricetta (designer)**: i testi di quelle pagine cambieranno e si tradurrebbero due volte. La tappa 1 (riconoscimento di ricette in inglese) e la regola «nuovo testo con `t()`» si possono fare prima.
+
+### Da chiedere all'utente
+- Per chi è l'inglese? Solo per lui, per amici che usano l'app, o per condividerla in giro? Se serve solo a leggere ricette inglesi basta la tappa 1; se si vuole l'app in inglese serve tutto.
+- Il dizionario degli ingredienti in inglese va verificato da una persona madrelingua o comunque attenta (nomi degli allergeni inclusi).
+- Altre lingue in futuro? Se sì conviene progettare le tabelle per più di due lingue fin da subito (costa poco).
