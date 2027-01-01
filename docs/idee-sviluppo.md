@@ -1,6 +1,6 @@
 # Idee di sviluppo
 
-Raccolta delle idee discusse con l'utente. Le prime quattro sono **realizzate nella Fase 11** (ramo `fase11`, vedi il README); le altre sono decisioni di progetto da rileggere prima di scrivere codice.
+Raccolta delle idee discusse con l'utente. Le prime quattro sono **realizzate nella Fase 11** (ramo `fase11`); aiuto alla compilazione, alternative (passi 1–3) e inglese (tappa 1) nella **Fase 12** (ramo `fase12`, vedi il README); le altre sono decisioni di progetto da rileggere prima di scrivere codice.
 Ultimo aggiornamento: 01/01/2027.
 
 ## Come usarlo
@@ -12,10 +12,10 @@ Ultimo aggiornamento: 01/01/2027.
 |---|---|
 | Varianti delle ricette: «versioni» e «opzioni» (sotto) | **Fatta** (Fase 11); il gruppo «una sola a scelta» è **rimandato** |
 | Piatti per bambini (sotto) | **Fatta** (Fase 11) |
-| Aiuto alla compilazione: scorciatoie per ingredienti e procedimento (sotto) | Sviluppata, **da avviare** |
-| Revisione grafica della pagina di modifica ricetta da parte di un designer (sotto) | **Decisa** dall'utente, da organizzare |
-| Lingua inglese (sotto) | Idea raccolta, **da decidere** (ambito e momento) |
-| Alternative agli ingredienti non idonei: più precise e personalizzabili (sotto) | Sviluppata, **da avviare**; il passo 1 è una **correzione** da fare presto |
+| Aiuto alla compilazione: scorciatoie per ingredienti e procedimento (sotto) | **Fatta** (Fase 12) nei punti 1–3; «Dividi in passi» e suggerimento del nome standard **da fare** |
+| Revisione grafica della pagina di modifica ricetta da parte di un designer (sotto) | **Prossimo passo**: proposta del designer (le scorciatoie della Fase 12 hanno un aspetto provvisorio) |
+| Lingua inglese (sotto) | Tappa 1 **fatta** (Fase 12: ricette in inglese riconosciute); tappe 2–5 dopo il designer |
+| Alternative agli ingredienti non idonei: più precise e personalizzabili (sotto) | **Fatta** (Fase 12) nei passi 1–3; passo 4 (per persona) non ora; passo 5 con la sostituzione |
 | Componenti mostrati nella loro portata (sotto) | **Fatta** (Fase 11), con casella «pronto» propria |
 | Stampa menù (sotto) | **Fatta** (Fase 11) |
 | "Menu per più cene" | **Scartata** (30/12): nemmeno l'utente ricorda a cosa si riferisse |
@@ -161,6 +161,11 @@ Nella Fase 11 il tavolo non ha capito cosa si intende: un piatto cucinato una vo
 - **«Dividi in passi»**: si incolla un paragrafo (da un sito o dall'OCR) e l'app propone i passi separati, con anteprima e conferma con un tocco. Priorità media.
 - Al massimo 5–6 chip visibili e un «Altro ▾».
 
+### Stato (Fase 12, 01/01/2027)
+- **Fatti i punti 1–3** dell'ordine qui sotto, in una sola riga di chip per campo insieme alle opzioni (5 visibili + «Altro ▾»). I chip di quantità si ordinano per uso nelle ricette salvate; «Uniforma righe» è in «Altro ▾» (anteprima e conferma) e, per tutte le ricette, solo in Impostazioni con invito al backup.
+- Decisioni prese: il numerato resta la forma predefinita (i passi mostrano già i numeri); il «di» dopo l'unità resta nel nome («1 cucchiaio di olio»); `q.b.` con una quantità la toglie («100 g sale» → «sale q.b.»); la spesa unisce «sale q.b.», «q.b. sale», «sale qb» (verificato). Aspetto provvisorio: posizione e disegno della riga li decide il designer, la logica è separata (`applyQtyChip`, `uniformIngredientsText`, `numberStepsText`, `stepEnterContinuation`).
+- Da fare: punto 4 («Dividi in passi», nome standard suggerito).
+
 ### Ordine di lavoro proposto
 1. Chip di quantità + «Uniforma righe» (valore più alto).
 2. Numerazione, continuazione dell'elenco e riconoscimento dei puntini (costo basso).
@@ -172,6 +177,8 @@ La logica (inserire sulla riga del cursore, uniformare, rinumerare) **non dipend
 ---
 
 ## Revisione grafica della pagina di modifica ricetta (designer)
+
+**Prossimo passo (dopo la Fase 12):** il designer fa la proposta di revisione della pagina ricette. Ci penserà il designer; da portargli anche la riga di chip della Fase 12 (scorciatoie di quantità, tempi e temperature, «Altro ▾», «Uniforma righe») e i suggerimenti toccabili delle alternative («★ Preferita» / «Non proporre più»), che oggi hanno un aspetto provvisorio.
 
 **Decisione dell'utente (01/01/2027):** la pagina di modifica ricetta sarà rivista da un **designer**. Motivo: cresce (tag, provenienza, ingredienti con riga di chip delle opzioni e testo di spiegazione, componenti, procedimento con la sua riga di chip, pulsanti per versioni e prove) e ora si aggiungono le scorciatoie.
 
@@ -209,6 +216,10 @@ Nei dati dell'utente (amici, ricette, cene, backup) ci sono valori scritti **in 
 4. **Testi generati e date** nella lingua scelta. L'**invito** ha una lingua sua (può restare italiano anche se l'app è in inglese, e viceversa): scelta nella bozza dell'invito.
 5. **Controlli**: ripetere i test delle schede in entrambe le lingue; testi inglesi più lunghi o più corti non devono rompere le schede su schermo stretto.
 
+### Stato (Fase 12, 01/01/2027)
+- **Tappa 1 fatta** (dizionario v13): ~640 nomi inglesi come sinonimi delle voci esistenti, allergeni compresi; valgono solo a parola intera (con plurale in -s) e non si aggiungono se la parola esiste già in italiano. Esclusi di proposito «chili» (in italiano i chilogrammi), «sole», «date», «port», «ale», «shellfish» (crostacei e molluschi insieme: meglio «da verificare»), «pepperoni». Unità `tbsp`, `tsp`, `cup`, `oz`, `lb`, `pinch` (e forme lunghe/plurali), «to taste» come `q.b.`: **nessuna conversione**. Allergie scritte in inglese nella scheda amico valgono come le italiane. Controllo delle coperture: nessuna parola italiana perde un allergene; le eccezioni nuove (sesame paste, tomato paste, oat cream, pine nuts, asparagus/ragù, pomegranate/grana, funghi ostrica, pasta sauce) sono elencate con il motivo nel test.
+- La verifica da parte di una persona attenta ai nomi inglesi degli allergeni resta consigliata.
+
 ### Momento giusto
 Tradurre **dopo la revisione grafica della pagina ricetta (designer)**: i testi di quelle pagine cambieranno e si tradurrebbero due volte. La tappa 1 (riconoscimento di ricette in inglese) e la regola «nuovo testo con `t()`» si possono fare prima.
 
@@ -244,6 +255,11 @@ Tradurre **dopo la revisione grafica della pagina ricetta (designer)**: i testi 
 ### Ordine consigliato
 Passo 1 subito (correzione), poi 2 e 3; 4 dopo; 5 insieme alla sostituzione con le quantità.
 
-### Da decidere con l'utente
-- Le preferenze («Preferita», «Non proporre più») valgono per tutta l'app o per persona? (Il passo 4 copre già la parte per persona.)
-- Vuole che il passo 1 sia fatto **subito**, come correzione a parte, senza aspettare il resto?
+### Stato e decisioni (Fase 12, 01/01/2027)
+- **Passo 1 fatto**: ogni alternativa del dizionario di partenza ha una scheda interna (`ALT_INFO_LIST`: cosa contiene, regime, «da controllare sull'etichetta»), rivista a mano; le regole sul testo (`ALT_TEXT_RULES`) coprono latte, uova, glutine, soia, frutta a guscio, arachidi, pesce, crostacei, sesamo anche nelle liste scritte dall'utente, che non vengono sovrascritte. Trovati e corretti nel dizionario: «funghi ostrica» riconosciuti come ostriche, «panna d'avena» come panna.
+- **Passo 2 fatto**: ogni alternativa si valuta con `evaluateFriend` su tutti gli ospiti; nascosta se non va bene per chi ha il problema, «non va bene per Lucia (soia)» se non va bene per altri, «non verificata» se il dizionario non la conosce o se dice «senza/vegetale/certificato».
+- **Passo 3 fatto**, decisione: preferenze **globali** («★ Preferita», «Non proporre più»), salvate con l'ingrediente (`altFav`, `altHidden`), riattivabili dalla scheda ingrediente.
+- Passo 4 (per persona) **non ora**; passo 5 insieme alla sostituzione con le quantità (in pausa).
+
+### Decise con l'utente
+- Preferenze per tutta l'app (non per persona); passo 1 fatto insieme ai passi 2 e 3 nella Fase 12.
