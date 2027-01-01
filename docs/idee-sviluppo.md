@@ -1,7 +1,7 @@
 # Idee di sviluppo
 
 Raccolta delle idee discusse con l'utente. Le prime quattro sono **realizzate nella Fase 11** (ramo `fase11`, vedi il README); le altre sono decisioni di progetto da rileggere prima di scrivere codice.
-Ultimo aggiornamento: 30/12/2026 (Fase 11).
+Ultimo aggiornamento: 01/01/2027.
 
 ## Come usarlo
 - Chi lavora su una fase nuova legge qui le idee collegate, aggiorna lo stato e scrive le decisioni prese.
@@ -12,6 +12,8 @@ Ultimo aggiornamento: 30/12/2026 (Fase 11).
 |---|---|
 | Varianti delle ricette: «versioni» e «opzioni» (sotto) | **Fatta** (Fase 11); il gruppo «una sola a scelta» è **rimandato** |
 | Piatti per bambini (sotto) | **Fatta** (Fase 11) |
+| Aiuto alla compilazione: scorciatoie per ingredienti e procedimento (sotto) | Sviluppata, **da avviare** |
+| Revisione grafica della pagina di modifica ricetta da parte di un designer (sotto) | **Decisa** dall'utente, da organizzare |
 | Componenti mostrati nella loro portata (sotto) | **Fatta** (Fase 11), con casella «pronto» propria |
 | Stampa menù (sotto) | **Fatta** (Fase 11) |
 | "Menu per più cene" | **Scartata** (30/12): nemmeno l'utente ricorda a cosa si riferisse |
@@ -125,3 +127,58 @@ Come funzionerebbe:
 ## Menu per più cene — scartata
 
 Nella Fase 11 il tavolo non ha capito cosa si intende: un piatto cucinato una volta e servito in più cene (avanzi, «Avanza per: …»), oppure un promemoria per non ripetere un piatto agli stessi amici («Già servito a: Cena 12/10, stessi 3 ospiti»)? **Scartata il 30/12/2026**: l'utente non ricorda a cosa si riferisse e preferisce ignorarla. Si può riprendere se torna utile. Vincolo già noto: solo una riga piccola sotto il piatto, nessuna schermata nuova.
+
+---
+
+## Aiuto alla compilazione (ingredienti e procedimento)
+
+**Richiesta dell'utente (01/01/2027):** mentre scrive una ricetta vuole pulsanti che mettano subito nella riga `q.b.`, `1 cucchiaio`, `100 g`, `100 ml` e simili, per poi correggere solo il numero; serve a scrivere più in fretta e a **omogeneizzare** le ricette. Lo stesso per il procedimento (per esempio l'elenco puntato o numerato). **L'interfaccia deve restare pulita.**
+
+### Cosa fa oggi il codice (verificato su `main` 1a1ff41)
+- Il modulo di modifica ha due campi di testo semplice: `recipeEditIngredientsInput` (una riga per ingrediente) e `recipeEditStepsInput`. Sotto ciascuno c'è già una riga di chip scorrevole per le opzioni (`.opt-chips`, funzione `insertOptionLabel`, che scrive sulla riga dove sta il cursore): le scorciatoie nuove devono riusare questo meccanismo e non aggiungere una seconda barra.
+- `parseIngredientLine` capisce `100 g farina`, `1 cucchiaio olio`, `3 spicchi aglio`, `1 l latte`, anche `100 gr` / `100 grammi` / `1 lt` (sinonimi scritti in modi diversi, quindi niente uniformità).
+- **`q.b.` non è una quantità**: resta dentro al nome («sale q.b.»). Il dizionario riconosce comunque «sale q.b.», «q.b. sale», «sale qb», «Sale Q.B.» (il controllo allergeni non è a rischio), ma la spesa potrebbe trattare forme diverse come voci diverse: **da verificare**.
+- `1 cucchiaio di olio` dà nome «di olio» (il «di» resta nel nome). Da decidere se uniformare togliendolo.
+- **Il procedimento: `getRecipeSteps` toglie «1.» e «2)» ma NON i puntini** («- », «• », «* » restano nel testo della scheda). Quindi un elenco puntato oggi si vedrebbe con il trattino dentro le schede dei passi.
+
+### Ingredienti: chip di quantità
+- Proposta di partenza (da confermare): `q.b.` · `1 cucchiaio` · `1 cucchiaino` · `100 g` · `100 ml` · `1 pizzico` · `1 spicchio` · `1` (pezzo), più un «Altro ▾» (kg, l, manciata, fetta, rametto, foglia, bicchiere, tazza…). Ordine per frequenza d'uso nelle ricette già salvate, così la riga si adatta all'utente.
+- Comportamento di un tocco, sulla riga dove sta il cursore:
+  - riga vuota: scrive `100 g ` e **seleziona solo il numero**, così si digita la quantità al volo e si continua con il nome;
+  - riga con il solo nome («farina»): antepone `100 g `;
+  - riga con già quantità e unità («200 g farina»): **sostituisce l'unità**, non ne aggiunge una seconda;
+  - `q.b.`: va in fondo alla riga («sale q.b.»), un'unica forma.
+- I chip non devono togliere il fuoco al campo: sul telefono la tastiera non si deve chiudere (stessa cura di `insertOptionLabel`).
+- **«Uniforma righe»** (pulsante piccolo, mai automatico, con anteprima «prima → dopo»): `gr`/`grammi` → `g`, `lt`/`litri` → `l`, `qb`/`Q.B.` → `q.b.` in coda, `1 cucchiai` → `1 cucchiaio`, `2 cucchiaio` → `2 cucchiai`. Per tutte le ricette insieme solo da Impostazioni, con anteprima e invito a fare prima il backup. Tocca dati dell'utente: quindi anteprima e conferma sempre.
+- Idea successiva, non ora: suggerire il **nome standard** dal dizionario mentre si scrive (allergeni e spesa più precisi).
+
+### Procedimento
+- **Numerazione**: pulsanti «1. 2. 3.» (numera le righe selezionate o tutte) e «Togli numeri»; **Invio** in fondo a «3. testo» inserisce già «4. »; Invio su una riga con solo il numero chiude l'elenco.
+- **Elenco puntato**: il pulsante mette «• » a inizio riga **e** `getRecipeSteps` impara a togliere «- », «• », «* » (piccola modifica), così le schede e la modalità cucina mostrano comunque i passi numerati dall'app. Da decidere con l'utente se il numerato resta l'impostazione predefinita (è quello che i passi mostrano già).
+- **Tempi e temperature**: chip `⏱ 10 minuti`, `⏱ 30 minuti`, `1 ora`, `🌡 180 °C`. Inseriscono le forme che il timer (Fase 9) riconosce, quindi compare il pulsante «Avvia»; servono anche a scrivere i tempi sempre nello stesso modo.
+- **«Dividi in passi»**: si incolla un paragrafo (da un sito o dall'OCR) e l'app propone i passi separati, con anteprima e conferma con un tocco. Priorità media.
+- Al massimo 5–6 chip visibili e un «Altro ▾».
+
+### Ordine di lavoro proposto
+1. Chip di quantità + «Uniforma righe» (valore più alto).
+2. Numerazione, continuazione dell'elenco e riconoscimento dei puntini (costo basso).
+3. Chip di tempi e temperature.
+4. «Dividi in passi» e suggerimenti di nome.
+
+La logica (inserire sulla riga del cursore, uniformare, rinumerare) **non dipende dal disegno**: si può costruire con una semplice riga di chip e sistemare posizione e aspetto dopo la revisione del designer.
+
+---
+
+## Revisione grafica della pagina di modifica ricetta (designer)
+
+**Decisione dell'utente (01/01/2027):** la pagina di modifica ricetta sarà rivista da un **designer**. Motivo: cresce (tag, provenienza, ingredienti con riga di chip delle opzioni e testo di spiegazione, componenti, procedimento con la sua riga di chip, pulsanti per versioni e prove) e ora si aggiungono le scorciatoie.
+
+Da portare al designer:
+- lunghezza e ordine dei campi sul telefono; campi facoltativi nascosti sotto «Altro»;
+- **una sola barra di chip per campo**, visibile quando il campo è attivo, con opzioni, quantità e tempi insieme e un «Altro ▾»; posizione sopra la tastiera oppure subito sotto il campo;
+- testi di aiuto lunghi (come la nota sulle opzioni `[Nome]`) dentro un «?» che si apre;
+- aree di tocco di almeno 44 px, testo dei campi di almeno 16 px (niente zoom su iPhone), contrasto;
+- coerenza con le altre pagine di modifica (amico, ingrediente);
+- non decisi: se ingredienti e passi restano campi di testo semplice (scelta attuale, tiene i dati semplici e condivisibili) oppure diventano elenchi di righe.
+
+Vincoli dell'utente: l'interfaccia resta **pulita**, nessuna schermata nuova, un tocco per le cose frequenti.
